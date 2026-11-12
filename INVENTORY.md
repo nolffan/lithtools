@@ -134,7 +134,7 @@ support.
   Processor Pack, back end 13.00.9044). That one is checked: a test
   compile with it gives `@comp.id` 0x31/9044 for C++ and 0x30/9044 for C,
   the Talon images' Rich rows. The 8569 rows in these images are MFC's
-  objects, as `toolchains/COMPILERS.md` notes for NOLF.exe, not
+  objects, as nolfsrc's `progress/COMPILERS.md` notes for NOLF.exe, not
   Monolith's code.
 - What helps: nolfsrc already rebuilds the LithTech 2.x engine
   (`nolfsrc/src/engine`) and the `lithshared` libraries (rezmgr,
