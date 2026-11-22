@@ -8,15 +8,16 @@ it. The keys are cjacksrc's (progress/targets.py there documents them):
 label, what, kind, shipped, stem, built, optional, app, middleware,
 third_party, cites, cited_src, purecall.
 
-The shipped binaries come from build/reference.sh: the AvP2 Editing Tools
-v1.0, Update 1 and Update 2 off the Primal Hunt disc, and NOLF Tools 001.
+The shipped binaries come from make reference (build/discs.py, from your
+own disc images): the AvP2 Editing Tools v1.0, Update 1 and Update 2 off
+the Primal Hunt disc, and NOLF Tools 001.
 How the ranges were found: `tools/libscan.py <image> <lib>...` puts each
 library's functions in the image (msvc-6.00-8966's msvcrt.lib, mfc42.lib,
 libcmt.lib, nafxcw.lib, libcimt.lib); the image's own code ends where the
 runtime's first member starts. Pinned from our .map where we have a link.
 """
 
-REFERENCE = "out/reference"     # build/reference.sh writes it
+REFERENCE = "out/reference"     # make reference writes it
 OUT = "out/progress"            # each run's functions.csv and summary.json
 DATA = "progress"               # the recorded baseline and the evidence
 

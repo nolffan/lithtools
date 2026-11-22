@@ -1,0 +1,852 @@
+## The shipped tools that the reconstruction is scored and tested against,
+## as their setups install them: the AvP2 Editing Tools v1.0 (2001-12-14)
+## and its Updates 1 (2002-01-31) and 2 (2002-05-06), from the Tools folder
+## of the Aliens versus Predator 2: Primal Hunt disc, and the NOLF Tools 001
+## (January 2001), from the No One Lives Forever Game of the Year disc 2.
+## This list holds no data of the tools. It tells build/discs.py
+## (`make reference`) which bytes of which disc image make each file, and
+## what each file must be (its size and SHA-256).
+##
+## D <id> <volume label> <volume blocks> <image size> <image SHA-256> <redump ID> <redump name>
+##   One disc. A disc image is recognised by its volume label and its volume
+##   size (blocks of 2048 bytes). The image size and SHA-256 are those of the
+##   .iso of the redump dump. Another correct copy of the disc can have
+##   another size and SHA-256: each file is checked. "-": not known.
+## E <id> <size> <SHA-256> <path on the disc>
+##   One setup program on a disc. You can also give the program itself.
+## L <id> <disc> <offset>
+##   Where the setup program <id> is on the disc's image (of its
+##   2048-byte-sector form).
+## M <id> <of> <offset> <size> <unpacked size> <SHA-256>
+##   The Microsoft cabinet at <offset> of the setup program <of>, <size>
+##   bytes: its one folder, unpacked, is <id>. Its unpacked size and SHA-256.
+## F <path> <size> <SHA-256>
+##   One file of out/reference/: its path, its size and SHA-256.
+## W copy|is|deflate <id>:<offset>:<length> ...
+##   How to read the file above: those byte ranges of the setup program or
+##   of the unpacked folder <id>, joined, are the file (copy), or the
+##   InstallShield 6 cabinet data that it is stored as (is: a run of chunks,
+##   each a 16-bit length and a raw deflate stream), or a raw deflate
+##   stream (deflate: a member of a zip).
+## The fields are separated by one TAB.
+D	pheu	AVP2_EXP	149889	307279872	97f2073aa4d885f6d549ead0f2b2f40745864416cbfb542fed048babc753ff16	35760	Aliens Versus Predator 2 - Primal Hunt (Europe)
+D	phus	AVP2_EXP	150033	307267584	fe4f19ca3504ef7ac4cef6dfcb14d0a87e0019c54d23ee6e71eb9dc5620e6809	-	Aliens Versus Predator 2 - Primal Hunt (USA)
+D	nolf2	NOLF Disc 2	316767	649428992	bb3fc683f1c90358eb5ac11c3aa0f7d43ee64ba53983a7e32bbec230c5d4cfc1	42561	Operative, The - No One Lives Forever (USA, Europe) (Disc 2) (Game of the Year Edition)
+E	avp2tools	9160760	828bc1c9e70b5fe1901e45c7b42b9948c4212990bc04910339057d72dcf4669e	Tools/avp2tools.exe
+L	avp2tools	pheu	32837632
+L	avp2tools	phus	32837632
+E	avp2tools_update	2469840	7c3fd1f389ed9833331ca6b2200f40f409ff64200c20ccf800c04a17707775ab	Tools/avp2tools_update.exe
+L	avp2tools_update	pheu	42000384
+L	avp2tools_update	phus	42000384
+E	avp2tools_update2	3296165	485a8ea0b8f5055ccbd40c1bdb2d2a100d54d0476d2c692955407b3398ba5662	Tools/avp2tools_update2.exe
+L	avp2tools_update2	pheu	44470272
+L	avp2tools_update2	phus	44470272
+E	nolftools001	6106606	b2a13a39a12642b8de66b541dea999c5315c6764f0b6897bcaf7a01e832071d1	Game/NOLFTools001.exe
+L	nolftools001	nolf2	636407808
+M	cab-avp2tools	avp2tools	168592	8992168	9691715	00d4b90156f71a05003b4111aa07d26f0056f4f659495275a36189b6a1e6a5fa
+M	cab-avp2tools_update	avp2tools_update	168662	2301178	3001983	33a20b54dae707964ac7cf590c9e0c664c3f5f55e5230fadf3f4f858650536b7
+M	cab-avp2tools_update2	avp2tools_update2	168674	3127491	3829109	34fa5245a6d15d87adf2f38482d07b1bbb7d310ef2bafc0cbbfddaaf32f40a2e
+F	avp2tools/AVP2/avp2.dep	16	374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb
+W	is	cab-avp2tools:485453:7
+F	avp2tools/AVP2/Interface/Menus/Skins/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/Interface/Menus/Sprites/DirTypeSprites	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/Interface/Menus/SpriteTex/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/Models/Attachments/DirTypeModels	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/Models/Characters/DirTypeModels	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/Models/Characters/MP/DirTypeModels	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/Models/DirTypeModels	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/Models/Powerups/DirTypeModels	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/Models/Props/DirTypeModels	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/Models/SFX/Debris/DirTypeModels	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/Models/SFX/DirTypeModels	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/Models/SFX/Projectiles/DirTypeModels	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/Models/SFX/Shells/DirTypeModels	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/Models/Vehicles/DirTypeModels	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/Models/Weapons/Alien/DirTypeModels	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/Models/Weapons/DirTypeModels	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/Models/Weapons/Exosuit/DirTypeModels	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/Models/Weapons/Marine/DirTypeModels	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/Models/Weapons/Predator/DirTypeModels	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/Prefabs/DirTypeWorlds	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3528017:0
+F	avp2tools/AVP2/Prefabs/Skies/DirTypeWorlds	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3536319:0
+F	avp2tools/AVP2/Prefabs/Skies/Sample_ComplexSky.ed	35614	00e554a3823087b5b6bc96364e67289ea0c4427770c00cb046859d8946ada5f7
+W	is	cab-avp2tools:3529615:6704
+F	avp2tools/AVP2/Prefabs/Skies/Sample_SimpleSky.ed	7329	6d33df3309f1da43377e74633739ae666d8b823077666c4f686b8fb593fae5b6
+W	is	cab-avp2tools:3528017:1598
+F	avp2tools/AVP2/Skins/Attachments/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3536319:0
+F	avp2tools/AVP2/Skins/Characters/Alien/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3536319:0
+F	avp2tools/AVP2/Skins/Characters/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3536319:0
+F	avp2tools/AVP2/Skins/Characters/ElectroVision/Alien/DirTypeSprites	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3536319:0
+F	avp2tools/AVP2/Skins/Characters/ElectroVision/Alien/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3536319:0
+F	avp2tools/AVP2/Skins/Characters/ElectroVision/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3536319:0
+F	avp2tools/AVP2/Skins/Characters/ElectroVision/Marine/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3536319:0
+F	avp2tools/AVP2/Skins/Characters/ElectroVision/Predator/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3536319:0
+F	avp2tools/AVP2/Skins/Characters/HeatVision/Alien/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3536319:0
+F	avp2tools/AVP2/Skins/Characters/HeatVision/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3536319:0
+F	avp2tools/AVP2/Skins/Characters/HeatVision/Marine/DirTypeSprites	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3536319:0
+F	avp2tools/AVP2/Skins/Characters/HeatVision/Marine/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3536319:0
+F	avp2tools/AVP2/Skins/Characters/HeatVision/Predator/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3536319:0
+F	avp2tools/AVP2/Skins/Characters/Marine/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3536319:0
+F	avp2tools/AVP2/Skins/Characters/NavVision/Alien/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3536319:0
+F	avp2tools/AVP2/Skins/Characters/NavVision/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3536319:0
+F	avp2tools/AVP2/Skins/Characters/NavVision/Marine/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3536319:0
+F	avp2tools/AVP2/Skins/Characters/NavVision/Predator/DirTypeSprites	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3536319:0
+F	avp2tools/AVP2/Skins/Characters/NavVision/Predator/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3536319:0
+F	avp2tools/AVP2/Skins/Characters/Predator/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3536319:0
+F	avp2tools/AVP2/Skins/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3536319:0
+F	avp2tools/AVP2/Skins/Powerups/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3536319:0
+F	avp2tools/AVP2/Skins/Props/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3536319:0
+F	avp2tools/AVP2/Skins/SFX/Debris/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3536319:0
+F	avp2tools/AVP2/Skins/SFX/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3536319:0
+F	avp2tools/AVP2/Skins/SFX/Projectiles/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3536319:0
+F	avp2tools/AVP2/Skins/SFX/Shells/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3536319:0
+F	avp2tools/AVP2/Skins/Vehicles/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3536319:0
+F	avp2tools/AVP2/Skins/Weapons/Alien/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3536319:0
+F	avp2tools/AVP2/Skins/Weapons/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3536319:0
+F	avp2tools/AVP2/Skins/Weapons/Exosuit/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3536319:0
+F	avp2tools/AVP2/Skins/Weapons/Marine/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3536319:0
+F	avp2tools/AVP2/Skins/Weapons/Predator/DirTypeSprites	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3536319:0
+F	avp2tools/AVP2/Skins/Weapons/Predator/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3536319:0
+F	avp2tools/AVP2/Sounds/Ambients/DirTypeSounds	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3536319:0
+F	avp2tools/AVP2/Sounds/Dialogue/DirTypeSounds	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3536319:0
+F	avp2tools/AVP2/Sounds/DirTypeSounds	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3536319:0
+F	avp2tools/AVP2/Sounds/Doors/DirTypeSounds	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3536319:0
+F	avp2tools/AVP2/Sounds/Events/DirTypeSounds	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3536319:0
+F	avp2tools/AVP2/Sounds/Events/dronescreams/DirTypeSounds	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3536319:0
+F	avp2tools/AVP2/Sounds/Events/runnerscreams/DirTypeSounds	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3536319:0
+F	avp2tools/AVP2/Sounds/Lifts/DirTypeSounds	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3536319:0
+F	avp2tools/AVP2/Sounds/SFX/DirTypeSounds	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3536319:0
+F	avp2tools/AVP2/Sounds/SFX/Shells/DirTypeSounds	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3536319:0
+F	avp2tools/AVP2/Sounds/switch/DirTypeSounds	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3536319:0
+F	avp2tools/AVP2/Sprites/DirTypeSprites	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3528017:0
+F	avp2tools/AVP2/Sprites/SFX/BulletHoles/DirTypeSprites	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3528017:0
+F	avp2tools/AVP2/Sprites/SFX/DirTypeSprites	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3528017:0
+F	avp2tools/AVP2/Sprites/SFX/Explo/DirTypeSprites	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3528017:0
+F	avp2tools/AVP2/Sprites/SFX/Flames/DirTypeSprites	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3528017:0
+F	avp2tools/AVP2/Sprites/SFX/Flares/DirTypeSprites	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3528017:0
+F	avp2tools/AVP2/Sprites/SFX/Impact/DirTypeSprites	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3528017:0
+F	avp2tools/AVP2/Sprites/SFX/MuzzleFX/DirTypeSprites	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3528017:0
+F	avp2tools/AVP2/Sprites/SFX/Particles/DirTypeSprites	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3528017:0
+F	avp2tools/AVP2/Sprites/SFX/Projectiles/DirTypeSprites	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3528017:0
+F	avp2tools/AVP2/Sprites/SFX/Rain/DirTypeSprites	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3528017:0
+F	avp2tools/AVP2/Sprites/temp/DirTypeSprites	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3528017:0
+F	avp2tools/AVP2/SpriteTextures/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3528017:0
+F	avp2tools/AVP2/SpriteTextures/SFX/BulletHoles/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3528017:0
+F	avp2tools/AVP2/SpriteTextures/SFX/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3528017:0
+F	avp2tools/AVP2/SpriteTextures/SFX/Explo/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3528017:0
+F	avp2tools/AVP2/SpriteTextures/SFX/Flares/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3528017:0
+F	avp2tools/AVP2/SpriteTextures/SFX/Impact/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3528017:0
+F	avp2tools/AVP2/SpriteTextures/SFX/MuzzleFX/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3528017:0
+F	avp2tools/AVP2/SpriteTextures/SFX/Particles/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3528017:0
+F	avp2tools/AVP2/SpriteTextures/SFX/Polys/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3528017:0
+F	avp2tools/AVP2/SpriteTextures/SFX/Projectiles/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3528017:0
+F	avp2tools/AVP2/SpriteTextures/SFX/Rain/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3528017:0
+F	avp2tools/AVP2/Worlds/DirTypeWorlds	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/Worlds/Multi/DirTypeWorlds	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/Worlds/Multi/DM/DirTypeWorlds	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:598777:0
+F	avp2tools/AVP2/Worlds/Multi/DM/Sample_DM.ed	118509	e6fba20565dd1bf3a9877ad3ec8862d68b50719ae59c8d1388ba0000b81f49af
+W	is	cab-avp2tools:485460:113317
+F	avp2tools/AVP2/Worlds/Multi/Evac/DirTypeWorlds	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:1241655:0
+F	avp2tools/AVP2/Worlds/Multi/Evac/Sample_Evac.ed	252581	d4fd48e3c9c3dd9e374e03a759b3d57d65c8e6db0460c9d005358abb0ed64917
+W	is	cab-avp2tools:998312:243343
+F	avp2tools/AVP2/Worlds/Multi/Evac/Sample_Evac_Events.ed	402861	b723f9b5221139aabded7d5f0f30af80a4fa0f4e6da3608ff00335e830688107
+W	is	cab-avp2tools:598777:399535
+F	avp2tools/AVP2/Worlds/Multi/Hunt/DirTypeWorlds	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:1241655:0
+F	avp2tools/AVP2/Worlds/Multi/Overrun/DirTypeWorlds	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:1392395:0
+F	avp2tools/AVP2/Worlds/Multi/Overrun/Sample_OverRun.ed	154840	d27fb9160cf922c7b674dfcfc0b9594477aa12803019d9a5b69343c3189246a6
+W	is	cab-avp2tools:1241655:150740
+F	avp2tools/AVP2/Worlds/Multi/Survivor/DirTypeWorlds	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:1392395:0
+F	avp2tools/AVP2/Worlds/Multi/TeamDM/DirTypeWorlds	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:1392395:0
+F	avp2tools/AVP2/Worlds/SinglePlayer/DirTypeWorlds	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:3528017:0
+F	avp2tools/AVP2/Worlds/SinglePlayer/Sample_Alien.ed	864596	192d6d61030eb6a0985f8627cd82f2772a7b47d0155f17f037cb2bce1b2e92ba
+W	is	cab-avp2tools:1975187:853420
+F	avp2tools/AVP2/Worlds/SinglePlayer/Sample_Marine.ed	707165	4e003cd1b38c39478d6a6d746e9c5d926a028dcf9e998ab1b8a798714702ee28
+W	is	cab-avp2tools:2828607:699410
+F	avp2tools/AVP2/Worlds/SinglePlayer/Sample_Pred.ed	600252	ed2b3e56541fe83bd48a5584ce120f36957776b2debc5c4fa60ec5682bb266e9
+W	is	cab-avp2tools:1392395:582792
+F	avp2tools/AVP2/WorldTextures/Animated/Anim01/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Animated/Anim02/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Animated/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Details/Construction/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Details/Detail01/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Details/Detail02/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Details/Detail03/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Details/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Details/PredEEG/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Details/Signs/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Details/Signs02/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Details/Xrays/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/DetailTex/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Doors/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Doors/Doors01/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Doors/Iris_Doors/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/EnvMap/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Floor_Ceiling/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Floor_Ceiling/Fc01/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Floor_Ceiling/Fc02/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Floor_Ceiling/Fc03/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Geoff/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Geoff/VisionDay/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Geoff/VisionDay/Layer01/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Geoff/VisionDay/Layer02/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Geoff/VisionDay/Layer03/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Geoff/VisionDay/Layer04/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Geoff/VisionDay/Layer05/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Geoff/VisionDay/Layer06/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Geoff/VisionDay/Layer07/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Geoff/VisionDay/Layer08/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Geoff/VisionDay/Layer09/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Geoff/VisionDay/Layer10/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Glass/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Hive/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Hive/Hive01/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Infested/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Infested/Infest01/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Infested/Infest02/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Landscapes/Cave/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Landscapes/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Landscapes/Landscape01/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Landscapes/Landscape02/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Lights/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Nostromo/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Prefabs/APC/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Prefabs/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Prefabs/Obj01/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Prefabs/Obj02/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Shiny/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Shiny/Metal/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Sky/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Tearable/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Trim/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Trim/Trim01/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Trim/Trim02/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Trim/Trim03/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Walls/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Walls/Walls01/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Walls/Walls02/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Walls/Walls03/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Walls/Walls04/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Walls/Walls05/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Walls/Walls06/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Walls/Walls07/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Walls/Walls08/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Walls/Walls09/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Walls/Walls10/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Walls/Walls11/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Walls/Walls12/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Walls/Walls13/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Walls/Walls14/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/AVP2/WorldTextures/Water/DirTypeTextures	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+W	is	cab-avp2tools:485460:0
+F	avp2tools/Tools/classhlp.but	173103	aabffff0967dd88d7043fe9438baa73c393e31c81803cfb30654883a0717905f
+W	is	cab-avp2tools:5325511:33262
+F	avp2tools/Tools/DEdit.exe	1388544	37b2c80315d412297bb5c203f90b847542da27cd9fb7398694916323aac4ef55
+W	is	cab-avp2tools:3540237:605890
+F	avp2tools/Tools/Docs/AvP2DEdit.htm	13513	df61c0ce3563ee3151e749d1931d58e1a6641ff3d7ed816a4ad88168f7f58602
+W	is	cab-avp2tools:5359798:2511
+F	avp2tools/Tools/Docs/AvP2ModelEdit.htm	15553	88274abed70cf23357105dd9eaf63213a56fa85829a0a9e132cae1431d0d6de6
+W	is	cab-avp2tools:5362309:2741
+F	avp2tools/Tools/Docs/Contents.htm	30853	7f3f9b614982479831222df6e114d1a9bc6d02d4f2792ead879d548be8fcf0b6
+W	is	cab-avp2tools:5365050:3548
+F	avp2tools/Tools/Docs/Contents1.htm	31886	a7770824e9f335dd8eda6ad5bfff166f38b40f046a221be3c6d6f29aabd7344b
+W	is	cab-avp2tools:5368598:3677
+F	avp2tools/Tools/Docs/DEdit.htm	218997	4c5d2caab5f1c1057277cf36248f6a28c107436feeaa95d46a61d1bb02bafa00
+W	is	cab-avp2tools:5372275:67991
+F	avp2tools/Tools/Docs/DEdit_Files/image002.jpg	80623	f1bfdf97e8c237a56a6877184889497c62bb46faa2f3ca05a593e30b02bd2032
+W	is	cab-avp2tools:6927812:79372
+F	avp2tools/Tools/Docs/DEdit_Files/image004.jpg	30771	7755f286f378d4607dbe2acc50b7b23040102c32907d40bc9743b3cfe3bbccaf
+W	is	cab-avp2tools:6554594:28012
+F	avp2tools/Tools/Docs/DEdit_Files/image006.jpg	6180	ce95f90aae407474d47e033f3190608367788608502fb4bf172f5d95898a5e82
+W	is	cab-avp2tools:6582606:5181
+F	avp2tools/Tools/Docs/DEdit_Files/image008.jpg	6312	26f2d5fc0897aeef352aff329d8816ec7e381665c5a445d777e93a6beb5fa878
+W	is	cab-avp2tools:6587787:4803
+F	avp2tools/Tools/Docs/DEdit_Files/image01.jpg	125412	238848aaa7e95c101923e2c88ecfe6c56171a594efc546bc5c043b5d383c06f9
+W	is	cab-avp2tools:6592590:123740
+F	avp2tools/Tools/Docs/DEdit_Files/image010.jpg	12529	5021c5d84744c2cf5b575d964e91f466124ba2bff90170dda1763965c528b34b
+W	is	cab-avp2tools:6716330:11657
+F	avp2tools/Tools/Docs/DEdit_Files/image012.gif	10724	ecc51b28e931b9eeba36fc1714bb7bfbca58f1970d4510d11e8a6bb297cb5cfe
+W	is	cab-avp2tools:6727987:10731
+F	avp2tools/Tools/Docs/DEdit_Files/image014.jpg	20731	74ef3a600c957d569f956849dbceaf29b3c9d724f71083b9a2f06617da81e90b
+W	is	cab-avp2tools:6738718:19230
+F	avp2tools/Tools/Docs/DEdit_Files/image016.jpg	14684	2d8ef3dd3f98298d852a0575d2958e34e1e7fbc42263b06636652828562c60aa
+W	is	cab-avp2tools:6757948:14015
+F	avp2tools/Tools/Docs/DEdit_Files/image018.jpg	488	b28bc712437a9baa5ef442031b42f9f300c9ae5bf6313b972d94c4ae424de645
+W	is	cab-avp2tools:6771963:397
+F	avp2tools/Tools/Docs/DEdit_Files/image020.gif	4352	d98781bfe4d04513abe892745acedcab511197e78d7d9b1ec21cf6c3b4efb251
+W	is	cab-avp2tools:6772360:4338
+F	avp2tools/Tools/Docs/DEdit_Files/image022.gif	3936	8de588161ae1a77772b8074bbcaa1896cd7cf4154cc1272c429089df171e61a7
+W	is	cab-avp2tools:6776698:3908
+F	avp2tools/Tools/Docs/DEdit_Files/image024.gif	10925	bc2a3072ddb940b2c2aba312de272a704211ec9fe1bdcb6a2a6e37f907b05bfe
+W	is	cab-avp2tools:6780606:10738
+F	avp2tools/Tools/Docs/DEdit_Files/image026.gif	4547	4233498f3b9727923d0313651c2f0f1cfa18032df1d86b5d87b33351dab86ece
+W	is	cab-avp2tools:6791344:4529
+F	avp2tools/Tools/Docs/DEdit_Files/image028.gif	3994	6aef22c72c89f019f67e59883ba6ed07b485e2ec20402883a8cdb89eac5045dd
+W	is	cab-avp2tools:6795873:3963
+F	avp2tools/Tools/Docs/DEdit_Files/image030.jpg	16022	42168c53655b93a759929a94b6c1f2b8dcd0325a173aec8456db8c344fe26258
+W	is	cab-avp2tools:6799836:13780
+F	avp2tools/Tools/Docs/DEdit_Files/image032.jpg	20195	882ba924a0f1c90f26a35c6041d23c8d9f42679a3d32b6fd0b6bed925a82a821
+W	is	cab-avp2tools:6813616:18117
+F	avp2tools/Tools/Docs/DEdit_Files/image034.gif	4450	efdd91fad65e8208b891a5019f9fd66d52cd5be153b2b6e52b2c6d3dbb871233
+W	is	cab-avp2tools:6831733:4425
+F	avp2tools/Tools/Docs/DEdit_Files/image036.jpg	18903	51e7f564103a298003cb59d3c39cfcd52fa71059fef47617edce5543256817ac
+W	is	cab-avp2tools:6836158:17309
+F	avp2tools/Tools/Docs/DEdit_Files/image038.jpg	14874	45ad26e4d55c2365ae6f4391b2fd255bb378a1f2aa6142157af724f8bc422295
+W	is	cab-avp2tools:6853467:13092
+F	avp2tools/Tools/Docs/DEdit_Files/image040.jpg	15172	4a223ae74ba080bbea11d8be0df69ae878cdd9cd533b3a45ec538d83bf2a3857
+W	is	cab-avp2tools:6866559:13120
+F	avp2tools/Tools/Docs/DEdit_Files/image042.gif	4678	215380f99c303e0628b5dd810b250399cf6318de62c5c59914e1b54a98905e4e
+W	is	cab-avp2tools:6879679:4605
+F	avp2tools/Tools/Docs/DEdit_Files/image044.gif	36358	2e126ce0b40cc4f38603476f5c743330e967fa45f1e8335b242b0f7d5b705617
+W	is	cab-avp2tools:6884284:36184
+F	avp2tools/Tools/Docs/DEdit_Files/image045.gif	690	d4d97e866d9ac8bb31bdef7db9ddc4c71016e3818ca34ca57b4a4461fcaf4cd6
+W	is	cab-avp2tools:6920468:641
+F	avp2tools/Tools/Docs/DEdit_Files/image046.gif	6135	ad6df113514f31bc9a90fede3ffe9a781471b10aed0ea0db9a4e155af1f79e5a
+W	is	cab-avp2tools:6921109:5986
+F	avp2tools/Tools/Docs/DEdit_Files/image047.gif	765	b907ed32bf2f545c8c3a9fdc586ce7527622655831d6c62b63ff6d7501c0052b
+W	is	cab-avp2tools:6927095:717
+F	avp2tools/Tools/Docs/DEdit_Files/image049.jpg	28032	2ff818ca6d0518531098491f3b35d99137160adf4cc71aadf904a837a4e78ae3
+W	is	cab-avp2tools:6533184:21410
+F	avp2tools/Tools/Docs/ModelEdit.htm	211112	ed99dca6e1eb72176c5084eb56743e05c419de54577777e51b6a4c6a51aa6f68
+W	is	cab-avp2tools:5440266:28771
+F	avp2tools/Tools/Docs/ModelEdit_Files/filelist.xml	519	9f5d3a17ac534b298299bc541eae1185b1ba13607299e738291643994d211010
+W	is	cab-avp2tools:7098714:166
+F	avp2tools/Tools/Docs/ModelEdit_Files/image001.jpg	125412	238848aaa7e95c101923e2c88ecfe6c56171a594efc546bc5c043b5d383c06f9
+W	is	cab-avp2tools:6592590:123740
+F	avp2tools/Tools/Docs/ModelEdit_Files/image002.jpg	20251	25b83af949928fa8e71313174eab982055d567e2845a53c4384876b934103b4f
+W	is	cab-avp2tools:7008316:19862
+F	avp2tools/Tools/Docs/ModelEdit_Files/image003.png	9427	a5c35cc524905c5c574ceade42577c253fd60ac3483bf79cd9206665e4756bb6
+W	is	cab-avp2tools:7028178:8007
+F	avp2tools/Tools/Docs/ModelEdit_Files/image004.jpg	22580	b48ee05d9eb217cf23440f10b4df94247e2264f223c00bb1d029b9c5dac21bc8
+W	is	cab-avp2tools:7036185:16309
+F	avp2tools/Tools/Docs/ModelEdit_Files/image005.png	2767	7c302ea9ea64e7ac6f8a81adf15ebee9f510a7b42d59c775543ceac085a47e15
+W	is	cab-avp2tools:7052494:1790
+F	avp2tools/Tools/Docs/ModelEdit_Files/image006.jpg	6100	bce89ff2c46a8fd9e012b41a13ee1e1e857b5f77a76a510068452b20f0014f0e
+W	is	cab-avp2tools:7054284:4612
+F	avp2tools/Tools/Docs/ModelEdit_Files/image007.png	10978	16ff6cbdf597bae933e35b12b7be2c67f22a3e9c1b4e1b59773bf2edff9920ad
+W	is	cab-avp2tools:7058896:10785
+F	avp2tools/Tools/Docs/ModelEdit_Files/image008.gif	9573	2e5032d13fe916230992d63acef924079a700a16679de761351ca69a0ea544e4
+W	is	cab-avp2tools:7069681:9413
+F	avp2tools/Tools/Docs/ModelEdit_Files/image009.png	15157	16b73b8e17b8fd85cb69b2d15e7f4125b9ca697613f59bd0834c4c43b01afa38
+W	is	cab-avp2tools:7079094:14895
+F	avp2tools/Tools/Docs/ModelEdit_Files/image01.jpg	125412	238848aaa7e95c101923e2c88ecfe6c56171a594efc546bc5c043b5d383c06f9
+W	is	cab-avp2tools:6592590:123740
+F	avp2tools/Tools/Docs/ModelEdit_Files/image010.jpg	4095	5fe608a062e22cf7347ee98b28285fb050974b8a94e0a78e9dfb63de98825975
+W	is	cab-avp2tools:7093989:3675
+F	avp2tools/Tools/Docs/ModelEdit_Files/image011.png	1093	f18735bb52958a7ba32ec86b928937bd3234dc7140c3181303e4dc4cae070b9e
+W	is	cab-avp2tools:7097664:1050
+F	avp2tools/Tools/Docs/ModelEdit_Files/image012.jpg	1757	d8762eac0c94545eb9b74a0ec2e6889a35ea50d38cbda7a7728e7d2923e06c4d
+W	is	cab-avp2tools:7007184:1132
+F	avp2tools/Tools/Docs/Processor-Settings.txt	1732	a46febe6b894db610913e66fee435506faa89d1231f012ae908cbc73c662a0e6
+W	is	cab-avp2tools:5358886:912
+F	avp2tools/Tools/Docs/skybox.htm	27200	6fa45c502b440cc6a16446d79f3801eb62a5753d5e7e9010adb4983d0d48d649
+W	is	cab-avp2tools:5469037:7980
+F	avp2tools/Tools/Docs/Skybox_Files/image001.jpg	107663	97169c49b4386a89868625f3947fb13d99e656ec3f8a130ef48a3dbf1a9989da
+W	is	cab-avp2tools:7836932:86762
+F	avp2tools/Tools/Docs/Skybox_Files/image002.jpg	57079	11e577d2b05b18eeb5b68909c0efdab8624be73b0269a01814e11f7cdbb88025
+W	is	cab-avp2tools:7130955:53993
+F	avp2tools/Tools/Docs/Skybox_Files/image003.jpg	94865	78d1eb104a875170a4d3e0734741d3e6c17f81e0571161c30e6bd62e77e9b94a
+W	is	cab-avp2tools:7184948:74829
+F	avp2tools/Tools/Docs/Skybox_Files/image004.jpg	46118	adbdd1b3ab4e8c9e13104ccdf8a3a035b1f20f0e0bd2d22002935acaeb82b28f
+W	is	cab-avp2tools:7259777:42333
+F	avp2tools/Tools/Docs/Skybox_Files/image005.jpg	105122	c4a347934495e106d2b7e0bb098b080270c404a888d140a3e61ec41fe55d3998
+W	is	cab-avp2tools:7302110:82078
+F	avp2tools/Tools/Docs/Skybox_Files/image006.jpg	49230	cc13d9e263ca19ece882524c8e6945edacf05e456a16fa1758ba070293f56d9a
+W	is	cab-avp2tools:7384188:45486
+F	avp2tools/Tools/Docs/Skybox_Files/image007.jpg	88533	d862b75b71ff0e5109127d1bd914dcc65fca41cdcfdf645548f80c647acb05d1
+W	is	cab-avp2tools:7429674:65364
+F	avp2tools/Tools/Docs/Skybox_Files/image008.jpg	42508	2d5eba51faa4763b3411ad240e29624adea880736663945598991140501e41e3
+W	is	cab-avp2tools:7495038:38862
+F	avp2tools/Tools/Docs/Skybox_Files/image009.jpg	99806	424c53cdaa1093a9e6b53b91f2d7f94cc9f087beaf00c412b10d908d1ae3827b
+W	is	cab-avp2tools:7533900:79090
+F	avp2tools/Tools/Docs/Skybox_Files/image010.jpg	50879	030549bccd324498a4bd92a7f36fab3fd41afef2ad0ac381965fba69a38d6b52
+W	is	cab-avp2tools:7612990:48001
+F	avp2tools/Tools/Docs/Skybox_Files/image011.jpg	95896	5139f6a002d7afcf030b815982cb0d9c70a6229afd77151211d655cbf4a02447
+W	is	cab-avp2tools:7660991:74327
+F	avp2tools/Tools/Docs/Skybox_Files/image012.jpg	47513	192dc0e6e0ffd1887c06dd5f3c0c8cb890420aef3063cda5ecfbe9976a8cb3c9
+W	is	cab-avp2tools:7735318:44020
+F	avp2tools/Tools/Docs/Skybox_Files/image013.jpg	81892	779dbab291c5e71c7a02700aeeda73f69be80b3b6f0a03dae1816867aab5d9b7
+W	is	cab-avp2tools:7779338:57594
+F	avp2tools/Tools/Docs/Skybox_Files/image014.jpg	36988	ab2c3999c2ad7ae1c835e7b6058bfbac8557568e6035734bd8c672e4fd7edbae
+W	is	cab-avp2tools:7098880:32075
+F	avp2tools/Tools/Docs/terrain_tutorial.doc	1225216	a26b516ecf32b5a8c68c5ecb5f9a3c09962f2196394d82f0e4469205f1249370
+W	is	cab-avp2tools:5477017:1056167
+F	avp2tools/Tools/EULA.txt	6162	9b6fbdd0b0ee556a2991abb19010e24afbdef2f9c866a283fc3b916809a5327b
+W	is	cab-avp2tools:237471:2724
+F	avp2tools/Tools/Exporters/LandExport.cus	349	fb436228007f4a90cdfcc54753c27ee0de1b76360ccbe509ed1eae85b7d7558f
+W	is	cab-avp2tools:8411255:237
+F	avp2tools/Tools/Exporters/LandExport.dll	184320	b46e6518cf5f9568b510bc68ef341c4ff8b1af7d1af086b30232765060e1bd84
+W	is	cab-avp2tools:7924677:87814
+F	avp2tools/Tools/Exporters/LithExport.cus	349	3f6ce921260090618eb26f088754d72d0ab1e9fc191fcc7f9dc1fcecaf66a256
+W	is	cab-avp2tools:8012491:237
+F	avp2tools/Tools/Exporters/LithExport.dll	258048	5391cdef4f020eac9e07c23cedd60e0b86293c5cb9e8a4aa3ff4c5b37706d47f
+W	is	cab-avp2tools:8012728:100781
+F	avp2tools/Tools/Exporters/LithMayaExport.mll	126976	ccc0943538bdc9302a73abdf6c7d698e4e060e37733ad2259cc559180f114e11
+W	is	cab-avp2tools:8113509:59512
+F	avp2tools/Tools/Exporters/LithTechWorldExportOptions.mel	4143	fa77ea88c7eba8176c85c425065a1ba5d8579b762d84c7ec376ede76dd387bf5
+W	is	cab-avp2tools:8173021:1261
+F	avp2tools/Tools/Exporters/LithTechWorldImportOptions.mel	3759	c8a7606170ee5a93f2d77ebff2a5a006a5a68fbd202abb875845deca19703987
+W	is	cab-avp2tools:8174282:1185
+F	avp2tools/Tools/Exporters/MaxWorldExport30.dle	81920	11ce9b8ee3b1be8403b5db6a9f3351e2a017c2954681b7bf6790095331b7601b
+W	is	cab-avp2tools:8175467:29436
+F	avp2tools/Tools/Exporters/MaxWorldExport40.dle	86016	3cff80fefb7190166bf2470cd5181ac97a8d810bbbb41c689edfb61dd6865316
+W	is	cab-avp2tools:8204903:29914
+F	avp2tools/Tools/Exporters/MaxWorldImport30.dli	77824	3c17e1a3104e481b04a0295b363d9c3255efc36b934463539d81e9018827fa0d
+W	is	cab-avp2tools:8234817:27750
+F	avp2tools/Tools/Exporters/MaxWorldImport40.dli	77824	a8363c350e2608e1a8bd0e0bf933d6204fbda1898030138e2d0d9d50e004838b
+W	is	cab-avp2tools:8262567:28012
+F	avp2tools/Tools/Exporters/MayaWorldExport30.mll	155648	3cd5b7ceeb9b9f1b3ee961c0aff85ac7a2253f6db639cefdbcfd49f19f7c3bd4
+W	is	cab-avp2tools:8290579:60338
+F	avp2tools/Tools/Exporters/MayaWorldExport40.mll	155648	a39eb57a7f499855d906d2b86868d62e71e9305b8d21404566f8612778313f99
+W	is	cab-avp2tools:8350917:60338
+F	avp2tools/Tools/Exporters/readme.txt	2325	5086d7c7fd52ad69485112aad784f47d91f5a95e0c4cfdcbbbcf0a4ff6417be1
+W	is	cab-avp2tools:7923694:983
+F	avp2tools/Tools/lithrez.exe	81408	4131fc6c0327edce91bb7a6b49973dc46076d14fb5ee0a254236703966aef43d
+W	is	cab-avp2tools:4148851:38234
+F	avp2tools/Tools/Lithtech.cls	5328	f0aa42ff8b85e5dca7bea58de98b2e4269075b57e3a39a8cc88109403f7e34cc
+W	is	cab-avp2tools:4187085:1035
+F	avp2tools/Tools/MFC42.DLL	995383	0bd4d2b2fab316e2b6167cba5029721eb5848087645ef44f2ccb09f1108383fd
+W	is	cab-avp2tools:4188120:478327
+F	avp2tools/Tools/ModelEdit.exe	651264	2cf15bf3e6d9625251cde44b3dbd975e4f75d7bf17e58790d80de3ffc1497793
+W	is	cab-avp2tools:4666447:234196
+F	avp2tools/Tools/MSVCRT.DLL	296064	5887971b4ffd719960ebb31ee63c9484f0a942bf886d43b5237709ccd25acacb
+W	is	cab-avp2tools:4900643:145497
+F	avp2tools/Tools/Processor.exe	548864	fc2539e0a61c9860a919f2de5a5005446c75158e564848d0497cf21367873c8b
+W	is	cab-avp2tools:5046140:279371
+F	avp2tools/Tools/readme.txt	10772	deb6e3538f6266cb8aaa488ff3b402646941cf2f9b3ab8f53c9d3dc37fc1e93a
+W	is	cab-avp2tools:3536319:3918
+F	avp2tools/Tools/unrez.bat	274	5ab02bd65ef4072be629f81801a9e588a6c6a2103e9de3a0b118e27e094aa4cf
+W	is	cab-avp2tools:5358773:113
+F	avp2tools_update/AVP2/Worlds/SinglePlayer/DynamicLights.ed	11446	f556bf2bba0b2593ff1a88c2b0be215736ac5e5c0451b4d1e4a56eb27de01750
+W	is	cab-avp2tools_update:1712491:11191
+F	avp2tools_update/AVP2/Worlds/SinglePlayer/Vehicles.ed	151360	e8f610a2425bf7b64eeabf2794ea26774c7bac73183af2849583e16919b474b5
+W	is	cab-avp2tools_update:1561725:150766
+F	avp2tools_update/Tools/DEdit.exe	1388544	051bd8a82f8f59e50673bd32c29532d98c6dcb6b4d7d59121249386722259e5a
+W	is	cab-avp2tools_update:778648:614848
+F	avp2tools_update/Tools/Docs/avp2_AI_notes.doc	158208	bd9d541ce60f2cd5547bf5e1b15bde5aa8720a3908d4dd62ae7230ad1bd5e687
+W	is	cab-avp2tools_update:1531697:30028
+F	avp2tools_update/Tools/Docs/avp2_trigger_notes.doc	166400	971f66db224a160e915277473b51ed8351c1f3ce06086e8d83836668e5dfe1cb
+W	is	cab-avp2tools_update:1394458:28475
+F	avp2tools_update/Tools/Docs/Contents.htm	30853	14f3fdb59a8bff9859a9b407ce0d53dd9aa659a870cae803435c87bcd2abb4a2
+W	is	cab-avp2tools_update:1422933:3548
+F	avp2tools_update/Tools/Docs/custom_level.txt	3447	4283fc8b9d448305fcaa3d4e84b2ac86f38670fc14b4a43c8defda02d752059e
+W	is	cab-avp2tools_update:1426481:1163
+F	avp2tools_update/Tools/Docs/DEdit.htm	219164	7c6f57abfe5dd55ddaf936cb6ba009f62a0961ae95bfda46e13007e3069d74c6
+W	is	cab-avp2tools_update:1427644:68052
+F	avp2tools_update/Tools/Docs/DynamicLights.doc	31744	87f1bf5449acb3c367f45ab29fbbba808fdf65b456748b57e8ffe1e7d37c3f15
+W	is	cab-avp2tools_update:1495696:7249
+F	avp2tools_update/Tools/Docs/ModelEdit.htm	211115	663fe9c9b3b81310f0b70fe073cea2cf9d51b6c1f8f4e3a99f8bd3b92dbd111b
+W	is	cab-avp2tools_update:1502945:28752
+F	avp2tools_update/Tools/Docs/Processor-Settings.txt	1855	43344584c23cf2a4b482806c3b4d597bf98c31d92899750af868a7635265af8a
+W	is	cab-avp2tools_update:1393496:962
+F	avp2tools_update/Tools/ModelEdit.exe	811008	db94d303c5303da6266e047d8fb39e2b874d93de8165828ee426144cad6ea4db
+W	is	cab-avp2tools_update:462559:316089
+F	avp2tools_update/Tools/readme_update_1.txt	10174	bb67897b818015660cb9e0d73fa8c048b3b51649f40be4db788f7d0b1d2656aa
+W	is	cab-avp2tools_update:237471:4463
+F	avp2tools_update2/AVP2/Worlds/Singleplayer/DynamicLights.ed	11446	f556bf2bba0b2593ff1a88c2b0be215736ac5e5c0451b4d1e4a56eb27de01750
+W	is	cab-avp2tools_update2:945868:11191
+F	avp2tools_update2/AVP2/Worlds/Singleplayer/Switches.ed	335958	6cf395b3630c71873af9dd49e3f2a5d1584a29bf791250415ba199d74d50d10a
+W	is	cab-avp2tools_update2:611892:333976
+F	avp2tools_update2/AVP2/Worlds/Singleplayer/Vehicles.ed	151360	e8f610a2425bf7b64eeabf2794ea26774c7bac73183af2849583e16919b474b5
+W	is	cab-avp2tools_update2:461126:150766
+F	avp2tools_update2/Tools/DEdit.exe	1388544	051bd8a82f8f59e50673bd32c29532d98c6dcb6b4d7d59121249386722259e5a
+W	is	cab-avp2tools_update2:1278626:614848
+F	avp2tools_update2/Tools/Docs/avp2_AI_notes.doc	158208	bd9d541ce60f2cd5547bf5e1b15bde5aa8720a3908d4dd62ae7230ad1bd5e687
+W	is	cab-avp2tools_update2:2031675:30028
+F	avp2tools_update2/Tools/Docs/avp2_trigger_notes.doc	166400	971f66db224a160e915277473b51ed8351c1f3ce06086e8d83836668e5dfe1cb
+W	is	cab-avp2tools_update2:1894436:28475
+F	avp2tools_update2/Tools/Docs/Contents.htm	30853	14f3fdb59a8bff9859a9b407ce0d53dd9aa659a870cae803435c87bcd2abb4a2
+W	is	cab-avp2tools_update2:1922911:3548
+F	avp2tools_update2/Tools/Docs/custom_level.txt	3447	4283fc8b9d448305fcaa3d4e84b2ac86f38670fc14b4a43c8defda02d752059e
+W	is	cab-avp2tools_update2:1926459:1163
+F	avp2tools_update2/Tools/Docs/DEdit.htm	219164	7c6f57abfe5dd55ddaf936cb6ba009f62a0961ae95bfda46e13007e3069d74c6
+W	is	cab-avp2tools_update2:1927622:68052
+F	avp2tools_update2/Tools/Docs/DynamicLights.doc	31744	87f1bf5449acb3c367f45ab29fbbba808fdf65b456748b57e8ffe1e7d37c3f15
+W	is	cab-avp2tools_update2:1995674:7249
+F	avp2tools_update2/Tools/Docs/ModelEdit.htm	211115	663fe9c9b3b81310f0b70fe073cea2cf9d51b6c1f8f4e3a99f8bd3b92dbd111b
+W	is	cab-avp2tools_update2:2002923:28752
+F	avp2tools_update2/Tools/Docs/Processor-Settings.txt	1855	43344584c23cf2a4b482806c3b4d597bf98c31d92899750af868a7635265af8a
+W	is	cab-avp2tools_update2:1893474:962
+F	avp2tools_update2/Tools/Exporters/IMFLithDTX.dll	40960	936a7b2f316273ffb38250755b26929dbe7f37b0576216303bafba86df2d1645
+W	is	cab-avp2tools_update2:2537211:13591
+F	avp2tools_update2/Tools/Exporters/LithTechModelExportOptions.mel	4900	26c75bc315a6561a33632218aae865d2c103dbeccd8d8f59015529d8213872d8
+W	is	cab-avp2tools_update2:2138508:1355
+F	avp2tools_update2/Tools/Exporters/LithTechWorldExportOptions.mel	6162	99430be1ca09164f42c31f25804fe1ff515b5cfca393513ecba13302890d34b4
+W	is	cab-avp2tools_update2:2139863:1526
+F	avp2tools_update2/Tools/Exporters/LithTechWorldImportOptions.mel	5220	427c221d32a4d708285c46f9241904d2acd05dabce4a98f27cf3de0335139589
+W	is	cab-avp2tools_update2:2141389:1427
+F	avp2tools_update2/Tools/Exporters/MaxDTXLoader30.bmi	45056	2f090143140a88f3ff5fc1c7df79217fbd035a1a429478cc86cc91cd9cc30fc1
+W	is	cab-avp2tools_update2:2142816:14396
+F	avp2tools_update2/Tools/Exporters/MaxDTXLoader40.bmi	45056	37dbd85aeb6ffc5de97a82549b527de732204b5673efa2edd4784ad60d3c4804
+W	is	cab-avp2tools_update2:2157212:14748
+F	avp2tools_update2/Tools/Exporters/MaxModelExport30.dle	73728	eb409a6aceea16ff606c759126c8d6dc564205cc9c70a745596367597406dd04
+W	is	cab-avp2tools_update2:2171960:29156
+F	avp2tools_update2/Tools/Exporters/MaxModelExport40.dle	77824	c23a3b6941dc9ccc309cf1860e7502106b1b930f80843620bce98086d4b4cf91
+W	is	cab-avp2tools_update2:2201116:31484
+F	avp2tools_update2/Tools/Exporters/MaxWorldExport30.dle	118784	42a163a76d5f829580e4d722648b9dab8b989fa444e0be467e944d5aceaac6e1
+W	is	cab-avp2tools_update2:2232600:44745
+F	avp2tools_update2/Tools/Exporters/MaxWorldExport40.dle	118784	d65bb7fa8ef416b5673295dcde910c23984c4f6a9fe7dfbb03745a54b3bdad66
+W	is	cab-avp2tools_update2:2277345:45006
+F	avp2tools_update2/Tools/Exporters/MaxWorldImport30.dli	90112	7dd7155beac54f59363ad9c99d5de4e7f71e4f2714c7fa35c20ebb21ad00a85c
+W	is	cab-avp2tools_update2:2322351:32034
+F	avp2tools_update2/Tools/Exporters/MaxWorldImport40.dli	90112	75cc4683ec0a7123f833a61186732dc60317a641d407bd78ecd928435b3255a0
+W	is	cab-avp2tools_update2:2354385:32259
+F	avp2tools_update2/Tools/Exporters/MayaModelExport30.mll	98304	1af41486326a4674d1672e6d5cf0514f4ae8b21d18d235affcaed99e1860718a
+W	is	cab-avp2tools_update2:2386644:36875
+F	avp2tools_update2/Tools/Exporters/MayaModelExport40.mll	98304	4bfa0bc238c882fdd50a7390f95f830c58634bef4aa7660d20d85ccc3880cfcc
+W	is	cab-avp2tools_update2:2423519:36878
+F	avp2tools_update2/Tools/Exporters/MayaWorldExport30.mll	196608	1e6a7d95ae35af48132ea32310ed63583e557e75795c7e91969d42907ffbdb47
+W	is	cab-avp2tools_update2:2460397:76814
+F	avp2tools_update2/Tools/Exporters/MayaWorldExport40.mll	196608	b24d9ba4091a7ddba051eeba5c7627ce9e8b0ea94062abec0c7e5ae10f4c24a8
+W	is	cab-avp2tools_update2:2061703:76805
+F	avp2tools_update2/Tools/ModelEdit.exe	811008	db94d303c5303da6266e047d8fb39e2b874d93de8165828ee426144cad6ea4db
+W	is	cab-avp2tools_update2:962537:316089
+F	avp2tools_update2/Tools/readme_update_2.txt	13644	bdc53fd7fb7a8b7134fbcbc3ef9c010ad5d8025a882f3b68adff94c3c494636f
+W	is	cab-avp2tools_update2:237471:5478
+F	nolftools001/_INST32I.EX_	320178	76e273da915fefd4062f4895789e3c670c3d2e6dcee0063614910b46c0eca129
+W	deflate	nolftools001:54617:319433
+F	nolftools001/_ISDEL.EXE	8192	b526045cdf964674851fe70b54c1b486a78647be1aecb66bccc61d0a56eba183
+W	deflate	nolftools001:374090:3775
+F	nolftools001/_isres.dll	91136	39696bc8a642b095852d81cdf4e5909d16f79db8aa4c89f04970e4fd979bd0b0
+W	deflate	nolftools001:377905:15285
+F	nolftools001/_SETUP.DLL	6128	4a727815c5e1a2089782775e3c4e3ae54c5723c2a449326509ec839cfc2b7367
+W	deflate	nolftools001:393230:3026
+F	nolftools001/_setup.lib	178276	e6516b6d0774ee68095c29437f6735df0d46ee7e1d82b443757df79980bec7bc
+W	deflate	nolftools001:396296:174008
+F	nolftools001/SETUP.EXE	44928	67bf7134d156a8ad09b8d1f20ba29eb18a9c66457eb96733b38ef95c2b1cb206
+W	deflate	nolftools001:30346:24229
+F	nolftools001/SETUP.INS	58535	14cdd3355b03e37c484b1c0af18f875f1e46b26d25eaa1a21df338c7e1575ca6
+W	deflate	nolftools001:570343:16150
+F	nolftools001/Setup/nolf1.bmp	308280	ba8ea1058ad21d49d568db3c47189b2653eae446f443cafd6975251ab73bc0cf
+W	deflate	nolftools001:586574:41371
+F	nolftools001/Tools/classhlp.but	107402	81129cea80ac465d33c7f7eeaae1d74bd800750221117f581db59dddeab5c60b
+W	deflate	nolftools001:628029:25472
+F	nolftools001/Tools/DEdit.exe	1347584	c64fdc65ebba2d9f002999cd6514dec0bc9e7cd02037e6d84967f3d7262558d6
+W	deflate	nolftools001:653546:570702
+F	nolftools001/Tools/Docs/Contents.htm	30993	20db9836e547ec0cd91721f8854defa86c99e68fae8169a054aee1eed9b112e7
+W	deflate	nolftools001:4721734:3524
+F	nolftools001/Tools/Docs/Contents1.htm	31886	a7770824e9f335dd8eda6ad5bfff166f38b40f046a221be3c6d6f29aabd7344b
+W	deflate	nolftools001:4725312:3606
+F	nolftools001/Tools/Docs/DEdit.htm	217507	a794c8303d17ec094dc49ca74def75a60e2d00681dd2588be3f8bdae16d7ceee
+W	deflate	nolftools001:4728968:60293
+F	nolftools001/Tools/Docs/DEdit_files/image001.jpg	39992	a8068cca0f6eda35e5bac7f6e31f3623dc0c086433a2844c7ba6bda29b8fc81e
+W	deflate	nolftools001:4826679:37240
+F	nolftools001/Tools/Docs/DEdit_files/image002.jpg	22453	980e0741630e6866ae6aadc50dd7ecceab574b20deae4b7af01362dfa9d96d23
+W	deflate	nolftools001:4863984:21763
+F	nolftools001/Tools/Docs/DEdit_files/image004.jpg	30771	7755f286f378d4607dbe2acc50b7b23040102c32907d40bc9743b3cfe3bbccaf
+W	deflate	nolftools001:4885812:27960
+F	nolftools001/Tools/Docs/DEdit_files/image006.jpg	6180	ce95f90aae407474d47e033f3190608367788608502fb4bf172f5d95898a5e82
+W	deflate	nolftools001:4913837:5179
+F	nolftools001/Tools/Docs/DEdit_files/image008.jpg	6312	26f2d5fc0897aeef352aff329d8816ec7e381665c5a445d777e93a6beb5fa878
+W	deflate	nolftools001:4919081:4801
+F	nolftools001/Tools/Docs/DEdit_files/image010.jpg	12529	5021c5d84744c2cf5b575d964e91f466124ba2bff90170dda1763965c528b34b
+W	deflate	nolftools001:4923947:11655
+F	nolftools001/Tools/Docs/DEdit_files/image012.gif	10724	ecc51b28e931b9eeba36fc1714bb7bfbca58f1970d4510d11e8a6bb297cb5cfe
+W	copy	nolftools001:4935667:10724
+F	nolftools001/Tools/Docs/DEdit_files/image014.jpg	20731	74ef3a600c957d569f956849dbceaf29b3c9d724f71083b9a2f06617da81e90b
+W	deflate	nolftools001:4946456:19168
+F	nolftools001/Tools/Docs/DEdit_files/image016.jpg	14684	2d8ef3dd3f98298d852a0575d2958e34e1e7fbc42263b06636652828562c60aa
+W	deflate	nolftools001:4965689:14013
+F	nolftools001/Tools/Docs/DEdit_files/image018.jpg	488	b28bc712437a9baa5ef442031b42f9f300c9ae5bf6313b972d94c4ae424de645
+W	deflate	nolftools001:4979767:395
+F	nolftools001/Tools/Docs/DEdit_files/image020.gif	4352	d98781bfe4d04513abe892745acedcab511197e78d7d9b1ec21cf6c3b4efb251
+W	deflate	nolftools001:4980227:4336
+F	nolftools001/Tools/Docs/DEdit_files/image022.gif	3936	8de588161ae1a77772b8074bbcaa1896cd7cf4154cc1272c429089df171e61a7
+W	deflate	nolftools001:4984628:3906
+F	nolftools001/Tools/Docs/DEdit_files/image024.gif	10925	bc2a3072ddb940b2c2aba312de272a704211ec9fe1bdcb6a2a6e37f907b05bfe
+W	deflate	nolftools001:4988599:10736
+F	nolftools001/Tools/Docs/DEdit_files/image026.gif	4547	4233498f3b9727923d0313651c2f0f1cfa18032df1d86b5d87b33351dab86ece
+W	deflate	nolftools001:4999400:4527
+F	nolftools001/Tools/Docs/DEdit_files/image028.gif	3994	6aef22c72c89f019f67e59883ba6ed07b485e2ec20402883a8cdb89eac5045dd
+W	deflate	nolftools001:5003992:3961
+F	nolftools001/Tools/Docs/DEdit_files/image030.jpg	16022	42168c53655b93a759929a94b6c1f2b8dcd0325a173aec8456db8c344fe26258
+W	deflate	nolftools001:5008018:13778
+F	nolftools001/Tools/Docs/DEdit_files/image032.jpg	20195	882ba924a0f1c90f26a35c6041d23c8d9f42679a3d32b6fd0b6bed925a82a821
+W	deflate	nolftools001:5021861:18088
+F	nolftools001/Tools/Docs/DEdit_files/image034.gif	4450	efdd91fad65e8208b891a5019f9fd66d52cd5be153b2b6e52b2c6d3dbb871233
+W	deflate	nolftools001:5040014:4423
+F	nolftools001/Tools/Docs/DEdit_files/image036.jpg	18903	51e7f564103a298003cb59d3c39cfcd52fa71059fef47617edce5543256817ac
+W	deflate	nolftools001:5044502:17294
+F	nolftools001/Tools/Docs/DEdit_files/image038.jpg	14874	45ad26e4d55c2365ae6f4391b2fd255bb378a1f2aa6142157af724f8bc422295
+W	deflate	nolftools001:5061861:13090
+F	nolftools001/Tools/Docs/DEdit_files/image040.jpg	15172	4a223ae74ba080bbea11d8be0df69ae878cdd9cd533b3a45ec538d83bf2a3857
+W	deflate	nolftools001:5075016:13116
+F	nolftools001/Tools/Docs/DEdit_files/image042.gif	4678	215380f99c303e0628b5dd810b250399cf6318de62c5c59914e1b54a98905e4e
+W	deflate	nolftools001:5088197:4603
+F	nolftools001/Tools/Docs/DEdit_files/image044.gif	36358	2e126ce0b40cc4f38603476f5c743330e967fa45f1e8335b242b0f7d5b705617
+W	deflate	nolftools001:5092865:36149
+F	nolftools001/Tools/Docs/DEdit_files/image045.gif	690	d4d97e866d9ac8bb31bdef7db9ddc4c71016e3818ca34ca57b4a4461fcaf4cd6
+W	deflate	nolftools001:5129079:639
+F	nolftools001/Tools/Docs/DEdit_files/image046.gif	6135	ad6df113514f31bc9a90fede3ffe9a781471b10aed0ea0db9a4e155af1f79e5a
+W	deflate	nolftools001:5129783:5984
+F	nolftools001/Tools/Docs/DEdit_files/image047.gif	765	b907ed32bf2f545c8c3a9fdc586ce7527622655831d6c62b63ff6d7501c0052b
+W	deflate	nolftools001:5135832:715
+F	nolftools001/Tools/Docs/DEdit_files/image049.jpg	28032	2ff818ca6d0518531098491f3b35d99137160adf4cc71aadf904a837a4e78ae3
+W	deflate	nolftools001:5136612:21343
+F	nolftools001/Tools/Docs/ModelEdit.htm	219657	1f35b23e837c6ef0b390d29b83e4dc1b83cb0e6ec69f65d15fb8e404b690c248
+W	deflate	nolftools001:4789315:25462
+F	nolftools001/Tools/Docs/ModelEdit_files/filelist.xml	519	9f5d3a17ac534b298299bc541eae1185b1ba13607299e738291643994d211010
+W	deflate	nolftools001:5158081:164
+F	nolftools001/Tools/Docs/ModelEdit_files/image001.jpg	39992	a8068cca0f6eda35e5bac7f6e31f3623dc0c086433a2844c7ba6bda29b8fc81e
+W	deflate	nolftools001:5158314:37240
+F	nolftools001/Tools/Docs/ModelEdit_files/image002.jpg	22453	980e0741630e6866ae6aadc50dd7ecceab574b20deae4b7af01362dfa9d96d23
+W	deflate	nolftools001:5195623:21763
+F	nolftools001/Tools/Docs/ModelEdit_files/image003.png	9427	a5c35cc524905c5c574ceade42577c253fd60ac3483bf79cd9206665e4756bb6
+W	deflate	nolftools001:5217455:8005
+F	nolftools001/Tools/Docs/ModelEdit_files/image004.jpg	22580	b48ee05d9eb217cf23440f10b4df94247e2264f223c00bb1d029b9c5dac21bc8
+W	deflate	nolftools001:5225529:16305
+F	nolftools001/Tools/Docs/ModelEdit_files/image005.png	2767	7c302ea9ea64e7ac6f8a81adf15ebee9f510a7b42d59c775543ceac085a47e15
+W	deflate	nolftools001:5241903:1788
+F	nolftools001/Tools/Docs/ModelEdit_files/image006.jpg	6100	bce89ff2c46a8fd9e012b41a13ee1e1e857b5f77a76a510068452b20f0014f0e
+W	deflate	nolftools001:5243760:4610
+F	nolftools001/Tools/Docs/ModelEdit_files/image007.png	10978	16ff6cbdf597bae933e35b12b7be2c67f22a3e9c1b4e1b59773bf2edff9920ad
+W	deflate	nolftools001:5248439:10783
+F	nolftools001/Tools/Docs/ModelEdit_files/image008.gif	9573	2e5032d13fe916230992d63acef924079a700a16679de761351ca69a0ea544e4
+W	deflate	nolftools001:5259291:9411
+F	nolftools001/Tools/Docs/ModelEdit_files/image009.png	15157	16b73b8e17b8fd85cb69b2d15e7f4125b9ca697613f59bd0834c4c43b01afa38
+W	deflate	nolftools001:5268771:14893
+F	nolftools001/Tools/Docs/ModelEdit_files/image010.jpg	4095	5fe608a062e22cf7347ee98b28285fb050974b8a94e0a78e9dfb63de98825975
+W	deflate	nolftools001:5283733:3673
+F	nolftools001/Tools/Docs/ModelEdit_files/image011.png	1093	f18735bb52958a7ba32ec86b928937bd3234dc7140c3181303e4dc4cae070b9e
+W	deflate	nolftools001:5287475:1048
+F	nolftools001/Tools/Docs/ModelEdit_files/image012.jpg	1757	d8762eac0c94545eb9b74a0ec2e6889a35ea50d38cbda7a7728e7d2923e06c4d
+W	deflate	nolftools001:5288592:1130
+F	nolftools001/Tools/Docs/NolfDEdit.htm	13513	df61c0ce3563ee3151e749d1931d58e1a6641ff3d7ed816a4ad88168f7f58602
+W	deflate	nolftools001:4814831:2495
+F	nolftools001/Tools/Docs/NolfModelEdit.htm	15553	88274abed70cf23357105dd9eaf63213a56fa85829a0a9e132cae1431d0d6de6
+W	deflate	nolftools001:4817384:2720
+F	nolftools001/Tools/Docs/skybox.htm	20609	a9ec5b02e3bfaf87cc7246c4578d11db0ec0108b578793d143a008ef5b9f584b
+W	deflate	nolftools001:4820155:6406
+F	nolftools001/Tools/Docs/skybox_files/image001.jpg	107663	97169c49b4386a89868625f3947fb13d99e656ec3f8a130ef48a3dbf1a9989da
+W	deflate	nolftools001:5289842:84947
+F	nolftools001/Tools/Docs/skybox_files/image002.jpg	57079	11e577d2b05b18eeb5b68909c0efdab8624be73b0269a01814e11f7cdbb88025
+W	deflate	nolftools001:5374855:53619
+F	nolftools001/Tools/Docs/skybox_files/image003.jpg	94865	78d1eb104a875170a4d3e0734741d3e6c17f81e0571161c30e6bd62e77e9b94a
+W	deflate	nolftools001:5428540:72979
+F	nolftools001/Tools/Docs/skybox_files/image004.jpg	46118	adbdd1b3ab4e8c9e13104ccdf8a3a035b1f20f0e0bd2d22002935acaeb82b28f
+W	deflate	nolftools001:5501585:41969
+F	nolftools001/Tools/Docs/skybox_files/image005.jpg	105122	c4a347934495e106d2b7e0bb098b080270c404a888d140a3e61ec41fe55d3998
+W	deflate	nolftools001:5543620:80131
+F	nolftools001/Tools/Docs/skybox_files/image006.jpg	49230	cc13d9e263ca19ece882524c8e6945edacf05e456a16fa1758ba070293f56d9a
+W	deflate	nolftools001:5623817:45103
+F	nolftools001/Tools/Docs/skybox_files/image007.jpg	88533	d862b75b71ff0e5109127d1bd914dcc65fca41cdcfdf645548f80c647acb05d1
+W	deflate	nolftools001:5668986:63516
+F	nolftools001/Tools/Docs/skybox_files/image008.jpg	42508	2d5eba51faa4763b3411ad240e29624adea880736663945598991140501e41e3
+W	deflate	nolftools001:5732568:38563
+F	nolftools001/Tools/Docs/skybox_files/image009.jpg	99806	424c53cdaa1093a9e6b53b91f2d7f94cc9f087beaf00c412b10d908d1ae3827b
+W	deflate	nolftools001:5771197:76843
+F	nolftools001/Tools/Docs/skybox_files/image010.jpg	50879	030549bccd324498a4bd92a7f36fab3fd41afef2ad0ac381965fba69a38d6b52
+W	deflate	nolftools001:5848106:47750
+F	nolftools001/Tools/Docs/skybox_files/image011.jpg	95896	5139f6a002d7afcf030b815982cb0d9c70a6229afd77151211d655cbf4a02447
+W	deflate	nolftools001:5895922:72033
+F	nolftools001/Tools/Docs/skybox_files/image012.jpg	47513	192dc0e6e0ffd1887c06dd5f3c0c8cb890420aef3063cda5ecfbe9976a8cb3c9
+W	deflate	nolftools001:5968021:43593
+F	nolftools001/Tools/Docs/skybox_files/image013.jpg	81892	779dbab291c5e71c7a02700aeeda73f69be80b3b6f0a03dae1816867aab5d9b7
+W	deflate	nolftools001:6011680:56057
+F	nolftools001/Tools/Docs/skybox_files/image014.jpg	36988	ab2c3999c2ad7ae1c835e7b6058bfbac8557568e6035734bd8c672e4fd7edbae
+W	deflate	nolftools001:6067803:31706
+F	nolftools001/Tools/EULA.txt	6106	d6772f0eab601f93447c3a6e1f5be77f053b6cc1b1a992edf85d23a52bfae935
+W	deflate	nolftools001:4472330:2692
+F	nolftools001/Tools/Exporters/LandExport.cus	349	fb436228007f4a90cdfcc54753c27ee0de1b76360ccbe509ed1eae85b7d7558f
+W	deflate	nolftools001:4634975:235
+F	nolftools001/Tools/Exporters/LandExport.dll	184320	2c0d625a7ae208b7d395a22d76fc2fa27f691d24615f9fbca324d0a385076b21
+W	deflate	nolftools001:4635270:85319
+F	nolftools001/Tools/Exporters/LithExport.cus	349	3f6ce921260090618eb26f088754d72d0ab1e9fc191fcc7f9dc1fcecaf66a256
+W	deflate	nolftools001:4634680:235
+F	nolftools001/Tools/Exporters/LithExport.dll	856141	32d21fa78e71649a3340721d43d78d677745faec2548974163a0b1dd0610794c
+W	deflate	nolftools001:4475128:159492
+F	nolftools001/Tools/Exporters/readme.txt	2337	7a290a1326c5bcf14f64da19f5eb5653f0694566f10b5bc4103566889feccca2
+W	deflate	nolftools001:4720645:995
+F	nolftools001/Tools/lithrez.exe	81408	4131fc6c0327edce91bb7a6b49973dc46076d14fb5ee0a254236703966aef43d
+W	deflate	nolftools001:1224295:37573
+F	nolftools001/Tools/Lithtech.cls	1162	c76d6231b1ffa81e5d7247ca8302a33ceb77a20bd7e8c11a4782b4f34fb57a0b
+W	deflate	nolftools001:1261916:325
+F	nolftools001/Tools/ModelEdit.exe	606208	432752201932f81110561f4468bade30c087cac3deb0f90c5c4f69c542d5f82d
+W	deflate	nolftools001:4256396:215890
+F	nolftools001/Tools/MRCEX42.DLL	74752	3b34b65f3fcd3c6b77905cc136a67227b4e24307db83c34fdd6f6c21698b9d4e
+W	deflate	nolftools001:1732968:32999
+F	nolftools001/Tools/MSVCRT.DLL	296064	5887971b4ffd719960ebb31ee63c9484f0a942bf886d43b5237709ccd25acacb
+W	deflate	nolftools001:1766013:141314
+F	nolftools001/Tools/NOLFTOOLS001.REZ	6202456	ba431e6c27d29324322f82b76f268f8a6996e8fabd589eac9982d737a4fab3b6
+W	deflate	nolftools001:1910403:2345944
+F	nolftools001/Tools/Processor.exe	618496	598ed605e106735da141144be957e6f71082c1cbe9ee64ae23c5a9bab8238f97
+W	deflate	nolftools001:1262290:290118
+F	nolftools001/Tools/readme.txt	7932	d1b0a0a21f919537c5068e58b5b148aa25c018df255a03765bd7634c8cf5f07f
+W	deflate	nolftools001:1907539:2812
+F	nolftools001/Tools/TProcessor.exe	384512	f67cd04d72681154d58884e2db985b6e3ed1aee440cefbaadf7f1dff4afe5283
+W	deflate	nolftools001:1552458:180175
+F	nolftools001/Tools/unrez.bat	375	d68cb83a7f9e8aa915d0408a0bd6922228c93659505960fc4b44ef7c2bb570ea
+W	deflate	nolftools001:1907372:121
+F	nolftools001/Tools/unrez.pif	967	01ee67116e870d0c7e99dd51d016a047c2a9af705a274b7f73acc5e08c9c4bc8
+W	deflate	nolftools001:1732678:243

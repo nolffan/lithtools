@@ -7,3 +7,5 @@ legacy/jupiter/src/**/Release */
 __pycache__/
 legacy/jupiter/src/Engine/tools/Plugins/Photoshop/dtxformat/DTXFormat.pipl
 tools/lithrez/build/
+isos/
+ext/rez/

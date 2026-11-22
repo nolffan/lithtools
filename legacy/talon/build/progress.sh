@@ -6,7 +6,7 @@
 #                            container; COMPLETE=1, COVERED=1)
 #   make progress-update    (`build/progress.sh update`; ACCEPT_LOSSES=1)
 #   make progress-ci        (`build/progress.sh ci`: the check without the
-#                            shipped binaries)
+#                            shipped tools)
 #
 #   check   tools/progress.py, then tools/ratchet.py check: fails if a
 #           function recorded in progress/identical.txt no longer matches
@@ -16,8 +16,8 @@
 #           also records what it compared against as hashes (--hashes),
 #           into progress/hashes/ when every check passes: what `ci`
 #           checks against
-#   ci      the same checks without the shipped binaries (no disc images,
-#           no out/reference/), against progress/hashes/ (tools/hashcheck.py,
+#   ci      the same checks without the shipped tools (no disc images, no
+#           out/reference/), against progress/hashes/ (tools/hashcheck.py,
 #           `datacheck.py ci`, `fpconst.py --targets --ci`, `vtabcheck.py
 #           --targets --ci`): fails if a function, a resource, a constant, a
 #           string, a vtable or a call recorded there is no longer what it
@@ -69,8 +69,9 @@ H=
 rm -rf out/progress/hashes
 
 if ! (cd out/reference 2>/dev/null && sha256sum --quiet -c ../../progress/reference.sha256) 2>/dev/null; then
-    echo "== out/reference/ is missing or not the release files progress/reference.sha256 names: extracting"
-    bash build/reference.sh
+    echo "error: out/reference/ is missing or not the release files progress/reference.sha256 names:" >&2
+    echo "  run make reference (it needs your own disc images: build/discs.py)" >&2
+    exit 3
 fi
 
 python3 $TOOLS/progress.py $H
