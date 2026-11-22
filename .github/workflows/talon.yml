@@ -1,19 +1,16 @@
-# talon's reconstruction, built and checked against the shipped tools:
-#   make reference  the shipped tools, from the AvP2: Primal Hunt (Europe)
-#                   disc (the AvP2 Editing Tools and their sample data) and
-#                   the NOLF Game of the Year disc 2 (NOLF Tools 001)
+# talon's reconstruction, built and checked without the shipped tools:
 #   make            every reconstructed tool
-#   make progress   byte regressions: fails if a function recorded in
-#                   legacy/talon/progress/identical.txt is no longer byte-identical
-#   make test       behaviour: the shipped tools and ours run on the same
-#                   inputs must write the same files (legacy/talon/tests/README.md)
+#   make progress-ci  byte regressions: fails if a function, a resource, a
+#                   float constant, a text, a vtable or a call recorded in
+#                   legacy/talon/progress/hashes/ is no longer what it was
 #
-# The disc images come from archive.org through ext/rez/fetch-isos.sh
-# (the releases avp2-ph-eu and nolf-eu-goty: about 1.1 GB, checked against
-# ext/rez/isos/SHA256SUMS). The job "prepare" fetches them once, into a
-# cache keyed on that file, and builds the docker image -- cjacksrc's, the
-# one the Makefile runs every step in, from nolffan/cjacksrc at the commit
-# pinned below -- into a layer cache; "check" restores both.
+# The runner has no disc images, so it has no out/reference/: make
+# reference, make progress (the full scoring) and make test (the behaviour
+# tests against the shipped tools) need your own discs, and are run
+# locally (legacy/talon/README.md). The job "prepare" builds the docker
+# image -- cjacksrc's, the one the Makefile runs every step in, from
+# nolffan/cjacksrc at the commit pinned below -- into a layer cache;
+# "talon" reads it.
 name: Talon
 
 on:
@@ -33,50 +30,12 @@ permissions:
 env:
   # nolffan/cjacksrc's docker/ (Ubuntu 24.04, its Wine 9.0, Xvfb)
   CJACKSRC_REF: ab4f8377650590a9e088051c121dd68f470268cd
-  RELEASES: avp2-ph-eu nolf-eu-goty
 
 jobs:
   prepare:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
-    outputs:
-      discs-key: ${{ steps.key.outputs.key }}
     steps:
-      - uses: actions/checkout@v4
-
-      # .gitmodules names the submodules by SSH; all of them are public, so
-      # fetch them over HTTPS instead. Only ext/rez/ (the disc list and
-      # fetch-isos.sh) is needed here.
-      - name: Submodules
-        run: |
-          git config --global url."https://github.com/".insteadOf "git@github.com:"
-          git submodule sync
-          git submodule update --init --depth 1 ext/rez
-
-      - name: Cache key
-        id: key
-        run: echo "key=redump-talon-$(echo "$RELEASES" | tr ' ' -)-$(sha256sum ext/rez/isos/SHA256SUMS | cut -c1-64)" >> "$GITHUB_OUTPUT"
-
-      - name: Look for the disc images
-        id: discs
-        uses: actions/cache/restore@v4
-        with:
-          path: ext/rez/isos/*.zip
-          key: ${{ steps.key.outputs.key }}
-          lookup-only: true
-
-      # Checked against SHA256SUMS before it is saved.
-      - name: Fetch the disc images
-        if: steps.discs.outputs.cache-hit != 'true'
-        run: ext/rez/fetch-isos.sh $RELEASES
-
-      - name: Save the disc images
-        if: steps.discs.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
-        with:
-          path: ext/rez/isos/*.zip
-          key: ${{ steps.key.outputs.key }}
-
       - uses: actions/checkout@v4
         with:
           repository: nolffan/cjacksrc
@@ -84,7 +43,7 @@ jobs:
           path: cjacksrc
           sparse-checkout: docker
 
-      # Written to the layer cache here, once; "check" only reads it.
+      # Written to the layer cache here, once; "talon" only reads it.
       - uses: docker/setup-buildx-action@v3
       - name: Build image
         uses: docker/build-push-action@v6
@@ -94,7 +53,7 @@ jobs:
           cache-from: type=gha,scope=cjacksrc-build
           cache-to: type=gha,mode=max,scope=cjacksrc-build
 
-  check:
+  talon:
     needs: prepare
     runs-on: ubuntu-24.04
     timeout-minutes: 240
@@ -108,24 +67,14 @@ jobs:
 
       - uses: actions/checkout@v4
 
-      # ext/: toolchains/ (the compilers), rez/ (the disc readers), tools/ (the
-      # reconstruction tools and the scorer).
+      # ext/: toolchains/ (the compilers), tools/ (the reconstruction tools
+      # and the scorer). .gitmodules names them by SSH; both are public, so
+      # fetch them over HTTPS instead.
       - name: Submodules
         run: |
           git config --global url."https://github.com/".insteadOf "git@github.com:"
           git submodule sync
-          git submodule update --init --depth 1 --jobs 3 ext/toolchains ext/rez ext/tools
-
-      - name: Restore the disc images
-        uses: actions/cache/restore@v4
-        with:
-          path: ext/rez/isos/*.zip
-          key: ${{ needs.prepare.outputs.discs-key }}
-          fail-on-cache-miss: true
-
-      # Downloads nothing (the zips are there): checks them and makes the .isos.
-      - name: Verify and convert the disc images
-        run: ext/rez/fetch-isos.sh $RELEASES
+          git submodule update --init --depth 1 --jobs 2 ext/toolchains ext/tools
 
       - uses: actions/checkout@v4
         with:
@@ -144,23 +93,8 @@ jobs:
           load: true
           cache-from: type=gha,scope=cjacksrc-build
 
-      - name: The shipped tools (make reference)
-        run: make -C legacy/talon reference
-
       - name: Build (make)
         run: make -C legacy/talon
 
-      - name: Byte regressions (make progress)
-        run: make -C legacy/talon progress
-
-      - name: Behaviour (make test)
-        run: make -C legacy/talon test
-
-      # What the tests wrote, both sides, for diffing a failure.
-      - name: Keep the test outputs
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: talon-tests
-          path: legacy/talon/out/tests/
-          if-no-files-found: ignore
+      - name: Byte regressions (make progress-ci)
+        run: make -C legacy/talon progress-ci
