@@ -19,6 +19,8 @@ The guide is [`tools/lithrez/README.md`](https://github.com/{{REPO}}/blob/{{TAG}
 
 ## Install
 
+**To upgrade, unpack the new release over the existing one** (on macOS, replace `LithRez Studio.app` and `lithrez`; in Blender, install the new zip from disk). There is no installer to run again, and your settings stay.
+
 ### Windows
 
 Unpack the zip anywhere and run `lithrez-studio.exe`. `lithrez.exe` is the command line tool.

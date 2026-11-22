@@ -27,8 +27,14 @@ repository: [`tools/lithrez/`](../tools/lithrez/README.md) and
 The period toolchains (Visual C++ 5.0 and 6.0, Intel C/C++ 4.0, the SDKs of
 the time) come from a separate repository, the submodule `ext/toolchains`, and run in
 Docker under Wine. The shipped tools that the reconstruction is compared
-against are extracted at build time from the original game discs, fetched
-from archive.org (`ext/rez`). No shipped binary is in this repository.
+against come from your own disc images: `make reference` installs them
+from the discs (`talon/build/discs.py`) and checks each file against the
+committed list (`talon/build/retail-files.txt`). No shipped binary is in
+this repository. The resources of the Talon tools (their icons, cursors,
+bitmaps and resource scripts) are retail data, the same bytes as in the
+shipped binaries, and are committed in `talon/src/`, so that the tools
+build without the discs. CI builds the tools and checks the recorded functions
+against their hashes (`make progress-ci`), without the discs.
 
 ## Terms
 

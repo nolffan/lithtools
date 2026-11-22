@@ -24,10 +24,32 @@ research.
 | [`FORMATS.md`](FORMATS.md) | which format versions each game ships and each tool build reads and writes |
 
 `ext/` holds the submodules the legacy tools' build uses: `tools/` (the
-reconstruction and scoring tools shared with the game projects),
-`toolchains/` (the period compilers) and `rez/` (the game discs' readers and
-installers). `downloads/`, `extracted/` and `out/` are local working
-directories and are not in the repository.
+reconstruction and scoring tools shared with the game projects) and
+`toolchains/` (the period compilers). `isos/` (your own disc images),
+`downloads/`, `extracted/` and `out/` are local working directories and are
+not in the repository.
+
+### Retail data in the repository
+
+The repository holds no shipped binaries and no game data. It holds this
+retail data only:
+
+- the resources of the Talon tools, the same bytes as in the shipped
+  binaries: each tool's resource script (`.rc`, decompiled from the shipped
+  binary) with its icons, cursors and bitmaps (in
+  `legacy/talon/src/LT2/tools/*/res/`, about 0.4 MB; decompiled from the
+  shipped binaries, or taken from Build 69's source where they are the
+  same). The reconstructed tools are compiled with them, so the build is
+  complete without the discs. `make progress` checks each resource against the
+  shipped binary, and `make progress-ci` against its recorded hash;
+- Build 69's tool source and its resources (`legacy/jupiter/src/`, the
+  public 2006 package).
+
+To score the reconstruction against the shipped tools, or to run the
+behaviour tests, you must supply your own disc images (see
+[`legacy/talon/README.md`](legacy/talon/README.md#building)).
+`legacy/talon/build/retail-files.txt` lists each shipped file by its size
+and SHA-256, and holds no data of it.
 
 ## Building
 
@@ -46,15 +68,17 @@ directories and are not in the repository.
   LithRez Studio on Windows, Linux and macOS, packs the Blender extension,
   and publishes release builds.
 - [`talon.yml`](.github/workflows/talon.yml): builds the Talon
-  reconstruction from the original game discs (fetched from archive.org),
-  checks every function recorded as byte-identical still is, and runs the
-  behaviour tests against the shipped tools.
+  reconstruction and checks that every function recorded as byte-identical
+  still is (`make progress-ci`, against the recorded hashes). It needs no
+  disc images. The full scoring and the behaviour tests need the shipped
+  tools, and thus your own discs: run them locally.
 
 ## Releases
 
 The tools workflow's builds (Windows, Linux AppImage, macOS universal, and
 the Blender extension) are attached to each tagged release, and to a
-nightly build of the latest commit.
+nightly build of the latest commit. To upgrade, unpack the new release over
+the existing one: there is no installer to run again.
 
 ## Credits
 

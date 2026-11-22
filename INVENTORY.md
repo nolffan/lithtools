@@ -9,7 +9,7 @@ Regenerate it with:
 
 ```sh
 E=extracted
-python3 -I scripts/inventory.py ~/src/tools \
+python3 -I scripts/inventory.py ext/tools \
     nolf-tools-001=$E/nolf-tools-001/zip \
     avp2-tools=$E/avp2-ph/x/avp2tools \
     avp2-tools-update1=$E/avp2-ph/x/avp2tools_update \
@@ -20,25 +20,27 @@ python3 -I scripts/inventory.py ~/src/tools \
     cjack-tools=$E/cjack-tools/x jupiter-b69=$E/jupiter-b69/x > inventory.tsv
 ```
 
-`downloads/` and `extracted/` are not committed (`.gitignore`).
+`downloads/` and `extracted/` are local working directories and are not
+committed (`.gitignore`). This file names each source by its release name,
+date and hashes only.
 
 ## The headline
 
 **The Jupiter tools don't need decompiling: their source is public.** The
 "Jupiter System Enterprise Edition, Build 69" package (Touchdown
-Entertainment, 2006, archive.org; the same InstallShield set as the
-`nolf2_gpl_src` item) has the full tool source: DEdit, ModelEdit, FxED,
+Entertainment, 2006; the same InstallShield set as the public NOLF2 source
+package) has the full tool source: DEdit, ModelEdit, FxED,
 WinPacker/WorldPacker, PreProcessor, LithRez, Model_Packer, RenderStylesEditor,
 ButeEdit, WaveEdit, LTC/WinLTC, lipcompiler, DtxView and the rest, **and the
 3ds Max (3-7) and Maya (4.0-7.0) plugins**, with VS.NET 2003 solutions
 (`Engine/tools/Tools.sln`, `Engine/tools/Plugins/*.sln`, `*.vcproj`). It
 also ships 2006 VC7.1 builds of all of them, which are the newest public
-Jupiter tool binaries. `~/src/fear/Dev/Source/tools` is the same tree minus
-the plugins (565 vs 713 `.cpp`).
+Jupiter tool binaries. The F.E.A.R. source release's `Dev/Source/tools` is
+the same tree minus the plugins (565 vs 713 `.cpp`).
 
 The newest Jupiter tools released *with a game* are Contract J.A.C.K.'s
 (`PublicToolsSetup.exe` on CJ disc 1, Oct 2003), built with VC7.1 13.10.3077,
-the compiler cjacksrc already holds (`cjacksrc/toolchains/msvc-7.10-3077`).
+the compiler that the toolchains repository already holds (`msvc-7.10-3077`).
 They are close to Build 69: string-set similarity with Build 69's builds is
 0.95 for DEdit, 0.94 ModelEdit, 0.92 FxED (SDK build 51's DEdit: 0.24). So a
 byte-matching reconstruction of the CJ tools would be a back-port of Build
@@ -71,14 +73,14 @@ Talon tools" below.
 
 | Item | Where | SHA-256 | Unpacked into |
 |---|---|---|---|
-| NOLF Tools 001 (Jan 2001) | NOLF GOTY disc 2, `Game/NOLFTools001.exe` (zip SFX around an InstallShield 5 setup; files stored plain) | `b2a13a39…71d1` | `extracted/nolf-tools-001/zip/` |
-| LithTech Jupiter SDK build 51 (Mar 2002) | `~/src/nolf2src/rez/isos/sdk/LithEngine.iso` (archive.org `lithengine`) | `8b1a543d…e939` | `extracted/jupiter-b51/x/` (all groups; nolf2src's rez installs only "Source Code") |
-| NOLF2 Toolkit (`si_nolf2_tools_en_10.exe`, released May 2003) | supplied by the user (ModDB) | `26b78f78…f85c` | `extracted/nolf2-toolkit/x/PatchEN/` |
-| TRON 2.0 tools, official `tron_tools.zip` (zip dated 2003-10) | supplied by the user | `386407ee…f063` | `extracted/tron2-tools-official/x/` |
-| TRON 2.0 Editing Tools v1.2a | TronFAQ / LDSO Google Drive link, `tron20_tools_v1x2a_setup.zip` (Setup Factory 6) | `1f4a49a1…1895` | `extracted/tron2-tools-1.2a/x/` |
+| NOLF Tools 001 (Jan 2001) | *Operative, The - No One Lives Forever (USA, Europe) (Disc 2) (Game of the Year Edition)* (redump ID 42561), `Game/NOLFTools001.exe` (zip SFX around an InstallShield 5 setup; files stored plain) | `b2a13a39…71d1` | `extracted/nolf-tools-001/zip/` |
+| LithTech Jupiter SDK build 51 (Mar 2002) | the SDK's disc image, `LithEngine.iso` | `8b1a543d…e939` | `extracted/jupiter-b51/x/` (all groups) |
+| NOLF2 Toolkit (`si_nolf2_tools_en_10.exe`, released May 2003) | the public installer | `26b78f78…f85c` | `extracted/nolf2-toolkit/x/PatchEN/` |
+| TRON 2.0 tools, official `tron_tools.zip` (zip dated 2003-10) | the public zip | `386407ee…f063` | `extracted/tron2-tools-official/x/` |
+| TRON 2.0 Editing Tools v1.2a | a fan installer, `tron20_tools_v1x2a_setup.zip` (Setup Factory 6) | `1f4a49a1…1895` | `extracted/tron2-tools-1.2a/x/` |
 | Contract J.A.C.K. Public Tools (Oct 2003) | CJ (USA) disc 1, `PublicToolsSetup.exe` (InstallShield SFX; identical on the EU disc) | `7aa7d5ed…ec24` | `extracted/cjack-tools/x/` |
-| AvP2 Editing Tools v1.0 (2001-12-14), Update 1 (2002-01-31), Update 2 (2002-05-06) | AvP2 Primal Hunt disc (archive.org `avp2_PH`, `AvP 2 Primal Hunt Expansion.bin`, a raw Mode 1 image), `Tools/avp2tools.exe`, `avp2tools_update.exe`, `avp2tools_update2.exe` (InstallShield SFX) | `828bc1c9…669e`, `7c3fd1f3…75ab`, `485a8ea0…5662` | `extracted/avp2-ph/x/{avp2tools,avp2tools_update,avp2tools_update2}/` |
-| Jupiter System Enterprise Edition Build 69 (2006) | archive.org `Lithtech-Jupiter-System-Enterprise-Edition-Build-69` | `d0d05c25…b5a6` | `extracted/jupiter-b69/x/` |
+| AvP2 Editing Tools v1.0 (2001-12-14), Update 1 (2002-01-31), Update 2 (2002-05-06) | *Aliens Versus Predator 2 - Primal Hunt (Europe)* (redump ID 35760) or *(USA)*, `Tools/avp2tools.exe`, `avp2tools_update.exe`, `avp2tools_update2.exe` (InstallShield SFX) | `828bc1c9…669e`, `7c3fd1f3…75ab`, `485a8ea0…5662` | `extracted/avp2-ph/x/{avp2tools,avp2tools_update,avp2tools_update2}/` |
+| Jupiter System Enterprise Edition Build 69 (2006) | the public package (Touchdown Entertainment) | `d0d05c25…b5a6` | `extracted/jupiter-b69/x/` |
 
 The Tron v1.2a installer is a fan repackaging (2011+) of the official 2003
 `tron_tools.zip`. Every Monolith binary in it is byte-identical to the
@@ -93,29 +95,24 @@ every file.
 **The AvP2 tools installers are verified clean.** They are byte-identical on
 three images of the Primal Hunt disc:
 
-- `Redump.org35760`, Primal Hunt (Europe): the `.bin` matches redump.org
-  disc 35760 (SHA-1 `b47b0750…747d`).
-- archive.org `aliens-versus-predator-2-primal-hunt-us-2002-win-1.0.2.2`,
-  Primal Hunt (USA), a DiscImageCreator dump (`CD_DIC.rar`): the `.bin`
-  matches the dump's own `.dat` (SHA-1 `f70213ed…fc51`).
-- `avp2_PH`: the US disc with a `Razor1911/` folder (Team Razor's crack and
-  NFO, 2002-08-14) added. Apart from that folder its file listing is the US
-  dump's, and its root `PrimalHunt.exe` is the retail one (the same on all
-  three images).
+- *Aliens Versus Predator 2 - Primal Hunt (Europe)*, redump ID 35760: the
+  `.bin` has the redump SHA-1 (`b47b0750…747d`).
+- *Aliens Versus Predator 2 - Primal Hunt (USA)*, a DiscImageCreator dump:
+  the `.bin` has the SHA-1 of the dump's own `.dat` (`f70213ed…fc51`).
+- an image of the US disc with a `Razor1911/` folder (Team Razor's crack
+  and NFO, 2002-08-14) added. Apart from that folder its file listing is
+  the US dump's, and its root `PrimalHunt.exe` is the retail one (the same
+  on all three images).
 
-The EU and US discs differ only in their InstallShield cabinets. Unpacked
-into `extracted/avp2-ph-eu/` and `extracted/avp2-ph-us/`; the archives
-are in `downloads/avp2-ph-eu-redump/` and `downloads/avp2-ph-us-dic/`.
+The EU and US discs differ only in their InstallShield cabinets. They are
+unpacked into `extracted/avp2-ph-eu/` and `extracted/avp2-ph-us/`.
 Unpacking the `.7z` and `.rar` took the official 7-Zip 23.01 Linux binary
-(`7z2301-linux-x64.tar.xz`, SHA-256 `23babcab…f318`, from 7-zip.org),
-kept in the session scratchpad, not installed. The archive.org item
-`aliens-versus-predator-2-gold-edition` is a 2016 KaOs repack, not disc
-images, and isn't useful.
+(`7z2301-linux-x64.tar.xz`, SHA-256 `23babcab…f318`), kept in the session
+scratchpad, not installed.
 
-The two AvP2 game discs
-in the same item (`AvP2 CD1.iso`, `CD2.iso`; SHA-1s match archive.org's)
-have no tools at all: the retail setup's 34 file groups are game, launcher,
-worlds, DirectX, GameSpy and InstallShield support.
+The two AvP2 game discs have no tools at all: the retail setup's 34 file
+groups are game, launcher, worlds, DirectX, GameSpy and InstallShield
+support.
 
 ## LithTech 2.x / Talon tools
 
@@ -142,7 +139,7 @@ worlds, DirectX, GameSpy and InstallShield support.
 - What helps: nolfsrc already rebuilds the LithTech 2.x engine
   (`nolfsrc/src/engine`) and the `lithshared` libraries (rezmgr,
   dibmgr, ButeMgr, ...) that these tools share with it. The AvP2 source
-  release (`~/src/avp2/proj/LT2`) has LT2's SDK headers and `lithshared`,
+  release (its `proj/LT2`) has LT2's SDK headers and `lithshared`,
   with debug libraries. And Jupiter DEdit is a descendant of this one, so
   Build 69's source is a guide to its structure.
 
@@ -151,7 +148,7 @@ worlds, DirectX, GameSpy and InstallShield support.
 Compiler is the Rich header's main C++ entry. `inventory.tsv` takes the
 C++ row with the most objects, and in a program that links MFC statically
 that row can be MFC's (VC6 8569), not Monolith's code. Check such images
-with `~/src/tools/richhdr.py`. For VC6: 8168 = RTM, 8447 = SP3,
+with `ext/tools/richhdr.py`. For VC6: 8168 = RTM, 8447 = SP3,
 8799/8797 = post-SP4 (no toolchain held), 8966 = SP5 (held). 9178 = VC7.0
 (VS.NET 2002), not held. 3077 = VC7.1 (VS.NET 2003) RTM, held by cjacksrc.
 4035 = a later VC7.1 build.
@@ -189,12 +186,12 @@ Notes:
 (Nothing needed for the plan. `FORMATS.md` shows CJ's tools serve Tron
 2.0, so VC6 8799, Tron's own compiler, isn't needed.)
 
-- archive.org `lith-tech-ftp-dump.-7z` (61 MB), fetched: two LithTech promo
-  videos, `New3DMax.zip` (a Shogo-era DEdit and `abcexp.dle`), `os_ltdev.zip`
+- A dump of the LithTech FTP site (a 61 MB `.7z`), examined: two LithTech
+  promo videos, `New3DMax.zip` (a Shogo-era DEdit and `abcexp.dle`), `os_ltdev.zip`
   (a 1998 developer setup: Client.exe, TProcessor and the world-version
   converters conv39to40 .. Conv44to45) and `ltsdk242.zip`, the 1998
   LithTech 1.x SDK ("DirectEngine" API headers, samples, and 1998 builds of
   DEdit, ModelEdit, Processor and LithRez). No tool source.
-- Lesser leads not fetched:
-  `sudden-attack-full-source-dev-tools` and `Combat-Arms-tools-source-code`
-  (leaked later Jupiter-derived trees), `shogo-mad-dev-tools` (LithTech 1.0).
+- Lesser leads not examined: leaked tool source trees of Sudden Attack and
+  Combat Arms (later, Jupiter-derived), and the Shogo: Mobile Armor Division
+  development tools (LithTech 1.0).

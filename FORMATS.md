@@ -61,8 +61,8 @@ from the engine reconstructions in nolfsrc and nolf2src.
   at least not `Model_Packer`. A CJ-era build (version 23) is needed,
   which the planned back-port gives.
 - **Tron 2.0 needs no build of its own.** Its retail engine
-  (`Lithtech.exe` from the Tron 2.0 (USA) discs, archive.org `tron20usa`,
-  SHA-1s match) has the same model check (`cmp eax,0x17` / `jae`) and
+  (`Lithtech.exe` from the Tron 2.0 (USA) discs, whose SHA-1s are the
+  redump ones) has the same model check (`cmp eax,0x17` / `jae`) and
   ships v85 worlds and v23 models, like NOLF2 and CJ. So CJ's tools make
   Tron files too, and Tron's own VC6 8799 build isn't needed. DEdit takes
   each game's object classes from that game's `Object.lto`, so nothing

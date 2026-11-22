@@ -374,7 +374,7 @@ def missing_message(lst, found):
     for s in lst.setups.values():
         if s.id not in found:
             lines.append(f"  {s.path} ({s.size} bytes, SHA-256 {s.sha})")
-    lines.append("See legacy/talon/README.md, \"Building\".")
+    lines.append("See legacy/talon/README.md, \"Your own disc images\".")
     return "\n".join(lines)
 
 

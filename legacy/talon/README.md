@@ -82,24 +82,61 @@ checks `out/reference/` against `progress/reference.sha256` first.
 `progress/corrections.txt` lists what the corrected scoring took out of
 the baseline (2026-11-02), and why.
 
+`make progress-ci` does the same checks without the shipped tools. It
+compares the build with `progress/hashes/`, which `make progress-update`
+writes when all the checks pass: for each identical function, its place in
+our link, the offsets the comparison masks, and the SHA-256 of the shipped
+bytes; and the same for each resource, float constant, text, vtable and
+call that the full check verified. The files hold no bytes of the shipped
+tools. `make progress-ci` fails if one of them is no longer what it was.
+It compiles nothing and cannot find a new match: only `make
+progress-update` records one. CI runs it.
+
 ## Building
 
 ```sh
-git submodule update --init      # ../../ext/: tools/, toolchains/, rez/
-make reference                   # the shipped binaries -> out/reference/ (build/reference.sh)
-make                             # build everything reconstructed so far
+git submodule update --init      # ../../ext/: tools/, toolchains/
+make                             # build everything reconstructed so far (no discs)
+make progress-ci                 # check it against progress/hashes/ (no discs)
+make reference                   # the shipped tools from your discs -> out/reference/ (build/discs.py)
 make progress                    # score it and check it (COMPLETE=1, COVERED=1); fails on a regression
-make progress-update             # record the score here and in progress/
+make progress-update             # record the score here and in progress/, and progress/hashes/
 make test                        # behaviour: shipped tools vs ours on the same inputs (tests/)
 ```
 
 Needs docker, the `cjacksrc-build` image, and the compilers
 `ext/toolchains/msvc-6.00-8966` and `msvc-6.00-9044` (`ext/toolchains/README.md`).
-`make reference` needs the *AvP2: Primal Hunt* (Europe) disc image
-(redump.org 35760) and the NOLF Game of the Year disc 2:
-`../../ext/rez/fetch-isos.sh avp2-ph-eu nolf-eu-goty` fetches both from archive.org,
-and `build/reference.sh` says where else it looks and checks them. CI
-(`../../.github/workflows/talon.yml`) runs all of the above.
+`make` and `make progress-ci` need nothing more. CI
+(`../../.github/workflows/talon.yml`) runs them.
+
+### Your own disc images
+
+`make reference`, `make progress`, `make progress-update` and `make test`
+need the shipped tools. They are not in this repository. You must supply
+your own images of these two discs:
+
+- *Aliens Versus Predator 2 - Primal Hunt (Europe)*, redump ID 35760, or
+  *Aliens Versus Predator 2 - Primal Hunt (USA)*. The `Tools` folder has the
+  AvP2 Editing Tools v1.0 (2001-12-14) and Updates 1 (2002-01-31) and 2
+  (2002-05-06).
+- *Operative, The - No One Lives Forever (USA, Europe) (Disc 2) (Game of
+  the Year Edition)*, redump ID 42561. `Game/NOLFTools001.exe` is the NOLF
+  Tools 001 (January 2001).
+
+Put the images in `isos/` at the root of the repository (a hard link is
+good: `ln <image> ../../isos/`), or set `LITHTOOLS_ISOS` to their
+directory. An image can be a `.iso`, a `.bin` (with or without its `.cue`)
+or a `.zip` that holds one of them. You can also give the four setup
+programs themselves (`avp2tools.exe`, `avp2tools_update.exe`,
+`avp2tools_update2.exe`, `NOLFTools001.exe`). `make reference` runs
+`build/discs.py` (python3 on the host). It finds each disc by its volume
+label and size, reads the setup programs and their cabinets in place, and
+writes the four releases into `out/reference/`. It checks each file against
+`build/retail-files.txt` (the path, size and SHA-256 of each file, and
+where its bytes are on the disc; no data of the tools), so any correct
+copy of the discs works. Without the images it stops and tells you which
+discs to supply. `make progress`, `make progress-update` and `make test`
+run `make reference` when `out/reference/` is not complete.
 
 ## Where the source comes from
 
@@ -115,12 +152,21 @@ nearest one and is brought back to what shipped:
   descendant -- the Update 2 plug-ins are, apart from a few bytes, the
   Jupiter SDK build 51's;
 - for DEdit, ModelEdit and the processors (no source of any version): the
-  AvP2 source release's LT2 SDK and libraries (`~/src/avp2`), nolfsrc's
+  AvP2 source release's LT2 SDK and libraries, nolfsrc's
   reconstruction of the LT2 engine, and Build 69's DEdit, ModelEdit and
   PreProcessor, their descendants, as a map of their structure.
 
 Every file is committed as it was taken, and each change to it is a commit
 of its own.
+
+The resources (`src/LT2/tools/*/*.rc` and their `res/` folders: icons,
+cursors, bitmaps, toolbars, dialogs and strings) are retail data: they are
+decompiled from the shipped binaries (`tools/rsrc2rc.py`), or taken from
+Build 69's source where they are the same bytes. They are committed so
+that the tools build complete without the discs. Each one compiles back to
+the shipped resource byte for byte: the `:rsrc` rows of the progress table
+check this, and `make progress-ci` checks it against the recorded
+hashes.
 
 ## Terms
 

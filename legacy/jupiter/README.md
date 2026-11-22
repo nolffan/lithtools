@@ -4,8 +4,7 @@ The tools for NOLF2, Contract J.A.C.K. and Tron 2.0: DEdit, ModelEdit,
 WinPacker and WorldPacker, Model_Packer, LithRez, FxED, the render-style
 tools, the 3ds Max and Maya plug-ins and the rest, built from the source
 in Touchdown Entertainment's 2006 "Jupiter System Enterprise Edition,
-Build 69" (archive.org `Lithtech-Jupiter-System-Enterprise-Edition-Build-69`;
-`../../INVENTORY.md`).
+Build 69" (`../../INVENTORY.md` gives its SHA-256).
 
 The first goal is a working build of that source, for testing under Wine;
 a byte-matching build of Contract J.A.C.K.'s October 2003 tools comes
@@ -88,9 +87,9 @@ Each is its own commit; changes to code are marked `lithtools:` in it:
 ## Terms
 
 `src/` is Monolith Productions' / LithTech, Inc.'s code (later Touchdown
-Entertainment); `src/Engine/sdk/Legal.txt` is its notice. archive.org's
-description says Touchdown released it under the GPL, but nothing in the
-package says so, and no licence file is in it. Treat it as nolf2src's
+Entertainment); `src/Engine/sdk/Legal.txt` is its notice. The
+description that was published with it says Touchdown released it under
+the GPL, but nothing in the package says so, and no licence file is in it. Treat it as nolf2src's
 `docs/LICENSE_NOTES.md` treats the same tree: work out the terms before
 distributing anything built from it. Third-party code inside it keeps its
 own terms (zlib, FreeType, ImageMagick, STLport, S3TC's `s3tc.lib`, ...).
