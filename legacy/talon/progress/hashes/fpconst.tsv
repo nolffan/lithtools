@@ -1,0 +1,931 @@
+## The floating-point constants tools/fpconst.py last checked against the
+## retail images, for the check without them (`fpconst.py --targets --ci`;
+## written by `--targets --hashes`). No retail bytes: SHA-256 hashes.
+## <target> <module> <function> <offset> <width> <SHA-256 of the shipped constant>
+DEdit.exe	PropertiesDlg.obj	?Init@CPropertiesControls@@QAEHPAVCPropList@@PAVCNotifier@@@Z	170	4	bbe1d6b54f890c9431839072d39fcb11e98717384223934286b95f5c23a7dfa8
+DEdit.exe	TextureDlg.obj	?DoTextureProperties@CTextureDlg@@QAEHXZ	652	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+DEdit.exe	TextureDlg.obj	?DoTextureProperties@CTextureDlg@@QAEHXZ	1433	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+DEdit.exe	TextureDlg.obj	?DoCreateAlphaMask@CTextureDlg@@QAEHW4CAMType@@@Z	379	4	2238f30df488055daf5e8f362cf904e370011a172d20df193c1b7ae8e5db8e01
+DEdit.exe	TextureDlg.obj	?DoCreateAlphaMask@CTextureDlg@@QAEHW4CAMType@@@Z	409	4	2adc45b279625b0c5057cf54dffdbce5b3db51b0a5db8ffe211fb5139e157be1
+DEdit.exe	TextureDlg.obj	?DoCreateAlphaMask@CTextureDlg@@QAEHW4CAMType@@@Z	1244	4	270696d298cc689d8e5bd75897918aa617a25a5030ccae98017053dddd974995
+DEdit.exe	TextureDlg.obj	?DoCreateAlphaMask@CTextureDlg@@QAEHW4CAMType@@@Z	1250	4	a5d4cd5b9cc4aba67ebe403c68466c378868947703d75704381d0c90e2615d1e
+DEdit.exe	BasePoly.obj	?PointInPoly@CBasePoly@@QAEHABV?$_CVector@M@@@Z	110	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	BasePoly.obj	?RemoveCollinearVertices@CBasePoly@@QAEXXZ	222	4	e6540c5b3269d9a6e3646dd482c2a7fe6b58e101e80007556892bb770099a68c
+DEdit.exe	BasePoly.obj	?IntersectRay@CBasePoly@@QAEHAAVCEditRay@@AAMH@Z	49	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	BasePoly.obj	?IntersectRay@CBasePoly@@QAEHAAVCEditRay@@AAMH@Z	97	4	91317f7286c088a874d1ea50d784216bd378d21f185da0f5066e4ec69c51e607
+DEdit.exe	BasePoly.obj	?IntersectRay@CBasePoly@@QAEHAAVCEditRay@@AAMH@Z	235	8	00f7fac25bcf66e12e984212e33f131020635fa17af956cef1495ac3df460862
+DEdit.exe	BasePoly.obj	?IntersectRay@CBasePoly@@QAEHAAVCEditRay@@AAMH@Z	294	4	0835a5c87ba00a93f8d84fb3bdf20866024a13fc710fc1225e3d67073543bba0
+DEdit.exe	BasePoly.obj	?GetTriangles@CBasePoly@@QAEHAAV?$CMoArray@PAVCBasePoly@@VDefaultCache@@@@@Z	192	4	c0163c2ecd64a0a15ca02ecf8c7aef2d50721774aae0cc1fc14a092fbe999dbb
+DEdit.exe	BasePoly.obj	?GetTriangles@CBasePoly@@QAEHAAV?$CMoArray@PAVCBasePoly@@VDefaultCache@@@@@Z	211	4	fb360f7241a770dc32cade9a1d1273c92b13bd4959b1c130931312b7fe95e63f
+DEdit.exe	BasePoly.obj	?GetTriangles@CBasePoly@@QAEHAAV?$CMoArray@PAVCBasePoly@@VDefaultCache@@@@@Z	481	4	c0163c2ecd64a0a15ca02ecf8c7aef2d50721774aae0cc1fc14a092fbe999dbb
+DEdit.exe	BasePoly.obj	?Intersect@CBasePoly@@QAEHABV?$_CVector@M@@000@Z	171	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	BasePoly.obj	?Intersect@CBasePoly@@QAEHABV?$_CVector@M@@000@Z	221	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	BasePoly.obj	?Intersect@CBasePoly@@QAEHABV?$_CVector@M@@000@Z	403	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	BasePoly.obj	?Intersect@CBasePoly@@QAEHABV?$_CVector@M@@000@Z	450	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	BasePoly.obj	?LeftOn@CBasePoly@@QAEHGGG@Z	100	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	BasePoly.obj	?Left@CBasePoly@@QAEHGGG@Z	100	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	BasePoly.obj	?Norm@?$_CVector@M@@QAEXM@Z	20	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	ColorSelectDlg.obj	?SetCurColor@CColorSelectDlg@@QAEXKH@Z	35	4	270696d298cc689d8e5bd75897918aa617a25a5030ccae98017053dddd974995
+DEdit.exe	ColorSelectDlg.obj	?SetCurColor@CColorSelectDlg@@QAEXKH@Z	146	4	b1d4fbb2cb52cdff543490ae00622c61b63b712a344d68e8dabfccdd419eaae8
+DEdit.exe	ColorSelectDlg.obj	?SetCurColor@CColorSelectDlg@@QAEXKH@Z	202	4	82a72eeef4f720c75f627f5ccf9f2963cceb6210f66318ec6362722e29a564f9
+DEdit.exe	ColorSelectDlg.obj	?GetColorFromPoint@CColorSelectDlg@@AAEKV?$_CVector@M@@@Z	49	4	82a72eeef4f720c75f627f5ccf9f2963cceb6210f66318ec6362722e29a564f9
+DEdit.exe	ColorSelectDlg.obj	?GetColorFromPoint@CColorSelectDlg@@AAEKV?$_CVector@M@@@Z	244	4	270696d298cc689d8e5bd75897918aa617a25a5030ccae98017053dddd974995
+DEdit.exe	ColorSelectDlg.obj	?DrawColors@CColorSelectDlg@@AAEXXZ	194	4	82a72eeef4f720c75f627f5ccf9f2963cceb6210f66318ec6362722e29a564f9
+DEdit.exe	ColorSelectDlg.obj	?DrawColorStrip@CColorSelectDlg@@AAEXMMMPAGK@Z	7	4	dbf8f061b38993c8d7dc1f521c3df09f31359d1fb947e19efac98362f99d46de
+DEdit.exe	ColorSelectDlg.obj	?HSV_To_RGB@CColorSelectDlg@@AAEXMMMAAV?$_CVector@M@@@Z	10	4	fb7614b89815f3ebaaba34a1cbd1fe490c839c39571d6a45e3a3cff5fcb1383c
+DEdit.exe	ColorSelectDlg.obj	?HSV_To_RGB@CColorSelectDlg@@AAEXMMMAAV?$_CVector@M@@@Z	59	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+DEdit.exe	ColorSelectDlg.obj	?HSV_To_RGB@CColorSelectDlg@@AAEXMMMAAV?$_CVector@M@@@Z	96	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	ColorSelectDlg.obj	?HSV_To_RGB@CColorSelectDlg@@AAEXMMMAAV?$_CVector@M@@@Z	156	4	d88c86f15bbea365d658ad95a81d45367c465f7af6f7264fb077f01747ddc77d
+DEdit.exe	ColorSelectDlg.obj	?HSV_To_RGB@CColorSelectDlg@@AAEXMMMAAV?$_CVector@M@@@Z	188	4	ea2845900b5856c9bf354b1aa9761b5aa6888e5ed61738fe9579ca42bc0f6054
+DEdit.exe	ColorSelectDlg.obj	?HSV_To_RGB@CColorSelectDlg@@AAEXMMMAAV?$_CVector@M@@@Z	217	4	4f4b9b7d8b86633e2824e2f439819357b0cd010ab410ea1a691b12c5f94e91e0
+DEdit.exe	ColorSelectDlg.obj	?HSV_To_RGB@CColorSelectDlg@@AAEXMMMAAV?$_CVector@M@@@Z	249	4	fca31f1667a6aa1bba12fca4e4ea1becd503379d80da3213af07f6cc5702828d
+DEdit.exe	ColorSelectDlg.obj	?OnInitDialog@CColorSelectDlg@@MAEHXZ	125	4	d88c86f15bbea365d658ad95a81d45367c465f7af6f7264fb077f01747ddc77d
+DEdit.exe	converge.obj	?Converge@@YAMMMP6AMMPAX@Z0KK@Z	67	4	979b9836bf541f69c9ac21e15c1f4c15d81db70c73fb175c86ef198e972ba420
+DEdit.exe	converge.obj	?Converge@@YAMMMP6AMMPAX@Z0KK@Z	296	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+DEdit.exe	draw_d3d.obj	?Init@D3DRender@@QAEHHHPAVCRect@@@Z	965	4	c68830a25204a09f8e77aada6bc5807f607cccaaa0ebb2a7122d317584478a8b
+DEdit.exe	draw_d3d.obj	?Init@D3DRender@@QAEHHHPAVCRect@@@Z	992	4	d88c86f15bbea365d658ad95a81d45367c465f7af6f7264fb077f01747ddc77d
+DEdit.exe	draw_d3d.obj	?DrawVert@D3DRender@@UAEXAAV?$_CVector@M@@KKH@Z	113	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+DEdit.exe	draw_d3d.obj	?DrawVert@D3DRender@@UAEXAAV?$_CVector@M@@KKH@Z	140	4	d88c86f15bbea365d658ad95a81d45367c465f7af6f7264fb077f01747ddc77d
+DEdit.exe	draw_d3d.obj	?DrawVert@D3DRender@@UAEXAAV?$_CVector@M@@KKH@Z	247	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	draw_d3d.obj	?InitVars@D3DRender@@QAEXXZ	31	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+DEdit.exe	draw_d3d.obj	?InitVars@D3DRender@@QAEXXZ	130	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+DEdit.exe	DrawBase.obj	?InsidePlane@CViewRender@@QBEHABVLTPlane@@ABV?$_CVector@M@@@Z	48	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	DrawBase.obj	?Draw@DrawBase@@UAEXXZ	26	4	de356e07fad77456628ecf4d7cb5217d3f2b4c3475c2b3b65ff797cd123752d7
+DEdit.exe	DrawBase.obj	?DrawEditGrid@DrawBase@@QAEHPAVCEditGrid@@@Z	18	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	DrawBase.obj	?DrawEditGrid@DrawBase@@QAEHPAVCEditGrid@@@Z	152	4	ea2845900b5856c9bf354b1aa9761b5aa6888e5ed61738fe9579ca42bc0f6054
+DEdit.exe	DrawBase.obj	?DrawEditGrid@DrawBase@@QAEHPAVCEditGrid@@@Z	262	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+DEdit.exe	DrawBase.obj	?DrawEditGrid@DrawBase@@QAEHPAVCEditGrid@@@Z	288	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+DEdit.exe	DrawBase.obj	?DrawEditGrid@DrawBase@@QAEHPAVCEditGrid@@@Z	389	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	DrawBase.obj	?DrawEditGrid@DrawBase@@QAEHPAVCEditGrid@@@Z	880	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	DrawBase.obj	?DrawPolyLines@DrawBase@@QAEXPAVCEditPoly@@HHK@Z	220	4	0835a5c87ba00a93f8d84fb3bdf20866024a13fc710fc1225e3d67073543bba0
+DEdit.exe	DrawBase.obj	?ClipPolyToPlane@DrawBase@@QAEHPAVLTPlane@@PAVTLVertex@@AAG2@Z	118	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	DrawBase.obj	?DrawCircle@DrawBase@@QAEXPAV?$_CVector@M@@MI00K@Z	115	4	12d85026b5109a3119231704608d5991a63d8d397d2867a9fc522305810ddb76
+DEdit.exe	DrawBase.obj	?DrawFieldOfView@DrawBase@@QAEXPAV?$_CVector@M@@V2@MMK@Z	11	4	12d85026b5109a3119231704608d5991a63d8d397d2867a9fc522305810ddb76
+DEdit.exe	DrawBase.obj	?DrawFieldOfView@DrawBase@@QAEXPAV?$_CVector@M@@V2@MMK@Z	23	4	82a72eeef4f720c75f627f5ccf9f2963cceb6210f66318ec6362722e29a564f9
+DEdit.exe	DrawBase.obj	?DrawFieldOfView@DrawBase@@QAEXPAV?$_CVector@M@@V2@MMK@Z	63	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+DEdit.exe	DrawBase.obj	?DrawFieldOfView@DrawBase@@QAEXPAV?$_CVector@M@@V2@MMK@Z	283	4	fedcca07b1ccdacce623cb6d8afdeed0314e8508d763e228871f18d4e0ebb7c4
+DEdit.exe	DrawBase.obj	?DrawFieldOfView@DrawBase@@QAEXPAV?$_CVector@M@@V2@MMK@Z	289	4	12d85026b5109a3119231704608d5991a63d8d397d2867a9fc522305810ddb76
+DEdit.exe	DrawBase.obj	?DrawArrowLine@DrawBase@@QAEXPAV?$_CVector@M@@0K@Z	90	4	0d66bd808e9247acb560fe33efaa62ad6f11ee6f85cc4f61bd17673263de04ee
+DEdit.exe	DrawBase.obj	?DrawArrowLine@DrawBase@@QAEXPAV?$_CVector@M@@0K@Z	148	4	140efb356462f70dd1c7f1dfb10bcc07d0f14d439043fb9e9d50f4d7be71ea96
+DEdit.exe	DrawBase.obj	?DrawObject@DrawBase@@QAEXPAVCBaseEditObj@@@Z	87	4	bfdc115a065d54c11547d050bc55134b079bc62fcb88bff853d2fad5f136b711
+DEdit.exe	DrawBase.obj	?DrawObject@DrawBase@@QAEXPAVCBaseEditObj@@@Z	566	4	fedcca07b1ccdacce623cb6d8afdeed0314e8508d763e228871f18d4e0ebb7c4
+DEdit.exe	DrawBase.obj	?DrawObject@DrawBase@@QAEXPAVCBaseEditObj@@@Z	920	4	fca31f1667a6aa1bba12fca4e4ea1becd503379d80da3213af07f6cc5702828d
+DEdit.exe	DrawBase.obj	?DrawObject@DrawBase@@QAEXPAVCBaseEditObj@@@Z	1037	4	fca31f1667a6aa1bba12fca4e4ea1becd503379d80da3213af07f6cc5702828d
+DEdit.exe	DrawBase.obj	?DrawObject@DrawBase@@QAEXPAVCBaseEditObj@@@Z	1154	4	fca31f1667a6aa1bba12fca4e4ea1becd503379d80da3213af07f6cc5702828d
+DEdit.exe	DrawBase.obj	?DrawPaths@DrawBase@@QAEXXZ	928	4	08e21eeb808e4a7f66f95c58d9fc585c31f50045de5d8828c81d7a6d97efb559
+DEdit.exe	DrawBase.obj	?Bezier_Evaluate@@YAXAAV?$_CVector@M@@0000M@Z	91	4	ea2845900b5856c9bf354b1aa9761b5aa6888e5ed61738fe9579ca42bc0f6054
+DEdit.exe	DrawBase.obj	?Bezier_Evaluate@@YAXAAV?$_CVector@M@@0000M@Z	134	4	ea2845900b5856c9bf354b1aa9761b5aa6888e5ed61738fe9579ca42bc0f6054
+DEdit.exe	DrawBase.obj	?DrawHandles@DrawBase@@QAEXXZ	141	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+DEdit.exe	DrawBase.obj	?DrawOrigin@DrawBase@@QAEXXZ	41	4	80c8a717ccd70c8809eb78e6a9591c003e11c721fe0ccaf62fd592abda1a5593
+DEdit.exe	DrawBase.obj	?DrawOrigin@DrawBase@@QAEXXZ	117	4	80c8a717ccd70c8809eb78e6a9591c003e11c721fe0ccaf62fd592abda1a5593
+DEdit.exe	DrawBase.obj	?DrawOrigin@DrawBase@@QAEXXZ	187	4	80c8a717ccd70c8809eb78e6a9591c003e11c721fe0ccaf62fd592abda1a5593
+DEdit.exe	DrawBase.obj	?DrawMarker@DrawBase@@QAEXXZ	134	4	d88c86f15bbea365d658ad95a81d45367c465f7af6f7264fb077f01747ddc77d
+DEdit.exe	DrawBase.obj	?Norm@?$_CVector@M@@QAEXM@Z	20	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	EditBrush.obj	?Norm@?$_CVector@M@@QAEXM@Z	20	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	EditGrid.obj	??0CEditGrid@@QAE@XZ	63	4	816857acb0066b056b8a811ef0c6b1eb2e56c9524f3b5c4b3e482d40fb50ad7f
+DEdit.exe	EditGrid.obj	?IntersectRay@CEditGrid@@QAEHKVCEditRay@@AAV?$_CVector@M@@PAM@Z	103	8	af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc
+DEdit.exe	EditGrid.obj	?IntersectRay@CEditGrid@@QAEHKVCEditRay@@AAV?$_CVector@M@@PAM@Z	136	8	af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc
+DEdit.exe	EditPlane.obj	?GetPolySide@CEditPlane@@QAE?AW4PolySide@@PAVCBasePoly@@@Z	102	8	45d2b662d9d490ae9b932759c910b26b9a874065de620f4ac0a3a23a65e40b8c
+DEdit.exe	EditPlane.obj	?GetPolySide@CEditPlane@@QAE?AW4PolySide@@PAVCBasePoly@@@Z	141	8	e2f5fb26eee37444ba2b60882971d07e4cd90fa1c548a77bbb8312c48ebc30f7
+DEdit.exe	EditPlane.obj	?GetPolySide@CEditPlane@@QAE?AW4PolySide@@PAVCBasePoly@@@Z	250	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	EditPoly.obj	?SetupBaseTextureSpace@CEditPoly@@QAEXXZ	8	4	4fe54324585606748ac7c604a9056834108d20a87e6c7994f9753299559d5ffd
+DEdit.exe	EditPoly.obj	?Norm@?$_CVector@M@@QAEXM@Z	20	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	EditRegion.obj	?CleanupGeometry@CEditRegion@@QAEXPAV?$CLinkedList@PAVCEditBrush@@@@@Z	40	4	0d66bd808e9247acb560fe33efaa62ad6f11ee6f85cc4f61bd17673263de04ee
+DEdit.exe	EditRegion.obj	?MatVMul_H@@YAMPAV?$_CVector@M@@PAVLTMatrix@@0@Z	38	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+DEdit.exe	FrameList.obj	?MeasureItem@CFrameList@@UAEXPAUtagMEASUREITEMSTRUCT@@@Z	5	4	8568e5a1fe347c4aa003af9f44d1f42d104b5e40ea0502e869357877af7fb537
+DEdit.exe	FrameList.obj	?DrawItem@CFrameList@@UAEXPAUtagDRAWITEMSTRUCT@@@Z	268	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+DEdit.exe	FrameList.obj	?DrawItem@CFrameList@@UAEXPAUtagDRAWITEMSTRUCT@@@Z	333	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+DEdit.exe	geomroutines.obj	?gr_GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	84	4	5f8618f85b706805a449be464fb9446b864b08dc5f23bf7e53be320f3448dba7
+DEdit.exe	geomroutines.obj	?gr_GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	100	4	f32cb1b4e08808b8a01673999ceed36a849d63b9ec98b5077c1134958e2a448e
+DEdit.exe	geomroutines.obj	?gr_GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	120	4	fca31f1667a6aa1bba12fca4e4ea1becd503379d80da3213af07f6cc5702828d
+DEdit.exe	geomroutines.obj	?gr_GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	168	4	5f8618f85b706805a449be464fb9446b864b08dc5f23bf7e53be320f3448dba7
+DEdit.exe	geomroutines.obj	?gr_GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	184	4	f32cb1b4e08808b8a01673999ceed36a849d63b9ec98b5077c1134958e2a448e
+DEdit.exe	geomroutines.obj	?gr_GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	201	4	fca31f1667a6aa1bba12fca4e4ea1becd503379d80da3213af07f6cc5702828d
+DEdit.exe	geomroutines.obj	?gr_GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	274	4	5f8618f85b706805a449be464fb9446b864b08dc5f23bf7e53be320f3448dba7
+DEdit.exe	geomroutines.obj	?gr_GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	290	4	f32cb1b4e08808b8a01673999ceed36a849d63b9ec98b5077c1134958e2a448e
+DEdit.exe	geomroutines.obj	?gr_GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	303	4	fca31f1667a6aa1bba12fca4e4ea1becd503379d80da3213af07f6cc5702828d
+DEdit.exe	geomroutines.obj	?gr_GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	321	4	d88c86f15bbea365d658ad95a81d45367c465f7af6f7264fb077f01747ddc77d
+DEdit.exe	geomroutines.obj	?Inverse@LTMatrix@@QAEIXZ	106	4	0835a5c87ba00a93f8d84fb3bdf20866024a13fc710fc1225e3d67073543bba0
+DEdit.exe	geomroutines.obj	?Norm@?$_CVector@M@@QAEXM@Z	20	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	lightmap_planes.obj	?SelectLMPlaneVector@@YAKV?$_CVector@M@@@Z	7	4	e4767380eb5e2fc046bce28b8b2a30c81c733be1a56203cd9499066086617f6c
+DEdit.exe	ltquatbase.obj	?quat_ConvertToMatrix@@YAXPBMQAY03M@Z	64	4	d88c86f15bbea365d658ad95a81d45367c465f7af6f7264fb077f01747ddc77d
+DEdit.exe	ltquatbase.obj	?quat_ConvertToMatrix@@YAXPBMQAY03M@Z	231	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+DEdit.exe	ltquatbase.obj	?quat_ConvertFromMatrix@@YAXPAMQAY03$$CBM@Z	18	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+DEdit.exe	ltquatbase.obj	?quat_ConvertFromMatrix@@YAXPAMQAY03$$CBM@Z	30	4	e6540c5b3269d9a6e3646dd482c2a7fe6b58e101e80007556892bb770099a68c
+DEdit.exe	ltquatbase.obj	?quat_ConvertFromMatrix@@YAXPAMQAY03$$CBM@Z	136	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+DEdit.exe	ltquatbase.obj	?quat_ConvertFromMatrix@@YAXPAMQAY03$$CBM@Z	156	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+DEdit.exe	ltquatbase.obj	?quat_ConvertFromMatrix@@YAXPAMQAY03$$CBM@Z	179	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+DEdit.exe	ltquatbase.obj	?quat_ConvertFromMatrix@@YAXPAMQAY03$$CBM@Z	283	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+DEdit.exe	ltquatbase.obj	?quat_ConvertFromMatrix@@YAXPAMQAY03$$CBM@Z	297	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+DEdit.exe	ltquatbase.obj	?quat_Slerp@@YAXPAMPBM1M@Z	49	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	ltquatbase.obj	?quat_Slerp@@YAXPAMPBM1M@Z	126	8	6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712
+DEdit.exe	ltquatbase.obj	?quat_Slerp@@YAXPAMPBM1M@Z	132	8	00f7fac25bcf66e12e984212e33f131020635fa17af956cef1495ac3df460862
+DEdit.exe	ltquatbase.obj	?quat_Slerp@@YAXPAMPBM1M@Z	178	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+DEdit.exe	ltquatbase.obj	?quat_Slerp@@YAXPAMPBM1M@Z	190	8	6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712
+DEdit.exe	MainFrm.obj	?OnCenterOnSelection@CMainFrame@@QAEXXZ	114	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+DEdit.exe	MainFrm.obj	?OnCenterOnSelection@CMainFrame@@QAEXXZ	176	8	cb529eddce2ef8826d77d57b8acb0f1b648ed6a4b1b5358696939aab6ee2b17c
+DEdit.exe	MainFrm.obj	?OnCenterOnSelection@CMainFrame@@QAEXXZ	314	4	2238f30df488055daf5e8f362cf904e370011a172d20df193c1b7ae8e5db8e01
+DEdit.exe	MapTextureCoordsDlg.obj	?DoDataExchange@CMapTextureCoordsDlg@@MAEXPAVCDataExchange@@@Z	125	4	b1d4fbb2cb52cdff543490ae00622c61b63b712a344d68e8dabfccdd419eaae8
+DEdit.exe	MapTextureCoordsDlg.obj	?DoDataExchange@CMapTextureCoordsDlg@@MAEXPAVCDataExchange@@@Z	140	4	dd9577d72dbbfebf1afade0a5fc032f3692bf20943cb741a9283bd955c98d085
+DEdit.exe	MapTextureCoordsDlg.obj	?DoDataExchange@CMapTextureCoordsDlg@@MAEXPAVCDataExchange@@@Z	175	4	b1d4fbb2cb52cdff543490ae00622c61b63b712a344d68e8dabfccdd419eaae8
+DEdit.exe	MapTextureCoordsDlg.obj	?DoDataExchange@CMapTextureCoordsDlg@@MAEXPAVCDataExchange@@@Z	190	4	dd9577d72dbbfebf1afade0a5fc032f3692bf20943cb741a9283bd955c98d085
+DEdit.exe	MapTextureCoordsDlg.obj	?ApplyChanges@CMapTextureCoordsDlg@@QAEXXZ	118	8	564be83b341e452f4492fa81f7d5f215f446119f583c33a94b619cd1ee7287fd
+DEdit.exe	MapTextureCoordsDlg.obj	?ApplyChanges@CMapTextureCoordsDlg@@QAEXXZ	133	4	0f2f3591427956b004ca17393783192e0f81858c06bb5496aa2cea004f1ee863
+DEdit.exe	MapTextureCoordsDlg.obj	?ApplyChanges@CMapTextureCoordsDlg@@QAEXXZ	155	8	564be83b341e452f4492fa81f7d5f215f446119f583c33a94b619cd1ee7287fd
+DEdit.exe	MapTextureCoordsDlg.obj	?ApplyChanges@CMapTextureCoordsDlg@@QAEXXZ	170	4	0f2f3591427956b004ca17393783192e0f81858c06bb5496aa2cea004f1ee863
+DEdit.exe	MapTextureCoordsDlg.obj	?ApplyChanges@CMapTextureCoordsDlg@@QAEXXZ	552	4	f9a3caf896d870d48527cae33ef20457ed504c174374500772bb36edf4e502a5
+DEdit.exe	MapTextureCoordsDlg.obj	?MatVMul_InPlace_H@@YAMPAVLTMatrix@@PAV?$_CVector@M@@@Z	43	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+DEdit.exe	MapTextureCoordsDlg.obj	?Norm@?$_CVector@M@@QAEXM@Z	20	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	model.obj	?IsValid@AnimTimeRef@@QAEIXZ	71	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	model.obj	?IsValid@AnimTimeRef@@QAEIXZ	87	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+DEdit.exe	model.obj	??0AnimInfo@@QAE@XZ	2	4	ad286c64373644140ff927b256b8415467b5d27645ff997010b15519d022631b
+DEdit.exe	model.obj	??0AnimInfo@@QAE@XZ	20	4	140efb356462f70dd1c7f1dfb10bcc07d0f14d439043fb9e9d50f4d7be71ea96
+DEdit.exe	model.obj	??0ModelPiece@@QAE@PAVModel@@@Z	41	4	fca31f1667a6aa1bba12fca4e4ea1becd503379d80da3213af07f6cc5702828d
+DEdit.exe	model.obj	??0Model@@QAE@PAVLAlloc@@0@Z	205	4	fff0350d107ca59142d04f52e0643ee4bc2d9df870b79b406258b6fd28ee27b0
+DEdit.exe	model.obj	??0Model@@QAE@PAVLAlloc@@0@Z	331	4	0c05e73c2748cbfd2e38c0afaf9cb594f78e14fefa3c24190ebc121d45dbee4f
+DEdit.exe	model.obj	??0Model@@QAE@PAVLAlloc@@0@Z	345	4	5a7dff4a0276206a557468bbd8726f7ec4f32fa7dde8e277feb0c00d22346ad8
+DEdit.exe	model.obj	??0Model@@QAE@PAVLAlloc@@0@Z	360	4	5a7dff4a0276206a557468bbd8726f7ec4f32fa7dde8e277feb0c00d22346ad8
+DEdit.exe	model.obj	??0Model@@QAE@PAVLAlloc@@0@Z	380	4	2238f30df488055daf5e8f362cf904e370011a172d20df193c1b7ae8e5db8e01
+DEdit.exe	model.obj	??0Model@@QAE@PAVLAlloc@@0@Z	410	4	75e253f50979177eba47b2d0805ad36038789108924514d2a761a70de057d16f
+DEdit.exe	model.obj	??0Model@@QAE@PAVLAlloc@@0@Z	434	4	9a8208635e00348ab64aac2b759e76391fd47089e9a749bbcec770d9eb5c6421
+DEdit.exe	model.obj	??0Model@@QAE@PAVLAlloc@@0@Z	453	4	531ad685bf4dd31ed89c6b99e76c2b9451d6a6d04d82de7d4b1a73217f55e551
+DEdit.exe	model.obj	??0Model@@QAE@PAVLAlloc@@0@Z	474	4	0c05e73c2748cbfd2e38c0afaf9cb594f78e14fefa3c24190ebc121d45dbee4f
+DEdit.exe	model.obj	?ParseCommandString@Model@@QAEXXZ	800	4	f9a3caf896d870d48527cae33ef20457ed504c174374500772bb36edf4e502a5
+DEdit.exe	model.obj	?ParseCommandString@Model@@QAEXXZ	871	4	f9a3caf896d870d48527cae33ef20457ed504c174374500772bb36edf4e502a5
+DEdit.exe	model_ops.obj	?model_GetDimsFromBounding@@YAXPAV?$_CVector@M@@00@Z	11	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	Navigator.obj	?Norm@?$_CVector@M@@QAEXM@Z	20	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	node_ops.obj	?SetupBrushProperties@@YAXPAVCEditBrush@@PAVCEditRegion@@@Z	54	4	b037be4fb2de4670723a2021e6aa8b3e10309c2d5a1dd72c33778791164c21a7
+DEdit.exe	OptionsPrimitives.obj	?SaveSettings@COptionsPrimitives@@IAEXVCString@@PAVCPrimitiveSettings@@@Z	139	4	07883481b5c147464597d44401db095d88c2a6b049fbbcd7b278de98a5ceeb71
+DEdit.exe	OptionsPrimitives.obj	?LoadSettings@COptionsPrimitives@@IAEXVCString@@PAVCPrimitiveSettings@@@Z	184	4	07883481b5c147464597d44401db095d88c2a6b049fbbcd7b278de98a5ceeb71
+DEdit.exe	pregeometry.obj	?Norm@?$_CVector@M@@QAEXM@Z	20	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	PrePoly.obj	?Norm@?$_CVector@M@@QAEXM@Z	20	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	PreSurface.obj	?Norm@?$_CVector@M@@QAEXM@Z	20	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	PreWorld.obj	?SaveFile@CPreMainWorld@@UAEHAAVCAbstractIO@@@Z	28	4	79570bd9722fc4a8f0f0b8db6aa3c9ed1b4e3b0f9e28e7b6a0aecc641249c31a
+DEdit.exe	PreWorld.obj	?SaveFile@CPreMainWorld@@UAEHAAVCAbstractIO@@@Z	56	4	087b198632f489a66e182e0528ae729428db629827cf09f24d9e0f6b4475dbff
+DEdit.exe	PreWorld.obj	?GetBoundingBox@CPreWorld@@QAEXPAV?$_CVector@M@@0@Z	8	4	96bc329e9795c9c590a748628d1c311fa66b943ff14f7e635d88361d929384ca
+DEdit.exe	PreWorld.obj	?GetBoundingBox@CPreWorld@@QAEXPAV?$_CVector@M@@0@Z	34	4	4fe54324585606748ac7c604a9056834108d20a87e6c7994f9753299559d5ffd
+DEdit.exe	PreWorld.obj	?Norm@?$_CVector@M@@QAEXM@Z	20	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	RegionDoc.obj	?UpdateSelectionBox@CRegionDoc@@QAEXJ@Z	14	4	96bc329e9795c9c590a748628d1c311fa66b943ff14f7e635d88361d929384ca
+DEdit.exe	RegionDoc.obj	?UpdateSelectionBox@CRegionDoc@@QAEXJ@Z	35	4	4fe54324585606748ac7c604a9056834108d20a87e6c7994f9753299559d5ffd
+DEdit.exe	RegionFrame.obj	?OnSize@CRegionFrame@@IAEXIHH@Z	73	8	4cfa5b42ca669328764e67cd9a34bb8f90b16ed7ca8d85e8443783d7ccce15ed
+DEdit.exe	RegionFrame.obj	?OnSize@CRegionFrame@@IAEXIHH@Z	114	8	4cfa5b42ca669328764e67cd9a34bb8f90b16ed7ca8d85e8443783d7ccce15ed
+DEdit.exe	RegionView.obj	?OnMapTextureCoords@CRegionView@@QAEXXZ	331	8	cb529eddce2ef8826d77d57b8acb0f1b648ed6a4b1b5358696939aab6ee2b17c
+DEdit.exe	RegionView.obj	?OnMapTextureCoords@CRegionView@@QAEXXZ	467	8	cb529eddce2ef8826d77d57b8acb0f1b648ed6a4b1b5358696939aab6ee2b17c
+DEdit.exe	RegionView.obj	?OnMapTextureCoords@CRegionView@@QAEXXZ	495	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+DEdit.exe	RegionView.obj	?OnMapTextureCoords@CRegionView@@QAEXXZ	521	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+DEdit.exe	RegionView.obj	?OnApplyTextureClick@CRegionView@@QAEHPAVCUITracker@@@Z	65	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	RegionView.obj	?OnGridToPoly@CRegionView@@QAEHPAVCUITracker@@@Z	289	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	RegionView.obj	?Norm@?$_CVector@M@@QAEXM@Z	20	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	RotationEdit.obj	?OnInitDialog@CRotationEdit@@MAEHXZ	16	4	7b7fb542bc7a640001d150facc7e8affb20ed83acd8232693299cbdbe53f1d28
+DEdit.exe	RotationEdit.obj	?OnInitDialog@CRotationEdit@@MAEHXZ	100	4	80c8a717ccd70c8809eb78e6a9591c003e11c721fe0ccaf62fd592abda1a5593
+DEdit.exe	RotationEdit.obj	?OnInitDialog@CRotationEdit@@MAEHXZ	106	8	4cfa5b42ca669328764e67cd9a34bb8f90b16ed7ca8d85e8443783d7ccce15ed
+DEdit.exe	RotationEdit.obj	?OnInitDialog@CRotationEdit@@MAEHXZ	145	4	80c8a717ccd70c8809eb78e6a9591c003e11c721fe0ccaf62fd592abda1a5593
+DEdit.exe	RotationEdit.obj	?OnInitDialog@CRotationEdit@@MAEHXZ	151	8	4cfa5b42ca669328764e67cd9a34bb8f90b16ed7ca8d85e8443783d7ccce15ed
+DEdit.exe	RotationEdit.obj	?OnInitDialog@CRotationEdit@@MAEHXZ	193	4	80c8a717ccd70c8809eb78e6a9591c003e11c721fe0ccaf62fd592abda1a5593
+DEdit.exe	RotationEdit.obj	?OnInitDialog@CRotationEdit@@MAEHXZ	199	8	4cfa5b42ca669328764e67cd9a34bb8f90b16ed7ca8d85e8443783d7ccce15ed
+DEdit.exe	RotationEdit.obj	?OnHScroll@CRotationEdit@@IAEXIIPAVCScrollBar@@@Z	293	4	80c8a717ccd70c8809eb78e6a9591c003e11c721fe0ccaf62fd592abda1a5593
+DEdit.exe	RotationEdit.obj	?OnHScroll@CRotationEdit@@IAEXIIPAVCScrollBar@@@Z	299	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+DEdit.exe	RotationEdit.obj	?OnHScroll@CRotationEdit@@IAEXIIPAVCScrollBar@@@Z	344	4	80c8a717ccd70c8809eb78e6a9591c003e11c721fe0ccaf62fd592abda1a5593
+DEdit.exe	RotationEdit.obj	?OnHScroll@CRotationEdit@@IAEXIIPAVCScrollBar@@@Z	350	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+DEdit.exe	RotationEdit.obj	?OnHScroll@CRotationEdit@@IAEXIIPAVCScrollBar@@@Z	392	4	80c8a717ccd70c8809eb78e6a9591c003e11c721fe0ccaf62fd592abda1a5593
+DEdit.exe	RotationEdit.obj	?OnHScroll@CRotationEdit@@IAEXIIPAVCScrollBar@@@Z	398	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+DEdit.exe	RotationEdit.obj	?OnOK@CRotationEdit@@MAEXXZ	2	4	f9a3caf896d870d48527cae33ef20457ed504c174374500772bb36edf4e502a5
+DEdit.exe	RotationEdit.obj	?DrawGraphical@CRotationEdit@@QAEXXZ	7	4	f9a3caf896d870d48527cae33ef20457ed504c174374500772bb36edf4e502a5
+DEdit.exe	RotationEdit.obj	?DrawGraphical@CRotationEdit@@QAEXXZ	49	4	ffe8a9dbe92ed9fa0338c87ae9707c16511c68059475793054e2d246bddead75
+DEdit.exe	RotationEdit.obj	?OnChangeRotationText@CRotationEdit@@IAEXXZ	54	4	80c8a717ccd70c8809eb78e6a9591c003e11c721fe0ccaf62fd592abda1a5593
+DEdit.exe	RotationEdit.obj	?OnChangeRotationText@CRotationEdit@@IAEXXZ	63	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+DEdit.exe	RotationEdit.obj	?OnChangeRotationText@CRotationEdit@@IAEXXZ	96	4	80c8a717ccd70c8809eb78e6a9591c003e11c721fe0ccaf62fd592abda1a5593
+DEdit.exe	RotationEdit.obj	?OnChangeRotationText@CRotationEdit@@IAEXXZ	104	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+DEdit.exe	RotationEdit.obj	?OnChangeRotationText@CRotationEdit@@IAEXXZ	125	4	80c8a717ccd70c8809eb78e6a9591c003e11c721fe0ccaf62fd592abda1a5593
+DEdit.exe	RotationEdit.obj	?OnChangeRotationText@CRotationEdit@@IAEXXZ	133	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+DEdit.exe	s3tc_compress.obj	?CompressUsingLibrary@S3TC_Compressor@@QAEKXZ	78	4	ff81cff53d8c6bf199a4d5c773d2d4f6885d938f812fd697fafe097d1ec677db
+DEdit.exe	s3tc_compress.obj	?CompressUsingLibrary@S3TC_Compressor@@QAEKXZ	90	4	18c0dc151ddeb4b55e581821d2d03ab729cc90ecdbf5da5b410d16dc985a44ba
+DEdit.exe	s3tc_compress.obj	?CompressUsingLibrary@S3TC_Compressor@@QAEKXZ	103	4	dbb68686b5c864675a13fc06ab6c03af0a8debc1122b95cc85b4687e0c0a97d0
+DEdit.exe	SpherePrimitiveDlg.obj	??0CSpherePrimitiveDlg@@QAE@PAVCWnd@@@Z	16	4	0c05e73c2748cbfd2e38c0afaf9cb594f78e14fefa3c24190ebc121d45dbee4f
+DEdit.exe	SpherePrimitiveDlg.obj	?DoDataExchange@CSpherePrimitiveDlg@@MAEXPAVCDataExchange@@@Z	26	4	7f0274d9487e15a82bed0f8570054bf685ceb8250aad39b9ebd61f055e01938a
+DEdit.exe	UsefulDib.obj	?DrawLine@CUsefulDib@@QAEXAAV?$_CVector@M@@0@Z	12	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	ViewDef.obj	?SetupFrustumPlanes@CParallelViewDef@@UAEXPAVLTPlane@@@Z	45	4	c68830a25204a09f8e77aada6bc5807f607cccaaa0ebb2a7122d317584478a8b
+DEdit.exe	ViewDef.obj	?SetupFrustumPlanes@CPerspectiveViewDef@@UAEXPAVLTPlane@@@Z	7	8	758397541cc5f1c0e62be5661a4226c7d86916998670af03b0ba04c647dc5edc
+DEdit.exe	ViewDef.obj	?SetupFrustumPlanes@CPerspectiveViewDef@@UAEXPAVLTPlane@@@Z	29	8	758397541cc5f1c0e62be5661a4226c7d86916998670af03b0ba04c647dc5edc
+DEdit.exe	ViewDef.obj	?SetupFrustumPlanes@CPerspectiveViewDef@@UAEXPAVLTPlane@@@Z	169	4	c68830a25204a09f8e77aada6bc5807f607cccaaa0ebb2a7122d317584478a8b
+DEdit.exe	ViewFunctions.obj	?GetClosestVert@CRegionView@@QAE?AVCVertRef@@PAVCEditBrush@@VCPoint@@PAM@Z	16	4	96bc329e9795c9c590a748628d1c311fa66b943ff14f7e635d88361d929384ca
+DEdit.exe	ViewFunctions.obj	?GetClosestVert@CRegionView@@QAE?AVCVertRef@@AAV?$CMoArray@VCVertRef@@VDefaultCache@@@@VCPoint@@PAM@Z	22	4	96bc329e9795c9c590a748628d1c311fa66b943ff14f7e635d88361d929384ca
+DEdit.exe	ViewFunctions.obj	?GetClosestEdge@CRegionView@@QAE?AVCEdgeRef@@PAVCEditBrush@@VCPoint@@PAM@Z	19	4	96bc329e9795c9c590a748628d1c311fa66b943ff14f7e635d88361d929384ca
+DEdit.exe	ViewFunctions.obj	?GetClosestEdge@CRegionView@@QAE?AVCEdgeRef@@PAVCEditBrush@@VCPoint@@PAM@Z	372	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	ViewFunctions.obj	?GetClosestEdge@CRegionView@@QAE?AVCEdgeRef@@PAVCEditBrush@@VCPoint@@PAM@Z	450	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	ViewFunctions.obj	?GetClosestEdge@CRegionView@@QAE?AVCEdgeRef@@PAVCEditBrush@@VCPoint@@PAM@Z	512	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	ViewFunctions.obj	?GetClosestEdge@CRegionView@@QAE?AVCEdgeRef@@PAVCEditBrush@@VCPoint@@PAM@Z	526	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	ViewFunctions.obj	?GetClosestEdge@CRegionView@@QAE?AVCEdgeRef@@PAVCEditBrush@@VCPoint@@PAM@Z	564	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	ViewFunctions.obj	?GetClosestObject@CRegionView@@QAE?AVCObjectRef@@VCPoint@@HPAM@Z	16	4	96bc329e9795c9c590a748628d1c311fa66b943ff14f7e635d88361d929384ca
+DEdit.exe	ViewFunctions.obj	?MatVMul_H@@YAMPAV?$_CVector@M@@PAVLTMatrix@@0@Z	38	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+DEdit.exe	ViewFunctions.obj	?SetupReflectionMatrix@LTMatrix@@QAEXV?$_CVector@M@@0@Z	11	4	e4767380eb5e2fc046bce28b8b2a30c81c733be1a56203cd9499066086617f6c
+DEdit.exe	ViewFunctions.obj	?SetupReflectionMatrix@LTMatrix@@QAEXV?$_CVector@M@@0@Z	96	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+DEdit.exe	ViewFunctions.obj	?SetupReflectionMatrix@LTMatrix@@QAEXV?$_CVector@M@@0@Z	102	4	d88c86f15bbea365d658ad95a81d45367c465f7af6f7264fb077f01747ddc77d
+DEdit.exe	ViewFunctions.obj	?SnapVector@@YAXPAV?$_CVector@M@@@Z	11	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+DEdit.exe	ViewFunctions.obj	?SnapVector@@YAXPAV?$_CVector@M@@@Z	30	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+DEdit.exe	ViewFunctions.obj	?SnapVector@@YAXPAV?$_CVector@M@@@Z	50	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+DEdit.exe	ViewFunctions.obj	?OnCreatePrimitiveBox@CRegionView@@QAEXXZ	131	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	ViewFunctions.obj	?Norm@?$_CVector@M@@QAEXM@Z	20	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	viewrender.obj	?SetupNewSize@CViewRender@@QAEXHH@Z	65	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+DEdit.exe	viewrender.obj	?InitViewDefs@CViewRender@@QAEXXZ	96	4	e401200e5808438991b94233b3ee6b5b06df51f6af1cb25db1a7629a7d694dc9
+DEdit.exe	viewrender.obj	?InitViewDefs@CViewRender@@QAEXXZ	115	4	b4e9f1ce0fcefb3d5e92e015582a2b865684a4885391db3df336de10f8f3a6d2
+DEdit.exe	viewrender.obj	?InitViewDefs@CViewRender@@QAEXXZ	183	4	89ac2ffa37fe3348c01e2aa2de9d7b57b36d7fd109ed95e34c8a7f0773407497
+DEdit.exe	viewrender.obj	?InitViewDefs@CViewRender@@QAEXXZ	202	4	0c0bc4660e675c4e9a169b986302f72a849fede2f447c2687f59dc2bac94307b
+DEdit.exe	viewrender.obj	?InitViewDefs@CViewRender@@QAEXXZ	309	4	816857acb0066b056b8a811ef0c6b1eb2e56c9524f3b5c4b3e482d40fb50ad7f
+DEdit.exe	viewrender.obj	?InitViewDefs@CViewRender@@QAEXXZ	391	4	e11082b848276a0ac45145451c49241960c90434b087b0a583f3a73d27317e7f
+DEdit.exe	viewrender.obj	?InitViewDefs@CViewRender@@QAEXXZ	479	4	e11082b848276a0ac45145451c49241960c90434b087b0a583f3a73d27317e7f
+DEdit.exe	viewrender.obj	?InitViewDefs@CViewRender@@QAEXXZ	562	4	816857acb0066b056b8a811ef0c6b1eb2e56c9524f3b5c4b3e482d40fb50ad7f
+DEdit.exe	viewrender.obj	?InitViewDefs@CViewRender@@QAEXXZ	623	4	e11082b848276a0ac45145451c49241960c90434b087b0a583f3a73d27317e7f
+DEdit.exe	viewrender.obj	?InitViewDefs@CViewRender@@QAEXXZ	699	4	816857acb0066b056b8a811ef0c6b1eb2e56c9524f3b5c4b3e482d40fb50ad7f
+DEdit.exe	viewrender.obj	?ClipLineToFrustum@CViewRender@@QAEHPAVTLVertex@@@Z	102	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	viewrender.obj	?ClipLineToFrustum@CViewRender@@QAEHPAVTLVertex@@@Z	119	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	viewrender.obj	?InsidePlane@CViewRender@@QBEHABVLTPlane@@ABV?$_CVector@M@@@Z	48	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	viewrender.obj	?MatVMul_H@@YAMPAV?$_CVector@M@@PAVLTMatrix@@0@Z	38	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+DEdit.exe	viewrender.obj	?Norm@?$_CVector@M@@QAEXM@Z	20	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	world_tree.obj	?SetBBox@WorldTreeNode@@QAEXV?$_CVector@M@@0@Z	67	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+DEdit.exe	world_tree.obj	?Subdivide@WorldTreeNode@@QAEIXZ	121	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+DEdit.exe	WorldNode.obj	?MatVMul_H@@YAMPAV?$_CVector@M@@PAVLTMatrix@@0@Z	38	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+DEdit.exe	RVTrackerBrushSize.obj	?OnEnd@CRVTrackerBrushSize@@UAEHXZ	102	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	RVTrackerCurveEdit.obj	?OnStart@CRVTrackerCurveEdit@@UAEHXZ	92	4	a3ce279d410e44a2ff85d8b5479a1746bccb3cdb4c4e5e8f05e6315313d80ba0
+DEdit.exe	RVTrackerCurveEdit.obj	?OnUpdate@CRVTrackerCurveEdit@@UAEHABVCUIEvent@@@Z	289	8	564be83b341e452f4492fa81f7d5f215f446119f583c33a94b619cd1ee7287fd
+DEdit.exe	RVTrackerDrawPoly.obj	?FindSplittingInfo@CRVTrackerDrawPoly@@AAEHAAVCPolyRef@@AAVCEditVert@@1@Z	19	4	c68830a25204a09f8e77aada6bc5807f607cccaaa0ebb2a7122d317584478a8b
+DEdit.exe	RVTrackerDrawPoly.obj	?FindSplittingInfo@CRVTrackerDrawPoly@@AAEHAAVCPolyRef@@AAVCEditVert@@1@Z	179	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	RVTrackerDrawPoly.obj	?FindSplittingInfo@CRVTrackerDrawPoly@@AAEHAAVCPolyRef@@AAVCEditVert@@1@Z	398	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	RVTrackerDrawPoly.obj	?FindSplittingInfo@CRVTrackerDrawPoly@@AAEHAAVCPolyRef@@AAVCEditVert@@1@Z	531	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	RVTrackerFarDist.obj	?OnUpdate@CRVTrackerFarDist@@UAEHABVCUIEvent@@@Z	67	4	80c8a717ccd70c8809eb78e6a9591c003e11c721fe0ccaf62fd592abda1a5593
+DEdit.exe	RVTrackerMarkerMove.obj	?OnUpdate@CRVTrackerMarkerMove@@UAEHABVCUIEvent@@@Z	132	4	2238f30df488055daf5e8f362cf904e370011a172d20df193c1b7ae8e5db8e01
+DEdit.exe	RVTrackerMarkerMove.obj	?OnUpdate@CRVTrackerMarkerMove@@UAEHABVCUIEvent@@@Z	196	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	RVTrackerMarkerMove.obj	?OnUpdate@CRVTrackerMarkerMove@@UAEHABVCUIEvent@@@Z	240	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	RVTrackerMarkerMove.obj	?OnUpdate@CRVTrackerMarkerMove@@UAEHABVCUIEvent@@@Z	287	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	RVTrackerMarkerMove.obj	?Norm@?$_CVector@M@@QAEXM@Z	20	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	RVTrackerNavMove.obj	?Norm@?$_CVector@M@@QAEXM@Z	20	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	RVTrackerNavRotate.obj	?Norm@?$_CVector@M@@QAEXM@Z	20	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	RVTrackerNodeRotate.obj	?Norm@?$_CVector@M@@QAEXM@Z	20	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	RVTrackerTextMove.obj	?MatVMul_H@@YAMPAV?$_CVector@M@@PAVLTMatrix@@0@Z	38	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+DEdit.exe	RVTrackerTextMove.obj	?Norm@?$_CVector@M@@QAEXM@Z	20	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	RVTrackerTextWrap.obj	?OnEnd@CRVTrackerTextureWrap@@UAEHXZ	394	4	0d66bd808e9247acb560fe33efaa62ad6f11ee6f85cc4f61bd17673263de04ee
+DEdit.exe	RVTrackerTextWrap.obj	?OnEnd@CRVTrackerTextureWrap@@UAEHXZ	553	4	0d66bd808e9247acb560fe33efaa62ad6f11ee6f85cc4f61bd17673263de04ee
+DEdit.exe	RVTrackerTextWrap.obj	?OnEnd@CRVTrackerTextureWrap@@UAEHXZ	732	4	c57897b6c9d44e8cb9a73227a9e206cdb59cc4c3fc5094fdb3815bbb6a885cf8
+DEdit.exe	RVTrackerTextWrap.obj	?OnEnd@CRVTrackerTextureWrap@@UAEHXZ	744	4	91c84f992b17e1aa63c807c0dd868d3019184606e9cfa8a80d13d23738adabc4
+DEdit.exe	RVTrackerTextWrap.obj	?BuildPolyList@CRVTrackerTextureWrap@@ABEXAAV?$CMoArray@PAUCTWPolyInfo@CRVTrackerTextureWrap@@VDefaultCache@@@@@Z	675	4	0d66bd808e9247acb560fe33efaa62ad6f11ee6f85cc4f61bd17673263de04ee
+DEdit.exe	RVTrackerTextWrap.obj	?BuildPolyList@CRVTrackerTextureWrap@@ABEXAAV?$CMoArray@PAUCTWPolyInfo@CRVTrackerTextureWrap@@VDefaultCache@@@@@Z	704	4	0d66bd808e9247acb560fe33efaa62ad6f11ee6f85cc4f61bd17673263de04ee
+DEdit.exe	RVTrackerTextWrap.obj	?BuildPolyList@CRVTrackerTextureWrap@@ABEXAAV?$CMoArray@PAUCTWPolyInfo@CRVTrackerTextureWrap@@VDefaultCache@@@@@Z	736	4	0d66bd808e9247acb560fe33efaa62ad6f11ee6f85cc4f61bd17673263de04ee
+DEdit.exe	RVTrackerTextWrap.obj	?BuildPolyList@CRVTrackerTextureWrap@@ABEXAAV?$CMoArray@PAUCTWPolyInfo@CRVTrackerTextureWrap@@VDefaultCache@@@@@Z	765	4	0d66bd808e9247acb560fe33efaa62ad6f11ee6f85cc4f61bd17673263de04ee
+DEdit.exe	RVTrackerTextWrap.obj	?GetSimilarEdgeDir@CRVTrackerTextureWrap@@ABEHPBUCTWPolyInfo@1@ABV?$_CVector@M@@AAV3@M@Z	8	4	e4767380eb5e2fc046bce28b8b2a30c81c733be1a56203cd9499066086617f6c
+DEdit.exe	RVTrackerTextWrap.obj	?GetSimilarEdgeDir@CRVTrackerTextureWrap@@ABEHPBUCTWPolyInfo@1@ABV?$_CVector@M@@AAV3@M@Z	114	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	RVTrackerTextWrap.obj	?GetSimilarEdgeDir@CRVTrackerTextureWrap@@ABEHPBUCTWPolyInfo@1@ABV?$_CVector@M@@AAV3@M@Z	168	4	e4767380eb5e2fc046bce28b8b2a30c81c733be1a56203cd9499066086617f6c
+DEdit.exe	RVTrackerTextWrap.obj	?Norm@?$_CVector@M@@QAEXM@Z	20	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	RVTrackerVertMove.obj	?Norm@?$_CVector@M@@QAEXM@Z	20	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	RVTrackerVertSnap.obj	?GetVertexFromPoint@CRVTrackerVertSnap@@MAEHABVCPoint@@AAV?$_CVector@M@@@Z	154	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+DEdit.exe	s3tc(S3_quant.obj)	_CodeRGBBlock	47	8	6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712
+DEdit.exe	s3tc(S3_quant.obj)	_CodeRGBBlock	84	8	af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc
+DEdit.exe	s3tc(S3_quant.obj)	_CodeRGBBlock	97	8	af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc
+DEdit.exe	s3tc(S3_quant.obj)	_CodeRGBBlock	173	8	218d7d84576380b6d3620172c18391242f92c3fcabb25123b6421c3a7eb35b3e
+DEdit.exe	s3tc(S3_quant.obj)	_CodeRGBBlock	773	8	e77817b649821c634355a917817c1224a360514b1244fe09e832bac4e8ea4440
+DEdit.exe	s3tc(S3_quant.obj)	_CodeAlphaBlock	160	8	af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc
+DEdit.exe	s3tc(S3_quant.obj)	_CodeAlphaBlock	194	8	6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712
+DEdit.exe	s3tc(S3_quant.obj)	_CodeAlphaBlock	227	8	af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc
+DEdit.exe	s3tc(S3_quant.obj)	_CodeAlphaBlock	242	8	6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712
+DEdit.exe	s3tc(S3_quant.obj)	_CodeAlphaBlock	737	8	af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc
+DEdit.exe	s3tc(S3_quant.obj)	_CodeAlphaBlock	769	8	6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712
+DEdit.exe	s3tc(s3tc.obj)	_S3TCencode	483	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+DEdit.exe	s3tc(s3tc.obj)	_S3TCencode	1186	4	d2c6e270b1191128304cc2280a1a1182b1f2d8021bd7cc1188643c2482531ebf
+DEdit.exe	s3tc(s3tc.obj)	_S3TCencode	1192	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+DEdit.exe	s3tc(s3tc.obj)	_S3TCencode	1496	8	5c5c7b344f58f743f85764d6a1bc7ffd7196d9c28719c5058302ef84251b5468
+DEdit.exe	s3tc(s3tc.obj)	_S3TCencode	1518	8	5c5c7b344f58f743f85764d6a1bc7ffd7196d9c28719c5058302ef84251b5468
+DEdit.exe	s3tc(s3tc.obj)	_S3TCencode	1537	8	5c5c7b344f58f743f85764d6a1bc7ffd7196d9c28719c5058302ef84251b5468
+DEdit.exe	s3tc(s3tc.obj)	_S3TCencode	1710	8	5c5c7b344f58f743f85764d6a1bc7ffd7196d9c28719c5058302ef84251b5468
+DEdit.exe	s3tc(s3tc.obj)	_S3TCencode	1732	8	5c5c7b344f58f743f85764d6a1bc7ffd7196d9c28719c5058302ef84251b5468
+DEdit.exe	s3tc(s3tc.obj)	_S3TCencode	1751	8	5c5c7b344f58f743f85764d6a1bc7ffd7196d9c28719c5058302ef84251b5468
+DEdit.exe	ltamgr(ltaconverter.obj)	?StrToReal@CLTAConverter@@SANPBD@Z	95	8	af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc
+ModelEdit.exe	LTEulerAngles.obj	?Eul_ToQuat@@YA?AVLTRotation@@UEulerAngles_t@@@Z	99	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+ModelEdit.exe	LTEulerAngles.obj	?Eul_FromMatrix@@YA?AUEulerAngles_t@@AAVLTMatrix@@H@Z	125	4	0cc6a4ccca98a6360d42fde83780517edbfc32b300cd3ba0e0a5453a8166697a
+ModelEdit.exe	LTEulerAngles.obj	?Eul_FromMatrix@@YA?AUEulerAngles_t@@AAVLTMatrix@@H@Z	334	4	0cc6a4ccca98a6360d42fde83780517edbfc32b300cd3ba0e0a5453a8166697a
+ModelEdit.exe	LTEulerAngles.obj	?Eul_FromQuat@@YA?AUEulerAngles_t@@VLTRotation@@H@Z	39	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+ModelEdit.exe	LTEulerAngles.obj	?Eul_FromQuat@@YA?AUEulerAngles_t@@VLTRotation@@H@Z	52	4	d88c86f15bbea365d658ad95a81d45367c465f7af6f7264fb077f01747ddc77d
+ModelEdit.exe	LTEulerAngles.obj	?Eul_FromQuat@@YA?AUEulerAngles_t@@VLTRotation@@H@Z	161	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+ModelEdit.exe	GenLodDlg.obj	?DoDataExchange@CGenLodDlg@@MAEXPAVCDataExchange@@@Z	97	4	3dfe7e7e4845c20f97da4304d488786000c9eddecd822be0e032d2fab0878f1d
+ModelEdit.exe	GenLodDlg.obj	?FillLODList@CGenLodDlg@@QAEXXZ	100	4	2238f30df488055daf5e8f362cf904e370011a172d20df193c1b7ae8e5db8e01
+ModelEdit.exe	gl_modelrender.obj	?DrawOriginLines@@YAXXZ	116	4	766b117f90ff570bd146c5e9b8291c730c29e0c4017d089870f76fdde5934db4
+ModelEdit.exe	gl_modelrender.obj	?DrawOriginLines@@YAXXZ	142	4	24da5299a07bd30aafb4e74978cc56120416c1df1900d48be3584565dc85d6db
+ModelEdit.exe	gl_modelrender.obj	?DrawOriginLines@@YAXXZ	184	4	766b117f90ff570bd146c5e9b8291c730c29e0c4017d089870f76fdde5934db4
+ModelEdit.exe	gl_modelrender.obj	?DrawOriginLines@@YAXXZ	210	4	24da5299a07bd30aafb4e74978cc56120416c1df1900d48be3584565dc85d6db
+ModelEdit.exe	gl_modelrender.obj	?DrawOriginLines@@YAXXZ	249	4	766b117f90ff570bd146c5e9b8291c730c29e0c4017d089870f76fdde5934db4
+ModelEdit.exe	gl_modelrender.obj	?DrawOriginLines@@YAXXZ	275	4	24da5299a07bd30aafb4e74978cc56120416c1df1900d48be3584565dc85d6db
+ModelEdit.exe	gl_modelrender.obj	?DrawOriginLines@@YAXXZ	309	4	03e3c2420f5066a5fa6e36735ed8cc4f6a251046263e1a6024f009deeee3b952
+ModelEdit.exe	gl_modelrender.obj	?DrawOriginLines@@YAXXZ	344	4	24da5299a07bd30aafb4e74978cc56120416c1df1900d48be3584565dc85d6db
+ModelEdit.exe	gl_modelrender.obj	?DrawOriginLines@@YAXXZ	364	4	24da5299a07bd30aafb4e74978cc56120416c1df1900d48be3584565dc85d6db
+ModelEdit.exe	gl_modelrender.obj	?DrawOriginLines@@YAXXZ	381	4	24da5299a07bd30aafb4e74978cc56120416c1df1900d48be3584565dc85d6db
+ModelEdit.exe	gl_modelrender.obj	?RecurseAndDrawSkeleton@@YAXPAUDrawStruct@@PAVModelNode@@V?$_CVector@M@@H@Z	121	4	5d96a77c55b4ac1eea2d77815396c4349292b85e3b07beaca6aff933e7ef8752
+ModelEdit.exe	gl_modelrender.obj	?RecurseAndDrawSkeleton@@YAXPAUDrawStruct@@PAVModelNode@@V?$_CVector@M@@H@Z	202	4	03e3c2420f5066a5fa6e36735ed8cc4f6a251046263e1a6024f009deeee3b952
+ModelEdit.exe	gl_modelrender.obj	?RecurseAndDrawSkeleton@@YAXPAUDrawStruct@@PAVModelNode@@V?$_CVector@M@@H@Z	210	4	4f4b9b7d8b86633e2824e2f439819357b0cd010ab410ea1a691b12c5f94e91e0
+ModelEdit.exe	gl_modelrender.obj	?RecurseAndDrawSkeleton@@YAXPAUDrawStruct@@PAVModelNode@@V?$_CVector@M@@H@Z	320	4	fedcca07b1ccdacce623cb6d8afdeed0314e8508d763e228871f18d4e0ebb7c4
+ModelEdit.exe	gl_modelrender.obj	?DrawSocket@@YAXPAUDrawStruct@@PAVModelSocket@@@Z	61	4	80c8a717ccd70c8809eb78e6a9591c003e11c721fe0ccaf62fd592abda1a5593
+ModelEdit.exe	gl_modelrender.obj	?DrawModel@@YAXPAXPAUDrawStruct@@@Z	396	4	a5d4cd5b9cc4aba67ebe403c68466c378868947703d75704381d0c90e2615d1e
+ModelEdit.exe	gl_modelrender.obj	?SetupViewingParameters@@YAXPAVGLMContext@@@Z	102	8	8bf8f02d248cac981639ce4f026cc4fde3e8e9663a9842d5f3a09f7472871f2d
+ModelEdit.exe	gl_modelrender.obj	?SetupViewingParameters@@YAXPAVGLMContext@@@Z	115	8	3e2a4d232d889625aa1c184b27588b7c6ebdfef18e01332502d986209f65b905
+ModelEdit.exe	gl_modelrender.obj	?SetupViewingParameters@@YAXPAVGLMContext@@@Z	132	8	e1af35bc6627c2dd9fd1fcdd5b07e61514ac0f2019cec604a120d591a54744de
+ModelEdit.exe	gl_modelrender.obj	?SetupViewingParameters@@YAXPAVGLMContext@@@Z	227	4	c68830a25204a09f8e77aada6bc5807f607cccaaa0ebb2a7122d317584478a8b
+ModelEdit.exe	gl_modelrender.obj	?SetupViewingParameters@@YAXPAVGLMContext@@@Z	401	4	52c37b242f7ae8185a2b223b5b9d0b8772d97180a46b1d6a4d6c8b018c803d64
+ModelEdit.exe	gl_modelrender.obj	?SetupViewingParameters@@YAXPAVGLMContext@@@Z	433	4	45a6d738a7607576d3fe0862200bc67b10c12d5ed74167b4d5d5a708974c0f32
+ModelEdit.exe	gl_modelrender.obj	?SetupViewingParameters@@YAXPAVGLMContext@@@Z	450	4	45a6d738a7607576d3fe0862200bc67b10c12d5ed74167b4d5d5a708974c0f32
+ModelEdit.exe	gl_modelrender.obj	?SetupViewingParameters@@YAXPAVGLMContext@@@Z	467	4	45a6d738a7607576d3fe0862200bc67b10c12d5ed74167b4d5d5a708974c0f32
+ModelEdit.exe	gl_modelrender.obj	?SetupViewingParameters@@YAXPAVGLMContext@@@Z	485	4	2f0d6f3d65a7e28c4223e4389106e46f1e9010a2bd724d35f9794cb8a86d7c68
+ModelEdit.exe	gl_modelrender.obj	?SetupViewingParameters@@YAXPAVGLMContext@@@Z	502	4	2f0d6f3d65a7e28c4223e4389106e46f1e9010a2bd724d35f9794cb8a86d7c68
+ModelEdit.exe	gl_modelrender.obj	?SetupViewingParameters@@YAXPAVGLMContext@@@Z	519	4	2f0d6f3d65a7e28c4223e4389106e46f1e9010a2bd724d35f9794cb8a86d7c68
+ModelEdit.exe	gl_modelrender.obj	?SetGLMTexture@@YAHPAXPAVTextureData@@K@Z	582	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+ModelEdit.exe	gl_modelrender.obj	?SetGLMBackgroundColor@@YAXPAXK@Z	16	4	7c5c1d9451c2174c1707bf7f3174b294f8d4f28139a3b51c73cc210d920bb412
+ModelEdit.exe	gl_modelrender.obj	?Norm@?$_CVector@M@@QAEXM@Z	10	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+ModelEdit.exe	KeyframeWnd.obj	?ForceNearestKeyframe@CKeyframeWnd@@QAEKXZ	159	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+ModelEdit.exe	KeyframeWnd.obj	?GetNearestKeyframe@CKeyframeWnd@@QAEKH@Z	95	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+ModelEdit.exe	KeyframeWnd.obj	?OnCreateKeyframe@CKeyframeWnd@@IAEXXZ	113	4	0835a5c87ba00a93f8d84fb3bdf20866024a13fc710fc1225e3d67073543bba0
+ModelEdit.exe	KeyframeWnd.obj	?OnCreateKeyframe@CKeyframeWnd@@IAEXXZ	129	4	cca6554fcb41bd98d8755b6d4fc32bbd1a9461252f2317f4097479699cfa66b6
+ModelEdit.exe	LODEdit.obj	?DoDataExchange@LODEdit@@MAEXPAVCDataExchange@@@Z	26	4	b1d4fbb2cb52cdff543490ae00622c61b63b712a344d68e8dabfccdd419eaae8
+ModelEdit.exe	LODEdit.obj	?DoDataExchange@LODEdit@@MAEXPAVCDataExchange@@@Z	65	4	2238f30df488055daf5e8f362cf904e370011a172d20df193c1b7ae8e5db8e01
+ModelEdit.exe	LODEdit.obj	?ToLOD@LODEdit@@QAEXPAVModel@@PAVLODRequestInfo@@@Z	43	4	0d66bd808e9247acb560fe33efaa62ad6f11ee6f85cc4f61bd17673263de04ee
+ModelEdit.exe	LODEdit.obj	?FromLOD@LODEdit@@QAEXPAVModel@@PAVLODRequestInfo@@@Z	36	4	2238f30df488055daf5e8f362cf904e370011a172d20df193c1b7ae8e5db8e01
+ModelEdit.exe	ltaScene.obj	??0CLTA_ABC_PC_MAT@@QAE@XZ	43	4	030a1a64b337c633d995221728d15e8b0d086cc0dcf4557205111b089b04464d
+ModelEdit.exe	ltquatbase.obj	?quat_ConvertToMatrix@@YAXPBMQAY03M@Z	39	4	d88c86f15bbea365d658ad95a81d45367c465f7af6f7264fb077f01747ddc77d
+ModelEdit.exe	ltquatbase.obj	?quat_ConvertToMatrix@@YAXPBMQAY03M@Z	199	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+ModelEdit.exe	ltquatbase.obj	?quat_ConvertFromMatrix@@YAXPAMQAY03$$CBM@Z	17	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+ModelEdit.exe	ltquatbase.obj	?quat_ConvertFromMatrix@@YAXPAMQAY03$$CBM@Z	23	4	e6540c5b3269d9a6e3646dd482c2a7fe6b58e101e80007556892bb770099a68c
+ModelEdit.exe	ltquatbase.obj	?quat_ConvertFromMatrix@@YAXPAMQAY03$$CBM@Z	131	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+ModelEdit.exe	ltquatbase.obj	?quat_ConvertFromMatrix@@YAXPAMQAY03$$CBM@Z	145	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+ModelEdit.exe	ltquatbase.obj	?quat_ConvertFromMatrix@@YAXPAMQAY03$$CBM@Z	173	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+ModelEdit.exe	ltquatbase.obj	?quat_ConvertFromMatrix@@YAXPAMQAY03$$CBM@Z	256	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+ModelEdit.exe	ltquatbase.obj	?quat_ConvertFromMatrix@@YAXPAMQAY03$$CBM@Z	272	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+ModelEdit.exe	ltquatbase.obj	?quat_Slerp@@YAXPAMPBM1M@Z	43	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+ModelEdit.exe	ltquatbase.obj	?quat_Slerp@@YAXPAMPBM1M@Z	118	8	6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712
+ModelEdit.exe	ltquatbase.obj	?quat_Slerp@@YAXPAMPBM1M@Z	126	8	00f7fac25bcf66e12e984212e33f131020635fa17af956cef1495ac3df460862
+ModelEdit.exe	ltquatbase.obj	?quat_Slerp@@YAXPAMPBM1M@Z	160	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+ModelEdit.exe	ltquatbase.obj	?quat_Slerp@@YAXPAMPBM1M@Z	172	8	6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712
+ModelEdit.exe	ModelEditDlg.obj	?GetRotAngle@@YAMH@Z	6	4	12d85026b5109a3119231704608d5991a63d8d397d2867a9fc522305810ddb76
+ModelEdit.exe	ModelEditDlg.obj	?GetRotAngle@@YAMH@Z	12	4	3d47ff31041026af7fd4bd62824516df8ea55e06a2371e53e3eb9bdba208a0b0
+ModelEdit.exe	ModelEditDlg.obj	?GetRotAngle@@YAMH@Z	18	4	75e253f50979177eba47b2d0805ad36038789108924514d2a761a70de057d16f
+ModelEdit.exe	ModelEditDlg.obj	?OnAnimationLength@CModelEditDlg@@QAEXXZ	273	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+ModelEdit.exe	ModelEditDlg.obj	?OnRotationButton@CModelEditDlg@@QAEXXZ	176	4	f9a3caf896d870d48527cae33ef20457ed504c174374500772bb36edf4e502a5
+ModelEdit.exe	ModelEditDlg.obj	?OnRotationButton@CModelEditDlg@@QAEXXZ	193	4	f9a3caf896d870d48527cae33ef20457ed504c174374500772bb36edf4e502a5
+ModelEdit.exe	ModelEditDlg.obj	?OnRotationButton@CModelEditDlg@@QAEXXZ	218	4	f9a3caf896d870d48527cae33ef20457ed504c174374500772bb36edf4e502a5
+ModelEdit.exe	ModelEditDlg.obj	?OnCalcInternalRadius@CModelEditDlg@@QAEXXZ	389	4	936d9b2b79be533be11269a05a5bdbed7c89683d241dff467de67af35b9afce4
+ModelEdit.exe	ModelEditDlg.obj	?OnDblClkSocketList@CModelEditDlg@@QAEXXZ	279	4	7b7fb542bc7a640001d150facc7e8affb20ed83acd8232693299cbdbe53f1d28
+ModelEdit.exe	ModelEditDlg.obj	?OnDblClkSocketList@CModelEditDlg@@QAEXXZ	369	4	f9a3caf896d870d48527cae33ef20457ed504c174374500772bb36edf4e502a5
+ModelEdit.exe	ModelEditDlg.obj	?CalcFOV@CModelEditDlg@@SAMXZ	156	4	80c8a717ccd70c8809eb78e6a9591c003e11c721fe0ccaf62fd592abda1a5593
+ModelEdit.exe	ModelEditDlg.obj	?CalcFOV@CModelEditDlg@@SAMXZ	183	4	80c8a717ccd70c8809eb78e6a9591c003e11c721fe0ccaf62fd592abda1a5593
+ModelEdit.exe	ModelEditDlg.obj	?OnNewBgColor@CModelEditDlg@@QAEXXZ	113	4	7c5c1d9451c2174c1707bf7f3174b294f8d4f28139a3b51c73cc210d920bb412
+ModelEdit.exe	ModelEditDlg.obj	?CreateKeyframe@@YAHPAVModelAnim@@HHM@Z	43	4	0835a5c87ba00a93f8d84fb3bdf20866024a13fc710fc1225e3d67073543bba0
+ModelEdit.exe	ModelEditDlg.obj	?CreateKeyframe@@YAHPAVModelAnim@@HHM@Z	59	4	cca6554fcb41bd98d8755b6d4fc32bbd1a9461252f2317f4097479699cfa66b6
+ModelEdit.exe	ModelEditDlg.obj	?Norm@?$_CVector@M@@QAEXM@Z	10	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+ModelEdit.exe	newgenlod.obj	?MergeVerts@@YAXPAVGLPiece@@KK@Z	176	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+ModelEdit.exe	newgenlod.obj	?MergeVerts@@YAXPAVGLPiece@@KK@Z	370	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+ModelEdit.exe	newgenlod.obj	?MergeVerts@@YAXPAVGLPiece@@KK@Z	432	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+ModelEdit.exe	newgenlod.obj	?MergeVerts@@YAXPAVGLPiece@@KK@Z	480	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+ModelEdit.exe	newgenlod.obj	?ProcessECol@@YAHPAVGLModel@@PAVEColInfo@@@Z	219	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+ModelEdit.exe	newgenlod.obj	?ProcessECol@@YAHPAVGLModel@@PAVEColInfo@@@Z	249	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+ModelEdit.exe	newgenlod.obj	?ProcessECol@@YAHPAVGLModel@@PAVEColInfo@@@Z	377	8	47d27faeed819a8e5abdfdc96bde21ce4860a85d231dd1cf75c935253b1030e8
+ModelEdit.exe	newgenlod.obj	?ProcessECol@@YAHPAVGLModel@@PAVEColInfo@@@Z	453	8	47d27faeed819a8e5abdfdc96bde21ce4860a85d231dd1cf75c935253b1030e8
+ModelEdit.exe	newgenlod.obj	?ProcessECol@@YAHPAVGLModel@@PAVEColInfo@@@Z	491	8	47d27faeed819a8e5abdfdc96bde21ce4860a85d231dd1cf75c935253b1030e8
+ModelEdit.exe	newgenlod.obj	?FindShortestEdge@@YAHPAVGLModel@@PAVEColInfo@@H@Z	226	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+ModelEdit.exe	newgenlod.obj	?Norm@?$_CVector@M@@QAEXM@Z	10	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+ModelEdit.exe	PieceInfoDlg.obj	?DoDataExchange@CPieceInfoDlg@@MAEXPAVCDataExchange@@@Z	26	4	2238f30df488055daf5e8f362cf904e370011a172d20df193c1b7ae8e5db8e01
+ModelEdit.exe	PieceInfoDlg.obj	?DoDataExchange@CPieceInfoDlg@@MAEXPAVCDataExchange@@@Z	65	4	80c8a717ccd70c8809eb78e6a9591c003e11c721fe0ccaf62fd592abda1a5593
+ModelEdit.exe	PieceInfoDlg.obj	?DoDataExchange@CPieceInfoDlg@@MAEXPAVCDataExchange@@@Z	77	4	e6c5a8cc0b688722786eec6ba31db6b61db30643a308ff421756437d1219a8e7
+ModelEdit.exe	RenderWnd.obj	?UpdateLocation@CLocator@@QAEXXZ	19	4	fb370857d2a5e4c7cc6b2833fc6113ee9004571dbeb259fd38074f7b37093d40
+ModelEdit.exe	RenderWnd.obj	?UpdateLocation@CLocator@@QAEXXZ	83	4	fb370857d2a5e4c7cc6b2833fc6113ee9004571dbeb259fd38074f7b37093d40
+ModelEdit.exe	RenderWnd.obj	??0CRenderWnd@@QAE@XZ	109	4	270696d298cc689d8e5bd75897918aa617a25a5030ccae98017053dddd974995
+ModelEdit.exe	RenderWnd.obj	?Draw@CRenderWnd@@QAEXXZ	98	4	270696d298cc689d8e5bd75897918aa617a25a5030ccae98017053dddd974995
+ModelEdit.exe	RenderWnd.obj	?Draw@CRenderWnd@@QAEXXZ	135	4	ad286c64373644140ff927b256b8415467b5d27645ff997010b15519d022631b
+ModelEdit.exe	RenderWnd.obj	?ResetLocator@CRenderWnd@@QAEXXZ	21	4	9632ddc11e5773b9628d763905ef88eda14df211530375e43d85d005a49190c4
+ModelEdit.exe	RenderWnd.obj	?ResetLights@CRenderWnd@@QAEXXZ	22	4	eaad58eb9364a80648b3b341bbcb039040178312daa8852d2f335ae58b953f1c
+ModelEdit.exe	RenderWnd.obj	?ResetLights@CRenderWnd@@QAEXXZ	75	4	eaad58eb9364a80648b3b341bbcb039040178312daa8852d2f335ae58b953f1c
+ModelEdit.exe	RenderWnd.obj	?OnMouseMove@CRenderWnd@@IAEXIVCPoint@@@Z	87	4	fb360f7241a770dc32cade9a1d1273c92b13bd4959b1c130931312b7fe95e63f
+ModelEdit.exe	RenderWnd.obj	?OnMouseMove@CRenderWnd@@IAEXIVCPoint@@@Z	93	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+ModelEdit.exe	smmempnproc.obj	?end_time@@YAXXZ	69	8	cb529eddce2ef8826d77d57b8acb0f1b648ed6a4b1b5358696939aab6ee2b17c
+ModelEdit.exe	smmempnproc.obj	?end_time@@YAXXZ	92	8	cb529eddce2ef8826d77d57b8acb0f1b648ed6a4b1b5358696939aab6ee2b17c
+ModelEdit.exe	SocketEdit.obj	?DoDataExchange@CSocketEdit@@MAEXPAVCDataExchange@@@Z	180	8	244daf676b076b34d5be3f723196f6a9a2fa7e81a05c781394a14fa645e1d6d8
+ModelEdit.exe	SocketEdit.obj	?DoDataExchange@CSocketEdit@@MAEXPAVCDataExchange@@@Z	212	8	244daf676b076b34d5be3f723196f6a9a2fa7e81a05c781394a14fa645e1d6d8
+ModelEdit.exe	SocketEdit.obj	?DoDataExchange@CSocketEdit@@MAEXPAVCDataExchange@@@Z	244	8	244daf676b076b34d5be3f723196f6a9a2fa7e81a05c781394a14fa645e1d6d8
+ModelEdit.exe	SocketEdit.obj	?OnApply@CSocketEdit@@IAEXXZ	32	8	244daf676b076b34d5be3f723196f6a9a2fa7e81a05c781394a14fa645e1d6d8
+ModelEdit.exe	SocketEdit.obj	?OnApply@CSocketEdit@@IAEXXZ	71	8	244daf676b076b34d5be3f723196f6a9a2fa7e81a05c781394a14fa645e1d6d8
+ModelEdit.exe	SocketEdit.obj	?OnApply@CSocketEdit@@IAEXXZ	110	8	244daf676b076b34d5be3f723196f6a9a2fa7e81a05c781394a14fa645e1d6d8
+ModelEdit.exe	SocketEdit.obj	?OnInitDialog@CSocketEdit@@MAEHXZ	21	8	244daf676b076b34d5be3f723196f6a9a2fa7e81a05c781394a14fa645e1d6d8
+ModelEdit.exe	SocketEdit.obj	?OnInitDialog@CSocketEdit@@MAEHXZ	60	8	244daf676b076b34d5be3f723196f6a9a2fa7e81a05c781394a14fa645e1d6d8
+ModelEdit.exe	SocketEdit.obj	?OnInitDialog@CSocketEdit@@MAEHXZ	99	8	244daf676b076b34d5be3f723196f6a9a2fa7e81a05c781394a14fa645e1d6d8
+ModelEdit.exe	geomroutines.obj	?gr_GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	78	4	5f8618f85b706805a449be464fb9446b864b08dc5f23bf7e53be320f3448dba7
+ModelEdit.exe	geomroutines.obj	?gr_GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	91	4	f32cb1b4e08808b8a01673999ceed36a849d63b9ec98b5077c1134958e2a448e
+ModelEdit.exe	geomroutines.obj	?gr_GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	115	4	fca31f1667a6aa1bba12fca4e4ea1becd503379d80da3213af07f6cc5702828d
+ModelEdit.exe	geomroutines.obj	?gr_GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	157	4	5f8618f85b706805a449be464fb9446b864b08dc5f23bf7e53be320f3448dba7
+ModelEdit.exe	geomroutines.obj	?gr_GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	170	4	f32cb1b4e08808b8a01673999ceed36a849d63b9ec98b5077c1134958e2a448e
+ModelEdit.exe	geomroutines.obj	?gr_GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	191	4	fca31f1667a6aa1bba12fca4e4ea1becd503379d80da3213af07f6cc5702828d
+ModelEdit.exe	geomroutines.obj	?gr_GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	258	4	5f8618f85b706805a449be464fb9446b864b08dc5f23bf7e53be320f3448dba7
+ModelEdit.exe	geomroutines.obj	?gr_GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	271	4	f32cb1b4e08808b8a01673999ceed36a849d63b9ec98b5077c1134958e2a448e
+ModelEdit.exe	geomroutines.obj	?gr_GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	288	4	fca31f1667a6aa1bba12fca4e4ea1becd503379d80da3213af07f6cc5702828d
+ModelEdit.exe	geomroutines.obj	?gr_GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	306	4	d88c86f15bbea365d658ad95a81d45367c465f7af6f7264fb077f01747ddc77d
+ModelEdit.exe	geomroutines.obj	?Norm@?$_CVector@M@@QAEXM@Z	10	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+ModelEdit.exe	model.obj	?IsValid@AnimTimeRef@@QAEIXZ	71	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+ModelEdit.exe	model.obj	?IsValid@AnimTimeRef@@QAEIXZ	87	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+ModelEdit.exe	model.obj	?InterpolateKeyFrame@AnimNode@@QAEIKKKM@Z	71	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+ModelEdit.exe	model.obj	?InterpolateKeyFrame@AnimNode@@QAEIKKKM@Z	91	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+ModelEdit.exe	model.obj	?InterpolateKeyFrame@ModelAnim@@QAEIKKKM@Z	61	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+ModelEdit.exe	model.obj	?InterpolateKeyFrame@ModelAnim@@QAEIKKKM@Z	77	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+ModelEdit.exe	model.obj	?InterpolateKeyFrame@ModelAnim@@QAEIKKKM@Z	145	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+ModelEdit.exe	model.obj	??0AnimInfo@@QAE@XZ	2	4	140efb356462f70dd1c7f1dfb10bcc07d0f14d439043fb9e9d50f4d7be71ea96
+ModelEdit.exe	model.obj	??0Model@@QAE@PAVLAlloc@@0@Z	329	4	5a7dff4a0276206a557468bbd8726f7ec4f32fa7dde8e277feb0c00d22346ad8
+ModelEdit.exe	model.obj	??0Model@@QAE@PAVLAlloc@@0@Z	346	4	5a7dff4a0276206a557468bbd8726f7ec4f32fa7dde8e277feb0c00d22346ad8
+ModelEdit.exe	model.obj	??0Model@@QAE@PAVLAlloc@@0@Z	376	4	2238f30df488055daf5e8f362cf904e370011a172d20df193c1b7ae8e5db8e01
+ModelEdit.exe	model.obj	??0Model@@QAE@PAVLAlloc@@0@Z	406	4	531ad685bf4dd31ed89c6b99e76c2b9451d6a6d04d82de7d4b1a73217f55e551
+ModelEdit.exe	model.obj	??0Model@@QAE@PAVLAlloc@@0@Z	444	4	0c05e73c2748cbfd2e38c0afaf9cb594f78e14fefa3c24190ebc121d45dbee4f
+ModelEdit.exe	model.obj	?ParseCommandString@Model@@QAEXXZ	780	4	f9a3caf896d870d48527cae33ef20457ed504c174374500772bb36edf4e502a5
+ModelEdit.exe	model.obj	?ParseCommandString@Model@@QAEXXZ	845	4	f9a3caf896d870d48527cae33ef20457ed504c174374500772bb36edf4e502a5
+ModelEdit.exe	model_cleanup.obj	?Norm@?$_CVector@M@@QAEXM@Z	10	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+ModelEdit.exe	model_ops.obj	?model_SetAnimFramerate@@YAXPAVModel@@KM@Z	9	4	07883481b5c147464597d44401db095d88c2a6b049fbbcd7b278de98a5ceeb71
+Processor.exe (AvP2)	BasePoly.obj	?UpdatePlane@CBasePoly@@QAEXXZ	293	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	BasePoly.obj	?UpdatePlane@CBasePoly@@QAEXXZ	306	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	BasePoly.obj	?GetTriangles@CBasePoly@@QAEHAAV?$CMoArray@PAVCBasePoly@@VDefaultCache@@@@@Z	432	4	c0163c2ecd64a0a15ca02ecf8c7aef2d50721774aae0cc1fc14a092fbe999dbb
+Processor.exe (AvP2)	BasePoly.obj	?GetTriangles@CBasePoly@@QAEHAAV?$CMoArray@PAVCBasePoly@@VDefaultCache@@@@@Z	445	4	fb360f7241a770dc32cade9a1d1273c92b13bd4959b1c130931312b7fe95e63f
+Processor.exe (AvP2)	BasePoly.obj	?GetTriangles@CBasePoly@@QAEHAAV?$CMoArray@PAVCBasePoly@@VDefaultCache@@@@@Z	959	4	c0163c2ecd64a0a15ca02ecf8c7aef2d50721774aae0cc1fc14a092fbe999dbb
+Processor.exe (AvP2)	BasePoly.obj	?Intersect@CBasePoly@@QAEHABV?$_CVector@M@@000@Z	215	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	BasePoly.obj	?Intersect@CBasePoly@@QAEHABV?$_CVector@M@@000@Z	290	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	BasePoly.obj	?Intersect@CBasePoly@@QAEHABV?$_CVector@M@@000@Z	506	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	BasePoly.obj	?Intersect@CBasePoly@@QAEHABV?$_CVector@M@@000@Z	576	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	BasePoly.obj	?LeftOn@CBasePoly@@QAEHGGG@Z	294	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	BasePoly.obj	?Left@CBasePoly@@QAEHGGG@Z	294	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	BrushToWorld.obj	?SplitPoly@@YAHPAVCPrePlane@@PAVTempPoly@@QAPAV2@PAUSplitStruct@@@Z	525	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	BrushToWorld.obj	?SplitPoly@@YAHPAVCPrePlane@@PAVTempPoly@@QAPAV2@PAUSplitStruct@@@Z	538	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	BspGen.obj	?CalcSplitSelector@@YAIAAVCPolyList@@PAVCPrePoly@@AAUSplitSelector@@PBU3@K@Z	338	8	45d2b662d9d490ae9b932759c910b26b9a874065de620f4ac0a3a23a65e40b8c
+Processor.exe (AvP2)	BspGen.obj	?CalcSplitSelector@@YAIAAVCPolyList@@PAVCPrePoly@@AAUSplitSelector@@PBU3@K@Z	371	8	e2f5fb26eee37444ba2b60882971d07e4cd90fa1c548a77bbb8312c48ebc30f7
+Processor.exe (AvP2)	BspGen.obj	?CalcSplitSelector@@YAIAAVCPolyList@@PAVCPrePoly@@AAUSplitSelector@@PBU3@K@Z	497	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	BspGen.obj	?CalcSplitSelector@@YAIAAVCPolyList@@PAVCPrePoly@@AAUSplitSelector@@PBU3@K@Z	677	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	BspGen.obj	?GetCenter@CPreBasePoly@@QBE?AV?$_CVector@M@@XZ	266	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+Processor.exe (AvP2)	BspGen.obj	?GetCenter@CPreBasePoly@@QBE?AV?$_CVector@M@@XZ	280	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+Processor.exe (AvP2)	BspGen.obj	?GetCenter@CPreBasePoly@@QBE?AV?$_CVector@M@@XZ	300	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+Processor.exe (AvP2)	BspGen.obj	?FilterPolyIntoBSP@@YAXPAVCPreWorld@@PAVCNode@@PAVCPrePoly@@KPAV?$CMoArray@PAVCPrePoly@@VDefaultCache@@@@@Z	123	4	0d66bd808e9247acb560fe33efaa62ad6f11ee6f85cc4f61bd17673263de04ee
+Processor.exe (AvP2)	BspGen.obj	?FilterPolyIntoBSP@@YAXPAVCPreWorld@@PAVCNode@@PAVCPrePoly@@KPAV?$CMoArray@PAVCPrePoly@@VDefaultCache@@@@@Z	155	4	4ea7d926a2904d1009eac6fe956a796ec347ef9bfa5923d539fc182ec63515f3
+Processor.exe (AvP2)	BspGen.obj	?FilterPolyIntoBSP@@YAXPAVCPreWorld@@PAVCNode@@PAVCPrePoly@@KPAV?$CMoArray@PAVCPrePoly@@VDefaultCache@@@@@Z	309	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	BspGen.obj	?DoPostProcessing@CBspGen@@QAEHXZ	137	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	BspGen.obj	?DoPostProcessing@CBspGen@@QAEHXZ	153	4	5d96a77c55b4ac1eea2d77815396c4349292b85e3b07beaca6aff933e7ef8752
+Processor.exe (AvP2)	BspGen.obj	?Norm@?$_CVector@M@@QAEXM@Z	34	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	BspGen.obj	?SplitPoly@@YAHPAVCPrePlane@@PAVCPrePoly@@QAPAV2@PAUSplitStruct@@@Z	524	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	BspGen.obj	?SplitPoly@@YAHPAVCPrePlane@@PAVCPrePoly@@QAPAV2@PAUSplitStruct@@@Z	537	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	BspGen.obj	?SplitPoly@@YAHPBVCPrePlane@@PAVCPrePoly@@QAPAV2@PAUSplitStruct@@@Z	524	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	BspGen.obj	?SplitPoly@@YAHPBVCPrePlane@@PAVCPrePoly@@QAPAV2@PAUSplitStruct@@@Z	537	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	BuildHulls.obj	?MakeHulls@@YAKPAVCHullInfo@@PAVCPreWorld@@P6AXM@Z@Z	325	4	80c8a717ccd70c8809eb78e6a9591c003e11c721fe0ccaf62fd592abda1a5593
+Processor.exe (AvP2)	BuildHulls.obj	?MakeHulls@@YAKPAVCHullInfo@@PAVCPreWorld@@P6AXM@Z@Z	353	4	80c8a717ccd70c8809eb78e6a9591c003e11c721fe0ccaf62fd592abda1a5593
+Processor.exe (AvP2)	BuildHulls.obj	?MakeHulls@@YAKPAVCHullInfo@@PAVCPreWorld@@P6AXM@Z@Z	367	4	80c8a717ccd70c8809eb78e6a9591c003e11c721fe0ccaf62fd592abda1a5593
+Processor.exe (AvP2)	BuildHulls.obj	?MakeHulls@@YAKPAVCHullInfo@@PAVCPreWorld@@P6AXM@Z@Z	381	4	80c8a717ccd70c8809eb78e6a9591c003e11c721fe0ccaf62fd592abda1a5593
+Processor.exe (AvP2)	BuildHulls.obj	?MakeHulls@@YAKPAVCHullInfo@@PAVCPreWorld@@P6AXM@Z@Z	395	4	80c8a717ccd70c8809eb78e6a9591c003e11c721fe0ccaf62fd592abda1a5593
+Processor.exe (AvP2)	BuildHulls.obj	?MakeHulls@@YAKPAVCHullInfo@@PAVCPreWorld@@P6AXM@Z@Z	409	4	80c8a717ccd70c8809eb78e6a9591c003e11c721fe0ccaf62fd592abda1a5593
+Processor.exe (AvP2)	BuildHulls.obj	?Norm@?$_CVector@M@@QAEXM@Z	34	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	BuildHulls.obj	?SplitPoly@@YAHPAVCPrePlane@@PAVCPrePortal@@QAPAV2@PAUSplitStruct@@@Z	539	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	BuildHulls.obj	?SplitPoly@@YAHPAVCPrePlane@@PAVCPrePortal@@QAPAV2@PAUSplitStruct@@@Z	552	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	create_world_tree.obj	?DoesPolyIntersectNode@@YAHPAVCPrePoly@@PAVWorldTreeNode@@@Z	120	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	create_world_tree.obj	?DoesPolyIntersectNode@@YAHPAVCPrePoly@@PAVWorldTreeNode@@@Z	397	4	0d66bd808e9247acb560fe33efaa62ad6f11ee6f85cc4f61bd17673263de04ee
+Processor.exe (AvP2)	create_world_tree.obj	?DoesPolyIntersectNode@@YAHPAVCPrePoly@@PAVWorldTreeNode@@@Z	429	4	4ea7d926a2904d1009eac6fe956a796ec347ef9bfa5923d539fc182ec63515f3
+Processor.exe (AvP2)	create_world_tree.obj	?DoesPolyIntersectNode@@YAHPAVCPrePoly@@PAVWorldTreeNode@@@Z	581	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	create_world_tree.obj	?SplitPolySide@@YAXW4PolySide@@PAVLTPlane@@PAVCPrePoly@@2PAUSplitStruct@@@Z	428	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	create_world_tree.obj	?SplitPolySide@@YAXW4PolySide@@PAVLTPlane@@PAVCPrePoly@@2PAUSplitStruct@@@Z	441	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	MakeBsps.obj	?MakeWorldModelBSP@@YAHPAVCEditRegion@@PAVCWorldModelDef@@PAVCPreWorld@@H@Z	1155	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+Processor.exe (AvP2)	MakeBsps.obj	?MakeWorldModelBSP@@YAHPAVCEditRegion@@PAVCWorldModelDef@@PAVCPreWorld@@H@Z	1165	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+Processor.exe (AvP2)	MakeBsps.obj	?MakeWorldModelBSP@@YAHPAVCEditRegion@@PAVCWorldModelDef@@PAVCPreWorld@@H@Z	1179	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+Processor.exe (AvP2)	MakeBsps.obj	?SplitPolyList@@YAXPBVCPrePlane@@AAV?$GenList@PAVCPrePoly@@@@1QAPAV2@@Z	184	4	0d66bd808e9247acb560fe33efaa62ad6f11ee6f85cc4f61bd17673263de04ee
+Processor.exe (AvP2)	MakeBsps.obj	?SplitPolyList@@YAXPBVCPrePlane@@AAV?$GenList@PAVCPrePoly@@@@1QAPAV2@@Z	222	4	4ea7d926a2904d1009eac6fe956a796ec347ef9bfa5923d539fc182ec63515f3
+Processor.exe (AvP2)	MakeBsps.obj	?SplitPolyList@@YAXPBVCPrePlane@@AAV?$GenList@PAVCPrePoly@@@@1QAPAV2@@Z	377	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	MakeBsps.obj	?SplitPoly@@YAHPBVCPrePlane@@PAVCPrePoly@@QAPAV2@PAUSplitStruct@@@Z	524	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	MakeBsps.obj	?SplitPoly@@YAHPBVCPrePlane@@PAVCPrePoly@@QAPAV2@PAUSplitStruct@@@Z	537	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	geomroutines.obj	?gr_GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	107	4	5f8618f85b706805a449be464fb9446b864b08dc5f23bf7e53be320f3448dba7
+Processor.exe (AvP2)	geomroutines.obj	?gr_GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	120	4	f32cb1b4e08808b8a01673999ceed36a849d63b9ec98b5077c1134958e2a448e
+Processor.exe (AvP2)	geomroutines.obj	?gr_GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	144	4	fca31f1667a6aa1bba12fca4e4ea1becd503379d80da3213af07f6cc5702828d
+Processor.exe (AvP2)	geomroutines.obj	?gr_GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	180	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	geomroutines.obj	?gr_GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	193	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	geomroutines.obj	?gr_GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	246	4	5f8618f85b706805a449be464fb9446b864b08dc5f23bf7e53be320f3448dba7
+Processor.exe (AvP2)	geomroutines.obj	?gr_GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	259	4	f32cb1b4e08808b8a01673999ceed36a849d63b9ec98b5077c1134958e2a448e
+Processor.exe (AvP2)	geomroutines.obj	?gr_GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	282	4	fca31f1667a6aa1bba12fca4e4ea1becd503379d80da3213af07f6cc5702828d
+Processor.exe (AvP2)	geomroutines.obj	?gr_GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	293	4	fca31f1667a6aa1bba12fca4e4ea1becd503379d80da3213af07f6cc5702828d
+Processor.exe (AvP2)	geomroutines.obj	?gr_GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	337	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	geomroutines.obj	?gr_GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	350	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	geomroutines.obj	?gr_GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	429	4	5f8618f85b706805a449be464fb9446b864b08dc5f23bf7e53be320f3448dba7
+Processor.exe (AvP2)	geomroutines.obj	?gr_GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	442	4	f32cb1b4e08808b8a01673999ceed36a849d63b9ec98b5077c1134958e2a448e
+Processor.exe (AvP2)	geomroutines.obj	?gr_GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	461	4	fca31f1667a6aa1bba12fca4e4ea1becd503379d80da3213af07f6cc5702828d
+Processor.exe (AvP2)	geomroutines.obj	?gr_GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	472	4	d88c86f15bbea365d658ad95a81d45367c465f7af6f7264fb077f01747ddc77d
+Processor.exe (AvP2)	geomroutines.obj	?gr_GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	485	4	fca31f1667a6aa1bba12fca4e4ea1becd503379d80da3213af07f6cc5702828d
+Processor.exe (AvP2)	geomroutines.obj	?gr_GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	523	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	geomroutines.obj	?gr_GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	536	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	geomroutines.obj	?gr_GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	698	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	geomroutines.obj	?gr_GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	711	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	geomroutines.obj	?gr_BuildFrameOfReference@@YAXPAV?$_CVector@M@@0000@Z	65	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	geomroutines.obj	?gr_BuildFrameOfReference@@YAXPAV?$_CVector@M@@0000@Z	78	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	geomroutines.obj	?gr_BuildFrameOfReference@@YAXPAV?$_CVector@M@@0000@Z	166	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	geomroutines.obj	?gr_BuildFrameOfReference@@YAXPAV?$_CVector@M@@0000@Z	179	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	geomroutines.obj	?gr_SetupRotationAroundVector@@YAXPAVLTMatrix@@V?$_CVector@M@@M@Z	52	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	LeafPortals.obj	?ClipPortalToPlane@@YAHPAVCPrePlane@@PAUPortalBuffer@@@Z	116	4	0d66bd808e9247acb560fe33efaa62ad6f11ee6f85cc4f61bd17673263de04ee
+Processor.exe (AvP2)	LeafPortals.obj	?ClipPortalToPlane@@YAHPAVCPrePlane@@PAUPortalBuffer@@@Z	148	4	4ea7d926a2904d1009eac6fe956a796ec347ef9bfa5923d539fc182ec63515f3
+Processor.exe (AvP2)	LeafPortals.obj	?ClipPortalToPlane@@YAHPAVCPrePlane@@PAUPortalBuffer@@@Z	292	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	LeafPortals.obj	?SplitPolySide@@YAXW4PolySide@@PAVCPrePlane@@PAVCPrePortal@@2PAUSplitStruct@@@Z	419	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	LeafPortals.obj	?SplitPolySide@@YAXW4PolySide@@PAVCPrePlane@@PAVCPrePortal@@2PAUSplitStruct@@@Z	432	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	LeafPortals.obj	?PortalGenerateNormal@@YAXPAVCPrePortal@@@Z	183	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	LeafPortals.obj	?PortalGenerateNormal@@YAXPAVCPrePortal@@@Z	196	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	light_table.obj	?InitLightTableSize@LightTable@@QAEXPAV?$_CVector@M@@0M@Z	8	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	light_table.obj	?InitLightTableSize@LightTable@@QAEXPAV?$_CVector@M@@0M@Z	45	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	light_table.obj	?InitLightTableSize@LightTable@@QAEXPAV?$_CVector@M@@0M@Z	61	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	LightMapMaker.obj	?Init@CLightMapMaker@@QAEHPAVCPreMainWorld@@HP6AXM@Z@Z	96	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+Processor.exe (AvP2)	LightMapMaker.obj	?Init@CLightMapMaker@@QAEHPAVCPreMainWorld@@HP6AXM@Z@Z	621	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	LightMapMaker.obj	?CreateNodesCB@CLightMapMaker@@SAIPAVWorldTree@@PAVWorldTreeNode@@PAX@Z	9	4	bfdc115a065d54c11547d050bc55134b079bc62fcb88bff853d2fad5f136b711
+Processor.exe (AvP2)	LightMapMaker.obj	?CalcSunLightSample@CLightMapMaker@@QAE?AV?$_CVector@M@@V2@@Z	45	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	LightMapMaker.obj	?CalcSunLightSample@CLightMapMaker@@QAE?AV?$_CVector@M@@V2@@Z	111	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	LightMapMaker.obj	?CalcSunLightSample@CLightMapMaker@@QAE?AV?$_CVector@M@@V2@@Z	126	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	LightMapMaker.obj	?CalcSunLightSample@CLightMapMaker@@QAE?AV?$_CVector@M@@V2@@Z	134	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	LightMapMaker.obj	?CalcSunLightSample@CLightMapMaker@@QAE?AV?$_CVector@M@@V2@@Z	149	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	LightMapMaker.obj	?InitPolyLightmapFill@CLightMapMaker@@QAEHPAVCPrePoly@@PAVCFullLightMap@@@Z	296	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	LightMapMaker.obj	?InitPolyLightmapFill@CLightMapMaker@@QAEHPAVCPrePoly@@PAVCFullLightMap@@@Z	323	4	270696d298cc689d8e5bd75897918aa617a25a5030ccae98017053dddd974995
+Processor.exe (AvP2)	LightMapMaker.obj	?InitPolyLightmapFill@CLightMapMaker@@QAEHPAVCPrePoly@@PAVCFullLightMap@@@Z	348	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	LightMapMaker.obj	?InitPolyLightmapFill@CLightMapMaker@@QAEHPAVCPrePoly@@PAVCFullLightMap@@@Z	375	4	270696d298cc689d8e5bd75897918aa617a25a5030ccae98017053dddd974995
+Processor.exe (AvP2)	LightMapMaker.obj	?InitPolyLightmapFill@CLightMapMaker@@QAEHPAVCPrePoly@@PAVCFullLightMap@@@Z	400	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	LightMapMaker.obj	?InitPolyLightmapFill@CLightMapMaker@@QAEHPAVCPrePoly@@PAVCFullLightMap@@@Z	427	4	270696d298cc689d8e5bd75897918aa617a25a5030ccae98017053dddd974995
+Processor.exe (AvP2)	LightMapMaker.obj	?MatVMul_H@@YAMPAV?$_CVector@M@@PAVLTMatrix@@0@Z	38	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	LightMapMaker.obj	?ApplySunLightToPoly@CLightMapMaker@@QAEHPAVCPrePoly@@PAV?$CMoArray@V?$_CVector@M@@VDefaultCache@@@@@Z	80	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	LightMapMaker.obj	?ApplySunLightToPoly@CLightMapMaker@@QAEHPAVCPrePoly@@PAV?$CMoArray@V?$_CVector@M@@VDefaultCache@@@@@Z	575	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+Processor.exe (AvP2)	LightMapMaker.obj	?ApplySunLightToPoly@CLightMapMaker@@QAEHPAVCPrePoly@@PAV?$CMoArray@V?$_CVector@M@@VDefaultCache@@@@@Z	585	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+Processor.exe (AvP2)	LightMapMaker.obj	?ApplySunLightToPoly@CLightMapMaker@@QAEHPAVCPrePoly@@PAV?$CMoArray@V?$_CVector@M@@VDefaultCache@@@@@Z	599	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+Processor.exe (AvP2)	LightMapMaker.obj	?ApplySunLightToPoly@CLightMapMaker@@QAEHPAVCPrePoly@@PAV?$CMoArray@V?$_CVector@M@@VDefaultCache@@@@@Z	818	4	270696d298cc689d8e5bd75897918aa617a25a5030ccae98017053dddd974995
+Processor.exe (AvP2)	LightMapMaker.obj	?LightPolygon@CLightMapMaker@@QAEHPAVCPrePoly@@@Z	450	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	LightMapMaker.obj	?LightPolygon@CLightMapMaker@@QAEHPAVCPrePoly@@@Z	463	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	LightMapMaker.obj	?LightPolygon@CLightMapMaker@@QAEHPAVCPrePoly@@@Z	495	4	270696d298cc689d8e5bd75897918aa617a25a5030ccae98017053dddd974995
+Processor.exe (AvP2)	LightMapMaker.obj	?LightPolygon@CLightMapMaker@@QAEHPAVCPrePoly@@@Z	508	4	270696d298cc689d8e5bd75897918aa617a25a5030ccae98017053dddd974995
+Processor.exe (AvP2)	LightMapMaker.obj	?LightPolygon@CLightMapMaker@@QAEHPAVCPrePoly@@@Z	597	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	LightMapMaker.obj	?LightPolygon@CLightMapMaker@@QAEHPAVCPrePoly@@@Z	610	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	LightMapMaker.obj	?LightPolygon@CLightMapMaker@@QAEHPAVCPrePoly@@@Z	642	4	270696d298cc689d8e5bd75897918aa617a25a5030ccae98017053dddd974995
+Processor.exe (AvP2)	LightMapMaker.obj	?LightPolygon@CLightMapMaker@@QAEHPAVCPrePoly@@@Z	655	4	270696d298cc689d8e5bd75897918aa617a25a5030ccae98017053dddd974995
+Processor.exe (AvP2)	LightMapMaker.obj	?LightPolygon@CLightMapMaker@@QAEHPAVCPrePoly@@@Z	744	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	LightMapMaker.obj	?LightPolygon@CLightMapMaker@@QAEHPAVCPrePoly@@@Z	757	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	LightMapMaker.obj	?LightPolygon@CLightMapMaker@@QAEHPAVCPrePoly@@@Z	789	4	270696d298cc689d8e5bd75897918aa617a25a5030ccae98017053dddd974995
+Processor.exe (AvP2)	LightMapMaker.obj	?LightPolygon@CLightMapMaker@@QAEHPAVCPrePoly@@@Z	802	4	270696d298cc689d8e5bd75897918aa617a25a5030ccae98017053dddd974995
+Processor.exe (AvP2)	LightMapMaker.obj	?LightPolygon@CLightMapMaker@@QAEHPAVCPrePoly@@@Z	1174	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	LightMapMaker.obj	?LightPolygon@CLightMapMaker@@QAEHPAVCPrePoly@@@Z	1187	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	LightMapMaker.obj	?LightPolygon@CLightMapMaker@@QAEHPAVCPrePoly@@@Z	1198	4	270696d298cc689d8e5bd75897918aa617a25a5030ccae98017053dddd974995
+Processor.exe (AvP2)	LightMapMaker.obj	?LightPolygon@CLightMapMaker@@QAEHPAVCPrePoly@@@Z	1211	4	270696d298cc689d8e5bd75897918aa617a25a5030ccae98017053dddd974995
+Processor.exe (AvP2)	LightMapMaker.obj	?LightPolygon@CLightMapMaker@@QAEHPAVCPrePoly@@@Z	1228	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	LightMapMaker.obj	?LightPolygon@CLightMapMaker@@QAEHPAVCPrePoly@@@Z	1241	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	LightMapMaker.obj	?LightPolygon@CLightMapMaker@@QAEHPAVCPrePoly@@@Z	1252	4	270696d298cc689d8e5bd75897918aa617a25a5030ccae98017053dddd974995
+Processor.exe (AvP2)	LightMapMaker.obj	?LightPolygon@CLightMapMaker@@QAEHPAVCPrePoly@@@Z	1265	4	270696d298cc689d8e5bd75897918aa617a25a5030ccae98017053dddd974995
+Processor.exe (AvP2)	LightMapMaker.obj	?LightPolygon@CLightMapMaker@@QAEHPAVCPrePoly@@@Z	1282	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	LightMapMaker.obj	?LightPolygon@CLightMapMaker@@QAEHPAVCPrePoly@@@Z	1295	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	LightMapMaker.obj	?LightPolygon@CLightMapMaker@@QAEHPAVCPrePoly@@@Z	1306	4	270696d298cc689d8e5bd75897918aa617a25a5030ccae98017053dddd974995
+Processor.exe (AvP2)	LightMapMaker.obj	?LightPolygon@CLightMapMaker@@QAEHPAVCPrePoly@@@Z	1319	4	270696d298cc689d8e5bd75897918aa617a25a5030ccae98017053dddd974995
+Processor.exe (AvP2)	LightMapMaker.obj	?LightPolygon@CLightMapMaker@@QAEHPAVCPrePoly@@@Z	1609	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	LightMapMaker.obj	?LightPolygon@CLightMapMaker@@QAEHPAVCPrePoly@@@Z	1636	4	270696d298cc689d8e5bd75897918aa617a25a5030ccae98017053dddd974995
+Processor.exe (AvP2)	LightMapMaker.obj	?LightPolygon@CLightMapMaker@@QAEHPAVCPrePoly@@@Z	1661	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	LightMapMaker.obj	?LightPolygon@CLightMapMaker@@QAEHPAVCPrePoly@@@Z	1688	4	270696d298cc689d8e5bd75897918aa617a25a5030ccae98017053dddd974995
+Processor.exe (AvP2)	LightMapMaker.obj	?LightPolygon@CLightMapMaker@@QAEHPAVCPrePoly@@@Z	1713	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	LightMapMaker.obj	?LightPolygon@CLightMapMaker@@QAEHPAVCPrePoly@@@Z	1740	4	270696d298cc689d8e5bd75897918aa617a25a5030ccae98017053dddd974995
+Processor.exe (AvP2)	LightMapMaker.obj	?CalcCenter@CPreBasePoly@@ABEXXZ	248	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+Processor.exe (AvP2)	LightMapMaker.obj	?CalcCenter@CPreBasePoly@@ABEXXZ	262	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+Processor.exe (AvP2)	LightMapMaker.obj	?CalcCenter@CPreBasePoly@@ABEXXZ	282	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+Processor.exe (AvP2)	LightMapMaker.obj	?GetCenter@CPreBasePoly@@QBE?AV?$_CVector@M@@XZ	266	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+Processor.exe (AvP2)	LightMapMaker.obj	?GetCenter@CPreBasePoly@@QBE?AV?$_CVector@M@@XZ	280	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+Processor.exe (AvP2)	LightMapMaker.obj	?GetCenter@CPreBasePoly@@QBE?AV?$_CVector@M@@XZ	300	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+Processor.exe (AvP2)	LightMapMaker.obj	?LightTouchesPoly@CLightMapMaker@@QAEHPAVCLightDef@@PAVCPrePoly@@@Z	148	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	LightMapMaker.obj	?ClampMapValues@CLightMapMaker@@QAEXPAVCFullLightMap@@KK@Z	51	4	270696d298cc689d8e5bd75897918aa617a25a5030ccae98017053dddd974995
+Processor.exe (AvP2)	LightMapMaker.obj	?ClampMapValues@CLightMapMaker@@QAEXPAVCFullLightMap@@KK@Z	72	4	270696d298cc689d8e5bd75897918aa617a25a5030ccae98017053dddd974995
+Processor.exe (AvP2)	LightMapMaker.obj	?ClampMapValues@CLightMapMaker@@QAEXPAVCFullLightMap@@KK@Z	91	4	270696d298cc689d8e5bd75897918aa617a25a5030ccae98017053dddd974995
+Processor.exe (AvP2)	LightMapMaker.obj	?DownSample@CLightMapMaker@@QAEXPAVCFullLightMap@@0@Z	301	4	75e253f50979177eba47b2d0805ad36038789108924514d2a761a70de057d16f
+Processor.exe (AvP2)	LightMapMaker.obj	?DownSample@CLightMapMaker@@QAEXPAVCFullLightMap@@0@Z	315	4	75e253f50979177eba47b2d0805ad36038789108924514d2a761a70de057d16f
+Processor.exe (AvP2)	LightMapMaker.obj	?DownSample@CLightMapMaker@@QAEXPAVCFullLightMap@@0@Z	335	4	75e253f50979177eba47b2d0805ad36038789108924514d2a761a70de057d16f
+Processor.exe (AvP2)	LightMapMaker.obj	?Norm@?$_CVector@M@@QAEXM@Z	34	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	ltquatbase.obj	?quat_ConvertToMatrix@@YAXPBMQAY03M@Z	41	4	d88c86f15bbea365d658ad95a81d45367c465f7af6f7264fb077f01747ddc77d
+Processor.exe (AvP2)	ltquatbase.obj	?quat_ConvertToMatrix@@YAXPBMQAY03M@Z	247	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	ltquatbase.obj	?quat_ConvertToMatrix@@YAXPBMQAY03M@Z	315	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	ltquatbase.obj	?quat_ConvertToMatrix@@YAXPBMQAY03M@Z	396	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	ltquatbase.obj	?quat_ConvertFromMatrix@@YAXPAMQAY03$$CBM@Z	14	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	ltquatbase.obj	?quat_ConvertFromMatrix@@YAXPAMQAY03$$CBM@Z	20	4	e6540c5b3269d9a6e3646dd482c2a7fe6b58e101e80007556892bb770099a68c
+Processor.exe (AvP2)	ltquatbase.obj	?quat_ConvertFromMatrix@@YAXPAMQAY03$$CBM@Z	125	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	ltquatbase.obj	?quat_ConvertFromMatrix@@YAXPAMQAY03$$CBM@Z	135	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+Processor.exe (AvP2)	ltquatbase.obj	?quat_ConvertFromMatrix@@YAXPAMQAY03$$CBM@Z	144	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+Processor.exe (AvP2)	ltquatbase.obj	?quat_ConvertFromMatrix@@YAXPAMQAY03$$CBM@Z	210	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+Processor.exe (AvP2)	ltquatbase.obj	?quat_ConvertFromMatrix@@YAXPAMQAY03$$CBM@Z	219	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+Processor.exe (AvP2)	ltquatbase.obj	?quat_Slerp@@YAXPAMPBM1M@Z	46	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	ltquatbase.obj	?quat_Slerp@@YAXPAMPBM1M@Z	137	8	6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712
+Processor.exe (AvP2)	ltquatbase.obj	?quat_Slerp@@YAXPAMPBM1M@Z	143	8	00f7fac25bcf66e12e984212e33f131020635fa17af956cef1495ac3df460862
+Processor.exe (AvP2)	ltquatbase.obj	?quat_Slerp@@YAXPAMPBM1M@Z	171	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	ltquatbase.obj	?quat_Slerp@@YAXPAMPBM1M@Z	185	8	6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712
+Processor.exe (AvP2)	ltquatbase.obj	?quat_Slerp@@YAXPAMPBM1M@Z	217	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	mathlt_impl.obj	?GetEulerAngles@ILTMath@@UAEKAAVLTRotation@@PAM11@Z	65	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	mathlt_impl.obj	?GetEulerAngles@ILTMath@@UAEKAAVLTRotation@@PAM11@Z	155	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	mathlt_impl.obj	?GetEulerAngles@ILTMath@@UAEKAAVLTRotation@@PAM11@Z	168	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	mathlt_impl.obj	?GetEulerAngles@ILTMath@@UAEKAAVLTRotation@@PAM11@Z	377	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	mathlt_impl.obj	?GetEulerAngles@ILTMath@@UAEKAAVLTRotation@@PAM11@Z	404	4	c68830a25204a09f8e77aada6bc5807f607cccaaa0ebb2a7122d317584478a8b
+Processor.exe (AvP2)	mathlt_impl.obj	?GetEulerAngles@ILTMath@@UAEKAAVLTRotation@@PAM11@Z	429	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	mathlt_impl.obj	?GetEulerAngles@ILTMath@@UAEKAAVLTRotation@@PAM11@Z	456	4	c68830a25204a09f8e77aada6bc5807f607cccaaa0ebb2a7122d317584478a8b
+Processor.exe (AvP2)	mathlt_impl.obj	?GetEulerAngles@ILTMath@@UAEKAAVLTRotation@@PAM11@Z	492	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	mathlt_impl.obj	?GetEulerAngles@ILTMath@@UAEKAAVLTRotation@@PAM11@Z	561	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	mathlt_impl.obj	?GetEulerAngles@ILTMath@@UAEKAAVLTRotation@@PAM11@Z	675	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	mathlt_impl.obj	?GetEulerAngles@ILTMath@@UAEKAAVLTRotation@@PAM11@Z	688	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	mathlt_impl.obj	?GetEulerAngles@ILTMath@@UAEKAAVLTRotation@@PAM11@Z	782	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	mathlt_impl.obj	?GetEulerAngles@ILTMath@@UAEKAAVLTRotation@@PAM11@Z	809	4	c68830a25204a09f8e77aada6bc5807f607cccaaa0ebb2a7122d317584478a8b
+Processor.exe (AvP2)	mathlt_impl.obj	?GetEulerAngles@ILTMath@@UAEKAAVLTRotation@@PAM11@Z	834	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	mathlt_impl.obj	?GetEulerAngles@ILTMath@@UAEKAAVLTRotation@@PAM11@Z	861	4	c68830a25204a09f8e77aada6bc5807f607cccaaa0ebb2a7122d317584478a8b
+Processor.exe (AvP2)	mathlt_impl.obj	?GetEulerAngles@ILTMath@@UAEKAAVLTRotation@@PAM11@Z	897	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	mathlt_impl.obj	?GetEulerAngles@ILTMath@@UAEKAAVLTRotation@@PAM11@Z	979	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	mathlt_impl.obj	?GetEulerAngles@ILTMath@@UAEKAAVLTRotation@@PAM11@Z	1011	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	mathlt_impl.obj	?GetEulerAngles@ILTMath@@UAEKAAVLTRotation@@PAM11@Z	1038	4	c68830a25204a09f8e77aada6bc5807f607cccaaa0ebb2a7122d317584478a8b
+Processor.exe (AvP2)	mathlt_impl.obj	?GetEulerAngles@ILTMath@@UAEKAAVLTRotation@@PAM11@Z	1063	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	mathlt_impl.obj	?GetEulerAngles@ILTMath@@UAEKAAVLTRotation@@PAM11@Z	1090	4	c68830a25204a09f8e77aada6bc5807f607cccaaa0ebb2a7122d317584478a8b
+Processor.exe (AvP2)	mathlt_impl.obj	?GetEulerAngles@ILTMath@@UAEKAAVLTRotation@@PAM11@Z	1126	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	parse_world_info.obj	?ParseAmbientLight@@YAIPADPAV?$_CVector@M@@@Z	109	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	parse_world_info.obj	?ParseAmbientLight@@YAIPADPAV?$_CVector@M@@@Z	125	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	parse_world_info.obj	?ParseAmbientLight@@YAIPADPAV?$_CVector@M@@@Z	135	4	270696d298cc689d8e5bd75897918aa617a25a5030ccae98017053dddd974995
+Processor.exe (AvP2)	parse_world_info.obj	?ParseAmbientLight@@YAIPADPAV?$_CVector@M@@@Z	148	4	270696d298cc689d8e5bd75897918aa617a25a5030ccae98017053dddd974995
+Processor.exe (AvP2)	parse_world_info.obj	?ParseAmbientLight@@YAIPADPAV?$_CVector@M@@@Z	163	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	parse_world_info.obj	?ParseAmbientLight@@YAIPADPAV?$_CVector@M@@@Z	176	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	parse_world_info.obj	?ParseAmbientLight@@YAIPADPAV?$_CVector@M@@@Z	187	4	270696d298cc689d8e5bd75897918aa617a25a5030ccae98017053dddd974995
+Processor.exe (AvP2)	parse_world_info.obj	?ParseAmbientLight@@YAIPADPAV?$_CVector@M@@@Z	200	4	270696d298cc689d8e5bd75897918aa617a25a5030ccae98017053dddd974995
+Processor.exe (AvP2)	parse_world_info.obj	?ParseAmbientLight@@YAIPADPAV?$_CVector@M@@@Z	214	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	parse_world_info.obj	?ParseAmbientLight@@YAIPADPAV?$_CVector@M@@@Z	229	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	parse_world_info.obj	?ParseAmbientLight@@YAIPADPAV?$_CVector@M@@@Z	251	4	270696d298cc689d8e5bd75897918aa617a25a5030ccae98017053dddd974995
+Processor.exe (AvP2)	parse_world_info.obj	?ParseAmbientLight@@YAIPADPAV?$_CVector@M@@@Z	266	4	270696d298cc689d8e5bd75897918aa617a25a5030ccae98017053dddd974995
+Processor.exe (AvP2)	PreBrush.obj	?GetPolySide@@YA?AW4PolySide@@PAVCPrePlane@@PAVTempPoly@@PAUSplitStruct@@@Z	98	4	0d66bd808e9247acb560fe33efaa62ad6f11ee6f85cc4f61bd17673263de04ee
+Processor.exe (AvP2)	PreBrush.obj	?GetPolySide@@YA?AW4PolySide@@PAVCPrePlane@@PAVTempPoly@@PAUSplitStruct@@@Z	136	4	4ea7d926a2904d1009eac6fe956a796ec347ef9bfa5923d539fc182ec63515f3
+Processor.exe (AvP2)	PreBrush.obj	?GetPolySide@@YA?AW4PolySide@@PAVCPrePlane@@PAVTempPoly@@PAUSplitStruct@@@Z	269	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	PreBrush.obj	?SplitPoly@@YAHPAVCPrePlane@@PAVTempPoly@@QAPAV2@PAUSplitStruct@@@Z	525	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	PreBrush.obj	?SplitPoly@@YAHPAVCPrePlane@@PAVTempPoly@@QAPAV2@PAUSplitStruct@@@Z	538	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	pregeometry.obj	?GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	76	4	5f8618f85b706805a449be464fb9446b864b08dc5f23bf7e53be320f3448dba7
+Processor.exe (AvP2)	pregeometry.obj	?GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	89	4	f32cb1b4e08808b8a01673999ceed36a849d63b9ec98b5077c1134958e2a448e
+Processor.exe (AvP2)	pregeometry.obj	?GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	112	4	fca31f1667a6aa1bba12fca4e4ea1becd503379d80da3213af07f6cc5702828d
+Processor.exe (AvP2)	pregeometry.obj	?GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	123	4	fca31f1667a6aa1bba12fca4e4ea1becd503379d80da3213af07f6cc5702828d
+Processor.exe (AvP2)	pregeometry.obj	?GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	136	4	fca31f1667a6aa1bba12fca4e4ea1becd503379d80da3213af07f6cc5702828d
+Processor.exe (AvP2)	pregeometry.obj	?GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	174	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	pregeometry.obj	?GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	249	4	5f8618f85b706805a449be464fb9446b864b08dc5f23bf7e53be320f3448dba7
+Processor.exe (AvP2)	pregeometry.obj	?GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	262	4	f32cb1b4e08808b8a01673999ceed36a849d63b9ec98b5077c1134958e2a448e
+Processor.exe (AvP2)	pregeometry.obj	?GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	279	4	fca31f1667a6aa1bba12fca4e4ea1becd503379d80da3213af07f6cc5702828d
+Processor.exe (AvP2)	pregeometry.obj	?GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	289	4	d88c86f15bbea365d658ad95a81d45367c465f7af6f7264fb077f01747ddc77d
+Processor.exe (AvP2)	pregeometry.obj	?GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	303	4	fca31f1667a6aa1bba12fca4e4ea1becd503379d80da3213af07f6cc5702828d
+Processor.exe (AvP2)	pregeometry.obj	?GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	336	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	pregeometry.obj	?GetPerpendicularVector@@YAXPAV?$_CVector@M@@00@Z	472	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	pregeometry.obj	?BuildFrameOfReference@@YAXPAV?$_CVector@M@@0000@Z	66	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	pregeometry.obj	?BuildFrameOfReference@@YAXPAV?$_CVector@M@@0000@Z	146	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	pregeometry.obj	?LocatePointInTree@@YAPAVCPreLeaf@@PAVCPreWorld@@AAV?$_CVector@M@@PAVCNode@@@Z	93	4	1330a207b99bef8f4815a1004721b5b368462159f7ce1bb41f4743aef3358118
+Processor.exe (AvP2)	pregeometry.obj	?SnapNumberToGrid@@YAMMM@Z	6	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	pregeometry.obj	?InsideConvex@@YAHPAVCPrePoly@@AAV?$_CVector@M@@@Z	231	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	pregeometry.obj	?InsideConvex@@YAHPAVCPrePoly@@AAV?$_CVector@M@@@Z	244	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	pregeometry.obj	?InsideConvex@@YAHPAVCPrePoly@@AAV?$_CVector@M@@@Z	332	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	PrePoly.obj	?RemoveCollinearVertices@CPrePoly@@QAEXXZ	271	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	PrePoly.obj	?RemoveCollinearVertices@CPrePoly@@QAEXXZ	284	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	PrePoly.obj	?RemoveCollinearVertices@CPrePoly@@QAEXXZ	436	8	564be83b341e452f4492fa81f7d5f215f446119f583c33a94b619cd1ee7287fd
+Processor.exe (AvP2)	PrePoly.obj	?PostJoinFixup@CPrePoly@@QAEHM@Z	307	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	PrePoly.obj	?PostJoinFixup@CPrePoly@@QAEHM@Z	320	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	PrePoly.obj	?PostJoinFixup@CPrePoly@@QAEHM@Z	392	4	fb360f7241a770dc32cade9a1d1273c92b13bd4959b1c130931312b7fe95e63f
+Processor.exe (AvP2)	PrePoly.obj	?AdjustForVec@@YAXPAVCPrePoly@@ABV?$_CVector@M@@1M@Z	59	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	PrePoly.obj	?AdjustForVec@@YAXPAVCPrePoly@@ABV?$_CVector@M@@1M@Z	72	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	PrePoly.obj	?AdjustForVec@@YAXPAVCPrePoly@@ABV?$_CVector@M@@1M@Z	181	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	PrePoly.obj	?FindTextureOrigin@CPrePoly@@QAEXPAV?$_CVector@M@@HM@Z	71	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	PrePoly.obj	?FindTextureOrigin@CPrePoly@@QAEXPAV?$_CVector@M@@HM@Z	84	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	PrePoly.obj	?FindTextureOrigin@CPrePoly@@QAEXPAV?$_CVector@M@@HM@Z	157	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	PrePoly.obj	?FindTextureOrigin@CPrePoly@@QAEXPAV?$_CVector@M@@HM@Z	170	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	PrePoly.obj	?FindTextureOrigin@CPrePoly@@QAEXPAV?$_CVector@M@@HM@Z	279	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	PrePoly.obj	?FindTextureOrigin@CPrePoly@@QAEXPAV?$_CVector@M@@HM@Z	406	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	PrePoly.obj	?CalculateTextureSize@CPrePoly@@QAEXHMMAAG0@Z	7	4	4fe54324585606748ac7c604a9056834108d20a87e6c7994f9753299559d5ffd
+Processor.exe (AvP2)	ProcessorApp.obj	?SetProgressBar@@YAXM@Z	17	4	07883481b5c147464597d44401db095d88c2a6b049fbbcd7b278de98a5ceeb71
+Processor.exe (AvP2)	PreSurface.obj	?SetupLMVectors@CPreSurface@@QAEXXZ	115	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	PreSurface.obj	?SetupLMVectors@CPreSurface@@QAEXXZ	128	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	PreSurface.obj	?SetupLMVectors@CPreSurface@@QAEXXZ	193	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	PreSurface.obj	?SetupLMVectors@CPreSurface@@QAEXXZ	301	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	PreSurface.obj	?SetupLMVectors@CPreSurface@@QAEXXZ	314	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	PreSurface.obj	?SetupLMVectors@CPreSurface@@QAEXXZ	380	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	PreWorld.obj	?SetupSurface@@YAXPAVCPreSurface@@@Z	48	4	0f2f3591427956b004ca17393783192e0f81858c06bb5496aa2cea004f1ee863
+Processor.exe (AvP2)	PreWorld.obj	?SetupSurface@@YAXPAVCPreSurface@@@Z	97	4	79570bd9722fc4a8f0f0b8db6aa3c9ed1b4e3b0f9e28e7b6a0aecc641249c31a
+Processor.exe (AvP2)	PreWorld.obj	?SetupSurface@@YAXPAVCPreSurface@@@Z	146	4	0f2f3591427956b004ca17393783192e0f81858c06bb5496aa2cea004f1ee863
+Processor.exe (AvP2)	PreWorld.obj	?SetupSurface@@YAXPAVCPreSurface@@@Z	191	4	79570bd9722fc4a8f0f0b8db6aa3c9ed1b4e3b0f9e28e7b6a0aecc641249c31a
+Processor.exe (AvP2)	PreWorld.obj	?SetupSurface@@YAXPAVCPreSurface@@@Z	258	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	PreWorld.obj	?SetupSurface@@YAXPAVCPreSurface@@@Z	271	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	PreWorld.obj	?SetupSurface@@YAXPAVCPreSurface@@@Z	441	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	PreWorld.obj	?SetupSurface@@YAXPAVCPreSurface@@@Z	454	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	PreWorld.obj	?SetupSurface@@YAXPAVCPreSurface@@@Z	529	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	PreWorld.obj	?SetupSurface@@YAXPAVCPreSurface@@@Z	598	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	PreWorld.obj	?SetupSurface@@YAXPAVCPreSurface@@@Z	611	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	PreWorld.obj	?SetupSurface@@YAXPAVCPreSurface@@@Z	656	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	PreWorld.obj	?MinimizeTCoordValues@@YAXPAVCPreSurface@@PAVCPrePoly@@@Z	57	4	087b198632f489a66e182e0528ae729428db629827cf09f24d9e0f6b4475dbff
+Processor.exe (AvP2)	PreWorld.obj	?MinimizeTCoordValues@@YAXPAVCPreSurface@@PAVCPrePoly@@@Z	228	4	a50c4fe393bde2a458935daf4e5413dc0efab26d466fa63ef8fb2457423c3b42
+Processor.exe (AvP2)	PreWorld.obj	?MinimizeTCoordValues@@YAXPAVCPreSurface@@PAVCPrePoly@@@Z	234	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+Processor.exe (AvP2)	PreWorld.obj	?MinimizeTCoordValues@@YAXPAVCPreSurface@@PAVCPrePoly@@@Z	360	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	PreWorld.obj	?CalcLeafSpheres@CPreWorld@@QAEXXZ	39	4	4fe54324585606748ac7c604a9056834108d20a87e6c7994f9753299559d5ffd
+Processor.exe (AvP2)	PreWorld.obj	?CalcLeafSpheres@CPreWorld@@QAEXXZ	309	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+Processor.exe (AvP2)	PreWorld.obj	?CalcLeafSpheres@CPreWorld@@QAEXXZ	323	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+Processor.exe (AvP2)	PreWorld.obj	?CalcLeafSpheres@CPreWorld@@QAEXXZ	333	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+Processor.exe (AvP2)	PreWorld.obj	?CalcLeafSpheres@CPreWorld@@QAEXXZ	407	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+Processor.exe (AvP2)	PreWorld.obj	?CalcLeafSpheres@CPreWorld@@QAEXXZ	425	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+Processor.exe (AvP2)	PreWorld.obj	?CalcLeafSpheres@CPreWorld@@QAEXXZ	435	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+Processor.exe (AvP2)	PreWorld.obj	?Norm@?$_CVector@M@@QAEXM@Z	34	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	Processing.obj	?InitProcessOptions@@YAXPAVCProcessorGlobs@@@Z	1148	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	Processing.obj	?GenerateSurfaces@@YAXAAV?$GenList@PAVCEditBrush@@@@PAVCPreWorld@@@Z	417	8	251f3bc9a96e2b14da180eee6c29c7c6c3bef4a51a7cd8f472a0203dc1479873
+Processor.exe (AvP2)	Processing.obj	?GenerateSurfaces@@YAXAAV?$GenList@PAVCEditBrush@@@@PAVCPreWorld@@@Z	439	8	2d6351abbe718b4f19aa015c71600a1bb880f4633b6b00461fdf85004d3e5eff
+Processor.exe (AvP2)	Processing.obj	?GenerateSurfaces@@YAXAAV?$GenList@PAVCEditBrush@@@@PAVCPreWorld@@@Z	452	8	251f3bc9a96e2b14da180eee6c29c7c6c3bef4a51a7cd8f472a0203dc1479873
+Processor.exe (AvP2)	Processing.obj	?GenerateSurfaces@@YAXAAV?$GenList@PAVCEditBrush@@@@PAVCPreWorld@@@Z	473	8	251f3bc9a96e2b14da180eee6c29c7c6c3bef4a51a7cd8f472a0203dc1479873
+Processor.exe (AvP2)	Processing.obj	?GetMaxLMSize@@YAMPAD@Z	86	4	825ac1bb838d399fb1ba55a6247e2c8c7a0c3ec25898f3c94dbfb51fa6e73951
+Processor.exe (AvP2)	Processing.obj	?GetLMGridSize@@YAMPAD@Z	76	4	8502957747a29907927566be940a9b39fee0a15dd471ba428eb9eedd15aa80e7
+Processor.exe (AvP2)	Processing.obj	?ShowStatusText@@YAXKK@Z	34	4	0835a5c87ba00a93f8d84fb3bdf20866024a13fc710fc1225e3d67073543bba0
+Processor.exe (AvP2)	Processing.obj	?ShowStatusText@@YAXKK@Z	40	4	8b28d83cb5ddc0a51f24f23094cbfa145fee5d22bd205753291d42ccfef0ccc9
+Processor.exe (AvP2)	ProcessorOptions.obj	?SaveControls@CProcessingOptionsDlg@@QAEXXZ	373	4	0835a5c87ba00a93f8d84fb3bdf20866024a13fc710fc1225e3d67073543bba0
+Processor.exe (AvP2)	ProcessorOptions.obj	?SaveControls@CProcessingOptionsDlg@@QAEXXZ	390	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	ProcessorOptions.obj	?InitSlider@CProcessingOptionsDlg@@QAEXXZ	122	4	07883481b5c147464597d44401db095d88c2a6b049fbbcd7b278de98a5ceeb71
+Processor.exe (AvP2)	RaySelecter.obj	?IsPolyInsideSurface@@YAHPAVCTempSurface@@PAVCPrePoly@@@Z	193	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	RaySelecter.obj	?IsPolyInsideSurface@@YAHPAVCTempSurface@@PAVCPrePoly@@@Z	206	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	RaySelecter.obj	?IsPolyInsideSurface@@YAHPAVCTempSurface@@PAVCPrePoly@@@Z	383	4	c0163c2ecd64a0a15ca02ecf8c7aef2d50721774aae0cc1fc14a092fbe999dbb
+Processor.exe (AvP2)	RaySelecter.obj	?MatchSurface@@YAHPAVCTempSurface@@PAVCPrePoly@@@Z	65	4	0d66bd808e9247acb560fe33efaa62ad6f11ee6f85cc4f61bd17673263de04ee
+Processor.exe (AvP2)	RaySelecter.obj	?MatchSurface@@YAHPAVCTempSurface@@PAVCPrePoly@@@Z	82	4	0d66bd808e9247acb560fe33efaa62ad6f11ee6f85cc4f61bd17673263de04ee
+Processor.exe (AvP2)	RaySelecter.obj	?MatchSurface@@YAHPAVCTempSurface@@PAVCPrePoly@@@Z	99	4	0d66bd808e9247acb560fe33efaa62ad6f11ee6f85cc4f61bd17673263de04ee
+Processor.exe (AvP2)	RaySelecter.obj	?MatchSurface@@YAHPAVCTempSurface@@PAVCPrePoly@@@Z	116	4	0d66bd808e9247acb560fe33efaa62ad6f11ee6f85cc4f61bd17673263de04ee
+Processor.exe (AvP2)	RaySelecter.obj	?GetSurfaceHash_RS@@YAKPAVCPreSurface@@@Z	19	4	8fc93e15d41731c6b43acf5c11babd0465d3e869ba00ac58364110274eecef16
+Processor.exe (AvP2)	RaySelecter.obj	?GetSurfaceHash_RS@@YAKPAVCPreSurface@@@Z	33	4	e401200e5808438991b94233b3ee6b5b06df51f6af1cb25db1a7629a7d694dc9
+Processor.exe (AvP2)	RaySelecter.obj	?GetSurfaceHash_RS@@YAKPAVCPreSurface@@@Z	49	4	8fc93e15d41731c6b43acf5c11babd0465d3e869ba00ac58364110274eecef16
+Processor.exe (AvP2)	RaySelecter.obj	?GetSurfaceHash_RS@@YAKPAVCPreSurface@@@Z	67	4	8fc93e15d41731c6b43acf5c11babd0465d3e869ba00ac58364110274eecef16
+Processor.exe (AvP2)	RaySelecter.obj	?GetSurfaceHash_RS@@YAKPAVCPreSurface@@@Z	83	4	8fc93e15d41731c6b43acf5c11babd0465d3e869ba00ac58364110274eecef16
+Processor.exe (AvP2)	RaySelecter.obj	?GetSurfaceHash_RS@@YAKPAVCPreSurface@@@Z	99	4	8fc93e15d41731c6b43acf5c11babd0465d3e869ba00ac58364110274eecef16
+Processor.exe (AvP2)	RaySelecter.obj	?GetSurfaceHash_RS@@YAKPAVCPreSurface@@@Z	115	4	8fc93e15d41731c6b43acf5c11babd0465d3e869ba00ac58364110274eecef16
+Processor.exe (AvP2)	RaySelecter.obj	?GetSurfaceHash_RS@@YAKPAVCPreSurface@@@Z	131	4	8fc93e15d41731c6b43acf5c11babd0465d3e869ba00ac58364110274eecef16
+Processor.exe (AvP2)	RaySelecter.obj	?GetSurfaceHash_RS@@YAKPAVCPreSurface@@@Z	147	4	8fc93e15d41731c6b43acf5c11babd0465d3e869ba00ac58364110274eecef16
+Processor.exe (AvP2)	RaySelecter.obj	?GetSurfaceHash_RS@@YAKPAVCPreSurface@@@Z	163	4	8fc93e15d41731c6b43acf5c11babd0465d3e869ba00ac58364110274eecef16
+Processor.exe (AvP2)	RaySelecter.obj	?GetSurfaceHash_RS@@YAKPAVCPreSurface@@@Z	179	4	8fc93e15d41731c6b43acf5c11babd0465d3e869ba00ac58364110274eecef16
+Processor.exe (AvP2)	RaySelecter.obj	?GetSurfaceHash_RS@@YAKPAVCPreSurface@@@Z	194	4	8fc93e15d41731c6b43acf5c11babd0465d3e869ba00ac58364110274eecef16
+Processor.exe (AvP2)	RaySelecter.obj	?AreSurfacesSame_RS@@YAHPAVCPreSurface@@0@Z	37	4	0f2f3591427956b004ca17393783192e0f81858c06bb5496aa2cea004f1ee863
+Processor.exe (AvP2)	RaySelecter.obj	?AreSurfacesSame_RS@@YAHPAVCPreSurface@@0@Z	85	4	0f2f3591427956b004ca17393783192e0f81858c06bb5496aa2cea004f1ee863
+Processor.exe (AvP2)	RaySelecter.obj	?AreSurfacesSame_RS@@YAHPAVCPreSurface@@0@Z	131	4	0f2f3591427956b004ca17393783192e0f81858c06bb5496aa2cea004f1ee863
+Processor.exe (AvP2)	RaySelecter.obj	?AreSurfacesSame_RS@@YAHPAVCPreSurface@@0@Z	175	4	0f2f3591427956b004ca17393783192e0f81858c06bb5496aa2cea004f1ee863
+Processor.exe (AvP2)	RaySelecter.obj	?AreSurfacesSame_RS@@YAHPAVCPreSurface@@0@Z	221	4	0f2f3591427956b004ca17393783192e0f81858c06bb5496aa2cea004f1ee863
+Processor.exe (AvP2)	RaySelecter.obj	?AreSurfacesSame_RS@@YAHPAVCPreSurface@@0@Z	267	4	0f2f3591427956b004ca17393783192e0f81858c06bb5496aa2cea004f1ee863
+Processor.exe (AvP2)	RaySelecter.obj	?AreSurfacesSame_RS@@YAHPAVCPreSurface@@0@Z	311	4	0f2f3591427956b004ca17393783192e0f81858c06bb5496aa2cea004f1ee863
+Processor.exe (AvP2)	RaySelecter.obj	?AreSurfacesSame_RS@@YAHPAVCPreSurface@@0@Z	357	4	0f2f3591427956b004ca17393783192e0f81858c06bb5496aa2cea004f1ee863
+Processor.exe (AvP2)	RaySelecter.obj	?AreSurfacesSame_RS@@YAHPAVCPreSurface@@0@Z	403	4	0f2f3591427956b004ca17393783192e0f81858c06bb5496aa2cea004f1ee863
+Processor.exe (AvP2)	RaySelecter.obj	?AreSurfacesSame_RS@@YAHPAVCPreSurface@@0@Z	453	4	0f2f3591427956b004ca17393783192e0f81858c06bb5496aa2cea004f1ee863
+Processor.exe (AvP2)	RaySelecter.obj	?AreSurfacesSame_RS@@YAHPAVCPreSurface@@0@Z	499	4	0f2f3591427956b004ca17393783192e0f81858c06bb5496aa2cea004f1ee863
+Processor.exe (AvP2)	RaySelecter.obj	?AreSurfacesSame_RS@@YAHPAVCPreSurface@@0@Z	541	4	0f2f3591427956b004ca17393783192e0f81858c06bb5496aa2cea004f1ee863
+Processor.exe (AvP2)	RaySelecter.obj	?AreSurfacesSame_RS@@YAHPAVCPreSurface@@0@Z	562	8	244daf676b076b34d5be3f723196f6a9a2fa7e81a05c781394a14fa645e1d6d8
+Processor.exe (AvP2)	Terrain.obj	?sub_447220@@YAXPAVCNode@@PAVCPrePoly@@AAV?$CMoArray@PAVCPrePoly@@VDefaultCache@@@@@Z	173	4	0d66bd808e9247acb560fe33efaa62ad6f11ee6f85cc4f61bd17673263de04ee
+Processor.exe (AvP2)	Terrain.obj	?sub_447220@@YAXPAVCNode@@PAVCPrePoly@@AAV?$CMoArray@PAVCPrePoly@@VDefaultCache@@@@@Z	207	4	4ea7d926a2904d1009eac6fe956a796ec347ef9bfa5923d539fc182ec63515f3
+Processor.exe (AvP2)	Terrain.obj	?sub_447220@@YAXPAVCNode@@PAVCPrePoly@@AAV?$CMoArray@PAVCPrePoly@@VDefaultCache@@@@@Z	366	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	Terrain.obj	?sub_4475a0@@YAHPAV?$_CVector@M@@PAVCPrePoly@@QAPAV2@PAUSplitStruct@@@Z	530	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	Terrain.obj	?sub_4475a0@@YAHPAV?$_CVector@M@@PAVCPrePoly@@QAPAV2@PAUSplitStruct@@@Z	543	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (AvP2)	VisLeaves.obj	?VisCalcLeafRadius@@YAXPAVCPreWorld@@PAVCPreLeaf@@AAV?$CMoArray@EVDefaultCache@@@@@Z	9	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+Processor.exe (AvP2)	world_tree.obj	?SetBBox@WorldTreeNode@@QAEXV?$_CVector@M@@0@Z	66	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+Processor.exe (AvP2)	world_tree.obj	?SetBBox@WorldTreeNode@@QAEXV?$_CVector@M@@0@Z	83	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+Processor.exe (AvP2)	world_tree.obj	?SetBBox@WorldTreeNode@@QAEXV?$_CVector@M@@0@Z	103	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+Processor.exe (AvP2)	world_tree.obj	?Subdivide@WorldTreeNode@@QAEIXZ	155	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+Processor.exe (AvP2)	world_tree.obj	?Subdivide@WorldTreeNode@@QAEIXZ	169	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+Processor.exe (AvP2)	WorldNode.obj	?MatVMul_H@@YAMPAV?$_CVector@M@@PAVLTMatrix@@0@Z	38	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (NOLF)	PreWorld.obj	?SaveFile@CPreMainWorld@@UAEHAAVCAbstractIO@@@Z	28	4	79570bd9722fc4a8f0f0b8db6aa3c9ed1b4e3b0f9e28e7b6a0aecc641249c31a
+Processor.exe (NOLF)	PreWorld.obj	?SaveFile@CPreMainWorld@@UAEHAAVCAbstractIO@@@Z	56	4	087b198632f489a66e182e0528ae729428db629827cf09f24d9e0f6b4475dbff
+Processor.exe (NOLF)	PreWorld.obj	?InitPolyVertexIndices@CPreWorld@@QAEXXZ	321	4	0f2f3591427956b004ca17393783192e0f81858c06bb5496aa2cea004f1ee863
+Processor.exe (NOLF)	PreWorld.obj	?InitPolyVertexIndices@CPreWorld@@QAEXXZ	441	4	0f2f3591427956b004ca17393783192e0f81858c06bb5496aa2cea004f1ee863
+Processor.exe (NOLF)	PreWorld.obj	?SetupSurface@@YAXPAVCPreSurface@@@Z	24	4	0f2f3591427956b004ca17393783192e0f81858c06bb5496aa2cea004f1ee863
+Processor.exe (NOLF)	PreWorld.obj	?SetupSurface@@YAXPAVCPreSurface@@@Z	42	4	79570bd9722fc4a8f0f0b8db6aa3c9ed1b4e3b0f9e28e7b6a0aecc641249c31a
+Processor.exe (NOLF)	PreWorld.obj	?SetupSurface@@YAXPAVCPreSurface@@@Z	63	4	0f2f3591427956b004ca17393783192e0f81858c06bb5496aa2cea004f1ee863
+Processor.exe (NOLF)	PreWorld.obj	?SetupSurface@@YAXPAVCPreSurface@@@Z	81	4	79570bd9722fc4a8f0f0b8db6aa3c9ed1b4e3b0f9e28e7b6a0aecc641249c31a
+Processor.exe (NOLF)	PreWorld.obj	?MinimizeTCoordValues@@YAXPAVCPreSurface@@PAVCPrePoly@@@Z	50	4	087b198632f489a66e182e0528ae729428db629827cf09f24d9e0f6b4475dbff
+Processor.exe (NOLF)	PreWorld.obj	?MinimizeTCoordValues@@YAXPAVCPreSurface@@PAVCPrePoly@@@Z	235	4	a50c4fe393bde2a458935daf4e5413dc0efab26d466fa63ef8fb2457423c3b42
+Processor.exe (NOLF)	PreWorld.obj	?MinimizeTCoordValues@@YAXPAVCPreSurface@@PAVCPrePoly@@@Z	243	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+Processor.exe (NOLF)	PreWorld.obj	?GetBoundingBox@CPreWorld@@QAEXPAV?$_CVector@M@@0@Z	8	4	96bc329e9795c9c590a748628d1c311fa66b943ff14f7e635d88361d929384ca
+Processor.exe (NOLF)	PreWorld.obj	?GetBoundingBox@CPreWorld@@QAEXPAV?$_CVector@M@@0@Z	34	4	4fe54324585606748ac7c604a9056834108d20a87e6c7994f9753299559d5ffd
+Processor.exe (NOLF)	PreWorld.obj	?CalcNodeBoundingBoxes_R@CPreWorld@@QAEHPAVCNode@@AAV?$_CVector@M@@1@Z	8	4	96bc329e9795c9c590a748628d1c311fa66b943ff14f7e635d88361d929384ca
+Processor.exe (NOLF)	PreWorld.obj	?CalcNodeBoundingBoxes_R@CPreWorld@@QAEHPAVCNode@@AAV?$_CVector@M@@1@Z	37	4	4fe54324585606748ac7c604a9056834108d20a87e6c7994f9753299559d5ffd
+Processor.exe (NOLF)	PreWorld.obj	?CalcNodeBoundingBoxes_R@CPreWorld@@QAEHPAVCNode@@AAV?$_CVector@M@@1@Z	406	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+Processor.exe (NOLF)	PreWorld.obj	?CalcNodeBoundingBoxes_R@CPreWorld@@QAEHPAVCNode@@AAV?$_CVector@M@@1@Z	415	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+Processor.exe (NOLF)	PreWorld.obj	?CalcNodeBoundingBoxes_R@CPreWorld@@QAEHPAVCNode@@AAV?$_CVector@M@@1@Z	427	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+Processor.exe (NOLF)	PreWorld.obj	?CalcNodeBoundingBoxes_R@CPreWorld@@QAEHPAVCNode@@AAV?$_CVector@M@@1@Z	727	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+Processor.exe (NOLF)	PreWorld.obj	?CalcVertexNormals@CPreWorld@@QAEHAAV?$CMoArray@GVDefaultCache@@@@AAV?$CMoArray@V?$_CVector@M@@VDefaultCache@@@@@Z	403	4	0d66bd808e9247acb560fe33efaa62ad6f11ee6f85cc4f61bd17673263de04ee
+Processor.exe (NOLF)	PreWorld.obj	?GetSurfaceBoundingBox@CPreWorld@@QAEXPAUPreSurfaceUser@@PAV?$_CVector@M@@1@Z	6	4	96bc329e9795c9c590a748628d1c311fa66b943ff14f7e635d88361d929384ca
+Processor.exe (NOLF)	PreWorld.obj	?GetSurfaceBoundingBox@CPreWorld@@QAEXPAUPreSurfaceUser@@PAV?$_CVector@M@@1@Z	34	4	4fe54324585606748ac7c604a9056834108d20a87e6c7994f9753299559d5ffd
+Processor.exe (NOLF)	PreWorld.obj	?CalcLeafSpheres@CPreWorld@@QAEXXZ	25	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+Processor.exe (NOLF)	PreWorld.obj	?CalcLeafSpheres@CPreWorld@@QAEXXZ	31	4	96bc329e9795c9c590a748628d1c311fa66b943ff14f7e635d88361d929384ca
+Processor.exe (NOLF)	PreWorld.obj	?CalcLeafSpheres@CPreWorld@@QAEXXZ	42	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+Processor.exe (NOLF)	PreWorld.obj	?CalcLeafSpheres@CPreWorld@@QAEXXZ	48	4	96bc329e9795c9c590a748628d1c311fa66b943ff14f7e635d88361d929384ca
+Processor.exe (NOLF)	PreWorld.obj	?CalcLeafSpheres@CPreWorld@@QAEXXZ	72	4	4fe54324585606748ac7c604a9056834108d20a87e6c7994f9753299559d5ffd
+Processor.exe (NOLF)	PreWorld.obj	?Inverse@?$_CVector@M@@QBE?AV1@XZ	42	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+MaxModelExport30.dle	Exporter.obj	?WriteFrameList@ModelExporter@@AAE_NAAV?$list@HV?$allocator@H@_STL@@@_STL@@@Z	190	4	80c8a717ccd70c8809eb78e6a9591c003e11c721fe0ccaf62fd592abda1a5593
+MaxModelExport30.dle	Exporter.obj	?WriteFrameList@ModelExporter@@AAE_NAAV?$list@HV?$allocator@H@_STL@@@_STL@@@Z	196	4	a60095c850564375438e204f214ba9ce743365ceb84e0fdf2caec984fb94011c
+MaxModelExport30.dle	Exporter.obj	?ExportPieceMesh@ModelExporter@@AAE_NPAVExpNode@@AAVMesh@@ABVMatrix3@@@Z	880	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+MaxModelExport30.dle	Exporter.obj	?ExportSkeletalBindingPhysique@ModelExporter@@AAE_NPAVExpNode@@PAVModifier@@@Z	1533	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+MaxModelExport30.dle	Exporter.obj	?QuaternionToMatrix@ModelExporter@@AAEXPAMAAULTMatrix@@@Z	42	4	d88c86f15bbea365d658ad95a81d45367c465f7af6f7264fb077f01747ddc77d
+MaxModelExport30.dle	Exporter.obj	?QuaternionToMatrix@ModelExporter@@AAEXPAMAAULTMatrix@@@Z	168	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+MaxModelExport30.dle	Exporter.obj	?QuaternionToMatrix@ModelExporter@@AAEXPAMAAULTMatrix@@@Z	213	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+MaxModelExport30.dle	Exporter.obj	?QuaternionToMatrix@ModelExporter@@AAEXPAMAAULTMatrix@@@Z	290	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+MaxModelExport30.dle	Exporter.obj	?MatrixToQuaternion@ModelExporter@@AAEXABULTMatrix@@PAM@Z	39	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+MaxModelExport30.dle	Exporter.obj	?MatrixToQuaternion@ModelExporter@@AAEXABULTMatrix@@PAM@Z	45	4	e6540c5b3269d9a6e3646dd482c2a7fe6b58e101e80007556892bb770099a68c
+MaxModelExport30.dle	Exporter.obj	?MatrixToQuaternion@ModelExporter@@AAEXABULTMatrix@@PAM@Z	142	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+MaxModelExport30.dle	Exporter.obj	?MatrixToQuaternion@ModelExporter@@AAEXABULTMatrix@@PAM@Z	152	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+MaxModelExport30.dle	Exporter.obj	?MatrixToQuaternion@ModelExporter@@AAEXABULTMatrix@@PAM@Z	161	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+MaxModelExport30.dle	Exporter.obj	?MatrixToQuaternion@ModelExporter@@AAEXABULTMatrix@@PAM@Z	232	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+MaxModelExport30.dle	Exporter.obj	?MatrixToQuaternion@ModelExporter@@AAEXABULTMatrix@@PAM@Z	241	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+MaxModelExport30.dle	MaxModelExport.obj	?DialogAccepted@MAXModelExport@@QAE_NPAUHWND__@@@Z	92	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+MaxModelExport40.dle	Exporter.obj	?WriteFrameList@ModelExporter@@AAE_NAAV?$list@HV?$allocator@H@_STL@@@_STL@@@Z	190	4	80c8a717ccd70c8809eb78e6a9591c003e11c721fe0ccaf62fd592abda1a5593
+MaxModelExport40.dle	Exporter.obj	?WriteFrameList@ModelExporter@@AAE_NAAV?$list@HV?$allocator@H@_STL@@@_STL@@@Z	196	4	a60095c850564375438e204f214ba9ce743365ceb84e0fdf2caec984fb94011c
+MaxModelExport40.dle	Exporter.obj	?ExportPieceMesh@ModelExporter@@AAE_NPAVExpNode@@AAVMesh@@ABVMatrix3@@@Z	899	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+MaxModelExport40.dle	Exporter.obj	?ExportSkeletalBindingPhysique@ModelExporter@@AAE_NPAVExpNode@@PAVModifier@@@Z	1533	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+MaxModelExport40.dle	Exporter.obj	?QuaternionToMatrix@ModelExporter@@AAEXPAMAAULTMatrix@@@Z	42	4	d88c86f15bbea365d658ad95a81d45367c465f7af6f7264fb077f01747ddc77d
+MaxModelExport40.dle	Exporter.obj	?QuaternionToMatrix@ModelExporter@@AAEXPAMAAULTMatrix@@@Z	168	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+MaxModelExport40.dle	Exporter.obj	?QuaternionToMatrix@ModelExporter@@AAEXPAMAAULTMatrix@@@Z	213	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+MaxModelExport40.dle	Exporter.obj	?QuaternionToMatrix@ModelExporter@@AAEXPAMAAULTMatrix@@@Z	290	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+MaxModelExport40.dle	Exporter.obj	?MatrixToQuaternion@ModelExporter@@AAEXABULTMatrix@@PAM@Z	39	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+MaxModelExport40.dle	Exporter.obj	?MatrixToQuaternion@ModelExporter@@AAEXABULTMatrix@@PAM@Z	45	4	e6540c5b3269d9a6e3646dd482c2a7fe6b58e101e80007556892bb770099a68c
+MaxModelExport40.dle	Exporter.obj	?MatrixToQuaternion@ModelExporter@@AAEXABULTMatrix@@PAM@Z	142	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+MaxModelExport40.dle	Exporter.obj	?MatrixToQuaternion@ModelExporter@@AAEXABULTMatrix@@PAM@Z	152	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+MaxModelExport40.dle	Exporter.obj	?MatrixToQuaternion@ModelExporter@@AAEXABULTMatrix@@PAM@Z	161	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+MaxModelExport40.dle	Exporter.obj	?MatrixToQuaternion@ModelExporter@@AAEXABULTMatrix@@PAM@Z	232	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+MaxModelExport40.dle	Exporter.obj	?MatrixToQuaternion@ModelExporter@@AAEXABULTMatrix@@PAM@Z	241	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+MaxModelExport40.dle	MaxModelExport.obj	?DialogAccepted@MAXModelExport@@QAE_NPAUHWND__@@@Z	92	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+MaxWorldExport30.dle	Exporter.obj	?NodeEnum@MAXWorldExport@@AAE_NPAVINode@@PAVBox3@@AAVLTAFile@@_N@Z	156	4	2238f30df488055daf5e8f362cf904e370011a172d20df193c1b7ae8e5db8e01
+MaxWorldExport30.dle	Exporter.obj	?OPQBaryCoords@@YA?AVDPoint3@@ABV1@000@Z	37	8	e972f4b445c8285197ecdc3f8831870d6eec67c062060c2aca46408dd58aefca
+MaxWorldExport30.dle	Exporter.obj	?OPQBaryCoords@@YA?AVDPoint3@@ABV1@000@Z	138	8	6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712
+MaxWorldExport30.dle	Exporter.obj	?GenerateOPQ@MAXWorldExport@@AAEXABVPoint3@@00000HHAAV2@11@Z	1665	8	6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712
+MaxWorldExport30.dle	Exporter.obj	?GenerateOPQ@MAXWorldExport@@AAEXABVPoint3@@00000HHAAV2@11@Z	1673	8	6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712
+MaxWorldExport30.dle	Exporter.obj	?GenerateOPQ@MAXWorldExport@@AAEXABVPoint3@@00000HHAAV2@11@Z	1705	8	6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712
+MaxWorldExport30.dle	Exporter.obj	?GenerateOPQ@MAXWorldExport@@AAEXABVPoint3@@00000HHAAV2@11@Z	1719	8	6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712
+MaxWorldExport30.dle	Exporter.obj	?GenerateOPQ@MAXWorldExport@@AAEXABVPoint3@@00000HHAAV2@11@Z	1934	8	6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712
+MaxWorldExport30.dle	Exporter.obj	?GenerateOPQ@MAXWorldExport@@AAEXABVPoint3@@00000HHAAV2@11@Z	1969	8	6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712
+MaxWorldExport30.dle	Exporter.obj	?ExportNodeKey@MAXWorldExport@@AAE_NPAVINode@@HHPBDABVMatrix3@@ABVPoint3@@1AAVLTAFile@@@Z	121	4	50bea6b49cc15bd1e57ed5ecc8ff3d252d488c9827ff1cbfc3a85aa9809fe198
+MaxWorldExport40.dle	Exporter.obj	?NodeEnum@MAXWorldExport@@AAE_NPAVINode@@PAVBox3@@AAVLTAFile@@_N@Z	156	4	2238f30df488055daf5e8f362cf904e370011a172d20df193c1b7ae8e5db8e01
+MaxWorldExport40.dle	Exporter.obj	?OPQBaryCoords@@YA?AVDPoint3@@ABV1@000@Z	37	8	e972f4b445c8285197ecdc3f8831870d6eec67c062060c2aca46408dd58aefca
+MaxWorldExport40.dle	Exporter.obj	?OPQBaryCoords@@YA?AVDPoint3@@ABV1@000@Z	138	8	6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712
+MaxWorldExport40.dle	Exporter.obj	?GenerateOPQ@MAXWorldExport@@AAEXABVPoint3@@00000HHAAV2@11@Z	1665	8	6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712
+MaxWorldExport40.dle	Exporter.obj	?GenerateOPQ@MAXWorldExport@@AAEXABVPoint3@@00000HHAAV2@11@Z	1673	8	6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712
+MaxWorldExport40.dle	Exporter.obj	?GenerateOPQ@MAXWorldExport@@AAEXABVPoint3@@00000HHAAV2@11@Z	1705	8	6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712
+MaxWorldExport40.dle	Exporter.obj	?GenerateOPQ@MAXWorldExport@@AAEXABVPoint3@@00000HHAAV2@11@Z	1719	8	6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712
+MaxWorldExport40.dle	Exporter.obj	?GenerateOPQ@MAXWorldExport@@AAEXABVPoint3@@00000HHAAV2@11@Z	1934	8	6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712
+MaxWorldExport40.dle	Exporter.obj	?GenerateOPQ@MAXWorldExport@@AAEXABVPoint3@@00000HHAAV2@11@Z	1969	8	6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712
+MaxWorldExport40.dle	Exporter.obj	?ExportNodeKey@MAXWorldExport@@AAE_NPAVINode@@HHPBDABVMatrix3@@ABVPoint3@@1AAVLTAFile@@@Z	121	4	50bea6b49cc15bd1e57ed5ecc8ff3d252d488c9827ff1cbfc3a85aa9809fe198
+MaxWorldImport30.dli	Importer.obj	?AddObject@MAXWorldImport@@AAEPAVINode@@PAVWINode@@@Z	47	4	8502957747a29907927566be940a9b39fee0a15dd471ba428eb9eedd15aa80e7
+MaxWorldImport30.dli	WorldImport.obj	?ParseBrush@WIBrush@@QAE_NPAVCLTANode@@PAVWorldImport@@@Z	507	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+MaxWorldImport30.dli	WorldImport.obj	?ParseBrush@WIBrush@@QAE_NPAVCLTANode@@PAVWorldImport@@@Z	517	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+MaxWorldImport30.dli	WorldImport.obj	?ParseBrush@WIBrush@@QAE_NPAVCLTANode@@PAVWorldImport@@@Z	527	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+MaxWorldImport30.dli	ltamgr(ltaconverter.obj)	?StrToReal@CLTAConverter@@SANPBD@Z	95	8	af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc
+MaxWorldImport40.dli	Importer.obj	?AddObject@MAXWorldImport@@AAEPAVINode@@PAVWINode@@@Z	47	4	8502957747a29907927566be940a9b39fee0a15dd471ba428eb9eedd15aa80e7
+MaxWorldImport40.dli	WorldImport.obj	?ParseBrush@WIBrush@@QAE_NPAVCLTANode@@PAVWorldImport@@@Z	507	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+MaxWorldImport40.dli	WorldImport.obj	?ParseBrush@WIBrush@@QAE_NPAVCLTANode@@PAVWorldImport@@@Z	517	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+MaxWorldImport40.dli	WorldImport.obj	?ParseBrush@WIBrush@@QAE_NPAVCLTANode@@PAVWorldImport@@@Z	527	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+MaxWorldImport40.dli	ltamgr(ltaconverter.obj)	?StrToReal@CLTAConverter@@SANPBD@Z	95	8	af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc
+MayaModelExport30.mll	ModelExportCommand.obj	?ExportPieceMesh@ModelExportCommand@@AAE_NPAVExpNode@@ABVMDagPath@@ABVMString@@_N@Z	1016	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+MayaModelExport30.mll	ModelExportCommand.obj	?ConvertMatrix@ModelExportCommand@@AAEXABVMMatrix@@AAULTMatrix@@@Z	222	8	e77817b649821c634355a917817c1224a360514b1244fe09e832bac4e8ea4440
+MayaModelExport30.mll	ModelExportCommand.obj	?ConvertMatrix@ModelExportCommand@@AAEXABVMMatrix@@AAULTMatrix@@@Z	234	8	e77817b649821c634355a917817c1224a360514b1244fe09e832bac4e8ea4440
+MayaModelExport30.mll	ModelExportCommand.obj	?ConvertMatrix@ModelExportCommand@@AAEXABVMMatrix@@AAULTMatrix@@@Z	246	8	e77817b649821c634355a917817c1224a360514b1244fe09e832bac4e8ea4440
+MayaModelExport30.mll	ModelExportCommand.obj	?ConvertMatrix@ModelExportCommand@@AAEXABVMMatrix@@AAULTMatrix@@@Z	258	8	e77817b649821c634355a917817c1224a360514b1244fe09e832bac4e8ea4440
+MayaModelExport30.mll	ModelExportCommand.obj	?ConvertMatrix@ModelExportCommand@@AAEXABVMMatrix@@AAULTMatrix@@@Z	274	8	e77817b649821c634355a917817c1224a360514b1244fe09e832bac4e8ea4440
+MayaModelExport30.mll	ltquatbase.obj	?quat_ConvertToMatrix@@YAXPBMQAY03M@Z	42	4	d88c86f15bbea365d658ad95a81d45367c465f7af6f7264fb077f01747ddc77d
+MayaModelExport30.mll	ltquatbase.obj	?quat_ConvertToMatrix@@YAXPBMQAY03M@Z	168	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+MayaModelExport30.mll	ltquatbase.obj	?quat_ConvertToMatrix@@YAXPBMQAY03M@Z	213	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+MayaModelExport30.mll	ltquatbase.obj	?quat_ConvertToMatrix@@YAXPBMQAY03M@Z	290	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+MayaModelExport30.mll	ltquatbase.obj	?quat_ConvertFromMatrix@@YAXPAMQAY03$$CBM@Z	14	4	80b2208c8275d91aa2062bd416f6a4b0a80d490062fd5e663f0c8234acbd1386
+MayaModelExport30.mll	ltquatbase.obj	?quat_ConvertFromMatrix@@YAXPAMQAY03$$CBM@Z	119	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+MayaModelExport30.mll	ltquatbase.obj	?quat_ConvertFromMatrix@@YAXPAMQAY03$$CBM@Z	129	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+MayaModelExport30.mll	ltquatbase.obj	?quat_ConvertFromMatrix@@YAXPAMQAY03$$CBM@Z	138	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+MayaModelExport30.mll	ltquatbase.obj	?quat_ConvertFromMatrix@@YAXPAMQAY03$$CBM@Z	196	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+MayaModelExport30.mll	ltquatbase.obj	?quat_ConvertFromMatrix@@YAXPAMQAY03$$CBM@Z	210	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+MayaModelExport30.mll	ltquatbase.obj	?quat_ConvertFromMatrix@@YAXPAMQAY03$$CBM@Z	219	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+MayaModelExport40.mll	ModelExportCommand.obj	?ExportPieceMesh@ModelExportCommand@@AAE_NPAVExpNode@@ABVMDagPath@@ABVMString@@_N@Z	1016	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+MayaModelExport40.mll	ModelExportCommand.obj	?ConvertMatrix@ModelExportCommand@@AAEXABVMMatrix@@AAULTMatrix@@@Z	222	8	e77817b649821c634355a917817c1224a360514b1244fe09e832bac4e8ea4440
+MayaModelExport40.mll	ModelExportCommand.obj	?ConvertMatrix@ModelExportCommand@@AAEXABVMMatrix@@AAULTMatrix@@@Z	234	8	e77817b649821c634355a917817c1224a360514b1244fe09e832bac4e8ea4440
+MayaModelExport40.mll	ModelExportCommand.obj	?ConvertMatrix@ModelExportCommand@@AAEXABVMMatrix@@AAULTMatrix@@@Z	246	8	e77817b649821c634355a917817c1224a360514b1244fe09e832bac4e8ea4440
+MayaModelExport40.mll	ModelExportCommand.obj	?ConvertMatrix@ModelExportCommand@@AAEXABVMMatrix@@AAULTMatrix@@@Z	258	8	e77817b649821c634355a917817c1224a360514b1244fe09e832bac4e8ea4440
+MayaModelExport40.mll	ModelExportCommand.obj	?ConvertMatrix@ModelExportCommand@@AAEXABVMMatrix@@AAULTMatrix@@@Z	274	8	e77817b649821c634355a917817c1224a360514b1244fe09e832bac4e8ea4440
+MayaModelExport40.mll	ltquatbase.obj	?quat_ConvertToMatrix@@YAXPBMQAY03M@Z	42	4	d88c86f15bbea365d658ad95a81d45367c465f7af6f7264fb077f01747ddc77d
+MayaModelExport40.mll	ltquatbase.obj	?quat_ConvertToMatrix@@YAXPBMQAY03M@Z	168	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+MayaModelExport40.mll	ltquatbase.obj	?quat_ConvertToMatrix@@YAXPBMQAY03M@Z	213	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+MayaModelExport40.mll	ltquatbase.obj	?quat_ConvertToMatrix@@YAXPBMQAY03M@Z	290	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+MayaModelExport40.mll	ltquatbase.obj	?quat_ConvertFromMatrix@@YAXPAMQAY03$$CBM@Z	14	4	80b2208c8275d91aa2062bd416f6a4b0a80d490062fd5e663f0c8234acbd1386
+MayaModelExport40.mll	ltquatbase.obj	?quat_ConvertFromMatrix@@YAXPAMQAY03$$CBM@Z	119	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+MayaModelExport40.mll	ltquatbase.obj	?quat_ConvertFromMatrix@@YAXPAMQAY03$$CBM@Z	129	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+MayaModelExport40.mll	ltquatbase.obj	?quat_ConvertFromMatrix@@YAXPAMQAY03$$CBM@Z	138	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+MayaModelExport40.mll	ltquatbase.obj	?quat_ConvertFromMatrix@@YAXPAMQAY03$$CBM@Z	196	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+MayaModelExport40.mll	ltquatbase.obj	?quat_ConvertFromMatrix@@YAXPAMQAY03$$CBM@Z	210	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+MayaModelExport40.mll	ltquatbase.obj	?quat_ConvertFromMatrix@@YAXPAMQAY03$$CBM@Z	219	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+MayaWorldExport30.mll	WorldExportCommand.obj	?ExportScene@WorldExportCommand@@QAE_NXZ	248	8	e77817b649821c634355a917817c1224a360514b1244fe09e832bac4e8ea4440
+MayaWorldExport30.mll	WorldExportCommand.obj	?ExportNodeAsBrush@WorldExportCommand@@AAE_NABVMDagPath@@PAVMBoundingBox@@ABVMFloatArray@@2ABVMStringArray@@ABVMIntArray@@@Z	459	8	e77817b649821c634355a917817c1224a360514b1244fe09e832bac4e8ea4440
+MayaWorldExport30.mll	WorldExportCommand.obj	?ExportNodeAsBrush@WorldExportCommand@@AAE_NABVMDagPath@@PAVMBoundingBox@@ABVMFloatArray@@2ABVMStringArray@@ABVMIntArray@@@Z	1430	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+MayaWorldExport30.mll	WorldExportCommand.obj	?ExportNodeAsBrush@WorldExportCommand@@AAE_NABVMDagPath@@PAVMBoundingBox@@ABVMFloatArray@@2ABVMStringArray@@ABVMIntArray@@@Z	1461	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+MayaWorldExport30.mll	WorldExportCommand.obj	?OPQBaryCoords@@YA?AVMVector@@ABV1@000@Z	45	8	e972f4b445c8285197ecdc3f8831870d6eec67c062060c2aca46408dd58aefca
+MayaWorldExport30.mll	WorldExportCommand.obj	?OPQBaryCoords@@YA?AVMVector@@ABV1@000@Z	123	8	6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712
+MayaWorldExport30.mll	WorldExportCommand.obj	?GenerateOPQ@WorldExportCommand@@AAEXABVMVector@@00000HHAAV2@11@Z	1278	8	6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712
+MayaWorldExport30.mll	WorldExportCommand.obj	?GenerateOPQ@WorldExportCommand@@AAEXABVMVector@@00000HHAAV2@11@Z	1286	8	6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712
+MayaWorldExport30.mll	WorldExportCommand.obj	?GenerateOPQ@WorldExportCommand@@AAEXABVMVector@@00000HHAAV2@11@Z	1316	8	6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712
+MayaWorldExport30.mll	WorldExportCommand.obj	?GenerateOPQ@WorldExportCommand@@AAEXABVMVector@@00000HHAAV2@11@Z	1325	8	6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712
+MayaWorldExport30.mll	WorldExportCommand.obj	?GenerateOPQ@WorldExportCommand@@AAEXABVMVector@@00000HHAAV2@11@Z	1503	8	6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712
+MayaWorldExport30.mll	WorldExportCommand.obj	?GenerateOPQ@WorldExportCommand@@AAEXABVMVector@@00000HHAAV2@11@Z	1531	8	6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712
+MayaWorldExport30.mll	WorldImport.obj	?ParseBrush@WIBrush@@QAE_NPAVCLTANode@@PAVWorldImport@@@Z	507	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+MayaWorldExport30.mll	WorldImport.obj	?ParseBrush@WIBrush@@QAE_NPAVCLTANode@@PAVWorldImport@@@Z	517	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+MayaWorldExport30.mll	WorldImport.obj	?ParseBrush@WIBrush@@QAE_NPAVCLTANode@@PAVWorldImport@@@Z	527	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+MayaWorldExport30.mll	WorldImportCommand.obj	?AddObject@WorldImportCommand@@AAE_NPAVWINode@@AAVMObject@@1@Z	272	8	e77817b649821c634355a917817c1224a360514b1244fe09e832bac4e8ea4440
+MayaWorldExport30.mll	WorldImportCommand.obj	?AddPrefab@WorldImportCommand@@AAE_NPAVWINode@@AAVMObject@@1@Z	764	4	c68830a25204a09f8e77aada6bc5807f607cccaaa0ebb2a7122d317584478a8b
+MayaWorldExport30.mll	ltamgr(ltaconverter.obj)	?StrToReal@CLTAConverter@@SANPBD@Z	95	8	af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc
+MayaWorldExport40.mll	WorldExportCommand.obj	?ExportScene@WorldExportCommand@@QAE_NXZ	248	8	e77817b649821c634355a917817c1224a360514b1244fe09e832bac4e8ea4440
+MayaWorldExport40.mll	WorldExportCommand.obj	?ExportNodeAsBrush@WorldExportCommand@@AAE_NABVMDagPath@@PAVMBoundingBox@@ABVMFloatArray@@2ABVMStringArray@@ABVMIntArray@@@Z	459	8	e77817b649821c634355a917817c1224a360514b1244fe09e832bac4e8ea4440
+MayaWorldExport40.mll	WorldExportCommand.obj	?ExportNodeAsBrush@WorldExportCommand@@AAE_NABVMDagPath@@PAVMBoundingBox@@ABVMFloatArray@@2ABVMStringArray@@ABVMIntArray@@@Z	1430	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+MayaWorldExport40.mll	WorldExportCommand.obj	?ExportNodeAsBrush@WorldExportCommand@@AAE_NABVMDagPath@@PAVMBoundingBox@@ABVMFloatArray@@2ABVMStringArray@@ABVMIntArray@@@Z	1461	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+MayaWorldExport40.mll	WorldExportCommand.obj	?OPQBaryCoords@@YA?AVMVector@@ABV1@000@Z	45	8	e972f4b445c8285197ecdc3f8831870d6eec67c062060c2aca46408dd58aefca
+MayaWorldExport40.mll	WorldExportCommand.obj	?OPQBaryCoords@@YA?AVMVector@@ABV1@000@Z	123	8	6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712
+MayaWorldExport40.mll	WorldExportCommand.obj	?GenerateOPQ@WorldExportCommand@@AAEXABVMVector@@00000HHAAV2@11@Z	1278	8	6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712
+MayaWorldExport40.mll	WorldExportCommand.obj	?GenerateOPQ@WorldExportCommand@@AAEXABVMVector@@00000HHAAV2@11@Z	1286	8	6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712
+MayaWorldExport40.mll	WorldExportCommand.obj	?GenerateOPQ@WorldExportCommand@@AAEXABVMVector@@00000HHAAV2@11@Z	1316	8	6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712
+MayaWorldExport40.mll	WorldExportCommand.obj	?GenerateOPQ@WorldExportCommand@@AAEXABVMVector@@00000HHAAV2@11@Z	1325	8	6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712
+MayaWorldExport40.mll	WorldExportCommand.obj	?GenerateOPQ@WorldExportCommand@@AAEXABVMVector@@00000HHAAV2@11@Z	1503	8	6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712
+MayaWorldExport40.mll	WorldExportCommand.obj	?GenerateOPQ@WorldExportCommand@@AAEXABVMVector@@00000HHAAV2@11@Z	1531	8	6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712
+MayaWorldExport40.mll	WorldImport.obj	?ParseBrush@WIBrush@@QAE_NPAVCLTANode@@PAVWorldImport@@@Z	507	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+MayaWorldExport40.mll	WorldImport.obj	?ParseBrush@WIBrush@@QAE_NPAVCLTANode@@PAVWorldImport@@@Z	517	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+MayaWorldExport40.mll	WorldImport.obj	?ParseBrush@WIBrush@@QAE_NPAVCLTANode@@PAVWorldImport@@@Z	527	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+MayaWorldExport40.mll	WorldImportCommand.obj	?AddObject@WorldImportCommand@@AAE_NPAVWINode@@AAVMObject@@1@Z	272	8	e77817b649821c634355a917817c1224a360514b1244fe09e832bac4e8ea4440
+MayaWorldExport40.mll	WorldImportCommand.obj	?AddPrefab@WorldImportCommand@@AAE_NPAVWINode@@AAVMObject@@1@Z	764	4	c68830a25204a09f8e77aada6bc5807f607cccaaa0ebb2a7122d317584478a8b
+MayaWorldExport40.mll	ltamgr(ltaconverter.obj)	?StrToReal@CLTAConverter@@SANPBD@Z	95	8	af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc

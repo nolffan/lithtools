@@ -5,6 +5,8 @@
 #   make reference  extract the shipped binaries and their function tables
 #                   into out/reference/ (build/reference.sh)
 #   make progress   score the build against the shipped binaries
+#   make progress-ci  check the build against progress/hashes/: no
+#                   shipped binaries needed
 #   make test       run the shipped tools and ours on the same inputs and
 #                   compare what they write (tests/README.md)
 #   make shell      a shell in the build container
@@ -32,7 +34,7 @@ DOCKER_RUN = docker run $(DOCKER_ARGS) $(IMAGE)
 TOOLCHAIN_FILES = $(addprefix $(EXT)/toolchains/,msvc-6.00-8966/BIN/cl.exe msvc-6.00-9044/BIN/cl.exe \
 	msvc-6.00-8447/BIN/cl.exe icl-4.0/BIN/icl.exe)
 
-.PHONY: all reference progress progress-update test shell clean help check-toolchain
+.PHONY: all reference progress progress-update progress-ci test shell clean help check-toolchain
 
 all: check-toolchain
 	$(DOCKER_RUN) make -f build/build.mk -j$(JOBS)
@@ -42,6 +44,7 @@ help:
 	@echo "make reference  extract the shipped binaries into out/reference/"
 	@echo "make progress   score the build against them (COMPLETE=1, COVERED=1)"
 	@echo "make progress-update  record the score in progress/ (ACCEPT_LOSSES=1)"
+	@echo "make progress-ci      check the build against progress/hashes/ (no shipped binaries)"
 	@echo "make test       behaviour tests against the shipped tools (TESTS=suite...)"
 	@echo "make shell      a shell in the build container"
 	@echo "make clean      remove out/ and every build output in src/"
@@ -65,6 +68,9 @@ progress:
 
 progress-update:
 	$(DOCKER_RUN) env ACCEPT_LOSSES=$(ACCEPT_LOSSES) $(EVIDENCE_ENV) bash build/progress.sh update
+
+progress-ci:
+	$(DOCKER_RUN) bash build/progress.sh ci
 
 test:
 	$(DOCKER_RUN) bash tests/run.sh $(TESTS)
