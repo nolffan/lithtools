@@ -112,9 +112,23 @@ another file. So a name is kept only if its extension is one the games use
 and agrees with the file's content (a `.dtx` must start like a DTX, an
 `.ltb` like a PS2 model or world, `.lps` "LithTech PSX Sound", `.wav`
 "RIFF", `.pcx` a PCX; `.but`, `.txt` and `.spr` must be none of those), and
-it has no stray characters. The list has 6042 names: 6040 of the US disc's
-6354 files, 6042 of the European disc's 6356. The rest are shown as
-`_UNNAMED\<HASH>.<ext>`, the extension guessed from the content.
+it has no stray characters. That list names 6042 of the US disc's 6354
+files and 6042 of the European disc's 6356.
+
+A second list comes after it: StenApp's ps2rezdecoder file list
+(`third_party/ps2rezdecoder/file-list.txt`, MIT), which names 114 more
+files on each disc. Where both lists name a hash, the first list's name is
+used. Each of the 114 was checked against the file's content: the
+extension agrees, or the content is a type the check does not know (the
+font tables, `.ftb`; `.txt`; `.str`; `.ico`; `.sys`; `autoexec.ps2`). One
+file that the check takes for a model, `ATTACHMENTS\SPR\rotorblades.spr`,
+is a sprite: two frames, each a DTX path.
+
+Now 6156 files of each disc have a name. The rest are shown as
+`_UNNAMED\<HASH>.<ext>`, the extension guessed from the content: on the
+US disc 188 empty files and 10 others, on the European disc 189 and 11.
+The empty files have no content to name them from. LithRez Studio's View >
+Hide Empty Files does not show them.
 `lithrez --names <file>` adds names (one per line, or the recovery script's
 `HASH<tab>name` lines).
 

@@ -46,6 +46,7 @@ add_library(lithtech STATIC
   core/src/renderstyle.cpp
   core/src/shader.cpp
   ${CMAKE_CURRENT_BINARY_DIR}/ps2_names.cpp
+  ${CMAKE_CURRENT_BINARY_DIR}/ps2_names_ps2rezdecoder.cpp
   ${CMAKE_CURRENT_BINARY_DIR}/ps2_bute_names.cpp
 )
 target_include_directories(lithtech PUBLIC core/include)
@@ -82,6 +83,16 @@ foreach(list "ps2_names|kNamesText|lithtech::ps2rez" "ps2_bute_names|kButeNamesT
     DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/core/data/${file}.txt ${CMAKE_CURRENT_SOURCE_DIR}/cmake/embed_text.cmake
     VERBATIM)
 endforeach()
+# StenApp's ps2rezdecoder file list (MIT; third_party/ps2rezdecoder), the
+# PS2 names after our own.
+add_custom_command(
+  OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/ps2_names_ps2rezdecoder.cpp
+  COMMAND ${CMAKE_COMMAND} -DIN=${CMAKE_CURRENT_SOURCE_DIR}/third_party/ps2rezdecoder/file-list.txt
+          -DOUT=${CMAKE_CURRENT_BINARY_DIR}/ps2_names_ps2rezdecoder.cpp -DNAME=kDecoderNamesText
+          -DNS=lithtech::ps2rez -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/embed_text.cmake
+  DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/third_party/ps2rezdecoder/file-list.txt
+          ${CMAKE_CURRENT_SOURCE_DIR}/cmake/embed_text.cmake
+  VERBATIM)
 # minimp3 (CC0), for the MP3 sounds; see third_party/minimp3/README.md.
 target_include_directories(lithtech SYSTEM PRIVATE third_party/minimp3)
 

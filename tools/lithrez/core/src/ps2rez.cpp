@@ -17,6 +17,10 @@ namespace lithtech::ps2rez {
 // The compiled-in names (generated from core/data/ps2-names.txt).
 extern const char kNamesText[];
 extern const std::size_t kNamesTextSize;
+// StenApp's ps2rezdecoder list (third_party/ps2rezdecoder), after ours:
+// a hash ours names already keeps our name.
+extern const char kDecoderNamesText[];
+extern const std::size_t kDecoderNamesTextSize;
 
 namespace {
 
@@ -84,6 +88,7 @@ Names& Names::global() {
     static Names n = [] {
         Names x;
         split_lines(std::string_view(kNamesText, kNamesTextSize), [&](std::string s) { x.add(std::move(s)); });
+        split_lines(std::string_view(kDecoderNamesText, kDecoderNamesTextSize), [&](std::string s) { x.add(std::move(s)); });
         x.add(kArchiveNamesFile);
         return x;
     }();
