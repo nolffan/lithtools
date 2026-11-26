@@ -311,6 +311,16 @@ void MainWindow::buildActions() {
     aForward = mk(tr("&Forward"), QKeySequence::Forward, QStyle::SP_ArrowForward, [this] { doForward(); });
     aUp = mk(tr("&Up"), QKeySequence(Qt::ALT | Qt::Key_Up), QStyle::SP_FileDialogToParent, [this] { doUp(); });
     aRefresh = mk(tr("&Refresh"), QKeySequence::Refresh, QStyle::SP_BrowserReload, [this] { rebuildTree(); });
+    // Zero-byte files left out of the file lists (the PS2 archive has 188 or
+    // so, all unnamed); the archive still has them, and every operation on a
+    // folder (extract, save) includes them.
+    aHideEmpty = new QAction(tr("Hide &Empty Files"), this);
+    aHideEmpty->setCheckable(true);
+    aHideEmpty->setChecked(QSettings().value("hideEmpty", false).toBool());
+    connect(aHideEmpty, &QAction::toggled, this, [this](bool on) {
+        QSettings().setValue("hideEmpty", on);
+        refreshContents();
+    });
 
     aSettings = mk(tr("&Settings..."), {}, none, [this] { doSettings(); });
     aHelp = mk(tr("&Help"), QKeySequence::HelpContents, QStyle::SP_MessageBoxQuestion, [this] {
@@ -386,6 +396,8 @@ void MainWindow::buildMenus() {
     v->addAction(aSmall);
     v->addAction(aList);
     v->addAction(aDetails);
+    v->addSeparator();
+    v->addAction(aHideEmpty);
     v->addSeparator();
     v->addAction(aBack);
     v->addAction(aForward);
@@ -608,7 +620,11 @@ void MainWindow::updateActions() {
     aUp->setEnabled(current_ && current_->parent());
     aSave->setEnabled(modified_ || path_.isEmpty());
     if (archive_) {
-        status_->setText(tr("%1 folders, %2 files").arg(archive_->root().count_dirs()).arg(archive_->root().count_resources()));
+        QString text = tr("%1 folders, %2 files").arg(archive_->root().count_dirs()).arg(archive_->root().count_resources());
+        if (hiddenEmpty_)
+            text += hiddenEmpty_ == 1 ? tr(" (1 empty file here not shown)")
+                                      : tr(" (%1 empty files here not shown)").arg(hiddenEmpty_);
+        status_->setText(text);
     }
 }
 
@@ -853,7 +869,12 @@ void MainWindow::refreshContents() {
         li->setData(KindRole, KindDir);
         li->setData(PtrRole, QVariant::fromValue(quintptr(d.get())));
     }
+    hiddenEmpty_ = 0;
     for (auto& r : current_->resources()) {
+        if (r->size == 0 && aHideEmpty->isChecked()) {
+            ++hiddenEmpty_;
+            continue;
+        }
         auto* it = new DetailsItem(details_);
         it->setText(0, qs(r->file_name()));
         it->setIcon(0, fileIcon);

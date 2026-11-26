@@ -163,6 +163,7 @@ private:
     std::unique_ptr<lithtech::rez::Archive> archive_;
     QString path_;          // empty for an untitled archive
     bool modified_ = false;
+    int hiddenEmpty_ = 0;   // empty files the current folder doesn't list (View > Hide Empty Files)
     lithtech::rez::Directory* current_ = nullptr;
     std::vector<lithtech::rez::Directory*> back_, forward_;
     Sel clipboard_;
@@ -202,7 +203,7 @@ private:
     QAction *aCut, *aCopy, *aPaste, *aSelectAll, *aDelete, *aRename;
     QAction *aExtract, *aExtractAll, *aInsert, *aInsertFolder, *aInsertEmpty, *aReplace;
     QAction *aToolbar, *aStatus, *aLocation, *aPreview, *aLarge, *aSmall, *aList, *aDetails, *aBack,
-        *aForward, *aUp, *aRefresh;
+        *aForward, *aUp, *aRefresh, *aHideEmpty;
     QAction *aSettings, *aHelp, *aAbout;
     QList<QAction*> recentActions_;
     QMenu* recentMenu_ = nullptr;
