@@ -116,17 +116,19 @@ it has no stray characters. That list names 6042 of the US disc's 6354
 files and 6042 of the European disc's 6356.
 
 A second list comes after it: StenApp's ps2rezdecoder file list
-(`third_party/ps2rezdecoder/file-list.txt`, MIT), which names 114 more
-files on each disc. Where both lists name a hash, the first list's name is
-used. Each of the 114 was checked against the file's content: the
+(`third_party/ps2rezdecoder/file-list.txt`, MIT), which names 121 more
+files on the US disc and 122 on the European disc. Where both lists name a hash, the first list's name is
+used. Each of them was checked against the file's content: the
 extension agrees, or the content is a type the check does not know (the
-font tables, `.ftb`; `.txt`; `.str`; `.ico`; `.sys`; `autoexec.ps2`). One
+font tables, `.ftb`; `.txt`; `.str`; `.ico`; `.sys`; `.sav`;
+`autoexec.ps2`). One
 file that the check takes for a model, `ATTACHMENTS\SPR\rotorblades.spr`,
 is a sprite: two frames, each a DTX path.
 
-Now 6156 files of each disc have a name. The rest are shown as
-`_UNNAMED\<HASH>.<ext>`, the extension guessed from the content: on the
-US disc 188 empty files and 10 others, on the European disc 189 and 11.
+Now 6163 files of the US disc and 6164 of the European disc have a name.
+The rest are shown as `_UNNAMED\<HASH>.<ext>`, the extension guessed from
+the content: 188 (European disc: 189) empty files, and 3 others on each
+disc (1758C2A0.dtx, 45020295.but and A5C49D66.ltb).
 The empty files have no content to name them from. LithRez Studio's View >
 Hide Empty Files does not show them.
 `lithrez --names <file>` adds names (one per line, or the recovery script's

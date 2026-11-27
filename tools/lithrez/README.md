@@ -185,12 +185,12 @@ lithrez header | verify [--data] | tables "NOLF (USA).iso"
 lithrez roundtrip "NOLF (USA).iso" LITH_PS2.REZ   the archive alone, rebuilt from its tables
 ```
 
-- **Names**: 6156 of the US disc's 6354 files and 6156 of the European
+- **Names**: 6163 of the US disc's 6354 files and 6164 of the European
   disc's 6356 have a name, from two lists compiled in: the names
   recovered from the PC and PS2 data (`core/data/ps2-names.txt`, made by
   `tests/ps2_names.py`), then StenApp's ps2rezdecoder list
   (`third_party/ps2rezdecoder`). The rest are `_UNNAMED/<hash>.<ext>`:
-  188 (189) empty files and 10 (11) others. `--names <file>` adds more
+  188 (189) empty files and 3 others. `--names <file>` adds more
   names. In Studio, View > Hide Empty Files leaves the empty files out of
   the file lists.
 - **Compiled attribute files** (`.but`, the PS2's binary attributes and
