@@ -54,6 +54,8 @@ public:
 
 protected:
     void closeEvent(QCloseEvent* e) override;
+    void resizeEvent(QResizeEvent* e) override;
+    void applyPreviewShare();
     void dragEnterEvent(QDragEnterEvent* e) override;
     void dropEvent(QDropEvent* e) override;
     bool eventFilter(QObject* o, QEvent* e) override;
@@ -183,6 +185,12 @@ private:
     QLabel* status_ = nullptr;
     QLabel* ps2Note_ = nullptr;   // shown while a PS2 archive is open
     QDockWidget* previewDock_ = nullptr;
+    // The preview pane's share of the window's width: kept as the window
+    // resizes (Qt would give a docked pane none of the change), set again
+    // when the pane's edge is dragged.
+    double previewShare_ = 0.45;
+    bool sizingDocks_ = false;   // the pane being resized to its share
+    int sharedWidth_ = 0;        // the window width the share was last applied at
     QStackedWidget* previewStack_ = nullptr;
     TextureView* texPreview_ = nullptr;
     ModelView* modelPreview_ = nullptr;

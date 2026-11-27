@@ -82,8 +82,11 @@ int main(int argc, char** argv) {
     QTimer::singleShot(0, w, [w, rezFiles] {
         for (const QString& a : rezFiles) w->openRez(a);
         // For tests and documentation: LITHREZSTUDIO_SHOT=<png> [LITHREZSTUDIO_GOTO=<path>]
-        // [LITHREZSTUDIO_VIEW=large|small|list|details] grabs the window and quits.
+        // [LITHREZSTUDIO_VIEW=large|small|list|details] [LITHREZSTUDIO_SIZE=<w>x<h>,
+        // the window resized to that first] grabs the window and quits.
         if (qEnvironmentVariableIsSet("LITHREZSTUDIO_SHOT")) {
+            const QStringList size = qEnvironmentVariable("LITHREZSTUDIO_SIZE").split('x');
+            if (size.size() == 2) QTimer::singleShot(800, w, [w, size] { w->resize(size[0].toInt(), size[1].toInt()); });
             QTimer::singleShot(400, w, [w] {
                 w->testNavigate(qEnvironmentVariable("LITHREZSTUDIO_GOTO"), qEnvironmentVariable("LITHREZSTUDIO_VIEW"));
             });

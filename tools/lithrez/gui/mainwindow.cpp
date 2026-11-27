@@ -64,6 +64,8 @@
 #include <QStatusBar>
 #include <QStyle>
 #include <QTemporaryDir>
+#include <QResizeEvent>
+#include <QScrollArea>
 #include <QTimer>
 #include <QToolBar>
 #include <QTreeWidget>
@@ -180,6 +182,8 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent) {
     restoreGeometry(s.value("geometry").toByteArray());
     restoreState(s.value("state").toByteArray());
     setViewMode(ViewMode(s.value("viewMode", int(ViewMode::Details)).toInt()));
+    previewShare_ = std::clamp(s.value("previewShare", previewShare_).toDouble(), 0.1, 0.8);
+    if (s.contains("columns")) details_->header()->restoreState(s.value("columns").toByteArray());
     newRez();
     updateRecent();
 }
@@ -464,9 +468,15 @@ void MainWindow::buildViews() {
     details_->setSortingEnabled(true);
     details_->setSelectionMode(QAbstractItemView::ExtendedSelection);
     details_->setHeaderLabels({tr("Name"), tr("Type"), tr("Size"), tr("ID"), tr("Modified")});
-    details_->header()->setStretchLastSection(false);
-    details_->header()->setSectionResizeMode(0, QHeaderView::Stretch);
-    for (int c = 1; c < 5; ++c) details_->header()->setSectionResizeMode(c, QHeaderView::ResizeToContents);
+    // The columns keep their widths as the window resizes (the Name column
+    // once took all of the change, #9); drag a column's edge to set it.
+    // What is left over goes to the last column.
+    details_->header()->setStretchLastSection(true);
+    details_->header()->setSectionResizeMode(QHeaderView::Interactive);
+    details_->header()->resizeSection(0, 240);
+    details_->header()->resizeSection(1, 130);
+    details_->header()->resizeSection(2, 90);
+    details_->header()->resizeSection(3, 90);
     details_->setContextMenuPolicy(Qt::CustomContextMenu);
     details_->setDragEnabled(true);
     details_->viewport()->installEventFilter(this);
@@ -569,9 +579,18 @@ void MainWindow::buildViews() {
     previewStack_->addWidget(rsPreview_);
     previewStack_->addWidget(fontPreview_);
     previewStack_->addWidget(textPreview_);
-    previewDock_->setWidget(previewStack_);
+    // In a scroll area, so that the pane can be narrower than a preview's
+    // controls (the texture and sprite previews' rows want 713 px, the
+    // model preview's 562): it scrolls instead, and the file list isn't
+    // squeezed when the window is (#9).
+    auto* previewScroll = new QScrollArea(previewDock_);
+    previewScroll->setWidgetResizable(true);
+    previewScroll->setFrameShape(QFrame::NoFrame);
+    previewScroll->setWidget(previewStack_);
+    previewDock_->setWidget(previewScroll);
     addDockWidget(Qt::RightDockWidgetArea, previewDock_);
     resizeDocks({previewDock_}, {420}, Qt::Horizontal);
+    previewDock_->installEventFilter(this);   // its width, as a share of the window's (resizeEvent)
     split->setSizes({260, 600});
     connect(aPreview, &QAction::toggled, previewDock_, &QDockWidget::setVisible);
     connect(previewDock_, &QDockWidget::visibilityChanged, aPreview, &QAction::setChecked);
@@ -637,6 +656,25 @@ bool MainWindow::maybeSave() {
     return true;
 }
 
+void MainWindow::resizeEvent(QResizeEvent* e) {
+    QMainWindow::resizeEvent(e);
+    // The preview pane keeps its share of the width: without this, a
+    // docked pane keeps its width and the file list takes all of the
+    // change (#9). Applied once the layout has settled.
+    if (!sizingDocks_) {
+        sizingDocks_ = true;
+        QTimer::singleShot(0, this, &MainWindow::applyPreviewShare);
+    }
+}
+
+void MainWindow::applyPreviewShare() {
+    if (previewDock_ && !previewDock_->isFloating() && previewDock_->isVisible())
+        resizeDocks({previewDock_}, {int(previewShare_ * width())}, Qt::Horizontal);
+    sharedWidth_ = width();
+    // the pane's resize from this arrives with the next layout pass
+    QTimer::singleShot(0, this, [this] { sizingDocks_ = false; });
+}
+
 void MainWindow::closeEvent(QCloseEvent* e) {
     if (!maybeSave()) {
         e->ignore();
@@ -646,6 +684,8 @@ void MainWindow::closeEvent(QCloseEvent* e) {
     s.setValue("geometry", saveGeometry());
     s.setValue("state", saveState());
     s.setValue("viewMode", int(mode_));
+    s.setValue("previewShare", previewShare_);
+    s.setValue("columns", details_->header()->saveState());
     e->accept();
 }
 
@@ -2111,6 +2151,14 @@ void MainWindow::dropEvent(QDropEvent* e) {
 }
 
 bool MainWindow::eventFilter(QObject* o, QEvent* e) {
+    // The pane's edge dragged: its new width (the window's unchanged) is the
+    // new share. A resize the window's own resizing makes is not.
+    if (o == previewDock_ && e->type() == QEvent::Resize && !sizingDocks_ && isVisible() &&
+        !previewDock_->isFloating() && previewDock_->isVisible() && width() == sharedWidth_) {
+        auto* re = static_cast<QResizeEvent*>(e);
+        if (re->size().width() != re->oldSize().width())
+            previewShare_ = std::clamp(re->size().width() / double(width()), 0.1, 0.8);
+    }
     // Drops from the file manager onto the views insert; drags out of them
     // extract to a temporary folder and hand the files over.
     if (e->type() == QEvent::DragEnter || e->type() == QEvent::DragMove) {
