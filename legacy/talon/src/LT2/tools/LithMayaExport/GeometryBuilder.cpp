@@ -112,9 +112,12 @@ void CGeometryBuilder::BuildNode(CExpNode *pNode, CExpNode *pRoot, MObject node)
 
 
 // 0x10009e50. The "d_" test is on the mesh, not on the transform.
+// Near: the shipped code keeps a pointer to the UV's v (+0x20) and writes
+// u at -4 from it; ours keeps a pointer to u (+0x1c).
 BOOL CGeometryBuilder::AddMesh(CExpNode *pNode, MObject transform, MObject mesh)
 {
 	MStatus stat;
+	UVPair *pUV;
 	DWORD i;
 
 	if (!AddPoints(pNode, transform, mesh))
@@ -163,8 +166,9 @@ BOOL CGeometryBuilder::AddMesh(CExpNode *pNode, MObject transform, MObject mesh)
 				break;
 			}
 
-			pTri->m_UVs.m_UVs[2 - i].u = u;
-			pTri->m_UVs.m_UVs[2 - i].v = 1.0f - v;
+			pUV = &pTri->m_UVs.m_UVs[2 - i];
+			pUV->u = u;
+			pUV->v = 1.0f - v;
 		}
 
 		pNode->m_Tris.Append(pTri);
