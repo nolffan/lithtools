@@ -45,9 +45,14 @@
 			CPrePlane		*m_pPlane;		// +0x2c (0x00427099: the plane of the index read)
 			CPrePoly		*m_pPoly;		// +0x30 (0x004270b9: the poly of the index read)
 			CPreLeaf		*m_pLeaf;		// +0x34 (0x004270f9: from CPreWorld::m_Leaves, or NULL for 0xffff)
-			DWORD			m_Unknown_38;	// talon: +0x38, not known yet (2001: m_Unknown_28 or m_pParentNode)
+			CNode			*m_pParentNode;	// +0x38 (BspGen's RecurseOnList, 0x00407e9d, and MinimizeNodePolySize set it)
 			CNode			*m_Sides[2];	// +0x3c, +0x40 (0x00427124, 0x00427143: IndexToNode)
-			DWORD			m_Unknown_44;	// talon: +0x44, not known yet (2001: m_bPostRemove)
+			// talon: +0x44, a byte: BspGen's AddNode clears it after the memset
+			// talon: (0x00405d4e), DoPostProcessing sets it (0x0040868d)
+			// talon: and deletes the nodes that have it (0x00408717). The
+			// talon: 2001 name; 2001 has a BOOL.
+			BYTE			m_bPostRemove;
+			BYTE			m_Pad_45[3];	// talon: +0x45..+0x47, padding
 	};
 
 	typedef char TALON_SIZE_CNode[sizeof(CNode) == 0x48 ? 1 : -1];
