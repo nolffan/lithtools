@@ -1277,9 +1277,9 @@ PieceLOD::~PieceLOD()
 // talon: 2001's (0x42a712): the piece is its own base LOD.
 ModelPiece::ModelPiece(Model *pModel) : PieceLOD(pModel)
 {
+	m_pModel = pModel;
 	m_Name[0] = 0;
 	m_iTexture = 0;
-	m_pModel = pModel;
 	m_SpecularPower = 5.0f;
 	m_SpecularScale = 1.0f;
 	m_LODWeight = 1.0f;
