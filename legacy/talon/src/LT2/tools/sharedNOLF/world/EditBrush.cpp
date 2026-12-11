@@ -222,8 +222,14 @@ CVector CEditBrush::GetUpperLeftCornerPos()
 		{
 			vUpperLeft.y=m_Points[i].y;
 		}
+#ifdef TOOLS_2000
+		// talon: Build 69's way round in 2000 (both LandExport images: NOLF
+		// 0x10001fee loads the point's z first)
+		if (m_Points[i].z > vUpperLeft.z)
+#else
 		// talon: this way round (0x415826 loads the point's z first)
 		if (vUpperLeft.z < m_Points[i].z)
+#endif
 		{
 			vUpperLeft.z=m_Points[i].z;
 		}
