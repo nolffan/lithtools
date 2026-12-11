@@ -1564,11 +1564,17 @@ void Model::TermChildModels(LTBOOL bDeleteChildModels)
 		{
 			if(pChildModel->m_pModel && pChildModel->m_pModel != this)
 			{
-				// talon: 2001 counts the references (0x42af66).
-				if(pChildModel->m_pModel->m_RefCount > 0)
-					pChildModel->m_pModel->m_RefCount--;
+				// talon: 2000's DecRef asserts the count (NOLF 0x1002732f);
+				// 2001 tests it here instead (0x42af66).
+				pChildModel->m_pModel->DecRef();
 
+				// talon: AvP2's (0x10010efb) deletes the child model whatever
+				// its count; NOLF's (0x10027334) only when it is freeable.
+#ifdef LITHEXPORT_NOLF
 				if(bDeleteChildModels && pChildModel->m_pModel->IsFreeable())
+#else
+				if(bDeleteChildModels)
+#endif
 					delete pChildModel->m_pModel;
 			}
 		}

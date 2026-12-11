@@ -1515,8 +1515,8 @@
 		// whose count drops to 0, 0x42af7d).
 		uint32 m_RefCount ;
 		LTBOOL IsFreeable() { return m_RefCount == 0 ; }
-		uint32 AddRef()   { return m_RefCount++ ; }
-		uint32 DecRef()   { return m_RefCount-- ; }
+		uint32 AddRef()   { return ++m_RefCount ; }
+		uint32 DecRef()   { ASSERT(m_RefCount>0); return --m_RefCount ; }
 
 	private:
 		
