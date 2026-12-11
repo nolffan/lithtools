@@ -203,6 +203,10 @@ SOURCE=.\LithExport.rc
 # PROP Default_Filter "h;hpp;hxx;hm;inl"
 # Begin Source File
 
+SOURCE=.\convmodel.h
+# End Source File
+# Begin Source File
+
 SOURCE=.\convmodel_soft.h
 # End Source File
 # Begin Source File

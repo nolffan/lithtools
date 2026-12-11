@@ -16,7 +16,7 @@
 #include "bdefs.h"
 #include "model.h"
 #include "geomroutines.h"
-#include "convmodel_soft.h"
+#include "convmodel.h"
 
 
 // model_cleanup.cpp's (AvP2 0x1001ea10 and 0x1001e5dd).
