@@ -92,6 +92,10 @@ SOURCE=.\ModelStandIn.cpp
 # End Source File
 # Begin Source File
 
+SOURCE=.\model_cleanup.cpp
+# End Source File
+# Begin Source File
+
 SOURCE=.\model_ops.cpp
 # End Source File
 # Begin Source File
