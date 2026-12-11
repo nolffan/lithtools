@@ -185,7 +185,7 @@ void TransformMaker::InitTransform(	uint32 iAnim,
 #ifndef TM_CACHED_ANIMS
 	ModelAnim *pAnims[2];
 #endif
-	AnimNode *pNodes[2];
+	AnimNode *pAnimNodes[2];
 	NodeKeyFrame *pKeys[2];
 	LTVector *pTrans1, *pTrans2;
 
@@ -193,17 +193,17 @@ void TransformMaker::InitTransform(	uint32 iAnim,
 	pTimeRef = &m_Anims[iAnim];
 
 #ifdef TM_CACHED_ANIMS
-	pNodes[0] = m_pPrevAnims[iAnim]->m_AnimNodes[iNode];
-	pNodes[1] = m_pCurAnims[iAnim]->m_AnimNodes[iNode];
+	pAnimNodes[0] = m_pPrevAnims[iAnim]->m_AnimNodes[iNode];
+	pAnimNodes[1] = m_pCurAnims[iAnim]->m_AnimNodes[iNode];
 #else
 	pAnims[0] = m_pModel->GetAnim(pTimeRef->m_Prev.m_iAnim);
 	pAnims[1] = m_pModel->GetAnim(pTimeRef->m_Cur.m_iAnim);
-	pNodes[0] = pAnims[0]->m_AnimNodes[iNode];
-	pNodes[1] = pAnims[1]->m_AnimNodes[iNode];
+	pAnimNodes[0] = pAnims[0]->m_AnimNodes[iNode];
+	pAnimNodes[1] = pAnims[1]->m_AnimNodes[iNode];
 #endif
 
-	pKeys[0] = &pNodes[0]->m_KeyFrames[pTimeRef->m_Prev.m_iFrame];
-	pKeys[1] = &pNodes[1]->m_KeyFrames[pTimeRef->m_Cur.m_iFrame];
+	pKeys[0] = &pAnimNodes[0]->m_KeyFrames[pTimeRef->m_Prev.m_iFrame];
+	pKeys[1] = &pAnimNodes[1]->m_KeyFrames[pTimeRef->m_Cur.m_iFrame];
 
 	outQuat.Slerp(pKeys[0]->m_Quaternion, pKeys[1]->m_Quaternion, pTimeRef->m_Percent);
 	outVec = pKeys[0]->m_Translation + (pKeys[1]->m_Translation - pKeys[0]->m_Translation) * pTimeRef->m_Percent;
@@ -227,25 +227,25 @@ void TransformMaker::InitTransformAdditive( uint32 iAnim,
 #ifndef TM_CACHED_ANIMS
 	ModelAnim *pAnims[2];
 #endif
-	AnimNode *pNodes[2];
+	AnimNode *pAnimNodes[2];
 	NodeKeyFrame *pKeys[2], *pBaseKey;
 
 
 	pTimeRef = &m_Anims[iAnim];
 
 #ifdef TM_CACHED_ANIMS
-	pNodes[0] = m_pPrevAnims[iAnim]->m_AnimNodes[iNode];
-	pNodes[1] = m_pCurAnims[iAnim]->m_AnimNodes[iNode];
+	pAnimNodes[0] = m_pPrevAnims[iAnim]->m_AnimNodes[iNode];
+	pAnimNodes[1] = m_pCurAnims[iAnim]->m_AnimNodes[iNode];
 #else
 	pAnims[0] = m_pModel->GetAnim(pTimeRef->m_Prev.m_iAnim);
 	pAnims[1] = m_pModel->GetAnim(pTimeRef->m_Cur.m_iAnim);
-	pNodes[0] = pAnims[0]->m_AnimNodes[iNode];
-	pNodes[1] = pAnims[1]->m_AnimNodes[iNode];
+	pAnimNodes[0] = pAnims[0]->m_AnimNodes[iNode];
+	pAnimNodes[1] = pAnims[1]->m_AnimNodes[iNode];
 #endif
 
-	pKeys[0] = &pNodes[0]->m_KeyFrames[pTimeRef->m_Prev.m_iFrame];
-	pKeys[1] = &pNodes[1]->m_KeyFrames[pTimeRef->m_Cur.m_iFrame];
-	pBaseKey = &pNodes[0]->m_KeyFrames[0];
+	pKeys[0] = &pAnimNodes[0]->m_KeyFrames[pTimeRef->m_Prev.m_iFrame];
+	pKeys[1] = &pAnimNodes[1]->m_KeyFrames[pTimeRef->m_Cur.m_iFrame];
+	pBaseKey = &pAnimNodes[0]->m_KeyFrames[0];
 
 	outQuat.Slerp(pKeys[0]->m_Quaternion, pKeys[1]->m_Quaternion, pTimeRef->m_Percent);
 	outVec = pKeys[0]->m_Translation + (pKeys[1]->m_Translation - pKeys[0]->m_Translation) * pTimeRef->m_Percent;
