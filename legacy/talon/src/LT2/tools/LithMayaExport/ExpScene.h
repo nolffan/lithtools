@@ -68,16 +68,16 @@ public:
 
 	void						Term();					// 0x10001260
 
-	// Clears m_bDone in this node and the nodes under it (0x10001340).
-	// The animation builder calls it for each key.
-	void						ClearDone();
+	// Sets m_iNextChild to 0 in this node and the nodes under it
+	// (0x10001340). The animation builder calls it before each key.
+	void						ResetNextChild();
 
 	CMoArray<CExpTransform*>	m_Transforms;			// 0x00: one for each key
 	CMoArray<CMoArray<DVector>*>	m_VertFrames;		// 0x0c: the vertices at each key (MNODE_DEFORMATION)
 	CExpAnimNode				*m_pParent;				// 0x18
 	CExpNode					*m_pNode;				// 0x1c
 	CMoArray<CExpAnimNode*>		m_Children;				// 0x20
-	DWORD						m_bDone;				// 0x2c
+	DWORD						m_iNextChild;			// 0x2c: the child that the next key reads (the animation builder, 0x10008573)
 };
 
 

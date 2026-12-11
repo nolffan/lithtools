@@ -21,7 +21,7 @@ CExpAnimNode::CExpAnimNode()
 {
 	m_pNode = NULL;
 	m_pParent = NULL;
-	m_bDone = FALSE;
+	m_iNextChild = 0;
 }
 
 
@@ -60,19 +60,19 @@ void CExpAnimNode::Term()
 
 	m_pNode = NULL;
 	m_pParent = NULL;
-	m_bDone = FALSE;
+	m_iNextChild = 0;
 }
 
 
 // 0x10001340
-void CExpAnimNode::ClearDone()
+void CExpAnimNode::ResetNextChild()
 {
 	DWORD i;
 
-	m_bDone = FALSE;
+	m_iNextChild = 0;
 
 	for(i=0; i < m_Children.GetSize(); i++)
-		m_Children[i]->ClearDone();
+		m_Children[i]->ResetNextChild();
 }
 
 
