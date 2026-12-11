@@ -1,9 +1,17 @@
 #ifndef __GOODLINKLIST_H__
 #define __GOODLINKLIST_H__
 
+	// talon: the 1998 CGLinkedList, as TProcessor.exe (1998-05-31) and the
+	// talon: debug Processor.exe of 1998-05-01 use it. It has no GenList base
+	// talon: and no vtable: it is 8 bytes, the count at +0 and the head at +4
+	// talon: (CWorldNode::m_Children, 0x004371e6). The list is intrusive: an
+	// talon: element derives from CGLLNode, so a T converts to a GPOS with a
+	// talon: base class conversion (+4 in CWorldNode, which has a vtable).
+	// talon: The 2001 copy adds the GenList implementation and
+	// talon: GLinkedList_FindElementMemcmp. The ASSERT in RemoveAt is on
+	// talon: line 218, as the debug exe shows (0x0043d0b8).
 
 	#include "stdlithdefs.h"
-	#include "genlist.h"
 
 
 	#ifndef ASSERT
@@ -14,34 +22,18 @@
 		#define DWORD	unsigned long
 	#endif
 
-
 	class CGLLNode
 	{
 		public:
-			
 			CGLLNode	*m_pGPrev, *m_pGNext;
-
 	};
 
 	typedef CGLLNode*	GPOS;
 
 
-	// This is defined as a separate function because it's called by the virtual
-	// GenFindElement and we don't want to generate a bunch of template code for
-	// every type of object we use in a list.
-	GPOS GLinkedList_FindElementMemcmp(
-		CGLLNode *pHead,
-		const void *pToFind,
-		DWORD elementSize);
-
-
 	template<class T>
-	class CGLinkedList : public GenList<T>
+	class CGLinkedList
 	{
-	protected:
-		
-			
-	
 	public:
 
 					CGLinkedList()
@@ -59,7 +51,7 @@
 
 			operator DWORD() {return m_nElements;}
 			operator GPOS() { return m_pHead; }
-		
+
 		DWORD		GetCount()	const		{ return m_nElements; }
 		DWORD		GetSize()	const		{ return m_nElements; }
 		int			IsEmpty()	const		{ return !m_pHead; }
@@ -85,9 +77,9 @@
 
 		inline T		GetNext( GPOS &pos )	const;
 		inline T		GetPrev( GPOS &pos )	const;
-		
+
 		inline T		GetAt( GPOS pos ) const;
-		
+
 		inline void		RemoveAt( GPOS pos );
 
 		GPOS		InsertBefore( GPOS pos, T el );
@@ -102,91 +94,6 @@
 		// Copy the source list.  This also calls _Term_ on theList.
 		void		StealList(CGLinkedList<T> &theList);
 
-		// Yes, we can be a hash bucket.
-		static void	CheckSupportHashBucket() {}
-
-
-	// GenList implementation.
-	public:
-
-		virtual GenListPos	GenBegin() const
-		{
-			#ifdef _DEBUG
-				return GenListPos(GetHeadPosition(), 0);
-			#else
-				return GenListPos(GetHeadPosition());
-			#endif
-		}
-
-		virtual BOOL		GenIsValid(const GenListPos &pos) const
-		{
-			return !!pos.m_Pos;
-		}
-
-		virtual T			GenGetNext(GenListPos &pos) const
-		{
-			#ifdef _DEBUG
-				++pos.m_Index;
-			#endif
-
-			return GetNext(*((GPOS*)&pos.m_Pos));
-		}
-
-		virtual T			GenGetAt(GenListPos &pos) const
-		{
-			return GetAt(*((GPOS*)&pos.m_Pos));
-		}
-
-		virtual BOOL		GenAppend(T &toAppend)
-		{
-			Append(toAppend);
-			return TRUE;
-		}
-
-		virtual void		GenRemoveAt(GenListPos pos)
-		{
-			RemoveAt((GPOS)pos.m_Pos);
-		}
-
-		virtual void		GenRemoveAll()
-		{
-			RemoveAll();
-		}
-
-		virtual DWORD		GenGetSize() const
-		{
-			return GetSize();
-		}
-
-		virtual BOOL		GenCopyList(const GenList<T> &other)
-		{
-			RemoveAll();
-			return GenAppendList(other);
-		}
-
-		virtual BOOL		GenAppendList(const GenList<T> &other)
-		{
-			GenListPos pos;
-			
-			for(pos=other.GenBegin(); other.GenIsValid(pos); )
-			{
-				Append(other.GenGetNext(pos));
-			}
-
-			return TRUE;
-		}
-
-		virtual BOOL		GenFindElement(const T &toFind, GenListPos &thePos) const
-		{
-			thePos.m_Pos = GLinkedList_FindElementMemcmp(
-				m_pHead,
-				&toFind,
-				sizeof(T));
-
-			return !!thePos.m_Pos;
-		}
-
-
 	protected:
 
 		DWORD			m_nElements;
@@ -194,11 +101,9 @@
 	};
 
 
-
 	template<class T>
 	inline T CGLinkedList<T>::GetHead() const
 	{
-		ASSERT(m_pHead);
 		return (T)m_pHead;
 	}
 
@@ -206,16 +111,15 @@
 	template<class T>
 	inline T CGLinkedList<T>::GetTail() const
 	{
-		ASSERT(m_pHead);
 		return (T)m_pHead->m_pGPrev;
 	}
 
-	
+
 	template<class T>
 	inline T CGLinkedList<T>::GetNext( GPOS &pos ) const
 	{
 		T			ret = (T)pos;
-		
+
 		if( pos->m_pGNext == m_pHead )
 			pos = NULL;
 		else
@@ -244,10 +148,9 @@
 	{
 		T	ret;
 
-		ASSERT( m_pHead );
 		ret = (T)m_pHead;
 		RemoveAt( m_pHead );
-		
+
 		return ret;
 	}
 
@@ -257,14 +160,13 @@
 	{
 		T	ret;
 
-		ASSERT( m_pHead );
 		ret = (T)m_pHead->m_pGPrev;
 		RemoveAt( m_pHead->m_pGPrev );
-		
+
 		return ret;
 	}
 
-	
+
 	template<class T>
 	inline GPOS CGLinkedList<T>::AddHead( T newHead )
 	{
@@ -274,12 +176,10 @@
 		}
 		else
 		{
-			CGLLNode *pNode = (CGLLNode*)newHead;
+			newHead->m_pGNext = newHead;
+			newHead->m_pGPrev = newHead;
 
-			pNode->m_pGNext = (CGLLNode*)newHead;
-			pNode->m_pGPrev = (CGLLNode*)newHead;
-
-			m_pHead = (CGLLNode*)newHead;
+			m_pHead = newHead;
 			++m_nElements;
 
 			return m_pHead;
@@ -304,72 +204,77 @@
 		m_nElements = 0;
 	}
 
-	
+
 	template<class T>
 	inline T CGLinkedList<T>::GetAt( GPOS pos ) const
 	{
 		return (T)pos;
 	}
 
-	
+
 	template<class T>
-	void CGLinkedList<T>::RemoveAt( GPOS pos )
+	inline void CGLinkedList<T>::RemoveAt( GPOS pos )
 	{
 		ASSERT( m_nElements > 0 );
-		
+
 		pos->m_pGPrev->m_pGNext = pos->m_pGNext;
 		pos->m_pGNext->m_pGPrev = pos->m_pGPrev;
-		
+
 		if( pos == m_pHead )
 			m_pHead = m_pHead->m_pGNext;
-		
+
 		--m_nElements;
 		if( m_nElements == 0 )
 			m_pHead = NULL;
 	}
-	
 
+
+	// talon: 0x004120f0 (CGLinkedList<CWorldNode*>). Each use of el as a
+	// talon: GPOS is a base class conversion, so it tests el for NULL.
 	template<class T>
 	GPOS CGLinkedList<T>::InsertBefore( GPOS pos, T el )
 	{
-		pos->m_pGPrev->m_pGNext = (CGLLNode*)el;
-		((CGLLNode*)el)->m_pGPrev = pos->m_pGPrev;
-		((CGLLNode*)el)->m_pGNext = pos;
-		pos->m_pGPrev = (CGLLNode*)el;
-		
-		++m_nElements;
-		if( ((CGLLNode*)el)->m_pGNext == m_pHead )
-			m_pHead = (CGLLNode*)el;
+		pos->m_pGPrev->m_pGNext = el;
+		el->m_pGPrev = pos->m_pGPrev;
+		el->m_pGNext = pos;
+		pos->m_pGPrev = el;
 
-		return (CGLLNode*)el;
+		++m_nElements;
+		if( el->m_pGNext == m_pHead )
+			m_pHead = el;
+
+		return el;
 	}
 
 
+	// talon: 0x00412170 (CGLinkedList<CWorldNode*>). Intel C/C++ 2.4 (/O2)
+	// talon: makes this function and InsertBefore byte for byte.
 	template<class T>
 	GPOS CGLinkedList<T>::InsertAfter( GPOS pos, T el )
 	{
-		pos->m_pGNext->m_pGPrev = (CGLLNode*)el;
-		((CGLLNode*)el)->m_pGNext = pos->m_pGNext;
-		((CGLLNode*)el)->m_pGPrev = pos;
-		pos->m_pGNext = (CGLLNode*)el;
-		
+		pos->m_pGNext->m_pGPrev = el;
+		el->m_pGNext = pos->m_pGNext;
+		el->m_pGPrev = pos;
+		pos->m_pGNext = el;
+
 		++m_nElements;
-		return (CGLLNode*)el;
+		return el;
 	}
 
 
+	// talon: the debug exe's copy is 0x00420d30.
 	template<class T>
 	GPOS CGLinkedList<T>::Find( T searchFor, DWORD *pIndex )	const
 	{
 		T			pCur;
 		DWORD		index = 0;
-		
+
 		if( m_pHead )
 		{
 			pCur = (T)m_pHead;
 			do
 			{
-				
+
 				if( pCur == searchFor )
 				{
 					if( pIndex )
@@ -390,13 +295,14 @@
 		return NULL;
 	}
 
-	
+
+	// talon: the debug exe's copy is 0x00420dc0.
 	template<class T>
 	DWORD CGLinkedList<T>::FindElement( T searchFor, GPOS *pPos ) const
 	{
 		GPOS	pos;
 		DWORD	index;
-		
+
 		pos = Find( searchFor, &index );
 
 		if( pPos )
@@ -410,14 +316,14 @@
 	GPOS CGLinkedList<T>::FindIndex( DWORD index )	const
 	{
 		T			pCur;
-		
+
 		if( index >= m_nElements )
 			return NULL;
-	
+
 		pCur = (T)m_pHead;
 		do
 		{
-			
+
 			if( index == 0 )
 				return pCur;
 
@@ -425,8 +331,7 @@
 			--index;
 
 		} while( pCur != (T)m_pHead );
-	
-		ASSERT( FALSE );	// Shouldn't ever get here.
+
 		return NULL;
 	}
 
@@ -454,25 +359,4 @@
 	}
 
 
-	// Useful template function if your linked list is made up of pointers.
-	template<class T, class OB>
-	void GDeleteAndRemoveElementsOB(CGLinkedList<T> &theList, OB &objectBank)
-	{
-		GPOS pos;
-
-		for(pos=theList.GetHeadPosition(); pos != NULL;)
-		{
-			objectBank.Free((T)(theList.GetNext(pos)));
-		}
-
-		theList.RemoveAll();
-	}
-
-
 #endif // __GOODLINKLIST_H__
-	
-
-
-
-
-
