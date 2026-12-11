@@ -10,7 +10,13 @@
 // is a template, as DVector (dvector.h) is. The class, file and function
 // names are ours; the code of the two functions is the code of LT2's
 // LTMatrix::SetupRot and LTMatrix::Apply (sdkNOLF/inc/ltmatrix.h), with
-// the same order of the stores.
+// the same order of the stores (also the code of the 1998 matrix_ops.h's
+// Mat_SetupRot).
+//
+// talon: near: in the shipped SetupRot, the stores of the identity row
+// and column are after the rotation's stores. In ours, VC6 moves them to
+// the start. The 1998 matrix_ops.h's DMatrix is a C struct, so it is not
+// this class.
 
 #ifndef __DMATRIX_H__
 #define __DMATRIX_H__
@@ -34,7 +40,7 @@
 	};
 
 
-	#define DMatrix	_CMatrix<float>
+	#define CMatrix	_CMatrix<float>
 
 
 	template<class T>

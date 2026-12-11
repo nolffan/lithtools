@@ -244,7 +244,7 @@ BOOL CAnimationBuilder::AddTransform(CExpNode *pNode, CExpAnimNode *pAnimNode, M
 	double rot[3];
 	MTransformationMatrix::RotationOrder order;
 	float mat[4][4], temp;
-	DMatrix mRot;
+	CMatrix mRot;
 
 	if (stat != MS::kSuccess)
 		return FALSE;
