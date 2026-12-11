@@ -14,8 +14,12 @@
 // vertIndices, tVerts, nPolyVerts, wireType, pScene, pElem).
 
 #include <windows.h>
-#include "bdefs.h"
 #include <commdlg.h>
+
+// talon: windows.h's GetProp is not CPropList's.
+#undef GetProp
+
+#include "bdefs.h"
 #include <stdio.h>
 #include <math.h>
 #include "editregion.h"
@@ -219,7 +223,217 @@ void AddBrush(CEditRegion *pRegion, CWorldNode *pParent, CWorldNode *pTemplate,
 BOOL ExportModel(CEditRegion *pRegion, SAA_Scene *pScene, SAA_Elem *pElem,
 	char *pTerrainName, char *pBrushName)
 {
-	return FALSE;
+	CMoArray<SAA_SubElem> polies;
+	CMoArray<SAA_SubElem> triangles;			// talon: never used
+	CMoArray<int> vertIndices;
+	CMoArray<SAA_DVector> triVertexPositions;	// talon: never used
+	CMoArray<SAA_DVector> actualVertexPositions;
+	CMoArray<SAA_Elem> materials;
+	CMoArray<TextureInfo> textures;
+	TextureInfo newTexture;
+	CMoArray<SAA_SubElem> polyCtrlVerts;
+	CMoArray<LTVector> tVerts;
+	SAA_WireType wireType;
+	int nPolies, nActualVertices, nPolyVerts;
+	int i, j;
+	LTVector trans, rot, scale, zeroRot;
+	LTMatrix mFlip, mTransform, mFinal, mTex, mRot;
+	SAA_Elem modelTexture;
+	char picName[512], fileTitle[512];
+	int cropMinU, cropMinV, cropMaxU, cropMaxV;
+	float uOffset, vOffset, uScale, vScale;
+	int texWidth, texHeight;
+	LTVector bbMin, bbMax;
+	float pMag, qMag;
+	TextureInfo *pTex;
+	CEditBrush *pTemplate;
+	CBaseEditObj *pTerrain;
+	SAA_DVector *pPos;
+	LTVector pos, normal, tri[3];
+	float dist;
+	BOOL bPlanar;
+
+
+	if(!SAA_CHECK(SAA_elementGetWireType(pScene, pElem, &wireType)))
+		return FALSE;
+
+	// Hidden models are not exported.
+	if(wireType == SAA_WIR_HIDDEN)
+		return TRUE;
+
+	if(!(SAA_CHECK(SAA_meshGetNbPolygons(pScene, pElem, &nPolies)) &&
+		LE_CHECK(polies.SetSize(nPolies)) &&
+		SAA_CHECK(SAA_meshGetPolygons(pScene, pElem, SAA_GEOM_DEFORMED, 0, nPolies, polies.GetArray())) &&
+		SAA_CHECK(SAA_modelGetNbVertices(pScene, pElem, &nActualVertices)) &&
+		LE_CHECK(actualVertexPositions.SetSize(nActualVertices)) &&
+		SAA_CHECK(SAA_modelGetVertices(pScene, pElem, SAA_GEOM_DEFORMED, 0, nActualVertices, actualVertexPositions.GetArray()))))
+	{
+		return FALSE;
+	}
+
+	// The model's transform, into LithTech's left-handed space.
+	SAA_modelGetTranslation(pScene, pElem, SAA_COORDSYS_LOCAL, &trans.x, &trans.y, &trans.z);
+	SAA_modelGetRotation(pScene, pElem, SAA_COORDSYS_LOCAL, &rot.x, &rot.y, &rot.z);
+	SAA_modelGetScaling(pScene, pElem, SAA_COORDSYS_LOCAL, &scale.x, &scale.y, &scale.z);
+
+	mFlip.SetupScalingMatrix(LTVector(1.0f, 1.0f, -1.0f));
+
+	GetModelTransform(&mTransform, &trans, &rot, &scale);
+	mFinal = mFlip * mTransform;
+
+	// The materials of the polygons, and a texture for each material.
+	materials.SetSize(nPolies);
+	memset(materials.GetArray(), 0, sizeof(SAA_Elem) * materials.GetSize());
+	SAA_triangleGetMaterials(pScene, pElem, nPolies, polies.GetArray(), materials.GetArray());
+
+	for(i=0; i < (int)materials.GetSize(); i++)
+	{
+		if(!FindTexture(textures, &materials[i]))
+		{
+			newTexture.m_Material = materials[i];
+			textures.Append(newTexture);
+		}
+	}
+
+	for(i=0; i < (int)textures.GetSize(); i++)
+	{
+		pTex = &textures[i];
+
+		if(SAA_materialRelationGetT2DLocElements(pScene, &pTex->m_Material, 1, &modelTexture) != SI_SUCCESS)
+			continue;
+
+		if(SAA_texture2DGetPicName(pScene, &modelTexture, sizeof(picName), picName) == SI_SUCCESS)
+		{
+			CHelpers::ExtractNames(picName, NULL, NULL, fileTitle, NULL);
+			sprintf(pTex->m_TextureName, "tex\\land\\%s.dtx", fileTitle);
+		}
+		else
+		{
+			pTex->m_TextureName[0] = 0;
+		}
+
+		SAA_texture2DGetCropMin(pScene, &modelTexture, &cropMinU, &cropMinV);
+		SAA_texture2DGetCropMax(pScene, &modelTexture, &cropMaxU, &cropMaxV);
+		SAA_texture2DGetUOffset(pScene, &modelTexture, &uOffset);
+		SAA_texture2DGetVOffset(pScene, &modelTexture, &vOffset);
+		SAA_texture2DGetUScale(pScene, &modelTexture, &uScale);
+		SAA_texture2DGetVScale(pScene, &modelTexture, &vScale);
+
+		if(SAA_CHECK(SAA_texture2DSetCropMax(pScene, &modelTexture, 32767, 32767)) &&
+			SAA_CHECK(SAA_texture2DGetCropMax(pScene, &modelTexture, &texWidth, &texHeight)))
+		{
+			texWidth++;
+			texHeight++;
+
+			// The texture space: the model's bounding box from above.
+			mTex = mTransform;
+			SAA_modelGetBoundingBox(pScene, pElem, &bbMin.x, &bbMin.y, &bbMin.z, &bbMax.x, &bbMax.y, &bbMax.z);
+
+			pTex->m_O = mTex * LTVector(bbMin.x, bbMax.y, bbMax.z);
+			pTex->m_P = (mTex * LTVector(bbMax.x, bbMax.y, bbMax.z)) - pTex->m_O;
+			pTex->m_Q = pTex->m_O - (mTex * LTVector(bbMin.x, bbMax.y, bbMin.z));
+
+			zeroRot.Init();
+			GetRotationMatrix(&mRot, &zeroRot, NULL);
+			pTex->m_O = mRot * pTex->m_O;
+			pTex->m_P = mRot * pTex->m_P;
+			pTex->m_Q = mRot * pTex->m_Q;
+
+			pTex->m_O += pTex->m_P * uOffset;
+			pTex->m_O += pTex->m_Q * vOffset;
+			pTex->m_P *= uScale;
+			pTex->m_Q *= vScale;
+
+			pMag = pTex->m_P.Mag();
+			qMag = pTex->m_Q.Mag();
+			pTex->m_P.Norm();
+			pTex->m_Q.Norm();
+			pTex->m_P /= pMag / texWidth;
+			pTex->m_Q /= qMag / texHeight;
+		}
+		else
+		{
+			ShowMessage(MB_OK, "Unable to get texture dimensions.");
+			return FALSE;
+		}
+	}
+
+	// The brushes, under a Terrain object.
+	pTemplate = no_CreateNewBrush(pRegion, NULL);
+	SetupWorldNodeFromClass(&_Brush_Class__, NULL, pTemplate, pRegion, pBrushName);
+
+	pTerrain = new CBaseEditObj;
+	no_InitializeNewNode(pRegion, pTerrain, &pRegion->m_RootNode);
+	SetupWorldNodeFromClass(&_Terrain_Class__, NULL, pTerrain, pRegion, pTerrainName);
+
+	for(i=0; i < nPolies; i++)
+	{
+		if(!SAA_CHECK(SAA_polygonGetNbCtrlVertices(pScene, pElem, 1, &polies[i], &nPolyVerts)) ||
+			!LE_CHECK(nPolyVerts >= 3) ||
+			!LE_CHECK(polyCtrlVerts.SetSize(nPolyVerts)) ||
+			!SAA_CHECK(SAA_polygonGetCtrlVertices(pScene, pElem, 1, &polies[i], &nPolyVerts, polyCtrlVerts.GetArray())) ||
+			!LE_CHECK(vertIndices.SetSize(nPolyVerts)) ||
+			!SAA_CHECK(SAA_ctrlVertexGetIndices(pScene, pElem, nPolyVerts, polyCtrlVerts.GetArray(), vertIndices.GetArray())) ||
+			!LE_CHECK(tVerts.SetSize(nPolyVerts)))
+		{
+			no_DestroyNode(pRegion, pTemplate, FALSE);
+			return FALSE;
+		}
+
+		for(j=0; j < nPolyVerts; j++)
+		{
+			pPos = &actualVertexPositions[vertIndices[j]];
+			pos.x = (float)pPos->x;
+			pos.y = (float)pPos->y;
+			pos.z = (float)pPos->z;
+			MatVMul_H(&tVerts[j], &mFinal, &pos);
+		}
+
+		normal = (tVerts[1] - tVerts[0]).Cross(tVerts[2] - tVerts[0]);
+		normal.Norm();
+		dist = normal.Dot(tVerts[0]);
+
+		bPlanar = TRUE;
+		for(j=3; j < nPolyVerts; j++)
+		{
+			if(fabs(normal.Dot(tVerts[j]) - dist) > 0.05f)
+			{
+				bPlanar = FALSE;
+				break;
+			}
+		}
+
+		if(bPlanar)
+		{
+			AddBrush(pRegion, pTerrain, pTemplate, tVerts.GetArray(), tVerts.GetSize());
+		}
+		else
+		{
+			// Not flat: a fan of triangles.
+			tri[0] = tVerts[0];
+			for(j=1; j < nPolyVerts-1; j++)
+			{
+				tri[1] = tVerts[j];
+				tri[2] = tVerts[j+1];
+				AddBrush(pRegion, pTerrain, pTemplate, tri, 3);
+			}
+		}
+	}
+
+	if(g_pDebugFile)
+	{
+		fprintf(g_pDebugFile, "%d\n", tVerts.GetSize());
+		fprintf(g_pDebugFile, "%d\n", vertIndices.GetSize());
+
+		for(i=0; i < (int)tVerts.GetSize(); i++)
+			fprintf(g_pDebugFile, "%f %f %f ", tVerts[i].x, tVerts[i].y, tVerts[i].z);
+
+		for(i=0; i < (int)vertIndices.GetSize(); i++)
+			fprintf(g_pDebugFile, "%d ", vertIndices[i]);
+	}
+
+	no_DestroyNode(pRegion, pTemplate, FALSE);
+	return TRUE;
 }
 
 
