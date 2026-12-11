@@ -88,10 +88,6 @@ SOURCE=.\model.cpp
 # End Source File
 # Begin Source File
 
-SOURCE=.\ModelStandIn.cpp
-# End Source File
-# Begin Source File
-
 SOURCE=.\model_cleanup.cpp
 # End Source File
 # Begin Source File
