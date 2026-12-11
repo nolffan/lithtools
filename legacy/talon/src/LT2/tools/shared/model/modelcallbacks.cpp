@@ -14,7 +14,11 @@
 
 // talon: the module opens with std::ctype<unsigned short>::id's 21-byte
 // initializer (0x433084), which only <xlocale> (via <string>) gives it.
+// LithExport's 2000 copy has none (it starts with the constructor, AvP2
+// 0x10025170).
+#ifndef LITHEXPORT
 #include <string>
+#endif
 
 
 // What Notify walks (0x4330f0..0x43310b): a registration has its callbacks
