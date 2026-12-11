@@ -2580,13 +2580,13 @@ void Model::ParseCommandString()
 	}
 }
 
-// talon: 2001's (0x42c0e2).
+// talon: 2000's (NOLF 0x1002aa10): each square is of the member.
 void Model::SetFadeRange(float fMin, float fMax)
 {
 	m_FadeRangeMin = fMin;
-	m_FadeRangeMinSqr = fMin * fMin;
+	m_FadeRangeMinSqr = m_FadeRangeMin * m_FadeRangeMin;
 	m_FadeRangeMax = fMax;
-	m_FadeRangeMaxSqr = fMax * fMax;
+	m_FadeRangeMaxSqr = m_FadeRangeMax * m_FadeRangeMax;
 }
 
 
