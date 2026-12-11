@@ -160,6 +160,16 @@ always (Processing has literals in the middle of its block), so a change
 from literals to constants is a sign of a new object, not a proof. A
 function with no `.data1` reference can be in either object.
 
+The "debug" Processor.exe is not Visual C++ code everywhere: much of
+the processor's own code in it is Intel C/C++ code with the asserts compiled
+in (`fwait` before `ret`, the icl fill), with the same shapes and frames as
+TProcessor.exe: FindWorldModel (dbg 0x418ca0..0x4196d0; dbg 0x419710 has
+the bytes of 0x415b90), the gettextureinfo and leak file twins, LeafPortals
+(dbg 0x41a550..; most functions the same bytes but for the asserts), and
+dbg 0x4203c0 (0x41f230). Its lightmap maker (dbg 0x41d742..0x4203a0) is
+Visual C++ code and one month older (no twin of ApplyLightToPoly,
+ClampMapValues, DownSample or LightmapToGouraud).
+
 The 1998 debug Processor.exe is the better guide: its asserts name the
 files, and most of its functions have a twin in TProcessor.exe with the
 same callers and calls (`out/`-style pairing by the strings, then by the
@@ -193,12 +203,14 @@ their object.
 | 0x00410250..0x00410b30 | 3 | 2,272 | Shared\EditPlane.cpp | the debug twins of 0x410250, 0x4103d0 and 0x410720 (0x413640, 0x4137c0, 0x413bd0: same callers) have the EditPlane.cpp asserts |
 | 0x00410b30..0x00411ed0 | 32 | 5,024 | Shared\EditPoly.cpp | CEditPoly's constructors with "Default" (0x410b80, 0x410c90, 0x410db0), vtable 0x455170, static initializer 0x411c00 (with its exit function, its last row); the debug twin of 0x411590 (0x414b70) has the EditPoly.cpp assert |
 | 0x00411ed0..0x00415210 | 69 | 13,120 | Shared\EditRegion.cpp | 0x411ed0 (called only by EditRegion, 0x414c80), the template copies it uses first (0x411f50, the CGLinkedList InsertBefore and InsertAfter 0x4120f0, 0x412170), CEditRegion's constructor (0x4121d0, "CWorld" is its default info string), the .ed load and save (0x412600, 0x4129a0), the .map export ("worldspawn", 0x4131b0, 0x413839); the debug twin of 0x412c90 has the EditRegion.cpp assert |
-| 0x00415210..0x00416410 | 34 | 4,608 | PreProcessor\FindWorldModel.cpp | the surface flags "Solid" .. "DetailLevel" (0x415610, 0x415870); static initializer 0x415db0; 0x415210..0x415340 have only FindWorldModel callers |
-| 0x00416410..0x00416860 | 17 | 1,104 | gettextureflags (*2001*) | "Imported %d texture flags" (0x416450) |
-| 0x00416860..0x00417010 | 10 | 1,968 | gettextureinfo (*2001*) | "center", "dirlight", "LIGHTDEFS" (0x416860, 0x416ad0) |
-| 0x00417010..0x00418730 | 14 | 5,920 | LeafPortals (name ours) | the poly clipping and portal code that BspHullMaker (0x409360, 0x409ae0) and VisListBuilder call; the debug twin (0x41a550..0x41c9a0) has SplitPoly.h and PreBasePoly.h asserts and sorts between gettextureflags and the leak file. The 2001 processor's portal module has the same name (also ours) |
-| 0x00418730..0x004191e0 | 14 | 2,736 | LeakFile (*2001*) | "Creating leak file %s", "OutsideDef" (0x4189d0); 0x418730 is its recursive helper (calls 0x418d80..0x419100, called by 0x4189d0; debug twin 0x41c9b0) |
-| 0x004191e0..0x0041f510 | 59 | 25,392 | PreProcessor\LightMapMaker.cpp | the debug twin of 0x4199b0 (0x41d8fe) has the LightMapMaker.cpp assert, and the twins of 0x419830 and 0x4198f0 follow the leak file directly; "Created %d texture lights." (0x41a190), the light objects' properties (0x41abb0); static initializer 0x41ee10 |
+| 0x00415210..0x00415b50 | 22 | 2,368 | PreProcessor\FindWorldModel.cpp | the surface flags "Solid" .. "DetailLevel" (0x415610, 0x415870); 0x415210..0x415340 have only FindWorldModel callers; its template copies (FindElement .. _AllocateTArray), then CWorldModelDef's constructor (0x415ac0, its last row); the debug twin (dbg 0x418ca0..0x4196d0) has the FindWorldModel.cpp assert (line 72); **written** |
+| 0x00415b50..0x00415de0 | 11 | 656 | GameMath (*the engine's gamemath.cpp*; `src/DE/common/GameMath.cpp`) | the Math class: its octant table 0x459be0, g_Math 0x459be8, constructor 0x415b50, empty destructor 0x415b90, ATan2 0x415ba0 (nothing calls it); static initializer 0x415db0 and its exit function 0x415dd0; its own `.data1` block 0x45f060..0x45f0a4; **written** |
+| 0x00415de0..0x00416410 | 1 | 1,584 | GeomRoutines (`src/DE/common/GeomRoutines.cpp`) | two functions that nothing calls: 0x415de0 (a transform from a position, Euler angles and a scale; name ours) and 0x415fa0 (gr_SetupTransformation, with the quaternion to matrix code); its `.data1` block 0x45f0a4..0x45f0d0. The 2001 Processor-nolf map has genltstream and geomroutines at this place; **written** |
+| 0x00416410..0x00416860 | 17 | 1,104 | gettextureflags (*2001*) | "Imported %d texture flags" (0x416450); FindTInfo (0x416800) is its last function; **written** |
+| 0x00416860..0x00416f30 | 8 | 1,744 | gettextureinfo (*2001*) | "center", "dirlight", "LIGHTDEFS" (0x416860, 0x416ad0); TInfo's constructor (0x416ea0) is its last function; **written** |
+| 0x00416f30..0x00418730 | 16 | 6,144 | LeafPortals (name ours) | ClonePortal (0x416f30, called by BspHullMaker 0x40946d) is its first function; the poly clipping and portal code that BspHullMaker (0x409360, 0x409ae0) and VisListBuilder call; the debug twin (0x41a550..0x41c9a0) has SplitPoly.h and PreBasePoly.h asserts and sorts between gettextureflags and the leak file. The 2001 processor's portal module has the same name (also ours); **written** |
+| 0x00418730..0x004191e0 | 14 | 2,736 | LeakFile (*2001*) | "Creating leak file %s", "OutsideDef" (0x4189d0); 0x418730 is its recursive helper (calls 0x418d80..0x419100, called by 0x4189d0; debug twin 0x41c9b0); **written** |
+| 0x004191e0..0x0041f510 | 59 | 25,392 | PreProcessor\LightMapMaker.cpp | the debug twin of 0x4199b0 (0x41d8fe) has the LightMapMaker.cpp assert, and the twins of 0x419830 and 0x4198f0 follow the leak file directly; "Created %d texture lights." (0x41a190), the light objects' properties (0x41abb0); static initializer 0x41ee10; **written** |
 | 0x0041f510..0x0041fd10 | 11 | 2,048 | Shared\node_ops.cpp | no_DetachNode (0x41f510), no_AttachNode, no_InitializeNewNode, no_CreateNewBrush (0x41f790), no_DestroyNode |
 | 0x0041fd10..0x00421210 | 8 | 5,376 | PreBrush (*2001*) | "NoSnap", "** Unable to generate a plane (%d)" (0x420a20); 0x41fd10..0x420a20 are its static functions (only PreBrush calls them) |
 | 0x00421210..0x00421770 | 5 | 1,376 | pregeometry (*2001*) | "GameStartPoint" (0x4216f0); its .data1 starts with 0x421210's (0x45fa78), after PreBrush's literals |
@@ -216,7 +228,7 @@ their object.
 
 The static initializers (`.CRT$XCU`, 0x455020..0x455080, one in each
 16 bytes) are the icl objects with globals that need construction:
-0x405a90 (BrushToWorld), 0x411c00 (EditPoly), 0x415db0 (FindWorldModel),
+0x405a90 (BrushToWorld), 0x411c00 (EditPoly), 0x415db0 (GameMath),
 0x41ee10 (LightMapMaker), 0x42dc20 (PreWorld), 0x432560 (Processing),
 0x4376e0 (WorldNode).
 
