@@ -127,8 +127,8 @@ objects, and 12 of them have a copy of `g_QNext`.
 | 2 | 0x100010d0..0x10001930 | 17 | 0x1001905c | the scene (0x48 bytes), its nodes (0x38, vtable 0x10016294), its animations (0x48, vtable 0x10016290) and their nodes (0x30); then `ExportString`'s destructor (0x10001430) and the deleting destructors, after the functions that need them first, and the `CMoArray` `SetSize` code (0x10001860, 0x100018d0) | `ExpScene.cpp`: all match but `CExpAnimNode::Term` |
 | 3 | 0x10001930..0x100027c0 | 14 (0x100026a0 and 0x100026bf are one function) | 0x10019068, then 0x10019074 (8 bytes, {short 1, short 2, 0}, no reference) | the conversion of a scene to a model (0x10001930) and of its animations (0x10001d00); then its `CMoArray` code (`Insert` 0x100026a0, `_AllocateTArray` 0x10002730) | `ExpConvert.cpp`: near: `ConvertGeometry`, `BuildVertexAnim`, `CopyTransforms` |
 | 4 | 0x100027c0..0x100040b0 | 47 | 0x1001907c, and `g_CV_DefaultDrawIndexedDist` (500.0, 0x10019088) that the model constructor reads | the LithTech 1.x model's classes (see "The model's object"): five static objects with their initializers (0x100027c0..0x100029b0), `AnimKeyFrame` (0x2c bytes) and `ModelAnim` (0x78), `Model` (0x100) and its node removal (`RemoveNode`, 0x10003860, and the functions that move the transforms), `quat_ConvertToMatrix` (0x10003070), `MatMul` (0x10003370), `quat_ConvertFromMatrix` (0x10003590), then the template code (0x10003e60..0x100040b0) | `model.cpp`: written |
-| 5 | ?..? | -- | 0x1001908c | in 0x10003860..0x100068a0: compressed normals (0x100041d0: 127.0, 1/127), the model allocations (0x10005290: `new Model`, 0x100052f0: DestroyModel, and the create and free pairs to 0x100057f0), the triangle strips (0x100057f0..0x10006150, 0x100058d0 2,128 bytes) | none |
-| 6 | ?..0x10007380 | -- | 0x10019098, then "TransformInfo" .. "Header" | the model save: 0x100068a0 writes the "Header", "Geometry", "Nodes", "Animation", "AnimDims", "TriStrips" and "TransformInfo" sections through a `CAbstractIO` | none |
+| 5 | 0x100040b0..0x10005290 | 18 | 0x1001908c (no literals, no `.bss`) | the geometry's normals and cleanup (the 1999 ancestor of LT2's `model_cleanup.cpp`): the texture coordinates to and from an array (0x100040b0, 0x10004120), the vertex normals (0x100041d0: 127.0, 1/127; `VertPolyAdjacency`, its constructor 0x10004430), the triangle normals (0x10004490), the cleanup that ConvertScene calls (0x100045e0): the vertices of a lower detail, the duplicate vertices (0x10004600, and the index changes 0x10004940..0x10004ca0), the triangles with no area (0x10004ca0); its template code (0x10004fc0..0x10005284) | `model_cleanup.cpp`: written |
+| 6 | 0x10005290..0x10007380 | 35 (one a gap row, 0x100052d9) | 0x10019098, then "TransformInfo" .. "Header"; `.bss` 0x1001c648..0x1001c6fc | CreateModel (0x10005290: `new Model`), DestroyModel (0x100052f0), the node frees (0x10005330, 0x10005390), the node lists (0x10005410..0x100057a0), the node transforms between two keyframes (0x100057f0, 0x100058d0: a quaternion slerp, the matrix of the quaternion, the root's third row negated if Model+0xd4 is set) and the vertex animation (0x10006150), the animation bounds (0x100062a0, 0x10006400), the string list (0x100064c0), the node allocation (0x10006570), the copy of an animation (0x10006650), and the save (0x100068a0: "Header", "Geometry", "Nodes", "Animation", "AnimDims", "TriStrips" if Model+0xdc is not NULL, "TransformInfo", through a `CAbstractIO`) | `model_ops.cpp`: written |
 | 7 | 0x10007380..0x10007430 | 5 | 0x10019114 | the model's callback list (LT2's `modelcallbacks.cpp`: the model's constructor makes one, 0x10007380) | `modelcallbacks.cpp`: LT2's, all match |
 | 8 | 0x10007430..0x100074a0 | 3 | 0x10019120 | `dalloc`, `dalloc_z`, `dfree` (LT2's `simple_dalloc.cpp`) | `simple_dalloc.cpp`: LT2's, all match |
 | 9 | 0x100074a0..0x10007d30 | 18 | 0x1001912c, then "Unable to add animation: geometry does not match" .. "abc" | the translator class, and the helpers that the builders use: IsMeshDeformation (its message names it `CAnimationBuilder::IsMeshDeformation`), the selection test, the save, the debug output | `AbcTranslator.cpp`: written |
@@ -203,6 +203,26 @@ Near: `RemoveNode` (the shipped `CMoArray` constructor calls
 `_InitArray`, 0x10005270, where our build expands it: the caller's inline
 budget, as the scene's constructors expand it too) and
 `ApplyMatrixToKeyframes` (the FPU order of the dot products).
+## Objects 5 and 6
+The boundaries come from the template code. VC6 puts a source file's
+template functions after its own functions (cl 8168, tested), and an
+implicit constructor or a `??_E` after the function that needs it.
+Object 4 ends with its template code (0x10003e60..0x100040a7, the last
+`CMoArray<DVector>::Insert`). 0x100040b0 and 0x10004120 are not template
+code, and only 0x10004ca0 calls them. Object 5 ends with its template
+code (0x10004fc0..0x10005284: `Clear`, `SetSize`, `Init`, `Remove`,
+`_InitArray`). Object 5 has no literals and no `.bss`; object 6 has the
+save's literals and all of the `.bss` from 0x1001c648 (DestroyModel's
+two counters) to 0x1001c6fc (the statics of the transforms).
+- The map called 0x100057f0..0x10006150 the triangle strip builder.
+  It is the node transforms at a time between two keyframes (for the
+  animation bounds). Nothing in the image builds triangle strips: the
+  save writes the TriStrips chunk only from what Model+0xdc..0xf0 hold,
+  and the exporter never sets them.
+- 0x100058d0 has three function-scope statics with an (empty)
+  constructor. VC6 RTM gives each one a guard bit (0x1001c6a4) and an
+  `atexit` of an empty function (0x10006120, 0x10006130, 0x10006140).
+- The 1999 `CMoArray::Remove` tests only the new array (0x10005130).
 
 ## The translator
 
