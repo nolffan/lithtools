@@ -3,12 +3,15 @@
 #define __STRUCTBANK_H__
 
 
-	#include "l_allocator.h"
+	// talon: the 1998 struct bank, as TProcessor.exe (0x438fa0..0x439090)
+	// talon: and the debug Processor.exe of 1998-05-01 (0x466ee0..0x467077)
+	// talon: have it: three functions, and the memory comes from the
+	// talon: program's dalloc and dfree (stdlithdefs.h). A page is the link
+	// talon: to the next page, then m_CacheSize structures. The 2001 copy
+	// talon: adds the object count of a page, sb_Init2, sb_FreeAll and
+	// talon: sb_IsObjectAllocated, and allocates through LAlloc.
 
-
-	// This can be set to TRUE for debug builds, which will cause the structbanks
-	// to just allocate and free memory like normal.  Helps find memory leaks.
-	extern int g_bDebugStructBanks;
+	#include "stdlithdefs.h"
 
 
 	typedef struct StructLink_t
@@ -20,7 +23,6 @@
 	typedef struct StructBankPage_t
 	{
 		struct StructBankPage_t	*m_pNext;
-		unsigned long	m_nObjects; // How many objects are in this page?
 		DWORD			m_Data[1];
 	} StructBankPage;
 
@@ -51,121 +53,37 @@
 	} StructBank;
 
 
-	// You can use this to declare StructBanks.. it'll make it safe to
-	// call sb_Term even if you haven't called sb_Init yet.
-	#define DECLARE_STRUCTBANK(name) \
-		StructBank name = {0, 0, 0, 0, 0};
-
-
 	// Internal.. don't call this.
-	int sb_AllocateNewStructPage(StructBank *pBank, unsigned long nAllocations);
+	void sb_AllocateNewStructPage(StructBank *pBank);
 
 	// Initialize.. pass in the size of your structure and how much to cache.
 	void sb_Init(StructBank *pBank, unsigned long structSize, unsigned long cacheSize);
-	
-	// Initialize and preallocate some (to avoid allocation the first time).
-	// Returns 1 if successful, 0 otherwise.  Even if it returns 0, the StructBank
-	// will be initialized and you might be able to allocate thru it.
-	int sb_Init2(StructBank *pBank, unsigned long structSize, unsigned long cacheSize,
-		unsigned long nPreallocations);
 
-	// This puts everything that has been allocated into the free list.  It doesn't 
-	// actually free any memory.  It can be useful if you want easy access to a bunch
-	// of StructBank'd structures and don't want to worry about freeing them all individually.
-	void sb_FreeAll(StructBank *pBank);
-	
-	// Shutdown.
+	// Free all the memory.
 	void sb_Term(StructBank *pBank);
-	void sb_Term2(StructBank *pBank, int bCheckObjects);
 
-	// Returns TRUE if the object is currently allocated.
-	// Only returns FALSE in debug mode..
-	BOOL sb_IsObjectAllocated(StructBank *pBank, void *pObj);
 
 	// Allocate an instance.
 	inline void* sb_Allocate(StructBank *pBank)
 	{
 		StructLink *pRet;
 
-		#ifdef _DEBUG
-			if(g_bDebugStructBanks)
-			{
-				return g_DefAlloc.Alloc(pBank->m_StructSize);
-			}
-		#endif
+		if(!pBank->m_FreeListHead)
+			sb_AllocateNewStructPage(pBank);
 
 		pRet = pBank->m_FreeListHead;
-		if(!pRet)
-		{
-			sb_AllocateNewStructPage(pBank, pBank->m_CacheSize);
-			pRet = pBank->m_FreeListHead;
-			if(!pRet)
-				return 0;
-
-			ASSERT(pRet);
-		}
+		ASSERT(pRet);
 
 		pBank->m_FreeListHead = pRet->m_pSLNext;
-		return pRet;
-	}
-
-	// Allocate a zero-initted instance.	
-	inline void* sb_Allocate_z(StructBank *pBank)
-	{
-		StructLink *pRet;
-
-		#ifdef _DEBUG
-			if(g_bDebugStructBanks)
-			{
-				void *pVoidRet = g_DefAlloc.Alloc(pBank->m_StructSize);
-				if(pVoidRet)
-					memset(pVoidRet, 0, pBank->m_StructSize);
-				return pVoidRet;
-			}
-		#endif
-
-		pRet = pBank->m_FreeListHead;
-		if(!pRet)
-		{
-			sb_AllocateNewStructPage(pBank, pBank->m_CacheSize);
-			pRet = pBank->m_FreeListHead;
-			if(!pRet)
-				return 0;
-
-			ASSERT(pRet);
-		}
-
-		pBank->m_FreeListHead = pRet->m_pSLNext;
-		memset(pRet, 0, pBank->m_StructSize);
 		return pRet;
 	}
 
 	inline void sb_Free(StructBank *pBank, void *pObj)
 	{
-		if (!pObj || !pBank)
-		{
-			ASSERT(FALSE);
-			return;
-		}
-
 		StructLink *pLink = (StructLink*)pObj;
-
-		#ifdef _DEBUG
-//			memset(pObj, 0xEA, pBank->m_StructSize);
-		
-			if(g_bDebugStructBanks)
-			{
-				g_DefAlloc.Free(pObj);
-				return;
-			}
-		#endif
 
 		pLink->m_pSLNext = pBank->m_FreeListHead;
 		pBank->m_FreeListHead = pLink;
 	}
 
 #endif
-
-
-
-

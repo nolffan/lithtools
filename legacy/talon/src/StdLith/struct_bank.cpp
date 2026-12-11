@@ -1,12 +1,8 @@
 
-#include "stdlith.h"
 #include "struct_bank.h"
 
 
-int g_bDebugStructBanks = 0;
-
-
-
+// talon: 0x438fa0 (the debug Processor.exe: 0x466ee0).
 void sb_Init(StructBank *pBank, DWORD structSize, DWORD cacheSize)
 {
 	pBank->m_StructSize = structSize;
@@ -28,78 +24,17 @@ void sb_Init(StructBank *pBank, DWORD structSize, DWORD cacheSize)
 }
 
 
-int sb_Init2(StructBank *pBank, DWORD structSize, DWORD cacheSize, DWORD nPreallocations)
-{
-	sb_Init(pBank, structSize, cacheSize);
-
-	#ifdef _DEBUG
-		// No preallocations if debugging..
-		if(g_bDebugStructBanks)
-			return 1;
-	#endif
-
-	return sb_AllocateNewStructPage(pBank, nPreallocations);
-}
-
-
-void sb_FreeAll(StructBank *pBank)
-{
-	StructBankPage *pPage;
-	StructLink *pStruct;
-	BYTE *pDataPos;
-	DWORD count;
-
-	pBank->m_FreeListHead = NULL;
-
-	pPage = pBank->m_PageHead;
-	while(pPage)
-	{
-		#ifdef _DEBUG
-			memset(pPage->m_Data, 0xEA, pBank->m_AlignedStructSize * pPage->m_nObjects);
-		#endif
-
-		pDataPos = (BYTE*)pPage->m_Data;
-		count = pPage->m_nObjects;
-		while(count--)
-		{
-			pStruct = (StructLink*)pDataPos;
-			pStruct->m_pSLNext = pBank->m_FreeListHead;
-			pBank->m_FreeListHead = pStruct;
-			pDataPos += pBank->m_AlignedStructSize;
-		}
-		
-		pPage = pPage->m_pNext;
-	}
-}
-
-
-void sb_Term2(StructBank *pBank, int bCheckObjects)
+// talon: 0x438ff0 (the debug Processor.exe: 0x466f71).
+void sb_Term(StructBank *pBank)
 {
 	StructBankPage *pPage;
 	StructBankPage *pNext;
-
-	#ifdef _DEBUG
-		DWORD freeListCount;
-		StructLink *pCur;
-
-		if(bCheckObjects)
-		{
-			// Make sure everything is freed.
-			freeListCount = 0;
-			for(pCur=pBank->m_FreeListHead; pCur; pCur=pCur->m_pSLNext)
-			{
-				++freeListCount;
-			}
-
-			ASSERT(freeListCount == pBank->m_nTotalObjects);
-		}
-	#endif
 
 	pPage = pBank->m_PageHead;
 	while(pPage)
 	{
 		pNext = pPage->m_pNext;
-		g_DefAlloc.Free(pPage);
+		dfree(pPage);
 		pPage = pNext;
 	}
 
@@ -110,78 +45,31 @@ void sb_Term2(StructBank *pBank, int bCheckObjects)
 }
 
 
-void sb_Term(StructBank *pBank)
-{
-	sb_Term2(pBank, 0);
-}
-
-
-int sb_AllocateNewStructPage(StructBank *pBank, DWORD nAllocations)
+// talon: 0x439030 (the debug Processor.exe: 0x466fce). A page of
+// talon: m_CacheSize structures; they all go on the free list.
+void sb_AllocateNewStructPage(StructBank *pBank)
 {
 	StructLink *pStruct;
 	StructBankPage *pPage;
-	BYTE *pDataPos;
-	DWORD count;
-
-	
-	if(nAllocations == 0)
-		return 1;
+	BYTE *pDataPos, *pDataEnd;
 
 	// Allocate a new page.
-	pPage = (StructBankPage*)g_DefAlloc.Alloc((pBank->m_AlignedStructSize*nAllocations) + (sizeof(StructBankPage)-sizeof(DWORD)));
-	if(!pPage)
-		return 0;
+	pPage = (StructBankPage*)dalloc((pBank->m_AlignedStructSize*pBank->m_CacheSize) + (sizeof(StructBankPage)-sizeof(DWORD)));
 
 	pPage->m_pNext = pBank->m_PageHead;
-	pPage->m_nObjects = nAllocations;
-
 	pBank->m_PageHead = pPage;
 
 	++pBank->m_nPages;
-	pBank->m_nTotalObjects += nAllocations;
+	pBank->m_nTotalObjects += pBank->m_CacheSize;
 
 	// Put its contents into the free list.
 	pDataPos = (BYTE*)pPage->m_Data;
-	count = nAllocations;
-	while(count--)
+	pDataEnd = pDataPos + (pBank->m_AlignedStructSize*pBank->m_CacheSize);
+	while(pDataPos < pDataEnd)
 	{
 		pStruct = (StructLink*)pDataPos;
 		pStruct->m_pSLNext = pBank->m_FreeListHead;
 		pBank->m_FreeListHead = pStruct;
 		pDataPos += pBank->m_AlignedStructSize;
 	}
-
-	return 1;
 }
-
-
-BOOL sb_IsObjectAllocated(StructBank *pBank, void *pObj)
-{
-	BYTE *pBytes;
-	DWORD count;
-
-	// The first 4 bytes are our StructLink, but the rest should be 0xEA.
-
-	pBytes = (BYTE*)pObj;
-	pBytes += sizeof(StructLink*);
-
-	if(pBank->m_StructSize > sizeof(StructLink*))
-	{
-		count = pBank->m_StructSize - sizeof(StructLink*);
-		while(count--)
-		{
-			if(*pBytes != 0xEA)
-				return TRUE;
-		
-			++pBytes;
-		}
-	
-		// All bytes are 0xEA.. this object is freed.
-		return FALSE;
-	}
-	else
-	{
-		return TRUE;
-	}
-}
-

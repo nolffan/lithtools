@@ -64,17 +64,10 @@
 
 	#define	BAD_INDEX	((DWORD)-1)
 
-/*	
 	// Stdlith stuff uses these to allocate memory.
+	// talon: the program defines them (TProcessor.exe: 0x42f000 and 0x42f050).
 	void* dalloc(unsigned long size);
 	void dfree(void *ptr);
-
-
-	// You can use this macro if you don't want to define your own allocators.
-	#define IMPLEMENT_DEFAULT_DALLOC() \
-		void* dalloc(unsigned long size) {return malloc(size);}\
-		void dfree(void *ptr) {if(ptr) free(ptr);}
-*/
 
 #endif  // __STDLITH_DEFS_H__
 
