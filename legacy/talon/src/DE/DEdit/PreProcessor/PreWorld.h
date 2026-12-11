@@ -46,6 +46,20 @@
 	#define MAX_WORLDNAME_LEN	100
 
 
+	// talon: a named portal of a surface (0x14 bytes: `new` 0x14 in the
+	// talon: .dat load, 0x004271f7, with no constructor). The 2001
+	// talon: processor has the same struct (VisLeaves.h: PreSurfaceUser,
+	// talon: with the same first three members).
+	struct PreSurfaceUser : public CGLLNode
+	{
+		CPreSurface		*m_pSurface;	// +0x08
+		const char		*m_pName;		// +0x0c (a string of CPreWorld::m_StringHolder)
+		DWORD			m_Index;		// +0x10 (its index in the .dat file)
+	};
+
+	typedef char TALON_SIZE_PreSurfaceUser[sizeof(PreSurfaceUser) == 0x14 ? 1 : -1];
+
+
 	class CPreWorld
 	{
 		public:
@@ -63,6 +77,18 @@
 			// talon: Slot 1. Writes the .dat file (version 50, 0x00425f49),
 			// talon: called through the vtable by 0x004300e0. dbg 0x00429400.
 			virtual BOOL		SaveFile(CAbstractIO &file);		// 0x00425ef0
+
+			// talon: the .dat data of one world (the main world or a
+			// talon: world model): 0 if it loaded, 2 if an index is bad.
+			// talon: LoadFile calls it for each. Name ours.
+			DWORD				LoadWorld(CAbstractIO &file);		// 0x004262a0
+			// talon: the polies' texture origins, then the light map
+			// talon: of each light mapped poly. Name ours.
+			void				LoadLightMapData(CAbstractIO &file);	// 0x00427940
+
+			// talon: each surface's inverse texture vectors (LoadFile's
+			// talon: last call; Processing 0x004307a0). The 2001 name.
+			void				SetupSurfaceTextureVectors();	// 0x0042a430
 
 			void				Term();					// 0x004251c0 (clears the name, TermGeometry, the objects, the strings; m_RootNode = NODE_OUT)
 			void				TermGeometry();			// 0x00425200
@@ -85,7 +111,6 @@
 			// talon:   0x00425350 <- BrushToWorld, BspGen
 			// talon:   0x0042a0f0 <- BspGen, Processing
 			// talon:   0x0042a2d0 <- VisListBuilder's code
-			// talon:   0x0042a430 <- Processing
 			// talon:   0x0042ac20 <- LightMapMaker
 			// talon:   0x0042b690 <- BspGen
 			// talon:   0x0042b840 <- BspHullMaker, Processing
@@ -104,9 +129,10 @@
 			// talon: member of a class with doubles at +0x08 (the
 			// talon: destructor's funclets clear m_Unknown_08 at +0x08).
 
-			// talon: +0x08, a list; its type is not known yet (2001:
-			// talon: m_Unknown_04, CGLinkedList<void*>).
-			CGLinkedList<void*>			m_Unknown_08;
+			// talon: +0x08, the surface users (the .dat load makes them,
+			// talon: 0x004271f0..0x00427384). 2001: m_Unknown_04,
+			// talon: CGLinkedList<void*>. Name ours.
+			CGLinkedList<PreSurfaceUser*>	m_SurfaceUsers;
 
 			// talon: +0x10. GetWorldStats (0x0043122f) gives its count
 			// talon: as the number of output polies. The polies' list
