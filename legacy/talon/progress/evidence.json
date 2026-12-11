@@ -21,6 +21,48 @@
    "map": "255ccd1ed73893f4e90f2960a709671c9437ce905a20d2a14ed5d36a807ed14d",
    "rsp": "6a5fd4e582816c37dd8349d293d142db106fc853d84d4fd4601f9132691cefbd"
   },
+  "LandExport.dll (AvP2)": {
+   "cmd": "d7980e55744642150112bb505c3091bf209fd7ac180a586d3be8f93fe6fb5e18",
+   "image": "f3d5d0e24fcf50fd21c24f47b00bfba2a506c80d6c0f3ebc34aa2fa94ef84734",
+   "link_command": "cd src/LT2/tools/LandExport && { printf '%s\\n' 'kernel32.lib' 'user32.lib' 'gdi32.lib' 'winspool.lib' 'comdlg32.lib' 'advapi32.lib' 'shell32.lib' 'ole32.lib' 'oleaut32.lib' 'uuid.lib' 'odbc32.lib' 'odbccp32.lib' 'SAA.lib' '/nologo' '/dll' '/machine:I386' '/libpath:..\\..\\built\\SAA' '/nodefaultlib:\\proj\\libs\\release\\StdLithMFC.lib' '/nodefaultlib:\\proj\\libs\\release\\StdLith.lib' '/nodefaultlib:\\proj\\libs\\release\\zlib.lib' '/nodefaultlib:\\Proj\\Libs\\Release\\lith.lib' '/nodefaultlib:\\proj\\libs\\release\\regmgr.lib' '/out:..\\..\\built\\Release\\tools\\LandExport\\LandExport.dll' '/map:s:\\LT2\\built\\Release\\tools\\LandExport\\LandExport.map' '..\\..\\built\\Release\\tools\\LandExport\\BasePoly.obj' '..\\..\\built\\Release\\tools\\LandExport\\EditBrush.obj' '..\\..\\built\\Release\\tools\\LandExport\\EditObjects.obj' '..\\..\\built\\Release\\tools\\LandExport\\EditPoly.obj' '..\\..\\built\\Release\\tools\\LandExport\\EditRegion.obj' '..\\..\\built\\Release\\tools\\LandExport\\genericprop_setup.obj' '..\\..\\built\\Release\\tools\\LandExport\\geomroutines.obj' '..\\..\\built\\Release\\tools\\LandExport\\LandExport.obj' '..\\..\\built\\Release\\tools\\LandExport\\ltengineobjects.obj' '..\\..\\built\\Release\\tools\\LandExport\\ltquatbase.obj' '..\\..\\built\\Release\\tools\\LandExport\\Navigator.obj' '..\\..\\built\\Release\\tools\\LandExport\\node_ops.obj' '..\\..\\built\\Release\\tools\\LandExport\\PropList.obj' '..\\..\\built\\Release\\tools\\LandExport\\WorldNode.obj' '..\\..\\lithshared\\built\\ReleaseNOLF\\Lib_ZLib\\Lib_ZLib.lib' '..\\..\\lithshared\\built\\ReleaseSoft\\Lib_StdLith\\Lib_StdLith.lib' > /repo/src/LT2/built/Release/tools/LandExport/LandExport.dll.rsp; } && WINEPREFIX=/repo/.wine/drives WINEPATH='t:\\msvc-6.00-8447\\BIN' INCLUDE='t:\\msvc-6.00-8447\\INCLUDE;t:\\msvc-6.00-8447\\MFC\\INCLUDE' LIB='t:\\msvc-6.00-8447\\LIB;t:\\msvc-6.00-8447\\MFC\\LIB' wine /ext/toolchains/msvc-6.00-8447/BIN/link.exe '@s:\\LT2\\built\\Release\\tools\\LandExport\\LandExport.dll.rsp'",
+   "map": "0b58b1a7af6fe13001a37450d5e99b4797d623a7a126a88393c7e908dc18f3c0",
+   "rsp": "494eb8361d20ec268e58e10faf01b11d91ec2ab8f050391a86bee20b624e6397"
+  },
+  "LandExport.dll (NOLF)": {
+   "cmd": "dd0ee2d22686437cc8ff50211d2e643649788df4dc3a606e13592c62ee976dae",
+   "image": "b44cae4497e18a5faac31732d8f455916ed1f0370228224322acc7dd7c634eaa",
+   "link_command": "cd src/LT2/tools/LandExport && { printf '%s\\n' 'kernel32.lib' 'user32.lib' 'gdi32.lib' 'winspool.lib' 'comdlg32.lib' 'advapi32.lib' 'shell32.lib' 'ole32.lib' 'oleaut32.lib' 'uuid.lib' 'odbc32.lib' 'odbccp32.lib' 'SAA.lib' '/nologo' '/dll' '/machine:I386' '/libpath:..\\..\\built\\SAA' '/nodefaultlib:\\proj\\libs\\release\\StdLithMFC.lib' '/nodefaultlib:\\proj\\libs\\release\\StdLith.lib' '/nodefaultlib:\\proj\\libs\\release\\zlib.lib' '/nodefaultlib:\\Proj\\Libs\\Release\\lith.lib' '/nodefaultlib:\\proj\\libs\\release\\regmgr.lib' '/out:..\\..\\built\\ReleaseNOLF\\tools\\LandExport\\LandExport.dll' '/map:s:\\LT2\\built\\ReleaseNOLF\\tools\\LandExport\\LandExport.map' '..\\..\\built\\ReleaseNOLF\\tools\\LandExport\\BasePoly.obj' '..\\..\\built\\ReleaseNOLF\\tools\\LandExport\\EditBrush.obj' '..\\..\\built\\ReleaseNOLF\\tools\\LandExport\\EditObjects.obj' '..\\..\\built\\ReleaseNOLF\\tools\\LandExport\\EditPoly.obj' '..\\..\\built\\ReleaseNOLF\\tools\\LandExport\\EditRegion.obj' '..\\..\\built\\ReleaseNOLF\\tools\\LandExport\\genericprop_setup.obj' '..\\..\\built\\ReleaseNOLF\\tools\\LandExport\\geomroutines.obj' '..\\..\\built\\ReleaseNOLF\\tools\\LandExport\\LandExport.obj' '..\\..\\built\\ReleaseNOLF\\tools\\LandExport\\ltengineobjects.obj' '..\\..\\built\\ReleaseNOLF\\tools\\LandExport\\ltquatbase.obj' '..\\..\\built\\ReleaseNOLF\\tools\\LandExport\\Navigator.obj' '..\\..\\built\\ReleaseNOLF\\tools\\LandExport\\node_ops.obj' '..\\..\\built\\ReleaseNOLF\\tools\\LandExport\\PropList.obj' '..\\..\\built\\ReleaseNOLF\\tools\\LandExport\\WorldNode.obj' '..\\..\\lithshared\\built\\ReleaseNOLF\\Lib_ZLib\\Lib_ZLib.lib' '..\\..\\lithshared\\built\\ReleaseSoft\\Lib_StdLith\\Lib_StdLith.lib' > /repo/src/LT2/built/ReleaseNOLF/tools/LandExport/LandExport.dll.rsp; } && WINEPREFIX=/repo/.wine/drives WINEPATH='t:\\msvc-6.00-8168\\BIN' INCLUDE='t:\\msvc-6.00-8168\\INCLUDE;t:\\msvc-6.00-8168\\MFC\\INCLUDE' LIB='t:\\msvc-6.00-8168\\LIB;t:\\msvc-6.00-8168\\MFC\\LIB' wine /ext/toolchains/msvc-6.00-8168/BIN/link.exe '@s:\\LT2\\built\\ReleaseNOLF\\tools\\LandExport\\LandExport.dll.rsp'",
+   "map": "0b58b1a7af6fe13001a37450d5e99b4797d623a7a126a88393c7e908dc18f3c0",
+   "rsp": "f20c8036903334b8a03547626ad2d6cec05668c33151797bc1e98659e200a424"
+  },
+  "LithExport.dll (AvP2)": {
+   "cmd": "15d4a8e0a3e851323a256c6ef04a448c75a585a9bc3ccab5a9908c0fa996243c",
+   "image": "f9908751947df0b984459633a3d582dd4c86881461ce33059ddc79a533956b4a",
+   "link_command": "cd src/LT2/tools/model/SoftExport && { printf '%s\\n' 'kernel32.lib' 'user32.lib' 'gdi32.lib' 'winspool.lib' 'comdlg32.lib' 'advapi32.lib' 'shell32.lib' 'ole32.lib' 'oleaut32.lib' 'uuid.lib' 'odbc32.lib' 'odbccp32.lib' 'SAA.lib' '/nologo' '/dll' '/machine:I386' '/libpath:..\\..\\..\\built\\SAA' '/out:..\\..\\..\\built\\Release\\tools\\LithExport\\LithExport.dll' '/map:s:\\LT2\\built\\Release\\tools\\LithExport\\LithExport.map' '..\\..\\..\\built\\Release\\tools\\LithExport\\conparse.obj' '..\\..\\..\\built\\Release\\tools\\LithExport\\convmodel_soft.obj' '..\\..\\..\\built\\Release\\tools\\LithExport\\genltstream.obj' '..\\..\\..\\built\\Release\\tools\\LithExport\\geomroutines.obj' '..\\..\\..\\built\\Release\\tools\\LithExport\\ltquatbase.obj' '..\\..\\..\\built\\Release\\tools\\LithExport\\model.obj' '..\\..\\..\\built\\Release\\tools\\LithExport\\model_cleanup.obj' '..\\..\\..\\built\\Release\\tools\\LithExport\\model_load.obj' '..\\..\\..\\built\\Release\\tools\\LithExport\\model_ops.obj' '..\\..\\..\\built\\Release\\tools\\LithExport\\model_save.obj' '..\\..\\..\\built\\Release\\tools\\LithExport\\modelallocations.obj' '..\\..\\..\\built\\Release\\tools\\LithExport\\modelcallbacks.obj' '..\\..\\..\\built\\Release\\tools\\LithExport\\simple_dalloc.obj' '..\\..\\..\\built\\Release\\tools\\LithExport\\softexport.obj' '..\\..\\..\\built\\Release\\tools\\LithExport\\streamsim.obj' '..\\..\\..\\built\\Release\\tools\\LithExport\\transformmaker.obj' '..\\..\\..\\lithshared\\built\\ReleaseSoft\\Lib_StdLith\\Lib_StdLith.lib' > /repo/src/LT2/built/Release/tools/LithExport/LithExport.dll.rsp; } && WINEPREFIX=/repo/.wine/drives WINEPATH='t:\\msvc-6.00-8447\\BIN' INCLUDE='t:\\msvc-6.00-8447\\INCLUDE;t:\\msvc-6.00-8447\\MFC\\INCLUDE' LIB='t:\\msvc-6.00-8447\\LIB;t:\\msvc-6.00-8447\\MFC\\LIB' wine /ext/toolchains/msvc-6.00-8447/BIN/link.exe '@s:\\LT2\\built\\Release\\tools\\LithExport\\LithExport.dll.rsp'",
+   "map": "160a3abf268bd433ec760c7a065c4ac63346983c0b281917f9b2037c462e1233",
+   "rsp": "333a5e3b0ad0448e9e81ca15787d1fc1f34a5d93222c5071d50d0b3e8d983aa8"
+  },
+  "LithExport.dll (AvP2):rsrc": {
+   "cmd": "15d4a8e0a3e851323a256c6ef04a448c75a585a9bc3ccab5a9908c0fa996243c",
+   "image": "f9908751947df0b984459633a3d582dd4c86881461ce33059ddc79a533956b4a",
+   "link_command": "cd src/LT2/tools/model/SoftExport && { printf '%s\\n' 'kernel32.lib' 'user32.lib' 'gdi32.lib' 'winspool.lib' 'comdlg32.lib' 'advapi32.lib' 'shell32.lib' 'ole32.lib' 'oleaut32.lib' 'uuid.lib' 'odbc32.lib' 'odbccp32.lib' 'SAA.lib' '/nologo' '/dll' '/machine:I386' '/libpath:..\\..\\..\\built\\SAA' '/out:..\\..\\..\\built\\Release\\tools\\LithExport\\LithExport.dll' '/map:s:\\LT2\\built\\Release\\tools\\LithExport\\LithExport.map' '..\\..\\..\\built\\Release\\tools\\LithExport\\conparse.obj' '..\\..\\..\\built\\Release\\tools\\LithExport\\convmodel_soft.obj' '..\\..\\..\\built\\Release\\tools\\LithExport\\genltstream.obj' '..\\..\\..\\built\\Release\\tools\\LithExport\\geomroutines.obj' '..\\..\\..\\built\\Release\\tools\\LithExport\\ltquatbase.obj' '..\\..\\..\\built\\Release\\tools\\LithExport\\model.obj' '..\\..\\..\\built\\Release\\tools\\LithExport\\model_cleanup.obj' '..\\..\\..\\built\\Release\\tools\\LithExport\\model_load.obj' '..\\..\\..\\built\\Release\\tools\\LithExport\\model_ops.obj' '..\\..\\..\\built\\Release\\tools\\LithExport\\model_save.obj' '..\\..\\..\\built\\Release\\tools\\LithExport\\modelallocations.obj' '..\\..\\..\\built\\Release\\tools\\LithExport\\modelcallbacks.obj' '..\\..\\..\\built\\Release\\tools\\LithExport\\simple_dalloc.obj' '..\\..\\..\\built\\Release\\tools\\LithExport\\softexport.obj' '..\\..\\..\\built\\Release\\tools\\LithExport\\streamsim.obj' '..\\..\\..\\built\\Release\\tools\\LithExport\\transformmaker.obj' '..\\..\\..\\lithshared\\built\\ReleaseSoft\\Lib_StdLith\\Lib_StdLith.lib' > /repo/src/LT2/built/Release/tools/LithExport/LithExport.dll.rsp; } && WINEPREFIX=/repo/.wine/drives WINEPATH='t:\\msvc-6.00-8447\\BIN' INCLUDE='t:\\msvc-6.00-8447\\INCLUDE;t:\\msvc-6.00-8447\\MFC\\INCLUDE' LIB='t:\\msvc-6.00-8447\\LIB;t:\\msvc-6.00-8447\\MFC\\LIB' wine /ext/toolchains/msvc-6.00-8447/BIN/link.exe '@s:\\LT2\\built\\Release\\tools\\LithExport\\LithExport.dll.rsp'",
+   "map": "160a3abf268bd433ec760c7a065c4ac63346983c0b281917f9b2037c462e1233",
+   "rsp": "333a5e3b0ad0448e9e81ca15787d1fc1f34a5d93222c5071d50d0b3e8d983aa8"
+  },
+  "LithExport.dll (NOLF)": {
+   "cmd": "83e7076278339952e3b4e970563518e02ad4dc931ec387b84180b3c27a6729d1",
+   "image": "d1873322a55dc53098ee49c82c1f7e74f79740026afa5080f828b4e2a7e68fcf",
+   "link_command": "cd src/LT2/tools/model/SoftExport && { printf '%s\\n' 'kernel32.lib' 'user32.lib' 'gdi32.lib' 'winspool.lib' 'comdlg32.lib' 'advapi32.lib' 'shell32.lib' 'ole32.lib' 'oleaut32.lib' 'uuid.lib' 'odbc32.lib' 'odbccp32.lib' 'SAA.lib' '/nologo' '/dll' '/incremental:yes' '/machine:I386' '/libpath:..\\..\\..\\built\\SAA' '/out:..\\..\\..\\built\\Debug\\tools\\LithExport\\LithExport.dll' '/map:s:\\LT2\\built\\Debug\\tools\\LithExport\\LithExport.map' '..\\..\\..\\built\\Debug\\tools\\LithExport\\conparse.obj' '..\\..\\..\\built\\Debug\\tools\\LithExport\\convmodel_soft.obj' '..\\..\\..\\built\\Debug\\tools\\LithExport\\genltstream.obj' '..\\..\\..\\built\\Debug\\tools\\LithExport\\geomroutines.obj' '..\\..\\..\\built\\Debug\\tools\\LithExport\\ltquatbase.obj' '..\\..\\..\\built\\Debug\\tools\\LithExport\\model.obj' '..\\..\\..\\built\\Debug\\tools\\LithExport\\model_cleanup.obj' '..\\..\\..\\built\\Debug\\tools\\LithExport\\model_load.obj' '..\\..\\..\\built\\Debug\\tools\\LithExport\\model_ops.obj' '..\\..\\..\\built\\Debug\\tools\\LithExport\\model_save.obj' '..\\..\\..\\built\\Debug\\tools\\LithExport\\modelallocations.obj' '..\\..\\..\\built\\Debug\\tools\\LithExport\\modelcallbacks.obj' '..\\..\\..\\built\\Debug\\tools\\LithExport\\simple_dalloc.obj' '..\\..\\..\\built\\Debug\\tools\\LithExport\\softexport.obj' '..\\..\\..\\built\\Debug\\tools\\LithExport\\streamsim.obj' '..\\..\\..\\built\\Debug\\tools\\LithExport\\transformmaker.obj' '..\\..\\..\\lithshared\\built\\DebugSoft\\Lib_StdLith\\Lib_StdLith.lib' > /repo/src/LT2/built/Debug/tools/LithExport/LithExport.dll.rsp; } && WINEPREFIX=/repo/.wine/drives WINEPATH='t:\\msvc-6.00-8168\\BIN' INCLUDE='t:\\msvc-6.00-8168\\INCLUDE;t:\\msvc-6.00-8168\\MFC\\INCLUDE' LIB='t:\\msvc-6.00-8168\\LIB;t:\\msvc-6.00-8168\\MFC\\LIB' wine /ext/toolchains/msvc-6.00-8168/BIN/link.exe '@s:\\LT2\\built\\Debug\\tools\\LithExport\\LithExport.dll.rsp'",
+   "map": "fa0b83a0880cf0e5b4eb04a3da89257c413d6cc0c69606c8e9c7ecc45e3966ef",
+   "rsp": "16676a954b16d2d1e6dce7a838812c8ae90a9edef61f3118571b9ef34949b407"
+  },
+  "LithExport.dll (NOLF):rsrc": {
+   "cmd": "83e7076278339952e3b4e970563518e02ad4dc931ec387b84180b3c27a6729d1",
+   "image": "d1873322a55dc53098ee49c82c1f7e74f79740026afa5080f828b4e2a7e68fcf",
+   "link_command": "cd src/LT2/tools/model/SoftExport && { printf '%s\\n' 'kernel32.lib' 'user32.lib' 'gdi32.lib' 'winspool.lib' 'comdlg32.lib' 'advapi32.lib' 'shell32.lib' 'ole32.lib' 'oleaut32.lib' 'uuid.lib' 'odbc32.lib' 'odbccp32.lib' 'SAA.lib' '/nologo' '/dll' '/incremental:yes' '/machine:I386' '/libpath:..\\..\\..\\built\\SAA' '/out:..\\..\\..\\built\\Debug\\tools\\LithExport\\LithExport.dll' '/map:s:\\LT2\\built\\Debug\\tools\\LithExport\\LithExport.map' '..\\..\\..\\built\\Debug\\tools\\LithExport\\conparse.obj' '..\\..\\..\\built\\Debug\\tools\\LithExport\\convmodel_soft.obj' '..\\..\\..\\built\\Debug\\tools\\LithExport\\genltstream.obj' '..\\..\\..\\built\\Debug\\tools\\LithExport\\geomroutines.obj' '..\\..\\..\\built\\Debug\\tools\\LithExport\\ltquatbase.obj' '..\\..\\..\\built\\Debug\\tools\\LithExport\\model.obj' '..\\..\\..\\built\\Debug\\tools\\LithExport\\model_cleanup.obj' '..\\..\\..\\built\\Debug\\tools\\LithExport\\model_load.obj' '..\\..\\..\\built\\Debug\\tools\\LithExport\\model_ops.obj' '..\\..\\..\\built\\Debug\\tools\\LithExport\\model_save.obj' '..\\..\\..\\built\\Debug\\tools\\LithExport\\modelallocations.obj' '..\\..\\..\\built\\Debug\\tools\\LithExport\\modelcallbacks.obj' '..\\..\\..\\built\\Debug\\tools\\LithExport\\simple_dalloc.obj' '..\\..\\..\\built\\Debug\\tools\\LithExport\\softexport.obj' '..\\..\\..\\built\\Debug\\tools\\LithExport\\streamsim.obj' '..\\..\\..\\built\\Debug\\tools\\LithExport\\transformmaker.obj' '..\\..\\..\\lithshared\\built\\DebugSoft\\Lib_StdLith\\Lib_StdLith.lib' > /repo/src/LT2/built/Debug/tools/LithExport/LithExport.dll.rsp; } && WINEPREFIX=/repo/.wine/drives WINEPATH='t:\\msvc-6.00-8168\\BIN' INCLUDE='t:\\msvc-6.00-8168\\INCLUDE;t:\\msvc-6.00-8168\\MFC\\INCLUDE' LIB='t:\\msvc-6.00-8168\\LIB;t:\\msvc-6.00-8168\\MFC\\LIB' wine /ext/toolchains/msvc-6.00-8168/BIN/link.exe '@s:\\LT2\\built\\Debug\\tools\\LithExport\\LithExport.dll.rsp'",
+   "map": "fa0b83a0880cf0e5b4eb04a3da89257c413d6cc0c69606c8e9c7ecc45e3966ef",
+   "rsp": "16676a954b16d2d1e6dce7a838812c8ae90a9edef61f3118571b9ef34949b407"
+  },
   "MaxDTXLoader30.bmi": {
    "cmd": "0203bee8fc8dbd2fe79238955e50be938d54b0d72f63ef5ca883ee116747678e",
    "image": "113dae6d138393ead688a519c6061421506b707a1b9d64201cbc5efa6f14f583",
@@ -205,15 +247,18 @@
   },
   "lithrez.exe": {
    "cmd": "b95cd3901d9bd581cf62786a7db484c8127d9c16faf084d5cd0139602e1a1e22",
-   "image": "5577e538f24232b6b88507e089074cdbc55a412d247ddce5b6c4e3e5c4187395",
+   "image": "dc6a47ecafe568ce237212fcbee500edc234ca01c6f72e3797c0b74320fac986",
    "link_command": "cd src/LT2/tools/LithRez && { printf '%s\\n' 'libc.lib' 'kernel32.lib' '/nologo' '/subsystem:console' '/machine:I386' '/out:..\\..\\built\\Release\\tools\\LithRez\\LithRez.exe' '/map:s:\\LT2\\built\\Release\\tools\\LithRez\\LithRez.map' '..\\..\\built\\Release\\tools\\LithRez\\lithrez.obj' '..\\..\\built\\Release\\tools\\LithRez\\rezutils.obj' '..\\..\\built\\Release\\tools\\LithRez\\RezMgr\\RezMgr.lib' '..\\..\\built\\Release\\tools\\LithRez\\Lith\\Lith.lib' > /repo/src/LT2/built/Release/tools/LithRez/LithRez.exe.rsp; } && WINEPREFIX=/repo/.wine/drives WINEPATH='t:\\msvc-5.00-7303\\BIN' INCLUDE='t:\\msvc-5.00-7303\\INCLUDE' LIB='t:\\msvc-5.00-7303\\LIB' wine /ext/toolchains/msvc-5.00-7303/BIN/link.exe '@s:\\LT2\\built\\Release\\tools\\LithRez\\LithRez.exe.rsp'",
-   "map": "2202b921ce747d0e2a05edec084e24b1f3472fc1469b8f89a0dd1d299582f5ee",
+   "map": "8a16a54182da1ccaa9a191c3b35daedb8964b50d6bc8ab2e1818059df999d314",
    "rsp": "49d1fe6541f6d2807ea9da213a3726bbfa5abfd4e059a6011a87792af0e3b61d"
   }
  },
  "config": {
   "progress/DEdit-screen-exclude.csv": "3033b9f066bdad52b06e2f2036ef652e79348a628a0bc1fac464f59e41dce4f0",
   "progress/DEdit_map.md": "8b71fadd6cbb28563c22635d886a845942390d311cd6b5b5b3d70ef30a560bf4",
+  "progress/LandExport_map.md": "9e548770459e4f9c5dcad5139d03700154e3792ae66ffb84e9726d8ac582c272",
+  "progress/LithExport-avp2_map.md": "273919991a64456d452d48a4f3bd71f4a8406519a901c12b90f35101295be54f",
+  "progress/LithExport-nolf_map.md": "8e5fe635cbaf706d8f95c95a2562afbe9b9057ff0b84900658916442485dc0dd",
   "progress/MaxDTXLoader30-screen-exclude.csv": "75026a650fc8f7a7ddc0e9f2a8cfe1357d834a606a6fc0b9700d0e31a67887fd",
   "progress/MaxDTXLoader40-screen-exclude.csv": "1c29ac45d5fa95b34210c024dbf344fb34986d03fc637a8e4255c3e2c00121ca",
   "progress/MaxModelExport30-screen-exclude.csv": "4153e5c6ddd7e25681c957c1e14ba41733905f2c4d6e85dce00f313bf8a20917",
@@ -233,12 +278,12 @@
   "progress/Processor_avp2_map.md": "d9529ae46e6377283e09537486e48942f7600d1a10762900a5dec7c3910bd828",
   "progress/Processor_nolf_map.md": "d2652f202e92efb82cd273a68c7e9c8ad26ff40aa5e47d215610289a84fb0831",
   "progress/corrections.txt": "64c7b18c9e8110fc35ed05a6929aed623d0cb011f65f2d8479941c35e00c4152",
-  "progress/data-known.txt": "2a8ec91e7ee324c7963dbcbc5202ec6bb07a554f1c77d7445f8e55fe749c6b9b",
+  "progress/data-known.txt": "f28d726a2a643fe7f4311ee3b0ae8d4d6447212b27e2883fda5758adeff1ebb0",
   "progress/extent-splits.csv": "67ff82326926b609ba5c5e0558542cadd707f0b1ef53c72a3d8b2082b3512f43",
   "progress/lithrez-screen-exclude.csv": "4ffd5cd416d3b89929445f85d2ba0ebeef5e01fe4bb415c8419751268cbbd036",
   "progress/reference.sha256": "9c4638b4135965bfcad9e4a91f214bdc832e136ed53f94a6757fc63853f36fc3",
-  "progress/targets.py": "d4ccf7a5d411e1817c3b65c147f9ea6a79d118ce09343ebf650935ae6b3f84f8",
-  "progress/vtab-known.txt": "ba522bc10c328de15c9c176a8949fbd822d97ebc19a35a04e51d20f2e94b20a7"
+  "progress/targets.py": "ee8ef3b65a8c2e48523d0621f9d3d6e6a74523ba6dc61bfe7962afd7b752a2f3",
+  "progress/vtab-known.txt": "302d415688d6546b0b261599a551fcbae960fdfbad8ae87a01b2ce77fc8a1808"
  },
  "reference": {
   "out/reference/avp2tools/Tools/Exporters/LandExport.dll": "b46e6518cf5f9568b510bc68ef341c4ff8b1af7d1af086b30232765060e1bd84",
@@ -267,13 +312,12 @@
   "out/reference/nolftools001/Tools/TProcessor.exe": "f67cd04d72681154d58884e2db985b6e3ed1aee440cefbaadf7f1dff4afe5283"
  },
  "result": {
-  "out/progress/functions.csv": "b8edb187b9a56ac209ad2a620a4ad2981861cb3965053fa3eaa98dbeba8d05ea",
-  "out/progress/summary.json": "914bc1ca7a61653ed11eeee230d6a2b4455203bf0f6b63f905f3945f634a327d"
+  "out/progress/functions.csv": "d7cdc7d89fb67c25f93a3996505a7734d798a41fbc37802ffcb1cf20cb0bb211",
+  "out/progress/summary.json": "b759305d5162f6bccc3c90ff7841adf3823f772ed9f12d7007fc2fde0373e673"
  },
  "source": {
-  "modified_files": 3,
-  "revision": "c2ea15c7d2963bfd84ab442d8e1316dab0aca5ad",
-  "submodule ext/rez": "fecfb796bfcf368cf279ba27e44699416cb34b92",
+  "modified_files": 6,
+  "revision": "85595727024a990664aec5b192dee866c3d8b0c4",
   "submodule ext/toolchains": "6988d3294df9286dde2526fef409ab864477fe3d",
   "submodule ext/tools": "44f478e29ca92830d3529c6c224d2d3865031ee8"
  },
@@ -287,6 +331,11 @@
    "computed": "a9256c6db678444e64a0cd5dfe776fc2a1987d945e480585026e3b64e90f6f8c",
    "matches": true,
    "pinned": "a9256c6db678444e64a0cd5dfe776fc2a1987d945e480585026e3b64e90f6f8c"
+  },
+  "msvc-6.00-8168": {
+   "computed": "17b81cd04ffa07047450a2f6c706f51f76b1610f30835e12e25d0b742b2c986a",
+   "matches": true,
+   "pinned": "17b81cd04ffa07047450a2f6c706f51f76b1610f30835e12e25d0b742b2c986a"
   },
   "msvc-6.00-8447": {
    "computed": "a395f322bc376675f232fdf54d127b38f40383571715e968ecf7343bebf2890e",
