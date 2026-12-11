@@ -179,6 +179,10 @@ SOURCE=.\softexport.cpp
 # End Source File
 # Begin Source File
 
+SOURCE=.\softutils.cpp
+# End Source File
+# Begin Source File
+
 SOURCE=..\..\shared\engine\streamsim.cpp
 # End Source File
 # Begin Source File
@@ -196,6 +200,14 @@ SOURCE=.\convmodel_soft.h
 # Begin Source File
 
 SOURCE=.\exportutils.h
+# End Source File
+# Begin Source File
+
+SOURCE=.\resource.h
+# End Source File
+# Begin Source File
+
+SOURCE=.\softutils.h
 # End Source File
 # End Group
 # End Target
