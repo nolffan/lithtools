@@ -25,8 +25,8 @@ int cp_Parse(char *pCommand, char **pNewCommandPos, char *argBuffer, char **argP
 
 // talon: the palette list that dtx_Create shares the palettes in
 // talon: (0x0041fb70 makes it, 0x0041fbb0 frees it). The names are ours.
-DtxPaletteMgr*	pal_CreateMgr();
-void			pal_DestroyMgr(DtxPaletteMgr *pMgr);
+DtxPaletteMgr*	pal_CreatePaletteMgr();
+void			pal_DeletePaletteMgr(DtxPaletteMgr *pMgr);
 
 
 // talon: 0x00459bf0. Name ours.
@@ -109,7 +109,7 @@ DWORD GetTextureInfo(CPreWorld *pWorld, CGLinkedList<TInfo*> &theList)
 
 	nFlagsGotten = 0;
 
-	g_pPaletteMgr = pal_CreateMgr();
+	g_pPaletteMgr = pal_CreatePaletteMgr();
 
 	for(pos=pWorld->m_Surfaces; pos; )
 	{
@@ -151,7 +151,7 @@ DWORD GetTextureInfo(CPreWorld *pWorld, CGLinkedList<TInfo*> &theList)
 		}
 	}
 
-	pal_DestroyMgr(g_pPaletteMgr);
+	pal_DeletePaletteMgr(g_pPaletteMgr);
 	g_pPaletteMgr = NULL;
 
 	return nFlagsGotten;
