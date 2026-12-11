@@ -39,6 +39,75 @@
 	typedef char TALON_SIZE_SplitStruct[sizeof(SplitStruct) == 0x4c0 ? 1 : -1];
 
 
+	// talon: the epsilon of GetPolySide: 0.01 and -0.01 as doubles
+	// talon: (.data1 0x0045e148, 0x0045e150; dbg 0x005081c8, 0x005081d0).
+	// talon: The 2001 name.
+	#ifndef PRE_POINT_SIDE_EPSILON
+	#define PRE_POINT_SIDE_EPSILON	0.01
+	#endif
+
+
+	// ----------------------------------------------------------------------- //
+	// Classifies the poly against the plane and fills in pStruct.
+	// ----------------------------------------------------------------------- //
+	// talon: GetPolySide<TempPoly, CPrePlane> is 0x00403ff0 (cdecl, after
+	// talon: its first user, ClipPoly in BrushToWorld); dbg 0x004048b0. The
+	// talon: body is the 2001 one (src/LT2/tools/PreProcessorNOLF/SplitPoly.h),
+	// talon: but the distance uses DIST_TO_PLANE, not pPlane->DistTo: the
+	// talon: load order at 0x00403ff0 is DIST_TO_PLANE's. The function is
+	// talon: 368 bytes; the map splits it in 4 rows (0x00403ff0, 0x00404066,
+	// talon: 0x0040406e, 0x0040406f).
+	template<class T, class P>
+	PolySide GetPolySide(P *pPlane, T *pPoly, SplitStruct *pStruct)
+	{
+		DWORD i;
+
+		// Classify all the points.
+		pStruct->m_nIntersect = pStruct->m_nBack = pStruct->m_nFront = 0;
+		for(i=0; i < pPoly->NumVerts(); i++)
+		{
+			pStruct->m_PointDots[i] = DIST_TO_PLANE(pPoly->Pt(i), *pPlane);
+			if(pStruct->m_PointDots[i] > PRE_POINT_SIDE_EPSILON)
+			{
+				++pStruct->m_nFront;
+				pStruct->m_PointSides[i] = FrontSide;
+			}
+			else if(pStruct->m_PointDots[i] < -PRE_POINT_SIDE_EPSILON)
+			{
+				++pStruct->m_nBack;
+				pStruct->m_PointSides[i] = BackSide;
+			}
+			else
+			{
+				++pStruct->m_nIntersect;
+				pStruct->m_PointSides[i] = Intersect;
+			}
+		}
+
+
+		// See which case it is...
+		if(pStruct->m_nIntersect == pPoly->NumVerts())
+		{
+			if(pPlane->m_Normal.Dot(pPoly->Normal()) >= 0)
+				return FrontSide;
+			else
+				return BackSide;
+		}
+		else if( pStruct->m_nFront == 0 )
+		{
+			return BackSide;
+		}
+		else if( pStruct->m_nBack == 0 )
+		{
+			return FrontSide;
+		}
+		else
+		{
+			return Intersect;
+		}
+	}
+
+
 	// ----------------------------------------------------------------------- //
 	// Splits pToSplit on the plane.  You should only call this routine if
 	// GetPolySide() returned Intersect.  The output polygons are allocated
