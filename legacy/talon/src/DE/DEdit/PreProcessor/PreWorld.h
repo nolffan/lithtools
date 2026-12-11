@@ -95,6 +95,7 @@
 
 			void				GetBoundingBox(PVector *pMin, PVector *pMax);	// 0x0042ad40 (MakeHulls 0x00409b4d: max - min)
 			void				SetLeafIndices();		// 0x0042a310
+			void				SetPolyIndices();		// 0x0042a2d0 (MakePVS 0x00436808: each poly's +0x60 = its index in m_Polies; talon: the 2001 name)
 
 			// talon: the world stats (GetWorldStats, 0x00431220, and
 			// talon: 0x004301e0's "Num detail nodes: %d").
@@ -110,7 +111,7 @@
 			// talon:   0x00424090 <- LightMapMaker, 0x00423fc0
 			// talon:   0x00425350 <- BrushToWorld, BspGen
 			// talon:   0x0042a0f0 <- BspGen, Processing
-			// talon:   0x0042a2d0 <- VisListBuilder's code
+			// talon:   0x0042a430 <- Processing
 			// talon:   0x0042ac20 <- LightMapMaker
 			// talon:   0x0042b690 <- BspGen
 			// talon:   0x0042b840 <- BspHullMaker, Processing
