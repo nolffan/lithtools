@@ -113,7 +113,8 @@ void SetNodeIndices(CNodeList &theList)
 
 // talon: GetTreeDepth's (0x0042af80) recursion. The deepest level is in
 // talon: 0x00459c10.
-static int g_MaxRecursionDepth;
+static CPreWorld *g_pRecursionWorld;	// 0x00459c14
+static int g_MaxRecursionDepth;			// 0x00459c10
 
 // 0x00424120
 static void RecurseAndGetTreeDepth(NODEREF iRoot, int depth)
@@ -604,4 +605,243 @@ void CPreWorld::LoadLightMapData(CAbstractIO &file)
 			file.Read(pPoly->m_IndexList[0].m_Indices.GetArray(), pPoly->m_IndexList[0].m_Indices.GetSize() * sizeof(WORD));
 		}
 	}
+}
+
+
+// 0x0042a2d0
+void CPreWorld::SetPolyIndices()
+{
+	DWORD i;
+	GPOS pos;
+
+	i = 0;
+	for(pos=m_Polies; pos; )
+	{
+		m_Polies.GetNext(pos)->m_Index = (WORD)i;
+		++i;
+	}
+}
+
+
+// 0x0042a310
+void CPreWorld::SetLeafIndices()
+{
+	DWORD i;
+
+	for(i=0; i < m_Leaves.GetSize(); i++)
+		m_Leaves[i]->m_Index = (WORD)i;
+}
+
+
+// 0x0042a340
+void CPreWorld::GetTextureNames( CMoArray<const char*> &texNames )
+{
+	DWORD			i;
+	BOOL			bFound;
+	GPOS			pos;
+	CPreSurface		*pSurf;
+
+
+	// Make the list of texture names.
+	texNames.SetSize(0);
+	for( pos=m_Surfaces.GetHeadPosition(); pos; )
+	{
+		pSurf = m_Surfaces.GetNext( pos );
+
+		bFound = FALSE;
+		for( i=0; i < texNames; i++ )
+		{
+			if( texNames[i] == pSurf->m_pTextureName )
+			{
+				bFound = TRUE;
+				break;
+			}
+		}
+
+		if( !bFound )
+			texNames.Append( pSurf->m_pTextureName );
+	}
+}
+
+
+// 0x0042a3e0
+WORD CPreWorld::FindTextureName( const char *pName, CMoArray<const char*> &texNames )
+{
+	if( !pName )
+		return (WORD)-1;
+
+	for( DWORD i=0; i < texNames; i++ )
+		if( texNames[i] == pName )
+			return (WORD)i;
+
+	return (WORD)-1;
+}
+
+
+// 0x0042af80
+int CPreWorld::GetTreeDepth()
+{
+	g_pRecursionWorld = this;
+	g_MaxRecursionDepth = 0;
+	RecurseAndGetTreeDepth(m_RootNode, 1);
+	return g_MaxRecursionDepth;
+}
+
+
+// 0x0042c010
+DWORD CPreWorld::NumDetailNodes()
+{
+	DWORD num=0;
+	GPOS pos;
+
+	for(pos=m_Nodes; pos; )
+	{
+		if(m_Nodes.GetNext(pos)->m_pPoly->GetSurface()->IsDetail())
+			++num;
+	}
+
+	return num;
+}
+
+
+// 0x0042c070
+DWORD CPreWorld::NumNodes()
+{
+	return m_Nodes.GetSize();
+}
+
+
+// 0x0042c080
+DWORD CPreWorld::NumPolyVerts()
+{
+	DWORD num=0;
+	GPOS pos;
+
+	for(pos=m_Polies; pos; )
+		num += m_Polies.GetNext(pos)->NumVerts();
+
+	return num;
+}
+
+
+// 0x0042c0d0
+// talon: the image tests pos at the top of each pass (0x0042c105 jumps
+// talon: back to 0x0042c0d7). A for or while loop on pos gives a test at the
+// talon: bottom (as NumPolyVerts has); only the loop with a break gives the
+// talon: image's code.
+DWORD CPreWorld::NumLightMapNodes()
+{
+	DWORD num=0;
+	GPOS pos;
+	CPrePoly *pPoly;
+
+	pos = m_Polies.GetHeadPosition();
+	for(;;)
+	{
+		if(!pos)
+			break;
+		pPoly = m_Polies.GetNext(pos);
+		num += pPoly->m_IndexList[0].m_Indices.GetSize();
+	}
+
+	return num;
+}
+
+
+// 0x0042c120
+DWORD CPreWorld::CalcVisListMemory()
+{
+	DWORD i, j, size;
+
+	size = 0;
+	for(i=0; i < m_Leaves; i++)
+	{
+		for(j=0; j < m_Leaves[i]->m_LeafLists.m_Lists; j++)
+			size += m_Leaves[i]->m_LeafLists.m_Lists[j]->m_Data.GetSize();
+	}
+
+	return size;
+}
+
+
+// 0x0042c160
+DWORD CPreWorld::CalcVisListCount()
+{
+	DWORD i, count;
+
+	count = 0;
+	for(i=0; i < m_Leaves; i++)
+		count += m_Leaves[i]->m_LeafLists.m_Lists.GetSize();
+
+	return count;
+}
+
+
+// 0x0042c190
+DWORD CPreWorld::NumVisibleLeaves()
+{
+	DWORD i, count;
+
+	count = 0;
+	for(i=0; i < m_Leaves; i++)
+	{
+		if(m_Leaves[i]->m_Flags & 1)
+			++count;
+	}
+
+	return count;
+}
+
+
+// 0x0042c1c0
+DWORD CPreWorld::NumLeafPolies()
+{
+	DWORD i, count;
+
+	count = 0;
+	for(i=0; i < m_Leaves; i++)
+		count += m_Leaves[i]->m_Polies.GetSize();
+
+	return count;
+}
+
+
+// 0x0042b840
+void CPreWorld::TermLeaves()
+{
+	GPOS pos;
+
+	DeleteAndClearArray(m_Leaves);
+
+	for(pos=m_Nodes; pos; )
+		m_Nodes.GetNext(pos)->m_pLeaf = NULL;
+}
+
+
+// 0x0042b890: the light map of each poly is cleared. Name ours.
+void CPreWorld::TermLightMaps()
+{
+	GPOS pos;
+	CPrePoly *pPoly;
+
+	// talon: a loop with a break, as in NumLightMapNodes (the test of pos
+	// talon: is at the top, 0x0042b8a0).
+	pos = m_Polies.GetHeadPosition();
+	for(;;)
+	{
+		if(!pos)
+			break;
+		pPoly = m_Polies.GetNext(pos);
+
+		pPoly->m_IndexList[0].m_Unknown_04 = 0;
+		pPoly->m_IndexList[0].m_Unknown_00 = 0;
+		pPoly->m_IndexList[0].m_Indices.SetSize(0);
+	}
+}
+
+
+// 0x0042b900
+void CPreWorld::RemoveAllNodes()
+{
+	GDeleteAndRemoveElements(m_Nodes);
 }
