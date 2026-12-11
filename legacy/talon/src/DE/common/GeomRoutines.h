@@ -38,6 +38,27 @@
 
 	// ----------------------------------------------------------------------- //
 	//
+	//      Routine:        g_TriArea2
+	//
+	//      Purpose:        Returns twice the signed area of the triangle
+	//                      defined by A, B, C, in the plane with normal N.
+	//
+	// ----------------------------------------------------------------------- //
+	// talon: the 2001 function (src/LT2/tools/shared/engine/geomroutines.h).
+	// talon: Inline in CBasePoly::PointInPoly (0x00401d90) and the
+	// talon: triangulation helpers (0x004032a0, 0x00403450): the arguments
+	// talon: are copies, the two differences are made with the
+	// talon: three-float constructor (0x004015b0) and the cross product is
+	// talon: the out-of-line Cross (0x00401620).
+	template<class T>
+	inline T g_TriArea2( const _CVector<T> N, const _CVector<T> A, const _CVector<T> B, const _CVector<T> C )
+	{
+		return N.Dot( (B - A).Cross(C - A) );
+	}
+
+
+	// ----------------------------------------------------------------------- //
+	//
 	//      Routine:        g_GenerateNormal
 	//
 	//      Purpose:        Generates the normal for the given polygon using
