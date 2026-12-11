@@ -196,9 +196,10 @@ TARGETS = [
     # 2000-09 (NOLF Tools 001); the C runtime static. NOLF's LithExport is a
     # debug build (libcmtd: its asserts name d:\proj\nolf\lt2\tools\model\
     # softexport, and _chkesp starts the runtime). LithMayaExport.mll is a
-    # Maya (1.x/2.0) plug-in of 1999-02. The Softimage|3D exporters build
+    # Maya 1.0 plug-in (API 101) of 1999-02. The Softimage|3D exporters build
     # against a reconstructed SAA.h (src/LT2/tools/SDKFiles/SAA); the Maya
-    # one needs Maya's SDK of the time, which we don't have yet. Ranges: to
+    # one against the Maya 1.0 developer kit (toolchains/maya-1.0-devkit).
+    # Ranges: to
     # the runtime's first member libscan.py finds with msvc-6.00-8447's
     # libcmt (libcmtd for NOLF's LithExport).
     # LithExport: src/LT2/tools/model/SoftExport/LithExport.dsp, one source
@@ -244,11 +245,20 @@ TARGETS = [
                        "src/LT2/lithshared/built/ReleaseSoft/Lib_StdLith/Lib_StdLith.lib",
                        "src/LT2/lithshared/built/ReleaseNOLF/Lib_ZLib/Lib_ZLib.lib"],
          app=[(0x10001000, 0x10013810), (0x1001d700, 0x10023110)]),
-    # The runtime's first member is trnsctrl.obj (0x1000a949); the small
-    # functions from 0x1000a930 look like its own helpers: provisional.
+    # LithMayaExport: src/LT2/tools/LithMayaExport/LithMayaExport.dsw (cl
+    # 8168 /O2, the Maya 1.0 developer kit; progress/LithMayaExport_map.md).
+    # Its own code, then StdLith's abstractio.obj and fileio.obj
+    # (0x1000a680..0x1000a930), to the runtime's delete.obj (operator
+    # delete, 0x1000a930; new.obj's operator new follows at 0x1000a93b).
+    # 0x1000a670 is the linker's thunk for the imported
+    # MPxFileTranslator::reader (the vtable's second slot), out of the
+    # ranges.
     dict(label="LithMayaExport.mll", what="Maya model exporter (1999, AvP2 v1.0)", kind="image",
-         shipped=AVP2 + "/Exporters/LithMayaExport.mll", stem="LithMayaExport", built=None, optional=True,
-         app=[(0x10001000, 0x1000a930)]),
+         shipped=AVP2 + "/Exporters/LithMayaExport.mll", stem="LithMayaExport", optional=True,
+         built="src/LT2/built/Release/tools/LithMayaExport/LithMayaExport.mll",
+         partial_objs=["src/LT2/built/Release/tools/LithMayaExport/*.obj",
+                       "src/LT2/lithshared/built/ReleaseSoft/Lib_StdLith/Lib_StdLith.lib"],
+         app=[(0x10001000, 0x1000a670), (0x1000a680, 0x1000a930)]),
     # ---- the plug-ins of AvP2 Tools Update 2 (built 2002-03-28) ----------
     dict(label="IMFLithDTX.dll", what="Maya .dtx image plug-in (Update 2)", kind="image",
          shipped=U2 + "/Exporters/IMFLithDTX.dll", stem="IMFLithDTX",

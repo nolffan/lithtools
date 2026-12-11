@@ -81,6 +81,8 @@ TALON_RCFLAGS ?=
 #                                          Softimage|3D terrain exporter of
 #                                          AvP2 v1.0 (VC6 SP3) and NOLF Tools
 #                                          001 (VC6 RTM, the NOLF configuration)
+#   src/LT2/tools/LithMayaExport/LithMayaExport.dsw  the Maya model
+#                                          exporter of AvP2 v1.0 (1999), VC6 RTM
 WORKSPACES := \
     src/LT2/lithshared/lithshared.dsw:LT2_StdLith,LT2_ZLib,LT2_RegMgr \
     src/LT2/tools/PreProcessor/Processor.dsw:Processor \
@@ -93,7 +95,8 @@ WORKSPACES := \
     src/LT2/tools/model/SoftExport/LithExport.dsw:LithExport \
     src/LT2/tools/model/SoftExport/LithExportNOLF.dsw@Debug:LithExportNOLF \
     src/LT2/tools/LandExport/LandExport.dsw:LandExport \
-    src/LT2/tools/LandExport/LandExportNOLF.dsw@NOLF:LandExportNOLF
+    src/LT2/tools/LandExport/LandExportNOLF.dsw@NOLF:LandExportNOLF \
+    src/LT2/tools/LithMayaExport/LithMayaExport.dsw:LithMayaExport
 #   src/DE/DEdit/TProcessor/TProcessor.dsw  TProcessor.exe (1998), the
 #                                          DirectEngine world processor: icl
 #                                          4.0 for its own code, VC5 SP3 for
@@ -195,6 +198,15 @@ $(foreach p,LithExport LandExport Soft_StdLith,$(eval ENV_$(p) := $$(ENV_SP3))$(
 $(foreach p,LithExportNOLF LandExportNOLF SoftNOLF_StdLith,$(eval ENV_$(p) := $$(ENV_RTM))$(eval CL_$(p) := $$(VC6RTM)/BIN/cl.exe)\
     $(eval LINK_$(p) := $$(VC6RTM)/BIN/link.exe)$(eval LIBEXE_$(p) := $$(VC6RTM)/BIN/lib.exe))
 SAA_LIB := src/LT2/built/SAA/SAA.lib
+
+# AvP2 v1.0's Maya model exporter, LithMayaExport.mll (1999-02-21;
+# progress/LithMayaExport_map.md): VC6 RTM (cl 12.00.8168, link 6.00.8168)
+# with its libcmt.lib, against the Maya 1.0 developer kit
+# (toolchains/maya-1.0-devkit).
+ENV_LithMayaExport    := $(ENV_RTM)
+CL_LithMayaExport     := $(VC6RTM)/BIN/cl.exe
+LINK_LithMayaExport   := $(VC6RTM)/BIN/link.exe
+LIBEXE_LithMayaExport := $(VC6RTM)/BIN/lib.exe
 
 # The Talon ModelEdit (2001-12-19; progress/ModelEdit_map.md): its own
 # objects and the LT2 libraries it links (LT2_StdLith_alloc,
