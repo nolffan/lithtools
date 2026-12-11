@@ -176,8 +176,10 @@
 		}
 		else
 		{
-			newHead->m_pGNext = newHead;
-			newHead->m_pGPrev = newHead;
+			GPOS pNewHead = newHead;
+
+			pNewHead->m_pGNext = newHead;
+			pNewHead->m_pGPrev = newHead;
 
 			m_pHead = newHead;
 			++m_nElements;
