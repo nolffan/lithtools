@@ -81,8 +81,8 @@ void SetProgressBar(float fPercent)
 	for(i=0; i < NUM_PROGRESS_STARS - nStars; i++)
 		*pPos++ = ' ';
 
-	pPos[0] = ']';
 	pPos[1] = 0;
+	pPos[0] = ']';
 	printf(str);
 }
 
@@ -126,7 +126,7 @@ int main(int argc, char **argv)
 
 	printf("--- DirectEngine World Processor ---\n\n");
 
-	if(argc < 2)
+	if(argc <= 1)
 	{
 		printf("No world file specified.\n");
 		return 0;
