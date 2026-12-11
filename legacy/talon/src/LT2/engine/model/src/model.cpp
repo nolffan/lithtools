@@ -2901,16 +2901,13 @@ LTBOOL Model::RemoveChildModel(uint32 index)
 	// Delete and remove it from the list.
 	delete pInfo;
 	
-	// re arrange our static memory to accomodate the missing childmodel
-	for( i = index ; i < m_nChildModels-1; i++ )
-	{
-		m_ChildModels[i] = m_ChildModels[i+1];	
-	}
-
-	// talon: 2001 doesn't clear the freed slots (0x42c4ce).
+	// talon: 2000's (NOLF 0x1002b400) moves the pointers with memmove, and
+	// its count is in entries, not bytes (a retail bug: only a quarter of
+	// the bytes move).
+	memmove(&m_ChildModels[index], &m_ChildModels[index+1], m_nChildModels-index-1);
 	m_nChildModels--;
 	
-	return true;
+	return TRUE;
 }
 
 
