@@ -858,7 +858,7 @@ BOOL CLightMapMaker::LightTouchesPoly(CLightDef *pLight, CPrePoly *pPoly)
 // talon: 0x00424090 (PreWorld's object). Like BuildSurfacePolyLists
 // talon: (0x00424010), but it takes the surface list only; called after the
 // talon: lightmap to gouraud pass. The name is ours.
-void ClearSurfacePolyLists(CGLinkedList<CPreSurface*> &surfaces);
+void TermSurfacePolyLists(CGLinkedList<CPreSurface*> &surfaces);
 
 
 // talon: 0x00459c00. A flag for each sample of the light map that
@@ -1175,6 +1175,6 @@ DWORD LightmapToGouraud(CPreWorld *pWorld)
 		}
 	}
 
-	ClearSurfacePolyLists(pWorld->m_Surfaces);
+	TermSurfacePolyLists(pWorld->m_Surfaces);
 	return nChanged;
 }
