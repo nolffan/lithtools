@@ -189,6 +189,24 @@
 			#endif
 
 
+			// talon: these four are only in the own objects' copy (__ICL): a
+			// talon: declaration more in the class changes what Visual C++ 5.0
+			// talon: makes of StdLith (see CopyArray, below).
+			#ifdef __ICL
+			// talon: the debug Processor.exe asserts (m_nElements > 0) in
+			// talon: Pop at line 79, Last at line 87 and LastI at line 88
+			// talon: (GenerateUniqueID, dbg 0x0043c7b0). TProcessor.exe
+			// talon: has them inline (0x00436e30).
+			void			Pop()		{ ASSERT(m_nElements > 0); Remove(m_nElements-1); }
+			T&				Last() const	{ ASSERT(m_nElements > 0); return m_pArray[m_nElements-1]; }
+			DWORD			LastI() const	{ ASSERT(m_nElements > 0); return m_nElements-1; }
+
+			// talon: out of line in TProcessor.exe (CMoArray<DWORD>,
+			// talon: 0x00436fa0; dbg 0x0043c9c0): the index of the first
+			// talon: element equal to x, or BAD_INDEX.
+			DWORD			FindElement( const T &x ) const;
+			#endif
+
 			// Number of elements
 							operator unsigned long() const { return m_nElements; }
 
@@ -454,6 +472,24 @@
 		}
 
 		--m_nElements;
+	}
+
+
+	template<class T>
+	MOARRAY_INLINE DWORD CMoArray<T>::FindElement( const T &x ) const
+	{
+		DWORD i, ret = BAD_INDEX;
+
+		for( i=0; i < m_nElements; i++ )
+		{
+			if( m_pArray[i] == x )
+			{
+				ret = i;
+				break;
+			}
+		}
+
+		return ret;
 	}
 
 
