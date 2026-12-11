@@ -37,9 +37,11 @@ CFG=LandExport - Win32 Release
 # ObjectDLLSetup export) are the 2000 SDK's, in this directory: both
 # images have NOLF's version of the classes (BaseClass is 0x10 bytes, no
 # TrueBaseObj, no VisContainer class), not AvP2's later one in sdk/inc.
-# The sources are listed in the images' link order.
-# genericprop_setup.cpp, ltquatbase.cpp and DEdit's Navigator.cpp give
-# what the world classes call (the map does not place them yet).
+# ltquatbase.cpp is the SDK's of each game. The sources are listed in the
+# images' link order: genericprop_setup.cpp (gp_Init and the others, AvP2
+# 0x10006190), ltquatbase.cpp (quat_ConvertFromMatrix, 0x1000f9d0, which
+# MatrixToRotation calls) and DEdit's Navigator.cpp (the three SaveTBW,
+# 0x1000fae0, which CEditRegion::SaveFile calls) are in the images too.
 # Both link StdLith and zlib 1.0.4 as the VC6 SP3 builds (Soft_StdLith,
 # NOLF_ZLib): cl 8168 and 8447 give the same code for them.
 
@@ -146,7 +148,29 @@ SOURCE=.\ltengineobjects.cpp
 # End Source File
 # Begin Source File
 
+SOURCE=..\..\sdk\inc\ltquatbase.cpp
+
+!IF  "$(CFG)" == "LandExport - Win32 Release"
+
+!ELSEIF  "$(CFG)" == "LandExport - Win32 NOLF"
+
+# PROP Exclude_From_Build 1
+
+!ENDIF 
+
+# End Source File
+# Begin Source File
+
 SOURCE=..\..\sdkNOLF\inc\ltquatbase.cpp
+
+!IF  "$(CFG)" == "LandExport - Win32 Release"
+
+# PROP Exclude_From_Build 1
+
+!ELSEIF  "$(CFG)" == "LandExport - Win32 NOLF"
+
+!ENDIF 
+
 # End Source File
 # Begin Source File
 
