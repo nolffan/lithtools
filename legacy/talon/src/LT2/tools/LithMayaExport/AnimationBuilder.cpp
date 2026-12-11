@@ -236,6 +236,9 @@ void CAnimationBuilder::AddNodeKeyFrame(CExpNode *pNode, CExpNode *pRoot,
 
 // 0x10008690: the transform's translation, rotated by its rotation
 // (X, then Y, then Z), and its rotation as a quaternion.
+// Near: the shipped code expands the first SetupRot and Apply only, and
+// its expanded Apply adds the products in another order (z before y);
+// ours expands SetupRot two times.
 BOOL CAnimationBuilder::AddTransform(CExpNode *pNode, CExpAnimNode *pAnimNode, MObject node)
 {
 	MStatus stat;
@@ -285,13 +288,14 @@ BOOL CAnimationBuilder::AddTransform(CExpNode *pNode, CExpAnimNode *pAnimNode, M
 
 
 // 0x10008b10: the mesh's points, in world space.
+// Near: in the expanded Insert of the loop, the shipped code calls
+// _DeleteAndDestroyArray (0x10009980); ours expands it.
 BOOL CAnimationBuilder::AddDeformation(CExpNode *pNode, CExpAnimNode *pAnimNode, MObject mesh)
 {
 	MStatus stat;
 	MFnMesh fnMesh(mesh);
 	MFloatPointArray points;
 	CMoArray<DVector> *pVerts;
-	DVector vert;
 	unsigned i;
 
 	stat = fnMesh.getPoints(points, MSpace::kWorld);
@@ -304,6 +308,8 @@ BOOL CAnimationBuilder::AddDeformation(CExpNode *pNode, CExpAnimNode *pAnimNode,
 
 	for (i=0; i < points.length(); i++)
 	{
+		DVector vert;
+
 		vert.x = points[i].x;
 		vert.y = points[i].y;
 		vert.z = points[i].z;
