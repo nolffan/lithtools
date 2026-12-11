@@ -2477,9 +2477,107 @@ void Model::ParseCommandString()
 
 	m_bFOVOffset = FALSE;
 
-	// talon: 2001's (0x42bceb) switches on the argument count, and has the
-	// fade range and the fade sprite size.
+	// talon: AvP2's (0x10012bf3) switches on the argument count, as the
+	// 2001 copy does. NOLF's (0x1002a2b0), a month newer, tests it with an
+	// if chain. A command of 4 arguments goes into the ">= 3" test, so the
+	// ">= 4" test (ShadowCenterOffset) is never reached (a retail bug).
 	// Parse for level of detail settings...
+#ifdef LITHEXPORT_NOLF
+	parse.Init(m_CommandString);
+	while(parse.Parse())
+	{
+		if(parse.m_nArgs == 2)
+		{
+			// Read in the easy ones.
+			for(i=0; i < (sizeof(floatVars) / sizeof(floatVars[0])); i++)
+			{
+				if(stricmp(floatVars[i].m_pName, parse.m_Args[0]) == 0)
+					*floatVars[i].m_pVal = (float)atof(parse.m_Args[1]);
+			}
+
+			// Check for non-trivial ones..
+			if(stricmp("FadeRangeMin", parse.m_Args[0]) == 0)
+			{
+				SetFadeRange((float)atof(parse.m_Args[1]), m_FadeRangeMax);
+			}
+			else if(stricmp("FadeRangeMax", parse.m_Args[0]) == 0)
+			{
+				SetFadeRange(m_FadeRangeMin, (float)atof(parse.m_Args[1]));
+			}
+			else if(stricmp("FovXOffset", parse.m_Args[0]) == 0)
+			{
+				m_xFOVOffset = (float)atof(parse.m_Args[1]);
+				m_xFOVOffset = MATH_DEGREES_TO_RADIANS(m_xFOVOffset);
+				m_bFOVOffset = TRUE;
+			}
+			else if(stricmp("FovYOffset", parse.m_Args[0]) == 0)
+			{
+				m_yFOVOffset = (float)atof(parse.m_Args[1]);
+				m_yFOVOffset = MATH_DEGREES_TO_RADIANS(m_yFOVOffset);
+				m_bFOVOffset = TRUE;
+			}
+		}
+		else if(parse.m_nArgs == 1)
+		{
+			if(stricmp("NoAnimation", parse.m_Args[0]) == 0)
+			{
+				m_bNoAnimation = TRUE;
+			}
+			else if(stricmp("ShadowEnable", parse.m_Args[0]) == 0)
+			{
+				m_bShadowEnable = TRUE;
+			}
+			else if(stricmp("SpecularEnable", parse.m_Args[0]) == 0)
+			{
+				m_bSpecularEnable = TRUE;
+			}
+			else if(stricmp("Rigid", parse.m_Args[0]) == 0)
+			{
+				m_bRigid = TRUE;
+			}
+		}
+		else if(parse.m_nArgs >= 3)
+		{
+			if(stricmp("FadeSpriteSize", parse.m_Args[0]) == 0)
+			{
+				m_FadeSpriteSizeX = (float)atof(parse.m_Args[1]);
+				m_FadeSpriteSizeY = (float)atof(parse.m_Args[2]);
+			}
+			else if(stricmp("NormalRef", parse.m_Args[0]) == 0)
+			{
+				m_bNormalRef = FALSE;
+				m_iNormalRefNode = INVALID_MODEL_NODE;
+				if(FindNode(parse.m_Args[1], &m_iNormalRefNode))
+				{
+					m_iNormalRefAnim = INVALID_MODEL_ANIM;
+					if(FindAnim(parse.m_Args[2], &m_iNormalRefAnim))
+					{
+						tMaker.m_Anims[0].Init(this, 
+							m_iNormalRefAnim, 0, 
+							m_iNormalRefAnim, 0,
+							0.0f);
+						tMaker.m_nAnims = 1;
+												
+						if(tMaker.SetupTransforms())
+						{
+							m_mNormalRef = m_Transforms[m_iNormalRefNode];
+							m_bNormalRef = TRUE;
+						}							
+					}					
+				}
+			}
+		}
+		else if(parse.m_nArgs >= 4)
+		{
+			if(stricmp("ShadowCenterOffset", parse.m_Args[0]) == 0)
+			{
+				m_vShadowCenterOffset.x = (float)atof(parse.m_Args[1]);
+				m_vShadowCenterOffset.y = (float)atof(parse.m_Args[2]);
+				m_vShadowCenterOffset.z = (float)atof(parse.m_Args[3]);
+			}
+		}
+	}
+#else
 	parse.Init(m_CommandString);
 	while(parse.Parse())
 	{
@@ -2526,12 +2624,14 @@ void Model::ParseCommandString()
 				}
 				else if(stricmp("FovXOffset", parse.m_Args[0]) == 0)
 				{
-					m_xFOVOffset = MATH_DEGREES_TO_RADIANS((float)atof(parse.m_Args[1]));
+					m_xFOVOffset = (float)atof(parse.m_Args[1]);
+					m_xFOVOffset = MATH_DEGREES_TO_RADIANS(m_xFOVOffset);
 					m_bFOVOffset = TRUE;
 				}
 				else if(stricmp("FovYOffset", parse.m_Args[0]) == 0)
 				{
-					m_yFOVOffset = MATH_DEGREES_TO_RADIANS((float)atof(parse.m_Args[1]));
+					m_yFOVOffset = (float)atof(parse.m_Args[1]);
+					m_yFOVOffset = MATH_DEGREES_TO_RADIANS(m_yFOVOffset);
 					m_bFOVOffset = TRUE;
 				}
 			}
@@ -2582,6 +2682,7 @@ void Model::ParseCommandString()
 			break;
 		}
 	}
+#endif
 }
 
 // talon: 2000's (NOLF 0x1002aa10): each square is of the member.
