@@ -1,0 +1,21 @@
+SGI STL 2.03 (Silicon Graphics, 1997-09-08): third-party code, as released.
+
+Source:   https://home.cs.colorado.edu/~main/stl/stl203.tar.gz (a mirror
+          of the SGI STL download page; SGI's own site is gone)
+SHA-256:  6d5e8528261eaedc96893f7d03c592761687b8b66a1520bf3b3021c75ca183bb
+          (the .tar.gz). The files here are the 28 files of the archive,
+          not changed.
+Licence:  the notice in each file (Hewlett-Packard 1994, Silicon Graphics
+          1996-1997): use, copy, modify, distribute and sell are permitted
+          without fee if the copyright notice and the permission notice
+          are kept in all copies.
+
+Why: TProcessor.exe (NOLF Tools 001, 1998-05-31) has the SGI STL's node
+allocator (0x0042d3a0 refill, 0x0042d420 chunk_alloc, 0x0042d580 the
+out-of-memory loop with "out of memory" to cerr), a list and a
+priority_queue over a vector (CPreWorld::InitPolyVertexIndices,
+0x00425350). The release is 2.03, not 3.0: list::erase returns nothing
+and reads position.node's links again for each store (0x004256f6..
+0x00425713), as 2.03's list.h does; 3.0's erase keeps the two links in
+locals and returns the next node. Only PreWorld.cpp uses it
+(TProcessor.dsp gives that file this directory as an include path).

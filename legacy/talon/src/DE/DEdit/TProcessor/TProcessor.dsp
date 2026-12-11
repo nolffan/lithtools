@@ -146,6 +146,15 @@ SOURCE=..\PreProcessor\PrePoly.cpp
 # Begin Source File
 
 SOURCE=..\PreProcessor\PreWorld.cpp
+# talon: the SGI STL (2.03) it was built with, not Visual C++ 5's
+# (..\..\..\incs\sgistl203\SOURCE.txt)
+
+!IF  "$(CFG)" == "TProcessor - Win32 Release"
+
+# ADD CPP /I "..\..\..\incs\sgistl203"
+
+!ENDIF 
+
 # End Source File
 # Begin Source File
 
