@@ -64,11 +64,11 @@
    "rsp": "551f5d8c866da1aa9bced5d7e72bafc1041f3fd0ffbaa0cfa9af58110e2a6021"
   },
   "LithMayaExport.mll": {
-   "cmd": "9ab35d27ca0d6b7fee762cb05133a6b7b5bb9e6ae39019517becb9f72491c869",
-   "image": "2b3a52f6adbb73652f4b9e9ba272c7f7f35cb33697081ea735c2f8983b2c2717",
-   "link_command": "cd src/LT2/tools/LithMayaExport && { printf '%s\\n' 'Foundation.lib' 'OpenMaya.lib' 'kernel32.lib' '/nologo' '/dll' '/machine:I386' '/libpath:t:\\maya-1.0-devkit\\lib' '/nodefaultlib:\\proj\\libs\\release\\StdLithMFC.lib' '/nodefaultlib:\\proj\\libs\\release\\StdLith.lib' '/nodefaultlib:\\proj\\libs\\release\\zlib.lib' '/nodefaultlib:\\Proj\\Libs\\Release\\lith.lib' '/nodefaultlib:\\proj\\libs\\release\\regmgr.lib' '/out:..\\..\\built\\Release\\tools\\LithMayaExport\\LithMayaExport.mll' '/map:s:\\LT2\\built\\Release\\tools\\LithMayaExport\\LithMayaExport.map' '..\\..\\built\\Release\\tools\\LithMayaExport\\ExpScene.obj' '..\\..\\built\\Release\\tools\\LithMayaExport\\modelcallbacks.obj' '..\\..\\built\\Release\\tools\\LithMayaExport\\simple_dalloc.obj' '..\\..\\built\\Release\\tools\\LithMayaExport\\AbcTranslator.obj' '..\\..\\built\\Release\\tools\\LithMayaExport\\AnimationBuilder.obj' '..\\..\\built\\Release\\tools\\LithMayaExport\\GeometryBuilder.obj' '..\\..\\built\\Release\\tools\\LithMayaExport\\PluginMain.obj' '..\\..\\lithshared\\built\\ReleaseSoft\\Lib_StdLith\\Lib_StdLith.lib' > /repo/src/LT2/built/Release/tools/LithMayaExport/LithMayaExport.mll.rsp; } && WINEPREFIX=/repo/.wine/drives WINEPATH='t:\\msvc-6.00-8168\\BIN' INCLUDE='t:\\msvc-6.00-8168\\INCLUDE;t:\\msvc-6.00-8168\\MFC\\INCLUDE' LIB='t:\\msvc-6.00-8168\\LIB;t:\\msvc-6.00-8168\\MFC\\LIB' wine /ext/toolchains/msvc-6.00-8168/BIN/link.exe '@s:\\LT2\\built\\Release\\tools\\LithMayaExport\\LithMayaExport.mll.rsp'",
-   "map": "0d8ec20b67fbcd23295065a5533348f997998924f17e378ded4d197a31c1b3a6",
-   "rsp": "bba0d9f1cb5f8cd4a761a3bd4ea0c55d96abec51022aac1059e2a0e0aeb9c5b8"
+   "cmd": "3ec77a7b6800c83be4e35375f21d0470eea582aea5b6c40b7b91f56475e4abc8",
+   "image": "ab392bc54456e20676ed4a3f01da1cf7a7c1212214e61f6dad6e07670181ed72",
+   "link_command": "cd src/LT2/tools/LithMayaExport && { printf '%s\\n' 'Foundation.lib' 'OpenMaya.lib' 'kernel32.lib' '/nologo' '/dll' '/machine:I386' '/libpath:t:\\maya-1.0-devkit\\lib' '/nodefaultlib:\\proj\\libs\\release\\StdLithMFC.lib' '/nodefaultlib:\\proj\\libs\\release\\StdLith.lib' '/nodefaultlib:\\proj\\libs\\release\\zlib.lib' '/nodefaultlib:\\Proj\\Libs\\Release\\lith.lib' '/nodefaultlib:\\proj\\libs\\release\\regmgr.lib' '/out:..\\..\\built\\Release\\tools\\LithMayaExport\\LithMayaExport.mll' '/map:s:\\LT2\\built\\Release\\tools\\LithMayaExport\\LithMayaExport.map' '..\\..\\built\\Release\\tools\\LithMayaExport\\exportutils.obj' '..\\..\\built\\Release\\tools\\LithMayaExport\\ExpScene.obj' '..\\..\\built\\Release\\tools\\LithMayaExport\\ExpConvert.obj' '..\\..\\built\\Release\\tools\\LithMayaExport\\model.obj' '..\\..\\built\\Release\\tools\\LithMayaExport\\model_cleanup.obj' '..\\..\\built\\Release\\tools\\LithMayaExport\\model_ops.obj' '..\\..\\built\\Release\\tools\\LithMayaExport\\modelcallbacks.obj' '..\\..\\built\\Release\\tools\\LithMayaExport\\simple_dalloc.obj' '..\\..\\built\\Release\\tools\\LithMayaExport\\AbcTranslator.obj' '..\\..\\built\\Release\\tools\\LithMayaExport\\AnimationBuilder.obj' '..\\..\\built\\Release\\tools\\LithMayaExport\\GeometryBuilder.obj' '..\\..\\built\\Release\\tools\\LithMayaExport\\PluginMain.obj' '..\\..\\lithshared\\built\\ReleaseSoft\\Lib_StdLith\\Lib_StdLith.lib' > /repo/src/LT2/built/Release/tools/LithMayaExport/LithMayaExport.mll.rsp; } && WINEPREFIX=/repo/.wine/drives WINEPATH='t:\\msvc-6.00-8168\\BIN' INCLUDE='t:\\msvc-6.00-8168\\INCLUDE;t:\\msvc-6.00-8168\\MFC\\INCLUDE' LIB='t:\\msvc-6.00-8168\\LIB;t:\\msvc-6.00-8168\\MFC\\LIB' wine /ext/toolchains/msvc-6.00-8168/BIN/link.exe '@s:\\LT2\\built\\Release\\tools\\LithMayaExport\\LithMayaExport.mll.rsp'",
+   "map": "dabe1aa65c2647e8b4de7e6b56ea48caf4ed81737f9052a0d88da1debef1a64f",
+   "rsp": "a8954ee13161750186736858b575ed87b281768e25b32f80ab705be751717775"
   },
   "MaxDTXLoader30.bmi": {
    "cmd": "0203bee8fc8dbd2fe79238955e50be938d54b0d72f63ef5ca883ee116747678e",
@@ -273,7 +273,7 @@
   "progress/LandExport_map.md": "c9e150d462657ecfddc765e94f14c781959f8da82f271c057a2516194984f13f",
   "progress/LithExport-avp2_map.md": "273919991a64456d452d48a4f3bd71f4a8406519a901c12b90f35101295be54f",
   "progress/LithExport-nolf_map.md": "8e5fe635cbaf706d8f95c95a2562afbe9b9057ff0b84900658916442485dc0dd",
-  "progress/LithMayaExport_map.md": "ada6143911809c2b3e2b8e450e7b5948e84b7f36ee0b6ff4b54b421d9d5f024a",
+  "progress/LithMayaExport_map.md": "be21aab6dc2a351d274b120af218852055bdff8dc6f2dd2703c02e8241785998",
   "progress/MaxDTXLoader30-screen-exclude.csv": "75026a650fc8f7a7ddc0e9f2a8cfe1357d834a606a6fc0b9700d0e31a67887fd",
   "progress/MaxDTXLoader40-screen-exclude.csv": "1c29ac45d5fa95b34210c024dbf344fb34986d03fc637a8e4255c3e2c00121ca",
   "progress/MaxModelExport30-screen-exclude.csv": "4153e5c6ddd7e25681c957c1e14ba41733905f2c4d6e85dce00f313bf8a20917",
@@ -294,7 +294,7 @@
   "progress/Processor_nolf_map.md": "d2652f202e92efb82cd273a68c7e9c8ad26ff40aa5e47d215610289a84fb0831",
   "progress/TProcessor_map.md": "d9dd81759c172d32077f8167ff84574c53465f4331f03a3de1ef493f1e31ece7",
   "progress/corrections.txt": "64c7b18c9e8110fc35ed05a6929aed623d0cb011f65f2d8479941c35e00c4152",
-  "progress/data-known.txt": "6cb274bafb7272aefedbb2ac7db3935b26e2cff86716a9c59ba427e7a540d721",
+  "progress/data-known.txt": "6fa6454bd1dd66d2bce14937e0145e893226e789b4b6311db3b40c55ab1689c3",
   "progress/extent-splits.csv": "67ff82326926b609ba5c5e0558542cadd707f0b1ef53c72a3d8b2082b3512f43",
   "progress/lithrez-screen-exclude.csv": "4ffd5cd416d3b89929445f85d2ba0ebeef5e01fe4bb415c8419751268cbbd036",
   "progress/reference.sha256": "9c4638b4135965bfcad9e4a91f214bdc832e136ed53f94a6757fc63853f36fc3",
@@ -328,12 +328,12 @@
   "out/reference/nolftools001/Tools/TProcessor.exe": "f67cd04d72681154d58884e2db985b6e3ed1aee440cefbaadf7f1dff4afe5283"
  },
  "result": {
-  "out/progress/functions.csv": "52062ed1a2a3a681fe8459530d2431c064ce09a5f2e18d6e131bd1c24597d08e",
-  "out/progress/summary.json": "3c72a27a9a80bae7d75f6c4161a5ba160c7f9325e0f3fc16ffedf0d98ebdab5b"
+  "out/progress/functions.csv": "7062ae255723528ea7316e52254db512884c04b9cd4284fb20cd89e3be3d50a5",
+  "out/progress/summary.json": "217b8f629f73c1800825fb46c992b58f29e6ddd3678548811c6c72c7a6b30b84"
  },
  "source": {
   "modified_files": 0,
-  "revision": "ba092b8795baeedc1e43945b29bdd6b9f2cf4c08",
+  "revision": "df544d634b4b08c6aa4c9767a5c6ea468bc93a63",
   "submodule ext/toolchains": "cc7cfd214944d52e52702b12fa7f2dbb34b857be",
   "submodule ext/tools": "44f478e29ca92830d3529c6c224d2d3865031ee8"
  },
