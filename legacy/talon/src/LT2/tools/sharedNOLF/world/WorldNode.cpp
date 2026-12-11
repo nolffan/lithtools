@@ -15,6 +15,18 @@
 // ------------------------------------------------------------------ //
 
 // Includes....
+// talon: a stand-in for AvP2's 2000 SDK headers, which we do not have.
+// With the retail AvP2 headers (sdk/inc) VC6 counts other symbols before
+// this file's code than the shipped build did, and the inlined CMoArray
+// destructors of g_IDRefCounts and g_FreeIDs (AvP2 0x10010ef0,
+// 0x10010f90) add the two sizes the other way round
+// (tools/guides/09_codegen_patterns.md, "The declaration count is a
+// symbol count, mod 64"). 26 units more (an enum of 25: 26 or 27 work)
+// give the shipped code. NOLF's build needs none.
+#ifdef AVP2_BUILD
+enum TalonAvP2SdkPad { TALON_AVP2PAD_0, TALON_AVP2PAD_1, TALON_AVP2PAD_2, TALON_AVP2PAD_3, TALON_AVP2PAD_4, TALON_AVP2PAD_5, TALON_AVP2PAD_6, TALON_AVP2PAD_7, TALON_AVP2PAD_8, TALON_AVP2PAD_9, TALON_AVP2PAD_10, TALON_AVP2PAD_11, TALON_AVP2PAD_12, TALON_AVP2PAD_13, TALON_AVP2PAD_14, TALON_AVP2PAD_15, TALON_AVP2PAD_16, TALON_AVP2PAD_17, TALON_AVP2PAD_18, TALON_AVP2PAD_19, TALON_AVP2PAD_20, TALON_AVP2PAD_21, TALON_AVP2PAD_22, TALON_AVP2PAD_23, TALON_AVP2PAD_24 };
+#endif
+
 #include "bdefs.h"
 #include "worldnode.h"
 #include "editpoly.h"
