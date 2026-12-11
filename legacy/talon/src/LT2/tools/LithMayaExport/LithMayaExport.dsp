@@ -76,6 +76,14 @@ SOURCE=.\ExpScene.cpp
 # End Source File
 # Begin Source File
 
+SOURCE=.\modelcallbacks.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=.\simple_dalloc.cpp
+# End Source File
+# Begin Source File
+
 SOURCE=.\AbcTranslator.cpp
 # End Source File
 # Begin Source File
