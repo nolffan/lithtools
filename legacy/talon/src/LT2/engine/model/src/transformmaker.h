@@ -12,6 +12,14 @@
     #endif
 
 
+	// talon: the NOLF image's (Debug, 2000-09) TransformMaker is a month
+	// newer than the AvP2 image's (Release, 2000-08): it caches the weight
+	// sets and the animations in SetupCall, it has no CopyTimes, and its
+	// Recurse is a loop. AvP2's looks them up for each node.
+	#ifdef _DEBUG
+		#define TM_CACHED_ANIMS
+	#endif
+
 	class TransformMaker
 	{
 	public:
@@ -29,13 +37,17 @@
 		// Copies m_Anims, m_nAnims, and sets m_pStartMat to GVPStruct::m_BaseTransform.
 		void			SetupFromGVPStruct(GVPStruct *pStruct);
 
-		// talon: 2001's returns are LTBOOLs (0x435f98, 0x435fea: `xor eax,eax;
-		// inc eax`), and there is no CopyTimes, GetNodeTransform or
-		// SetupMovementEncoding: the module (0x435f3d..0x436849) has only the
-		// functions below.
 		LTBOOL			IsValid();
 
+#ifndef TM_CACHED_ANIMS
+		// Copies m_Anims and m_nAnims (AvP2 0x10027e60).
+		void			CopyTimes(TransformMaker &other);
+#endif
+
 		LTBOOL			SetupTransforms();
+
+		// Sets up the transforms of the nodes from the root to iNode only.
+		LTBOOL			GetNodeTransform(uint32 iNode);
 
 
 	// Set all these up before calling SetupTransforms or GetNodeTransform.
@@ -66,10 +78,7 @@
 		void			InitTransform(uint32 iAnim, uint32 iNode, LTRotation &outQuat, LTVector &outVec);
 		void			InitTransformAdditive(uint32 iAnim, uint32 iNode, LTRotation &outQuat, LTVector &outVec);
 
-		// talon: 2001's takes the weight blended in so far and the time ref's
-		// m_bNormalize, and returns the weight it used (0x43645f, `ret $0x10`,
-		// the result in st(0); Recurse adds it up, 0x4366bb).
-		float			BlendTransform(uint32 iAnim, uint32 iNode, float fTotal, LTBOOL bNormalize);
+		void			BlendTransform(uint32 iAnim, uint32 iNode);
 
 		void			Recurse(uint32 iNode, LTMatrix *pParentT);
 
@@ -90,13 +99,14 @@
 
 		LTMatrix		m_mIdent;
 
-		// talon: 2001's SetupCall looks these up once per call (0x43601b):
-		// each time ref's weight sets (NULL when its index is out of range)
-		// and animations, at 0x228, 0x248, 0x268 and 0x288.
-		WeightSet		*m_pPrevWeightSets[MAX_GVP_ANIMS];
-		WeightSet		*m_pCurWeightSets[MAX_GVP_ANIMS];
+#ifdef TM_CACHED_ANIMS
+		// NOLF's SetupCall looks these up once per call (0x10055890), at
+		// 0x1e8, 0x208 and 0x228: each time ref's weight set (not the
+		// first one's) and its two animations.
+		WeightSet		*m_pWeightSets[MAX_GVP_ANIMS];
 		ModelAnim		*m_pPrevAnims[MAX_GVP_ANIMS];
 		ModelAnim		*m_pCurAnims[MAX_GVP_ANIMS];
+#endif
 
 	};
 
