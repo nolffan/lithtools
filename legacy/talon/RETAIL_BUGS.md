@@ -1046,3 +1046,109 @@ white background is drawn very slightly grey, and every colour a shade
 darker than the one picked.
 
 Not fixed yet.
+
+### The Maya exporter's string class leaks every copy
+
+LithMayaExport.mll 0x10001030 (ExportString::operator=,
+src/LT2/tools/LithMayaExport/exportutils.cpp; identical). The class frees
+its string only when m_bAllocated is set, but no function sets it. Thus
+each copy of a string stays in memory. The 2000 Softimage|3D exporter's
+class has the same bug.
+
+Not fixed yet.
+
+### The Maya exporter compares a model's node with itself
+
+LithMayaExport.mll 0x10001f40 (CompareNodes,
+src/LT2/tools/LithMayaExport/ExpConvert.cpp; identical). The function
+counts the vertices of the two nodes in the same model, with the same
+index. Thus the two counts are always equal, and the vertex-count check
+never fails.
+
+Not fixed yet.
+
+### The Maya exporter does not free a replaced UV array
+
+LithMayaExport.mll 0x10001cb5 (ConvertGeometry,
+src/LT2/tools/LithMayaExport/ExpConvert.cpp; near). The function puts a
+new triangle UV array in the model, but it does not free the old array.
+
+Not fixed yet.
+
+### The Maya exporter allocates a deformation node's key frames two times
+
+LithMayaExport.mll 0x100025b1 (BuildVertexAnim,
+src/LT2/tools/LithMayaExport/ExpConvert.cpp; near). CopyTransforms
+allocates the key frames of each track. For a deformation node,
+BuildVertexAnim allocates them again, and the first array leaks.
+
+Not fixed yet.
+
+### Removing a model node leaves its children's parent pointers in freed memory
+
+LithMayaExport.mll 0x10003860 (Model::RemoveNode,
+src/LT2/tools/LithMayaExport/model.cpp; near). The function copies the
+animation children of the parent and of the node into a new array, then
+frees the old array (0x10003a3b). The m_pParent pointers (+0x2c) of their
+own children still point into the freed array.
+
+Not fixed yet.
+
+### Removing a model node leaks its animation track
+
+LithMayaExport.mll 0x10003860 (Model::RemoveNode,
+src/LT2/tools/LithMayaExport/model.cpp; near). The function does not free
+the track of the removed node: its key frames, its vertex data and its
+array of children stay in memory.
+
+Not fixed yet.
+
+### An animation with no key frames makes the bounds loop read out of range
+
+LithMayaExport.mll 0x10006400 (model_GetAnimBounds, the name ours,
+src/LT2/tools/LithMayaExport/model_ops.cpp; identical). The loop limit is
+the key frame count minus one, as an unsigned value. When the count is 0,
+the limit is 0xFFFFFFFF, and the loop reads key frames far past the array.
+
+Not fixed yet.
+
+### A merged vertex stays in the vertex animations
+
+LithMayaExport.mll 0x10004a90 (src/LT2/tools/LithMayaExport/
+model_cleanup.cpp; identical). The function removes a merged vertex from
+the deformation nodes' vertex lists, once for each animation.
+ConvertScene does the cleanup before it adds an animation, so the
+function never removes a vertex. Then 0x100049f0 replaces the vertex's
+entries, and one node can list the same vertex two times.
+plugins/blender/io_scene_lithtech/lithtech/abc6.py records that "the
+later entry wins".
+
+Not fixed yet.
+
+### The deformation node list has a slot for every node
+
+LithMayaExport.mll 0x10005550 (model_Unknown_10005550,
+src/LT2/tools/LithMayaExport/model_ops.cpp; identical). The function
+allocates the list for all the nodes of the model, not only for the
+deformation nodes. The slots that are not used are wasted memory.
+
+Not fixed yet.
+
+### DestroyModel's counters only go down
+
+LithMayaExport.mll 0x100052f0 (DestroyModel,
+src/LT2/tools/LithMayaExport/model_ops.cpp; identical). The counters at
+0x1001c648 and 0x1001c64c are decreased each time a model is destroyed,
+but no function increases them.
+
+Not fixed yet.
+
+### The Maya exporter frees model arrays with two different allocators
+
+LithMayaExport.mll (src/LT2/tools/LithMayaExport/model_cleanup.cpp and
+model_ops.cpp; identical). One function frees a model's m_Verts and
+m_Tris with delete, and another with dfree, while dalloc allocates them in
+another place. The two allocators are only compatible while dalloc uses
+the same heap as new.
+
+Not fixed yet.
