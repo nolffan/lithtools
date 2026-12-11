@@ -24,6 +24,8 @@
 	#include "PreBasePoly.h"
 	#include "goodlinklist.h"		// talon: CGLLNode
 	#include "MultiLinkList.h"		// talon: CMLLNode
+	#include "PreSurface.h"			// talon: GetPlane
+	#include "PrePlane.h"			// talon: Normal
 
 
 	class CPreSurface;
@@ -104,19 +106,60 @@
 
 			CPreSurface*	GetSurface()		{ return m_pSurface; }
 
+			// talon: the 2001 accessors (PrePoly.h), without their
+			// talon: asserts. The lightmap maker's InsideConvex (0x004193b0)
+			// talon: reads the plane before it makes the Cross argument:
+			// talon: an inline call, not the expression written out. BspGen
+			// talon: reads the plane through the surface (+0x5c, then +0xa0).
+			CPrePlane*		GetPlane()			{ return GetSurface()->m_pPlane; }
+			PVector&		Normal()			{ return GetPlane()->m_Normal; }
+			PReal&			Dist()				{ return GetPlane()->m_Dist; }
+
+			// talon: SplitPoly<CPrePoly, CPrePlane> (0x00405f10) copies only
+			// talon: m_pSurface into the two sides at its end (0x00406375),
+			// talon: with no call: thus not CPreBasePoly's virtual function.
+			void			CopySplitAttributes(CPrePoly *pOther)	{ m_pSurface = pOther->m_pSurface; }
+
+			// talon: the mean of the vertices (0x0041ee60, a COMDAT that
+			// talon: ApplyLightToPoly calls). The 2001 name; 1998 keeps
+			// talon: no center in the poly.
+			// talon: near: ours is 160 bytes, the shipped code is 208. Ours
+			// talon: makes the sum in registers and reads NumVerts() one
+			// talon: time; the shipped code gets to center through a
+			// talon: pointer, reads NumVerts() in each loop and copies
+			// talon: center to the return value. We tried: /= in place of
+			// talon: *=, a reference to center, a PVertex local, the
+			// talon: locals in the two orders, i as int or WORD.
+			PVector			GetCenter()
+			{
+				PVector	center;
+				DWORD	i;
+
+				center.Init();
+				for(i=0; i < NumVerts(); i++)
+					center += Pt(i);
+
+				center *= ((PReal)1.0 / NumVerts());
+				return center;
+			}
+
 
 		public:
 
 			// talon: +0x00 is the vtable; +0x04 is padding; the CGLLNode base
 			// talon: is +0x08..+0x0f.
 			// talon: +0x10. The link in its surface's m_PolyList
-			// talon: (BuildSurfacePolyLists, 0x00424068: lea 0x10). The
-			// talon: name is the 2001 one.
+			// talon: (BuildSurfacePolyLists, 0x00424068: lea 0x10). BspGen's
+			// talon: CPolyList::AddTail links the poly by it too (0x004070ec).
+			// talon: The name is the 2001 one.
 			CMLLNode			m_PolyListNode;
 
 			// talon: +0x1c, 4 bytes to align the double vector.
 			PVector				m_PolyO;			// +0x20 (CalculateTextureSize)
-			DWORD				m_Unknown_38;		// talon: +0x38, 0 in the ctor; not known yet
+			// talon: +0x38, 0 in the ctor. BspGen sets it on the polies that
+			// talon: it splits (0x004083f5) and removes those polies
+			// talon: (0x004063f5). The 2001 name (2001 has SetPostRemove).
+			BOOL				m_bPostRemove;
 			CPrePolyIndexList	m_IndexList[1];		// +0x3c: talon: the ctor uses the vector constructor iterator (0x0043ba30) with count 1
 			WORD				m_LMWidth;			// +0x50 (CalculateTextureSize)
 			WORD				m_LMHeight;			// +0x52
