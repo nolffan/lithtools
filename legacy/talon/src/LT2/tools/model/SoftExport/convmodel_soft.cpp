@@ -627,6 +627,255 @@ BOOL ConvModel_Soft::LoadNodes(CMoArray<SAA_Elem> &elements)
 	return bRet;
 }
 
+
+
+// ------------------------------------------------------------------------
+// FindKeyFrames (NOLF 0x1000ebd0, AvP2 0x10005d84)
+// Marks in keyFrames each frame (from startFrame) where one of pNode's
+// rotation, translation or shape fcurves, or its children's, has a key.
+// ------------------------------------------------------------------------
+BOOL ConvModel_Soft::FindKeyFrames(SoftNode *pNode, CMoArray<BOOL> &keyFrames, int startFrame, int endFrame)
+{
+	SI_Error status;
+	SAA_Elem fcurves[7];
+	SAA_Boolean bValid;
+	int i, j;
+	int nKeys;
+	int iFrameNum;
+	CMoArray<SAA_SubElem> keys;
+	CMoArray<float> keyTimes;
+
+
+	memset(fcurves, 0, sizeof(fcurves));
+	status = SAA_modelFcurveGetRotation(m_pScene, &pNode->m_Elem, &fcurves[0], &fcurves[1], &fcurves[2]);
+	status = SAA_modelFcurveGetTranslation(m_pScene, &pNode->m_Elem, &fcurves[3], &fcurves[4], &fcurves[5]);
+	status = SAA_modelFcurveGetShapeInterpolation(m_pScene, &pNode->m_Elem, &fcurves[6]);
+
+	for(i=0; i < 7; i++)
+	{
+		bValid = FALSE;
+		SAA_elementIsValid(m_pScene, &fcurves[i], &bValid);
+		if(!bValid)
+			continue;
+
+		nKeys = 0;
+		SAA_fcurveGetNbKeys(m_pScene, &fcurves[i], &nKeys);
+		if(nKeys != 0)
+		{
+			if(!keys.SetSize(nKeys) || !keyTimes.SetSize(nKeys))
+			{
+				SE_OutOfMemory();
+				return FALSE;
+			}
+
+			SAA_fcurveGetKeys(m_pScene, &fcurves[i], nKeys, keys.GetArray());
+			SAA_fcurveKeyGetTime(m_pScene, &fcurves[i], nKeys, keys.GetArray(), keyTimes.GetArray());
+
+			for(j=0; j < nKeys; j++)
+			{
+				iFrameNum = 0;
+				SAA_seconds2Frame(m_pScene, keyTimes[j], &iFrameNum);
+
+				if(iFrameNum < startFrame)
+					iFrameNum = startFrame;
+
+				if(iFrameNum > endFrame)
+					iFrameNum = endFrame;
+
+				keyFrames[iFrameNum - startFrame] = TRUE;
+			}
+		}
+	}
+
+	for(i=0; i < (int)pNode->m_Children.GetSize(); i++)
+	{
+		if(!FindKeyFrames(pNode->GetChild(i), keyFrames, startFrame, endFrame))
+			return FALSE;
+	}
+
+	return TRUE;
+}
+
+
+// talon: AvP2 pushes __LINE__ as a constant: the next function starts on
+// the line the image gives.
+#line 695
+// ------------------------------------------------------------------------
+// SetupAnimNodes (NOLF 0x1000f140, AvP2 0x10006187)
+// Ties the anim node tree to the node tree and sizes the keyframes.
+// ------------------------------------------------------------------------
+BOOL ConvModel_Soft::SetupAnimNodes(AnimNode *pAnimNode, SoftNode *pNode, DWORD nKeyframes)
+{
+	DWORD i;
+
+
+	pAnimNode->m_pNode = pNode;
+
+	// Each node has one anim node for each animation.
+	if(!BOOL_CHECK(pNode->m_AnimNodes.Append(pAnimNode)) ||
+		!BOOL_CHECK(pAnimNode->m_KeyFrames.SetSize(nKeyframes)))
+	{
+		SE_OutOfMemory();
+		return FALSE;
+	}
+
+	for(i=0; i < nKeyframes; i++)
+	{
+		pAnimNode->m_KeyFrames[i].m_Translation.Init(0.0f, 0.0f, 0.0f);
+		pAnimNode->m_KeyFrames[i].m_Quaternion.Init(0.0f, 0.0f, 0.0f, 1.0f);
+	}
+
+	// Make its children.
+	if(!AllocateAnimNodes(pAnimNode->m_Children, pNode->m_Children.GetSize(), pAnimNode->GetAnim(), pAnimNode))
+	{
+		SE_OutOfMemory();
+		return FALSE;
+	}
+
+	for(i=0; i < pNode->m_Children.GetSize(); i++)
+	{
+		if(!SetupAnimNodes(pAnimNode->GetChild(i), pNode->GetChild(i), nKeyframes))
+			return FALSE;
+	}
+
+	return TRUE;
+}
+
+
+// ------------------------------------------------------------------------
+// ReadTransforms (NOLF 0x1000f350, AvP2 0x100062e8)
+// Reads the current frame's local rotation and translation of pNode and
+// its children into keyframe iKeyframe of their anim nodes.
+// ------------------------------------------------------------------------
+BOOL ConvModel_Soft::ReadTransforms(AnimNode *pAnimNode, SoftNode *pNode, DWORD iKeyframe)
+{
+	SAA_Vector rot;
+	SAA_Matrix mat;
+	NodeKeyFrame *pKey;
+	CMoArray<SAA_SubElem> polies;
+	CMoArray<SAA_DVector> positions;
+	LTMatrix mRotation;
+	DWORD i, j;
+
+
+	pKey = &pAnimNode->m_KeyFrames[iKeyframe];
+
+	SAA_modelGetRotation(m_pScene, &pNode->m_Elem, SAA_COORDSYS_LOCAL, &rot.x, &rot.y, &rot.z);
+	SAA_modelGetTranslation(m_pScene, &pNode->m_Elem, SAA_COORDSYS_LOCAL,
+		&pKey->m_Translation.x, &pKey->m_Translation.y, &pKey->m_Translation.z);
+
+	// Softimage's matrix is the transpose of ours.
+	SAA_matrixCreateXYZRotation(&rot, mat);
+	for(i=0; i < 4; i++)
+	{
+		for(j=0; j < 4; j++)
+		{
+			mRotation.m[i][j] = mat[j][i];
+		}
+	}
+
+	pAnimNode->m_KeyFrames[iKeyframe].m_Quaternion.ConvertFromMatrix(mRotation);
+
+	for(i=0; i < pAnimNode->m_Children.GetSize(); i++)
+	{
+		if(!ReadTransforms(pAnimNode->GetChild(i), pNode->GetChild(i), iKeyframe))
+			return FALSE;
+	}
+
+	return TRUE;
+}
+
+
+// ------------------------------------------------------------------------
+// ReadAnimation (NOLF 0x1000f660, AvP2 0x10006541)
+// Makes an animation called pAnimName with a keyframe at each frame of
+// the scene's play range where an fcurve has a key, and reads the nodes'
+// transforms at each of them.
+// ------------------------------------------------------------------------
+BOOL ConvModel_Soft::ReadAnimation(char *pAnimName)
+{
+	ModelAnim *pAnim;
+	int nStartFrame, nEndFrame;
+	int nFrames;
+	CMoArray<BOOL> keyFrames;
+	DWORD nAnimKeys;
+	DWORD iCurKeyframe;
+	DWORD i;
+	float time;
+
+
+	pAnim = new ModelAnim(this);
+	if(!pAnim || !AddAnimToSelf(pAnim))
+	{
+		if(pAnim)
+			delete pAnim;
+
+		SE_OutOfMemory();
+		return FALSE;
+	}
+
+	pAnim->SetName(pAnimName);
+	pAnim->SetRootNode(new AnimNode(pAnim, NULL));
+
+	// The frames to look at.
+	nStartFrame = nEndFrame = 0;
+	SAA_sceneGetPlayCtrlStartFrame(m_pScene, &nStartFrame);
+	SAA_sceneGetPlayCtrlEndFrame(m_pScene, &nEndFrame);
+	nFrames = nEndFrame - nStartFrame + 1;
+
+	if(!keyFrames.SetSize(nFrames))
+	{
+		SE_OutOfMemory();
+		return FALSE;
+	}
+
+	memset(keyFrames.GetArray(), 0, keyFrames.GetSize() * sizeof(BOOL));
+	FindKeyFrames(GetRootSoftNode(), keyFrames, nStartFrame, nEndFrame);
+
+	// There is always at least one keyframe.
+	nAnimKeys = 0;
+	for(i=0; i < keyFrames; i++)
+	{
+		if(keyFrames[i])
+			nAnimKeys++;
+	}
+
+	if(nAnimKeys == 0)
+	{
+		nAnimKeys = 1;
+		keyFrames[0] = TRUE;
+	}
+
+	if(!pAnim->m_KeyFrames.SetSize(nAnimKeys))
+	{
+		SE_OutOfMemory();
+		return FALSE;
+	}
+
+	if(!SetupAnimNodes(pAnim->GetRootNode(), GetRootSoftNode(), nAnimKeys))
+		return FALSE;
+
+	// Read the transforms at each keyframe.
+	iCurKeyframe = 0;
+	for(i=0; i < keyFrames; i++)
+	{
+		if(!keyFrames[i])
+			continue;
+
+		time = 0.0f;
+		SAA_frame2Seconds(m_pScene, i + nStartFrame, &time);
+		pAnim->m_KeyFrames[iCurKeyframe].m_Time = (uint32)(time * 1000.0f);
+
+		SAA_sceneSetPlayCtrlCurrentFrame(m_pScene, i + nStartFrame);
+		if(!ReadTransforms(pAnim->GetRootNode(), GetRootSoftNode(), iCurKeyframe))
+			return FALSE;
+
+		iCurKeyframe++;
+	}
+
+	return TRUE;
+}
+
 // ------------------------------------------------------------------------
 // talon: stand-ins for other parts' functions, so that this half links
 // alone. They are not the image's code: the merge deletes this block.
