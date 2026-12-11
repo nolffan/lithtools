@@ -455,6 +455,193 @@ BOOL ConvModel_Soft::LoadGeometry(SoftNode *pNode)
 
 
 // ------------------------------------------------------------------------
+// talon: the second half of the module (sx-conv2's): the node tree, the
+// animation and the envelopes, NOLF 0x1000e0d0..0x10011863 (AvP2
+// 0x100055a8..0x10007aa1), in the image's order.
+//
+// AvP2's release build pushes __LINE__ as a constant (NDEBUG has no
+// asserts, but SAA_CHECK and BOOL_CHECK print the line), so each function
+// is on the line the image gives: LoadNode's SAA_modelGetType check is
+// line 477. The #line below holds the lines of this half fixed, whatever
+// the length of the first half.
+// ------------------------------------------------------------------------
+#line 455
+// ------------------------------------------------------------------------
+// LoadNode (NOLF 0x1000e0d0, AvP2 0x100055a8)
+// Reads the node pElem into pNode: its type, name and scale, the geometry
+// of a mesh into a new piece, then its children (recursively).
+// ------------------------------------------------------------------------
+BOOL ConvModel_Soft::LoadNode(SAA_Elem *pElem, SoftNode *pNode, DWORD level)
+{
+	char tempName[512];
+	CMoArray<SAA_Elem> childElements;
+	int nChildren;
+	DWORD i;
+	char *pTexToken;
+	ModelPiece *pPiece;
+	char szTex[2];
+
+
+	// Copy the element.
+	pNode->m_Elem = *pElem;
+
+	// Get its envelope and model types.
+	SAA_envelopeGetType(m_pScene, &pNode->m_Elem, &pNode->m_EnvType);
+
+	if(SAA_CHECK(SAA_modelGetType(m_pScene, pElem, &pNode->m_ModelType)))
+	{
+		SE_MessageBox(0, "SAA_modelGetType failed.");
+		return FALSE;
+	}
+
+	// Get its name.
+	SAA_CHECK(SAA_elementGetName(m_pScene, pElem, sizeof(tempName)-1, tempName));
+	pNode->SetName(tempName);
+	pNode->m_Flags = 0;
+
+	// Meshes get a piece.
+	if(pNode->m_ModelType == SAA_MSMSH || pNode->m_ModelType == SAA_MFACE)
+	{
+		pNode->m_iPiece = m_Pieces.GetSize();
+
+		pPiece = new ModelPiece(this);
+		m_Pieces.Append(pPiece);
+		pPiece->SetName(pNode->GetName());
+
+		// A _zTex<n> token sets the texture.
+		pTexToken = model_FindExporterToken(pPiece->GetName(), "Tex");
+		if(pTexToken)
+		{
+			szTex[0] = pTexToken[3];
+			szTex[1] = 0;
+			pPiece->m_iTexture = atoi(szTex);
+#ifdef LITHEXPORT_NOLF
+			// talon: NOLF's build allows texture 0 or 1 (0x1000e340)...
+			pPiece->m_iTexture = LTMIN(pPiece->m_iTexture, 1);
+#else
+			// ...and AvP2's, a month older, 0..3 (0x10005803).
+			pPiece->m_iTexture = LTMIN(pPiece->m_iTexture, 3);
+#endif
+		}
+
+		if(!LoadGeometry(pNode))
+			return FALSE;
+	}
+
+	SAA_modelGetScaling(m_pScene, &pNode->m_Elem, SAA_COORDSYS_LOCAL,
+		&pNode->m_Scale.x, &pNode->m_Scale.y, &pNode->m_Scale.z);
+
+	// Print the tree into the log.
+	for(i=0; i < level*2; i++)
+		SE_DebugPrint(" ");
+
+	SE_DebugPrint("- %s, mode: %s, type: %s, piece: %d\n",
+		pNode->GetName(),
+		(pNode->m_Flags & MNODE_REMOVABLE) ? "MNODE_REMOVEABLE" : "",
+		pNode->m_ModelType == SAA_MNILL ? "SAA_MNILL" :
+		pNode->m_ModelType == SAA_MPTCH ? "SAA_MPTCH" :
+		pNode->m_ModelType == SAA_MFACE ? "SAA_MFACE" :
+		pNode->m_ModelType == SAA_MSMSH ? "SAA_MSMSH" :
+		pNode->m_ModelType == SAA_MJNT ? "SAA_MJNT" :
+		pNode->m_ModelType == SAA_MSPLN ? "SAA_MSPLN" :
+		pNode->m_ModelType == SAA_MMETA ? "SAA_MMETA" :
+		pNode->m_ModelType == SAA_MBALL ? "SAA_MBALL" :
+		pNode->m_ModelType == SAA_MNCRV ? "SAA_MNCRV" :
+		pNode->m_ModelType == SAA_MNSRF ? "SAA_MNSRF" : "UNKNOWN",
+		pNode->m_iPiece);
+
+	if(pNode->m_iPiece != (DWORD)-1)
+	{
+		pPiece = GetPiece(pNode->m_iPiece);
+		SE_DebugPrint("- Piece: tris: %d, verts: %d\n", pPiece->m_Tris.GetSize(), pPiece->m_Verts.GetSize());
+	}
+
+	// The children.
+	if(SAA_CHECK(SAA_modelGetNbChildren (m_pScene, pElem, &nChildren)))
+	{
+		SE_MessageBox(0, "SAA_modelGetNbChildren failed on node %s.", pNode->GetName());
+		return FALSE;
+	}
+
+	if(nChildren != 0)
+	{
+		// Make the child nodes and get their elements.
+		if(!AllocateNodes(pNode->m_Children, nChildren) ||
+			!BOOL_CHECK(childElements.SetSize(nChildren)) ||
+			SAA_CHECK(SAA_modelGetChildren(m_pScene, pElem, nChildren, childElements.GetArray())))
+		{
+			SE_MessageBox(0, "Unable to get children for node %s.", pNode->GetName());
+			return FALSE;
+		}
+
+		for(i=0; i < pNode->m_Children.GetSize(); i++)
+		{
+			if(!LoadNode(&childElements[i], pNode->GetChild(i), level+1))
+				return FALSE;
+		}
+	}
+
+	return TRUE;
+}
+
+
+// ------------------------------------------------------------------------
+// LoadNodes (NOLF 0x1000ea70, AvP2 0x10005c9f)
+// Finds the scene's top-level model and reads the tree from it.
+// ------------------------------------------------------------------------
+BOOL ConvModel_Soft::LoadNodes(CMoArray<SAA_Elem> &elements)
+{
+	DWORD i;
+	int nLevel;
+	SI_Error status;
+	SAA_Elem *pTop;
+
+
+	// The top-level model is the one at level 0.
+	pTop = NULL;
+	for(i=0; i < elements; i++)
+	{
+		// talon: -1, so that a failed call does not look like level 0.
+		nLevel = -1;
+		status = SAA_CHECK(SAA_elementGetHierarchyLevel (m_pScene, &elements[i], &nLevel));
+		if(status)
+		{
+			SE_MessageBox(0, "SAA_elementGetHeirarchyLevel returned %d.", status);
+			return FALSE;
+		}
+
+		if(nLevel == 0)
+		{
+			pTop = &elements[i];
+			break;
+		}
+	}
+
+	if(!pTop)
+	{
+		SE_MessageBox(0, "Couldn't find top-level node.");
+		return FALSE;
+	}
+
+	BOOL bRet = LoadNode(pTop, GetRootSoftNode(), 0);
+	return bRet;
+}
+
+// ------------------------------------------------------------------------
+// talon: stand-ins for other parts' functions, so that this half links
+// alone. They are not the image's code: the merge deletes this block.
+// ------------------------------------------------------------------------
+BOOL g_bDebugMode = FALSE;
+int CheckSAAResult(int result, const char *pExpr, int line) {return result;}
+int CheckBoolResult(int result, const char *pExpr, int line) {return result;}
+int SE_MessageBox(int bYesNo, const char *pFormat, ...) {return 0;}
+void SE_OutOfMemory() {}
+void SE_DebugPrint(const char *pFormat, ...) {}
+BOOL ConvModel_Soft::LoadGeometry(SoftNode *pNode) {return FALSE;}
+BOOL ConvModel_Soft::AllocateNodes(CMoArray<ModelNode*, NoCache> &nodes, DWORD nNodes) {return FALSE;}
+
+
+// ------------------------------------------------------------------------
 // talon: stand-ins for other parts' functions (sx-conv2's half of this
 // file, module "X" and softexport.cpp), so that the DLL links. Delete this
 // block at the merge.
