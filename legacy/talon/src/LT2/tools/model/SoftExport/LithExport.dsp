@@ -123,6 +123,10 @@ SOURCE=..\..\shared\engine\conparse.cpp
 # End Source File
 # Begin Source File
 
+SOURCE=.\convmodel.cpp
+# End Source File
+# Begin Source File
+
 SOURCE=.\convmodel_soft.cpp
 # End Source File
 # Begin Source File
