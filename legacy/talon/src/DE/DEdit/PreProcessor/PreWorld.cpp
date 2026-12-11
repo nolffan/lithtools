@@ -893,3 +893,33 @@ PVector CPreWorld::GetCenter()
 	GetBoundingBox(&vMin, &vMax);
 	return vMin + (vMax - vMin) * 0.5;
 }
+
+
+// 0x0042a0f0: the plane with this normal and distance (each within
+// talon: 0.01), else a new one. The 2001 name; 2001 tests for equality and
+// talon: calls AddPlane, which the image has inline here.
+CPrePlane* CPreWorld::FindOrAddPlane(PVector normal, PReal dist)
+{
+	CPrePlane *pTestPlane;
+	GPOS pos;
+
+
+	for( pos=m_Planes.GetHeadPosition(); pos; )
+	{
+		pTestPlane = m_Planes.GetNext( pos );
+
+		if( pTestPlane->m_Normal.Equals(normal, 0.01f) &&
+			DIFF(pTestPlane->m_Dist, dist) < 0.01f )
+		{
+			return pTestPlane;
+		}
+	}
+
+	// Couldn't find it .. create a new one.
+	pTestPlane = new CPrePlane;
+	pTestPlane->m_Normal = normal;
+	pTestPlane->m_Dist = dist;
+	m_Planes.AddTail( pTestPlane );
+
+	return pTestPlane;
+}
