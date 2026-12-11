@@ -346,6 +346,51 @@ static __inline void model_Slerp(float *pDest, float *pQ1, float *pQ2, float t)
 }
 
 
+// The rotation matrix of a quaternion. talon: quatbase.h's
+// quat_ConvertToMatrix (0x10003070) has the same math, but object 4 calls
+// it out of line and 0x100058d0 expands it: so this is a copy of it, an
+// inline function of this file (the name ours).
+static __inline void model_QuatToMatrix(const float *pQuat, float mat[4][4])
+{
+	float s, xs, ys, zs, wx, wy, wz, xx, xy, xz, yy, yz, zz;
+
+	s = 2.0f / ((pQuat[0] * pQuat[0]) + (pQuat[1] * pQuat[1]) +
+		(pQuat[2] * pQuat[2]) + (pQuat[3] * pQuat[3]));
+
+	xs = pQuat[0] * s;
+	ys = pQuat[1] * s;
+	zs = pQuat[2] * s;
+
+	wx = pQuat[3] * xs;
+	wy = pQuat[3] * ys;
+	wz = pQuat[3] * zs;
+
+	xx = pQuat[0] * xs;
+	xy = pQuat[0] * ys;
+	xz = pQuat[0] * zs;
+
+	yy = pQuat[1] * ys;
+	yz = pQuat[1] * zs;
+
+	zz = pQuat[2] * zs;
+
+	mat[0][0] = 1.0f - (yy + zz);
+	mat[0][1] = xy - wz;
+	mat[0][2] = xz + wy;
+
+	mat[1][0] = xy + wz;
+	mat[1][1] = 1.0f - (xx + zz);
+	mat[1][2] = yz - wx;
+
+	mat[2][0] = xz - wy;
+	mat[2][1] = yz + wx;
+	mat[2][2] = 1.0f - (xx + yy);
+
+	mat[0][3] = mat[1][3] = mat[2][3] = mat[3][0] = mat[3][1] = mat[3][2] = 0.0f;
+	mat[3][3] = 1.0f;
+}
+
+
 // Sets pMat to the node's transform (its parent's, pParent, times its
 // own) and the next ones to its children's. Returns the matrix after the
 // last child's.
@@ -364,7 +409,7 @@ static DMatrix* model_SetupNodeTransform(AnimNode *pNode1, AnimNode *pNode2, DMa
 	pKey2 = &pNode2->m_KeyFrames[g_iTransformKey2];
 
 	model_Slerp((float*)&quat, (float*)&pKey1->m_Quaternion, (float*)&pKey2->m_Quaternion, g_TransformPercent);
-	quat_ConvertToMatrix((float*)&quat, mat.m);
+	model_QuatToMatrix((float*)&quat, mat.m);
 
 	mat.m[0][3] = pKey1->m_Translation.x + (pKey2->m_Translation.x - pKey1->m_Translation.x) * g_TransformPercent;
 	mat.m[1][3] = pKey1->m_Translation.y + (pKey2->m_Translation.y - pKey1->m_Translation.y) * g_TransformPercent;
