@@ -303,21 +303,21 @@ LTBOOL VerifyChildModel_R(ModelNode *pParentNode, ModelNode *pChildNode, ModelNo
 char* model_FindExporterToken(char *pName, char *pToken)
 {
 	char *pCur, *pCurName, *pCurToken;
-	bool bSame;
+	LTBOOL bSame;
 
 	pCur = pName;
 	while(*pCur)
 	{
 		if(pCur[0] == '_' && pCur[1] == 'z')
 		{
-			bSame = true;
+			bSame = TRUE;
 			pCurName = &pCur[2];
 			pCurToken = pToken;
 			while(*pCurToken)
 			{
 				if(toupper(*pCurToken) != toupper(*pCurName))
 				{
-					bSame = false;
+					bSame = FALSE;
 					break;
 				}
 
