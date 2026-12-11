@@ -1152,3 +1152,25 @@ another place. The two allocators are only compatible while dalloc uses
 the same heap as new.
 
 Not fixed yet.
+
+### The Processor's brush sort reads an empty list
+
+TProcessor.exe 0x404a30 (SortIntersecters, src/DE/DEdit/PreProcessor/
+BrushToWorld.cpp; identical). The bubble sort gets the count of brushes
+minus one (0x404a3e) with no test for an empty list. With no brushes the
+count becomes 0xffffffff, and the sort reads elements 0 and 1 of the empty
+array (0x404a56, 0x404a5b). The 2001 processor tests for an empty list
+first.
+
+Not fixed yet.
+
+### The Processor's "BTW poly splits" count goes back to zero at 29499
+
+TProcessor.exe 0x403de0 (ClipPoly, src/DE/DEdit/PreProcessor/
+BrushToWorld.cpp; near). ClipPoly increments the split count 0x4597b4, and
+when it gets to 29499 (0x733b) it sets it to 0 (0x403deb..0x403df7). This
+is possibly a left-over debug break point. BrushToWorld prints the count
+in "%d BTW poly splits." (0x405091), so for a large world the count in the
+log is wrong. Only the log is wrong.
+
+Not fixed yet.
