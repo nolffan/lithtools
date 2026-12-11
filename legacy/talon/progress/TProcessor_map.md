@@ -47,12 +47,30 @@ code of two compilers:
     45 functions of VC5 SP3's, none of VC6's.
   - zlib 1.0.4 (`src/LT2/lithshared/zlib`, unchanged): VC5 SP3 `/O2`
     compiles 63 of its functions to the image's bytes, VC6 SP5 only 16.
-    `inflate` (0x44ce80) does not match yet. gzio, compress, uncompress and
-    crc32 are not linked.
-  - StdLith: the 2001 sources compiled with VC5 SP3 `/O2` give 30 of its
-    functions (struct_bank, abstractio, memoryio, stringholder, helpers,
-    fileio). The rest (0x4393d0..0x43a7a0) is the 1998 code (CompressedIO,
-    an older DynArray and LinkList), still to bring back.
+    gzio, compress, uncompress and crc32 are not linked. `inflate`
+    (0x44ce80) is near: its only difference is the fill before its jump
+    table (0x44d26d): the image has `nop; mov %edi,%edi`, SP3's back end
+    writes `lea 0x0(%ecx),%ecx`. The back end of the Visual C++ 5.0 CD
+    (RTM: `c2.exe` 11.00, in `vc50-cd1.iso`, which `toolchains/fetch.sh`
+    downloads) writes the image's fill and makes `inflate` identical, but
+    it loses three functions that SP3 makes identical (`fill_window`,
+    `bi_windup`, `send_all_trees`).
+  - StdLith: the 1998 sources (`src/StdLith`, brought back from the 2001
+    copy with the debug Processor.exe below as the guide) compiled with
+    VC5 SP3 `/O2` give 59 identical rows; 9 rows are too small to score.
+    `CStringHolder::FindString` (0x4395d0) is near: one `lea` has its base
+    and index registers the other way round, and the return adds them the
+    other way round. The C++ front end of the VC5 CD (`c1xx.dll` 11.00)
+    with SP3's back end makes it identical, and every other StdLith
+    function stays identical.
+
+  The two results agree with a Visual C++ 5.0 between the CD and SP3
+  (SP1 or SP2, 1997): a C++ front end that does what the CD's does, and a
+  back end that makes SP3's code with the CD's fill. This is not proved:
+  we do not have SP1 or SP2. Until we have the right compiler, `inflate`
+  and `FindString` stay near. (The test: `out/exp`-style copies of
+  `msvc-5.00-7303/BIN` with the CD's `c2.exe`, or its `c1xx.dll`, put in;
+  the CD's `BIN` is `DEVSTUDIO/VC/BIN` in `vc50-cd1.iso`.)
 
 ## The 1998 sources (the LithTech FTP dump)
 
@@ -98,7 +116,7 @@ StdLith is `src/StdLith`.
 | 0x00401000..0x004377e0 | the processor's own objects, with the COMDAT copies of the inline and template functions they call | Intel C/C++ (pre-4.0) |
 | 0x004377e0..0x00437822 | import thunks (WINMM, KERNEL32) | the linker |
 | 0x00437830..0x00438fa0 | `operator delete`, then libcimt.lib (cerrinit, cloginit, ostream, filebuf, ios, iostrini, streamb) | VC5 SP3 |
-| 0x00438fa0..0x0043ad40 | StdLith (1998): struct_bank, abstractio, memoryio, stringholder, ..., helpers, fileio | VC5 SP3 `/O2` |
+| 0x00438fa0..0x0043ad40 | StdLith (1998): struct_bank, abstractio, stringholder, compressedio, memoryio, helpers, fileio | VC5 SP3 `/O2` |
 | 0x0043ad40..0x0043b2e0 | Intel's libm | Intel |
 | 0x0043b2e0..0x0044b9a0 | `operator new`, libcmt.lib (from exsup.obj's `__global_unwind2` to strdup.obj) | VC5 SP3 |
 | 0x0044b9a0..0x00451710 | zlib 1.0.4: deflate, inflate, zutil, adler32, trees, infblock, inftrees, infcodes, infutil, inffast | VC5 SP3 `/O2` |
@@ -179,10 +197,41 @@ The static initializers (`.CRT$XCU`, 0x455020..0x455080, one in each
   implements (CProcessorGlobs: 972 bytes, the first four fields known).
 - `standin.cpp` is a stand-in: empty InitProcessOptions and DoProcessing,
   so that the program links. It goes when Processing.cpp is written.
-- `src/StdLith` is the 2001 StdLith as it was copied; it is to be brought
-  back to 1998 (CompressedIO, DynArray, LinkList).
+- `src/StdLith` is the 1998 StdLith (see "StdLith (1998)" below). The
+  program must define `dalloc` and `dfree` (Processing.cpp's first
+  functions, 0x42f000 and 0x42f050: `malloc` that throws
+  `CLithMemException`, and `free`).
 - `src/DE/AppHeaders` has the API headers of 1998-04 (basetypes_de.h,
   de_codes.h and others), from os_ltdev.zip.
+
+## StdLith (1998)
+
+The debug Processor.exe of os_ltdev.zip has the same StdLith without
+optimization (0x466ee0..0x469c00), so each function's statements and
+locals show in order. The 1998 copy differs from the 2001 one in these
+points:
+
+- `CMoArray` (DynArray.h) has no GenList base, no vtable and no allocator.
+  It is 12 bytes: the array, the count, then two WORDs (the free elements
+  at +8, the wanted cache at +0xa). The default cache is 5. Only the
+  destructors (0x439720, 0x439750, 0x43a470, 0x43a4a0) and
+  `Insert<void*>` (0x439780) are out of line; the other COMDATs that
+  StdLith calls are the copies of the processor's own objects (0x401500,
+  0x405130, 0x406d10, 0x406d80, 0x406da0, 0x40b490, 0x436fe0).
+- The struct bank (0x438fa0..0x439090) has three functions: `sb_Init`,
+  `sb_Term` and `sb_AllocateNewStructPage(pBank)`, which allocates
+  `m_CacheSize` structures with `dalloc`. A page has no object count.
+- `CStringHolder` (0x439260..0x439850) keeps its pages in a `CMoPtrArray`
+  and their used sizes in a `CMoArray<WORD>` (0xc); `m_AllocSize` is at
+  0x18. A new page is always `m_AllocSize` bytes.
+- `CustomZAlloc` (0x439850) returns from its try block and catches a
+  named `CLithException`.
+- `CHelpers::ExtractPathAndFileName` (0x43a860) finds the backslash only.
+- `CAbstractIO` has no virtual destructor (its vtable, 0x453288: `Open`,
+  `Close`, then the five pure functions).
+- The library has no dynarray.cpp, goodlinklist.cpp, l_allocator.cpp or
+  linklist.cpp (the image has none of their functions, and they serve the
+  2001 GenList and LAlloc).
 
 ## The first link (2026-12-11)
 
