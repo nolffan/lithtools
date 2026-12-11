@@ -254,9 +254,9 @@
   },
   "TProcessor.exe": {
    "cmd": "7ef73b61ff4be437e3803dea78bbcb00e99861f8e762798a577dbd5165b032ce",
-   "image": "1fd2a7f3eaedb60b135d96f1bca02e886c2ff4888b0cf2f7a23c4dedfead255a",
+   "image": "baa775bdf8db2334e2e0c0edcb62dd1c52b267b02117a8abe13daa1bef828869",
    "link_command": "cd src/DE/DEdit/TProcessor && { printf '%s\\n' 'kernel32.lib' 'winmm.lib' '/nologo' '/subsystem:console' '/machine:I386' '/out:..\\..\\built\\Release\\TProcessor\\TProcessor.exe' '/map:s:\\DE\\built\\Release\\TProcessor\\TProcessor.map' '..\\..\\built\\Release\\TProcessor\\TProcessor.obj' '..\\..\\built\\Release\\TProcessor\\standin.obj' '..\\..\\built\\Release\\StdLith\\StdLith.lib' '..\\..\\built\\Release\\zlib\\zlib.lib' > /repo/src/DE/built/Release/TProcessor/TProcessor.exe.rsp; } && WINEPREFIX=/repo/.wine/drives WINEPATH='t:\\icl-4.0\\BIN;t:\\msvc-5.00-7303\\BIN' INCLUDE='t:\\icl-4.0\\INCLUDE;t:\\msvc-5.00-7303\\INCLUDE' LIB='t:\\icl-4.0\\LIB;t:\\msvc-5.00-7303\\LIB' wine /ext/toolchains/msvc-5.00-7303/BIN/link.exe '@s:\\DE\\built\\Release\\TProcessor\\TProcessor.exe.rsp'",
-   "map": "31e9c046ac0bb4bd7e52ad27bde9e99e101af99e56d48f1a867f99a5573d6af9",
+   "map": "6079a1c00ad833ad2c6e4df455bbd27af37ebc78258968d505f11eec84a10f5e",
    "rsp": "50cb99ae68accbfada551837535242e01ddb0973cd52c049878d4fdd13d36033"
   },
   "lithrez.exe": {
@@ -292,7 +292,7 @@
   "progress/Processor-nolf-screen-exclude.csv": "4dbd3e150e2d70bdab01f1ace627fdef1d729d5d75818ac01efab5bf55d506bd",
   "progress/Processor_avp2_map.md": "d9529ae46e6377283e09537486e48942f7600d1a10762900a5dec7c3910bd828",
   "progress/Processor_nolf_map.md": "d2652f202e92efb82cd273a68c7e9c8ad26ff40aa5e47d215610289a84fb0831",
-  "progress/TProcessor_map.md": "2e2e1089622d6dd33d7f97340c3af079448a08a70a93630205e2001e8c1542b5",
+  "progress/TProcessor_map.md": "d9dd81759c172d32077f8167ff84574c53465f4331f03a3de1ef493f1e31ece7",
   "progress/corrections.txt": "64c7b18c9e8110fc35ed05a6929aed623d0cb011f65f2d8479941c35e00c4152",
   "progress/data-known.txt": "6cb274bafb7272aefedbb2ac7db3935b26e2cff86716a9c59ba427e7a540d721",
   "progress/extent-splits.csv": "67ff82326926b609ba5c5e0558542cadd707f0b1ef53c72a3d8b2082b3512f43",
@@ -328,12 +328,12 @@
   "out/reference/nolftools001/Tools/TProcessor.exe": "f67cd04d72681154d58884e2db985b6e3ed1aee440cefbaadf7f1dff4afe5283"
  },
  "result": {
-  "out/progress/functions.csv": "69bb3342bbea3eaf8d7074ab9d27ace945787cf2dafa0d974d7aff11d088067f",
-  "out/progress/summary.json": "46505cdb40e507b90068898eb995bd3699e877828bc86b4330cd1b8a3824e628"
+  "out/progress/functions.csv": "52062ed1a2a3a681fe8459530d2431c064ce09a5f2e18d6e131bd1c24597d08e",
+  "out/progress/summary.json": "3c72a27a9a80bae7d75f6c4161a5ba160c7f9325e0f3fc16ffedf0d98ebdab5b"
  },
  "source": {
-  "modified_files": 6,
-  "revision": "e80d6d78fe7f0327698bc25b07e38f24ded6ef55",
+  "modified_files": 0,
+  "revision": "ba092b8795baeedc1e43945b29bdd6b9f2cf4c08",
   "submodule ext/toolchains": "cc7cfd214944d52e52702b12fa7f2dbb34b857be",
   "submodule ext/tools": "44f478e29ca92830d3529c6c224d2d3865031ee8"
  },
