@@ -430,9 +430,9 @@ DWORD CPreWorld::LoadWorld(CAbstractIO &file)
 		pSurface->Q.Init(vec.x, vec.y, vec.z);
 
 		file >> vec.x >> vec.y >> vec.z;
-		pSurface->m_Unknown_90[0] = vec.x;
-		pSurface->m_Unknown_90[1] = vec.y;
-		pSurface->m_Unknown_90[2] = vec.z;
+		pSurface->m_Unknown_90.x = vec.x;
+		pSurface->m_Unknown_90.y = vec.y;
+		pSurface->m_Unknown_90.z = vec.z;
 
 		file >> iTexture;
 		if(iTexture >= m_TextureNames.GetSize())
