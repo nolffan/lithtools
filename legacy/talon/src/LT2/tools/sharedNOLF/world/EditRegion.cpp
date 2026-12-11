@@ -382,6 +382,70 @@ void CEditRegion::RecurseAndSaveNode( CAbstractIO &OutFile, CWorldNode *pNode )
 }
 
 
+#ifdef TOOLS_2000
+// talon: Build 69's, in the 2000 file: no_AttachNode's asserts call it,
+// so a release build links none of it, but its LTMatrix::Identity puts
+// the out-of-line LTMatrix::Init in this object (both LandExport images:
+// AvP2 0x100054e0, NOLF 0x100054b0, after RecurseAndSaveNode).
+CWorldNode* CEditRegion::CheckNodes(CWorldNode *pRoot)
+{
+	GPOS pos;
+	int nChildrenIterated;
+	CWorldNode *pNode;
+	CBaseProp *pProp;
+	uint32 i;
+
+	if(!pRoot)
+	{
+		// This is just a little test to make sure the brushes point to valid data.
+		CMatrix transform;
+		LPOS lPos;
+		CEditBrush *pBrush;
+		uint32 k;
+
+		transform.Identity();
+		for(lPos=m_Brushes; lPos; )
+		{
+			pBrush = m_Brushes.GetNext(lPos);
+
+			for( k=0; k < pBrush->m_Points; k++ )
+			{
+				CEditVert	&vert = pBrush->m_Points[k];
+
+				transform.Apply4x4( vert, vert.m_Transformed );
+			}
+		}
+
+		pRoot = GetRootNode();
+	}
+
+	// Check the props.
+	for(i=0; i < pRoot->m_PropList.m_Props; i++)
+	{
+		pProp = pRoot->m_PropList.m_Props[i];
+
+		if(pProp->m_Type < 0 || pProp->m_Type >= NUM_PROPERTYTYPES)
+			return pRoot;
+	}
+
+	nChildrenIterated = 0;
+	for(pos=pRoot->m_Children; pos; )
+	{
+		pNode = CheckNodes(pRoot->m_Children.GetNext(pos));
+		if(pNode)
+			return pNode;
+
+		++nChildrenIterated;
+	}
+
+	if(nChildrenIterated == (int)pRoot->m_Children.GetSize())
+		return NULL;
+	else
+		return pRoot;
+}
+#endif // TOOLS_2000
+
+
 // 0x411190.
 uint32 CEditRegion::GetTotalNumPolies()
 {
