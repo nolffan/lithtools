@@ -117,7 +117,8 @@ in this order: BasePoly, BrushToWorld, BspGen, BspHullMaker, (dtxmgr),
 EditBrush, EditObjects, EditPlane, EditPoly, EditRegion, FindWorldModel,
 (texture flags, leak file), LightMapMaker, node_ops, (NoSnap,
 GameStartPoint), PrePoly, PreProcessorThread, Processing, PropList,
-VisListBuilder, WorldNode. TProcessor.exe has the same order.
+VisListBuilder, WorldNode. TProcessor.exe has the same order, less the
+dialog program's files (see "The modules of the own code").
 
 So `src/` stands for `F:\Proj`: the project is
 `src/DE/DEdit/TProcessor`, the shared processor sources go to
@@ -152,47 +153,71 @@ they are not in the table.
 The `.data1` section has the literals, constants and EH tables of each
 object in link order. A function refers to the block of its own object,
 except to pooled strings (`/Gf`: the first object that has the string
-keeps it). Thus the strings and the `.data1` blocks give the module of each
-function. The names come from the 1998 Processor.exe's order (above), or,
-where it has no assert, from the 2001 processor's file that has the same
-code (marked *2001*). A boundary is exact where it is on a module's first
-`.data1` reference; elsewhere it can move by some small functions. The
-module's own functions come first, then the COMDAT copies of the inline
-functions it calls first (CMoArray, the vector operators).
+keeps it). An EH handler stub (`mov $table,%eax; jmp 0x43b4b0`) comes
+after the function that it serves (0x421770 pushes 0x4218b0). In a block,
+the literals are mostly after the constants and the EH tables, but not
+always (Processing has literals in the middle of its block), so a change
+from literals to constants is a sign of a new object, not a proof. A
+function with no `.data1` reference can be in either object.
 
-| Range | Rows | Module | What shows it |
-|---|--:|---|---|
-| 0x00401000..0x00403a00 | 50 | Shared\BasePoly.cpp | CBasePoly's normal and center (0x4010c0), the poly vertex accessors (0x403790); CMoArray<WORD> (0x401260..), DVector::Norm (0x4015d0) |
-| 0x00403a00..0x00405d10 | 62 | PreProcessor\BrushToWorld.cpp | "Creating temp brushes" .. "%d polies left." (0x404f20); "Bad poly found" (SplitPoly.h, 0x404490); its globals 0x4597b0..0x4597d0; its static initializer 0x405a90 |
-| 0x00405d10..0x00408900 | 54 | PreProcessor\BspGen.cpp | "%d polies added for lightmapping." (0x408570) |
-| 0x00408900..0x0040a9b0 | 44 | PreProcessor\BspHullMaker.cpp | "Found leak at (%.2f, %.2f, %.2f)" (0x4099d0); globals 0x459800 |
-| 0x0040a9b0..0x0040b6f0 | 13 | dtxmgr (*2001*) | dtx_Create, dtx_Save with the DE_* codes (0x40abf0, 0x40b040) |
-| 0x0040b6f0..0x00410250 | 103 | Shared\EditBrush.cpp | vtable 0x455110; 1998 has no assert to confirm the start |
-| 0x00410250..0x00411f50 | 36 | Shared\EditObjects.cpp | "Default" (the properties, 0x410b80..0x410db0; vtables 0x455130, 0x455170); static initializer 0x411c00 |
-| 0x00411f50..0x004131b0 | 30 | Shared\EditPlane.cpp, EditPoly.cpp | "CWorld" (0x4121d0); where EditPlane ends is not known |
-| 0x004131b0..0x00415510 | 45 | Shared\EditRegion.cpp | the .map export ("worldspawn", "info_player_start", 0x4131b0, 0x413839) |
-| 0x00415510..0x00416410 | 27 | PreProcessor\FindWorldModel.cpp | the surface flags "Solid" .. "DetailLevel" (0x415610, 0x415870); static initializer 0x415db0 |
-| 0x00416410..0x00416860 | 17 | gettextureflags (*2001*) | "Imported %d texture flags" (0x416450) |
-| 0x00416860..0x00417010 | 10 | gettextureinfo (*2001*) | "center", "dirlight", "LIGHTDEFS" (0x416860, 0x416ad0) |
-| 0x00417010..0x004189c0 | 17 | not named | between the texture info and the leak file (2001: LeafPortals) |
-| 0x004189c0..0x004191e0 | 11 | LeakFile (*2001*) | "Creating leak file %s", "OutsideDef" (0x4189d0) |
-| 0x004191e0..0x00419f10 | 14 | not named | between the leak file and LightMapMaker (2001: light_table, lightmap_compress, lightmap_planes) |
-| 0x00419f10..0x0041fd10 | 56 | PreProcessor\LightMapMaker.cpp | "Created %d texture lights." (0x41a190), the light objects' properties (0x41abb0); static initializer 0x41ee10 |
-| 0x0041fd10..0x00420a20 | 4 | Shared\node_ops.cpp (by the 1998 order) | no string |
-| 0x00420a20..0x004216f0 | 8 | PreBrush (*2001*) | "NoSnap", "** Unable to generate a plane (%d)" (0x420a20) |
-| 0x004216f0..0x00421a20 | 12 | pregeometry (*2001*) | "GameStartPoint" (0x4216f0) |
-| 0x00421a20..0x0042d390 | 203 | the other Pre* modules (PrePoly.cpp, the leaf, lightmap and world code): to split | vtables 0x4551b0, 0x4551d0, 0x455270; static initializer 0x42dc20 is in the next row |
-| 0x0042d390..0x0042f090 | 97 | not named (PreProcessorThread.cpp's place in the 1998 order) | "out of memory" (0x42d580); vtables 0x4551dc..0x455250; static initializer 0x42dc20 |
-| 0x0042f090..0x00432950 | 80 | PreProcessor\Processing.cpp | InitProcessOptions (0x42f090, the option names), the .ed and .dat loading (0x42fc60..), the log (0x42f970), DoProcessing (0x431960, called by main); static initializer 0x432560 |
-| 0x00432950..0x004342e0 | 79 | Shared\PropList.cpp | the property classes' vtables 0x455310..0x455370 |
-| 0x004342e0..0x00434630 | 8 | TProcessor\TProcessor.cpp | the console front end: GetTime, the status text, the progress bar, AskQuestion, main; **written** |
-| 0x00434630..0x00434950 | 16 | the threads (*2001*: Threads.cpp) | the critical-section and thread imports (0x434647..0x4348a2) |
-| 0x00434950..0x004371a0 | 59 | not named (VisListBuilder.cpp's place in the 1998 order) | globals 0x459d90..0x459d9c |
-| 0x004371a0..0x004377e0 | 16 | Shared\WorldNode.cpp | a 0x94-byte class (0x437780) with vtable 0x4553c0; static initializer 0x4376e0 |
+The 1998 debug Processor.exe is the better guide: its asserts name the
+files, and most of its functions have a twin in TProcessor.exe with the
+same callers and calls (`out/`-style pairing by the strings, then by the
+order of the calls). The debug image's order is not alphabetical
+everywhere: its gettextureinfo is last (0x43d4f0..0x43d6c0, after
+WorldNode), and it has the dialog program's PreProcessor.cpp,
+PreProcessorDlg.cpp and PreProcessorThread.cpp (0x425d60..0x427220)
+between PrePoly and PreWorld. TProcessor.exe has neither of these: its
+order is alphabetical (not case-sensitive).
+
+The names come from the 1998 asserts, or, where there is no assert, from
+the 2001 processor's file that has the same code (marked *2001*). The
+module's own functions come first; the COMDAT copies of the inline and
+template functions are not always at a module's end: some objects start
+with their template copies (BasePoly's g_GenerateNormal, EditBrush's
+DeleteAndClearArray, EditRegion's list inserts), and others have them
+after the function that uses them first (BasePoly's CMoArray<WORD> at
+0x401260). A static initializer and its exit function are near the end of
+their object.
+
+| Range | Rows | Bytes | Module | What shows it |
+|---|--:|--:|---|---|
+| 0x00401000..0x00403a00 | 50 | 10,752 | Shared\BasePoly.cpp | g_GenerateNormal<CBasePoly> first (0x4010c0; 0x401000 and 0x401060 are not in the table), CBasePoly's normal and center (0x4010c0), the poly vertex accessors (0x403790); CMoArray<WORD> (0x401260..), CVector::Norm (0x4015d0) |
+| 0x00403a00..0x00405d10 | 62 | 8,976 | PreProcessor\BrushToWorld.cpp | "Creating temp brushes" .. "%d polies left." (0x404f20); "Bad poly found" (SplitPoly.h, 0x404490); its globals 0x4597b0..0x4597d0; its static initializer 0x405a90 |
+| 0x00405d10..0x00408900 | 54 | 11,248 | PreProcessor\BspGen.cpp | "%d polies added for lightmapping." (0x408570) |
+| 0x00408900..0x0040a9b0 | 44 | 8,368 | PreProcessor\BspHullMaker.cpp | "Found leak at (%.2f, %.2f, %.2f)" (0x4099d0); globals 0x459800 |
+| 0x0040a9b0..0x0040b3a0 | 5 | 2,544 | dtxmgr (*2001*) | dtx_Create, dtx_Save with the DE_* codes (0x40abf0, 0x40b040); 0x40b300 is its last function |
+| 0x0040b3a0..0x0040f3a0 | 82 | 16,384 | Shared\EditBrush.cpp | its template copies first (DeleteAndClearArray, 0x40b3a0, 0x40b3f0), CEditBrush (0xd4 bytes, constructor 0x40b580, vtable 0x455110); the debug image's EditBrush.cpp asserts |
+| 0x0040f3a0..0x00410250 | 29 | 3,760 | Shared\EditObjects.cpp | CreatePropFromCode (0x40f3a0), the object list load and save, CBaseEditObj (0xbc bytes, constructor 0x40fe20, vtable 0x455130); its EH tables from 0x45e948, its literals "Name", "Pos", "Rotation" (0x45ea50..0x45ea70), its .data from 0x455120 |
+| 0x00410250..0x00410b30 | 3 | 2,272 | Shared\EditPlane.cpp | the debug twins of 0x410250, 0x4103d0 and 0x410720 (0x413640, 0x4137c0, 0x413bd0: same callers) have the EditPlane.cpp asserts |
+| 0x00410b30..0x00411ed0 | 32 | 5,024 | Shared\EditPoly.cpp | CEditPoly's constructors with "Default" (0x410b80, 0x410c90, 0x410db0), vtable 0x455170, static initializer 0x411c00 (with its exit function, its last row); the debug twin of 0x411590 (0x414b70) has the EditPoly.cpp assert |
+| 0x00411ed0..0x00415210 | 69 | 13,120 | Shared\EditRegion.cpp | 0x411ed0 (called only by EditRegion, 0x414c80), the template copies it uses first (0x411f50, the CGLinkedList InsertBefore and InsertAfter 0x4120f0, 0x412170), CEditRegion's constructor (0x4121d0, "CWorld" is its default info string), the .ed load and save (0x412600, 0x4129a0), the .map export ("worldspawn", 0x4131b0, 0x413839); the debug twin of 0x412c90 has the EditRegion.cpp assert |
+| 0x00415210..0x00416410 | 34 | 4,608 | PreProcessor\FindWorldModel.cpp | the surface flags "Solid" .. "DetailLevel" (0x415610, 0x415870); static initializer 0x415db0; 0x415210..0x415340 have only FindWorldModel callers |
+| 0x00416410..0x00416860 | 17 | 1,104 | gettextureflags (*2001*) | "Imported %d texture flags" (0x416450) |
+| 0x00416860..0x00417010 | 10 | 1,968 | gettextureinfo (*2001*) | "center", "dirlight", "LIGHTDEFS" (0x416860, 0x416ad0) |
+| 0x00417010..0x00418730 | 14 | 5,920 | LeafPortals (name ours) | the poly clipping and portal code that BspHullMaker (0x409360, 0x409ae0) and VisListBuilder call; the debug twin (0x41a550..0x41c9a0) has SplitPoly.h and PreBasePoly.h asserts and sorts between gettextureflags and the leak file. The 2001 processor's portal module has the same name (also ours) |
+| 0x00418730..0x004191e0 | 14 | 2,736 | LeakFile (*2001*) | "Creating leak file %s", "OutsideDef" (0x4189d0); 0x418730 is its recursive helper (calls 0x418d80..0x419100, called by 0x4189d0; debug twin 0x41c9b0) |
+| 0x004191e0..0x0041f510 | 59 | 25,392 | PreProcessor\LightMapMaker.cpp | the debug twin of 0x4199b0 (0x41d8fe) has the LightMapMaker.cpp assert, and the twins of 0x419830 and 0x4198f0 follow the leak file directly; "Created %d texture lights." (0x41a190), the light objects' properties (0x41abb0); static initializer 0x41ee10 |
+| 0x0041f510..0x0041fd10 | 11 | 2,048 | Shared\node_ops.cpp | no_DetachNode (0x41f510), no_AttachNode, no_InitializeNewNode, no_CreateNewBrush (0x41f790), no_DestroyNode |
+| 0x0041fd10..0x00421210 | 8 | 5,376 | PreBrush (*2001*) | "NoSnap", "** Unable to generate a plane (%d)" (0x420a20); 0x41fd10..0x420a20 are its static functions (only PreBrush calls them) |
+| 0x00421210..0x00421770 | 5 | 1,376 | pregeometry (*2001*) | "GameStartPoint" (0x4216f0); its .data1 starts with 0x421210's (0x45fa78), after PreBrush's literals |
+| 0x00421770..0x00421bd0 | 21 | 1,120 | PreLeaf (*2001*) | CPreLeaf's constructor (0x421770: a 0x34-byte object that BspHullMaker and PreWorld make) and destructor (0x4218c0); the debug twin (0x4230e0) follows pregeometry |
+| 0x00421bd0..0x00422290 | 2 | 1,728 | PreLightMap (*2001*) | the light map's ColorFill (0x421bd0, called by LightMapMaker), 0x421c40. The end is by the code's kind (0x422290 works on polies), not by data |
+| 0x00422290..0x00423f20 | 23 | 7,312 | PreProcessor\PrePoly.cpp | the debug twin of 0x4231e0 (0x424df0..0x425c10) has the PrePoly.cpp asserts |
+| 0x00423f20..0x0042f000 | 261 | 45,280 | PreWorld (*2001*; the 1998 asserts name PreWorld.h) | the debug twin of 0x423f20 (0x427220) follows PreProcessorThread.cpp; CPreWorld's constructor (0x424bf0, 0x148 bytes); its static initializer 0x42dc20 (a global CMoArray at 0x459c18); the SGI STL allocator's templates (0x42d3a0 refill, 0x42d420 chunk_alloc, 0x42d580 the out-of-memory loop, "out of memory"), whose static data is 0x4551dc..0x455250 (the free lists and the handler, not vtables) |
+| 0x0042f000..0x00432950 | 84 | 14,672 | PreProcessor\Processing.cpp | dalloc and dfree (0x42f000, 0x42f050: no `.data1`, so the module is by the 2001 Processing.cpp and the debug order), two empty functions (0x42f070, 0x42f080), InitProcessOptions (0x42f090, the option names: its `.data1` starts at 0x4604a8), the .ed and .dat loading (0x42fc60..), the log (0x42f970), DoProcessing (0x431960, called by main); static initializer 0x432560; DeleteAndClearArray<CBaseProp*> (0x432910) |
+| 0x00432950..0x004334c0 | 45 | 2,928 | Shared\PropList.cpp | the property classes' vtables 0x455310..0x455370, CPropList (0x432ee0..0x433180) |
+| 0x004334c0..0x004342e0 | 34 | 3,616 | RaySelecter (*2001*) | ReplaceTextures (0x433990, after "Replacing textures..." in DoProcessing) and the poly and surface tests that it calls (0x4334c0..0x4337f0); the debug twin follows PropList (0x438700, PreBasePoly.h asserts). The 2001 processor's ReplaceTextures is in RaySelecter.cpp |
+| 0x004342e0..0x00434630 | 8 | 848 | TProcessor\TProcessor.cpp | the console front end: GetTime, the status text, the progress bar, AskQuestion, main; **written** |
+| 0x00434630..0x00434900 | 14 | 720 | Threads (*2001*: Win\Threads.cpp) | the critical-section and thread imports (0x434647..0x4348a2); the debug twins 0x4396b0..0x439960 |
+| 0x00434900..0x00436e30 | 56 | 9,520 | PreProcessor\VisListBuilder.cpp | the debug twins of 0x435580..0x436790 have the VisListBuilder.cpp asserts; 0x434900 (the unseen polies, before "Number of (unseen) polies removed") has its debug twin (0x439980) right after the threads; its `.data1` from 0x4614c0 (0x434e45); globals 0x459d90..0x459d9c |
+| 0x00436e30..0x004377e0 | 21 | 2,480 | Shared\WorldNode.cpp | GenerateUniqueID (0x436e30), ReleaseUniqueID (0x436eb0); CWorldNode (0x94 bytes, constructor 0x4371a0, vtable 0x4553c0); static initializer 0x4376e0 |
 
 The static initializers (`.CRT$XCU`, 0x455020..0x455080, one in each
 16 bytes) are the icl objects with globals that need construction:
-0x405a90, 0x411c00, 0x415db0, 0x41ee10, 0x42dc20, 0x432560, 0x4376e0.
+0x405a90 (BrushToWorld), 0x411c00 (EditPoly), 0x415db0 (FindWorldModel),
+0x41ee10 (LightMapMaker), 0x42dc20 (PreWorld), 0x432560 (Processing),
+0x4376e0 (WorldNode).
 
 ## The project (src/DE/DEdit/TProcessor)
 
@@ -204,9 +229,13 @@ The static initializers (`.CRT$XCU`, 0x455020..0x455080, one in each
   `src/DE/built/Release`.
 - `TProcessor.dsp`: a Win32 console program, `/MT /GX /Zi /O2`, with
   `kernel32.lib winmm.lib`. `/O2` is icl's default; `/Zi` gives the
-  `fwait` before each return. The sources are to be listed in the
+  `fwait` before each return. The sources are listed in the
   image's module order (the table above), with the shared ones as
-  `..\PreProcessor\*.cpp` and `..\Shared\*.cpp`.
+  `..\PreProcessor\*.cpp` and `..\Shared\*.cpp`; each module that is
+  not written yet is a file with only a comment. `/I ..\..\..\incs` is
+  `F:\Proj\incs` (the debug image's `f:\proj\incs\../StdLith/DynArray.h`):
+  the vector class, `DVector.h`. `..\..\common\GeomRoutines.h` is
+  included by that path, as the debug image's asserts spell it.
 - `TProcessor.cpp` is the console front end, written from the image.
   `..\PreProcessor\Processing.h` declares what it calls and what it
   implements (CProcessorGlobs: 972 bytes, the first four fields known).
@@ -216,6 +245,9 @@ The static initializers (`.CRT$XCU`, 0x455020..0x455080, one in each
   program must define `dalloc` and `dfree` (Processing.cpp's first
   functions, 0x42f000 and 0x42f050: `malloc` that throws
   `CLithMemException`, and `free`).
+  It must also define the linked lists' shared struct bank and its
+  reference count (0x459ec0, 0x459edc; `linklist.h`): which object has
+  them is not known.
 - `src/DE/AppHeaders` has the API headers of 1998-04 (basetypes_de.h,
   de_codes.h and others), from os_ltdev.zip.
 
@@ -244,6 +276,12 @@ points:
 - `CHelpers::ExtractPathAndFileName` (0x43a860) finds the backslash only.
 - `CAbstractIO` has no virtual destructor (its vtable, 0x453288: `Open`,
   `Close`, then the five pure functions).
+- The lists (`linklist.h`, `goodlinklist.h`) have no GenList base and no
+  vtable: each is 8 bytes, the count then the head (0x4371e6, 0x415157).
+  `CLinkedList` takes its 12-byte links from one struct bank for all its
+  types (0x459ec0, reference count 0x459edc): the constructor makes the
+  bank when the count is zero, the destructor frees it when the count
+  comes back to zero. `CGLinkedList` is intrusive (`CGLLNode`).
 - The library has no dynarray.cpp, goodlinklist.cpp, l_allocator.cpp or
   linklist.cpp (the image has none of their functions, and they serve the
   2001 GenList and LAlloc).

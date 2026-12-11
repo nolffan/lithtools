@@ -27,7 +27,7 @@ RSC=rc.exe
 # PROP Output_Dir "..\..\built\Release\TProcessor"
 # PROP Intermediate_Dir "..\..\built\Release\TProcessor"
 # PROP Target_Dir ""
-# ADD CPP /nologo /MT /W3 /GX /Zi /O2 /I "..\PreProcessor" /I "..\Shared" /I "..\..\AppHeaders" /I "..\..\..\StdLith" /D "WIN32" /D "NDEBUG" /D "_CONSOLE" /D "_MBCS" /FD /c
+# ADD CPP /nologo /MT /W3 /GX /Zi /O2 /I "..\PreProcessor" /I "..\Shared" /I "..\..\AppHeaders" /I "..\..\..\StdLith" /I "..\..\..\incs" /D "WIN32" /D "NDEBUG" /D "_CONSOLE" /D "_MBCS" /FD /c
 LINK32=link.exe
 # ADD LINK32 kernel32.lib winmm.lib /nologo /subsystem:console /machine:I386
 
@@ -41,11 +41,127 @@ LINK32=link.exe
 # PROP Default_Filter "cpp;c;cxx;rc;def;r;odl;idl;hpj;bat"
 # Begin Source File
 
+SOURCE=..\Shared\BasePoly.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=..\PreProcessor\BrushToWorld.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=..\PreProcessor\BspGen.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=..\PreProcessor\BspHullMaker.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=..\Shared\dtxmgr.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=..\Shared\EditBrush.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=..\Shared\EditObjects.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=..\Shared\EditPlane.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=..\Shared\EditPoly.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=..\Shared\EditRegion.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=..\PreProcessor\FindWorldModel.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=..\PreProcessor\gettextureflags.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=..\PreProcessor\gettextureinfo.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=..\PreProcessor\LeafPortals.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=..\PreProcessor\LeakFile.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=..\PreProcessor\LightMapMaker.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=..\Shared\node_ops.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=..\PreProcessor\PreBrush.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=..\PreProcessor\pregeometry.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=..\PreProcessor\PreLeaf.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=..\PreProcessor\PreLightMap.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=..\PreProcessor\PrePoly.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=..\PreProcessor\PreWorld.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=..\PreProcessor\Processing.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=..\Shared\PropList.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=..\PreProcessor\RaySelecter.cpp
+# End Source File
+# Begin Source File
+
 SOURCE=.\TProcessor.cpp
 # End Source File
 # Begin Source File
 
 SOURCE=.\standin.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=..\PreProcessor\Threads.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=..\PreProcessor\VisListBuilder.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=..\Shared\WorldNode.cpp
 # End Source File
 # End Group
 # End Target
