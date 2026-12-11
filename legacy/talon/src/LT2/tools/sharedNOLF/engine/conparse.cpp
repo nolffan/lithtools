@@ -80,7 +80,13 @@ int cp_Parse(char *pCommand, char **pNewCommandPos, char *argBuffer, char **argP
 	pCurArgBufferPos = argBuffer;
 	*nArgs = 0;
 	
+	// talon: AvP2's LithExport (2000-08; 0x100010e7) tests a constant here;
+	// NOLF's (2000-09) is this file's for(;;).
+#if defined(LITHEXPORT) && !defined(LITHEXPORT_NOLF)
+	while(1)
+#else
 	for(;;)
+#endif
 	{
 		pToken = pCurArgBufferPos;
 		status = cp_GetNextToken(pCurPos, pCurArgBufferPos);
@@ -127,7 +133,13 @@ static GNTResult cp_GetNextToken(char* &pCurPos, char* &pTokenPos)
 {
 	char *pToken;
 	char curChar;
+#if defined(LITHEXPORT) && !defined(LITHEXPORT_NOLF)
+	// talon: AvP2's LithExport (0x10001178) clears bEnd at the top of each
+	// pass of a while(1) instead; NOLF's is as here.
+	LTBOOL parenCount, bEnd;
+#else
 	LTBOOL parenCount, bEnd = LTFALSE;
+#endif
 
 
 	parenCount = 0;
@@ -141,8 +153,14 @@ static GNTResult cp_GetNextToken(char* &pCurPos, char* &pTokenPos)
 		return GNT_NoToken;
 
 	pToken = pTokenPos;
+#if defined(LITHEXPORT) && !defined(LITHEXPORT_NOLF)
+	while(1)
+	{
+		bEnd = LTFALSE;
+#else
 	for(;;)
 	{
+#endif
 		// Get the char.
 		curChar = *pCurPos;
 
@@ -199,7 +217,12 @@ static GNTResult cp_GetNextToken(char* &pCurPos, char* &pTokenPos)
 		else if(curChar == ')')
 		{
 			--parenCount;
+#ifdef LITHEXPORT
+			// talon: an unsigned "<= 0" test in LithExport (AvP2 0x100012af).
+			if(parenCount <= 0)
+#else
 			if(parenCount == 0)
+#endif
 			{
 				// Ignore this character and end the current token.
 				++pCurPos;
