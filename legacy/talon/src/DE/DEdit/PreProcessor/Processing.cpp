@@ -423,6 +423,10 @@ void CheckRegion(CEditRegion *pRegion)
 
 
 // Loads the ED file into g_InputRegion (0x0042fc60).
+// talon: near. The shipped code puts &file in ebx before the Open
+// talon: call and uses ebx again for LoadFile; ours calculates the
+// talon: address again (2 to 3 instructions). A DWORD status, a cast
+// talon: and other declaration orders did not change this.
 BOOL LoadEDFile()
 {
 	CMoFileIO			file;
@@ -550,6 +554,11 @@ BOOL SaveDATFile(CPreWorld *pWorld)
 
 // Makes the BSP (0x004301e0). talon: the names of the two flags are
 // not known yet (CBspGen::GenerateBspTree).
+// talon: near. The shipped frame has bspGen at ebp-0x44 and pos at
+// talon: ebp-0x48, and it stores m_ProgressFn before it reads g_pGlobs.
+// talon: Ours has bspGen at ebp-0x48 and pos in ebp-0x14. Other names,
+// talon: declaration orders, a for or a while loop, and a block around
+// talon: bspGen did not change this. The cause is not known.
 BOOL MakeBsp(CPreWorld *pWorld, BOOL bUnknown1, BOOL bUnknown2)
 {
 	CBspGen		bspGen;

@@ -47,6 +47,9 @@ class CTempSurface
 
 
 // 0x004334c0.
+// talon: near. The shipped frame is 0x84 bytes and ours is 0x9c; the
+// talon: shipped code keeps the counter in esi and the vertex pointer in
+// talon: ebp, ours the opposite. The cause is not known.
 BOOL IsPolyInsideSurface(CTempSurface *pSurface, CPrePoly *pPoly)
 {
 	DWORD i, j;
