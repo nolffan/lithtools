@@ -116,6 +116,17 @@
 			DWORD				NumLeafPolies();		// 0x0042c1c0 (the 2001 name)
 			DWORD				NumLightMapNodes();		// 0x0042c0d0; talon: name ours ("Number of light map nodes: %d")
 
+			// talon: BrushToWorld (0x0040508c, 0x004050bb) calls these two
+			// talon: where the 2001 BrushToWorld calls InitPolyVertexIndices
+			// talon: and JoinPolies, thus the 2001 names. 1998 JoinPolies has
+			// talon: no argument.
+			void				InitPolyVertexIndices();	// 0x00425350
+			void				JoinPolies();				// 0x0042b910
+
+			// talon: BspGen calls this one (the 2001 name). It goes down
+			// talon: the tree from m_RootNode (0x0042afc0).
+			void				CalcNodeBoundingBoxes();	// 0x0042b690
+
 			// talon: other functions of this module that another module
 			// talon: calls, not named yet (shipped address <- callers):
 			// talon:   0x00424010 <- LightMapMaker, 0x0042b690, 0x0042b900, 0x0042b910
@@ -132,7 +143,9 @@
 
 			// talon: +0x04 is padding: Intel C/C++ 2.4 puts the first
 			// talon: member of a class with doubles at +0x08 (the
-			// talon: destructor's funclets clear m_Unknown_08 at +0x08).
+			// talon: destructor's funclets clear m_Unknown_08 at +0x08). With
+			// talon: a DWORD here, m_Polies comes at +0x14 (BrushToWorld reads
+			// talon: its count at +0x10, 0x004050a6).
 
 			// talon: +0x08, the surface users (the .dat load makes them,
 			// talon: 0x004271f0..0x00427384). 2001: m_Unknown_04,
