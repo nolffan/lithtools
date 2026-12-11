@@ -1222,4 +1222,20 @@ pass there (dbg 0x41d801). The samples of m_LightMaps[1] stay allocated
 until the object's destructor. It shows as no more than memory that is
 kept for longer.
 
+### TProcessor's leaf lists keep the surface users of earlier leaves
+
+TProcessor.exe 0x435bc0 (VisMakeLeafLists, src/DE/DEdit/PreProcessor/VisListBuilder.cpp; identical). The array of surface users is filled for each leaf, but it is not emptied before the next leaf. Thus each leaf also floods through the users that the leaves before it found. This costs time and memory. The array must be emptied at the start of each leaf.
+
+Not fixed yet.
+
+### TProcessor's search for equal leaf lists skips the leaf before
+
+TProcessor.exe 0x435fbc (VisMakeLeafLists, src/DE/DEdit/PreProcessor/VisListBuilder.cpp; identical). To find a leaf whose lists are the same, the search looks at i-1 leaves of the i before the current leaf, so it never compares the leaf just before. Such a leaf keeps its own copy of the lists, which costs memory in the .dat file. The search must look at all i leaves.
+
+Not fixed yet.
+
+### TProcessor's dead tests in the visibility code
+
+TProcessor.exe 0x434912 (CUnseenPolyRemover::RemoveUnseenPolies, VisListBuilder.cpp; identical): the test of the root node is an unsigned "< 0", so it is never true (as in the 2001 code). 0x436230 (VisFloodPortal_R; near): it calculates a distance and gives it to the next call, but nothing uses it. 0x4363c0 (VisFloodPortals; identical): it shows the progress only in the fast mode. None of these changes the output.
+
 Not fixed yet.
