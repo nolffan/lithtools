@@ -34,10 +34,10 @@ they are re-implemented.
 | `Processor.exe (NOLF)` | world processor, NOLF (Tools 001) | 1,599 / 2,217 | 213,788 / 414,793 bytes | `██████████░░░░░░░░░░` 51.5% | 34 | 88 |
 | `lithrez.exe` | resource (.rez) packer, LithRez 1.00 | 121 / 122 | 21,652 / 22,326 bytes | `███████████████████░` 96.9% | 0 | 0 |
 | `TProcessor.exe` | DirectEngine world processor (1998, NOLF Tools 001) | 94 / 1,305 | 24,036 / 252,839 bytes | `█░░░░░░░░░░░░░░░░░░░` 9.5% | 1,190 | 0 |
-| `LithExport.dll (AvP2)` | Softimage\|3D model exporter (AvP2 v1.0) | 1,055 / 1,391 | 93,449 / 156,434 bytes | `███████████░░░░░░░░░` 59.7% | 138 | 41 |
-| `LithExport.dll (NOLF)` | Softimage\|3D model exporter, debug build (NOLF Tools 001) | 1,456 / 1,898 | 170,590 / 257,906 bytes | `█████████████░░░░░░░` 66.1% | 356 | 0 |
-| `LandExport.dll (AvP2)` | Softimage\|3D terrain exporter (AvP2 v1.0) | 367 / 561 | 57,175 / 95,070 bytes | `████████████░░░░░░░░` 60.1% | 79 | 1 |
-| `LandExport.dll (NOLF)` | Softimage\|3D terrain exporter (NOLF Tools 001) | 408 / 559 | 67,717 / 94,699 bytes | `██████████████░░░░░░` 71.5% | 77 | 1 |
+| `LithExport.dll (AvP2)` | Softimage\|3D model exporter (AvP2 v1.0) | 1,371 / 1,374 | 156,417 / 156,434 bytes | `███████████████████░` 99.9% | 0 | 0 |
+| `LithExport.dll (NOLF)` | Softimage\|3D model exporter, debug build (NOLF Tools 001) | 1,852 / 1,857 | 257,080 / 257,907 bytes | `███████████████████░` 99.6% | 1 | 0 |
+| `LandExport.dll (AvP2)` | Softimage\|3D terrain exporter (AvP2 v1.0) | 494 / 561 | 81,961 / 95,070 bytes | `█████████████████░░░` 86.2% | 4 | 0 |
+| `LandExport.dll (NOLF)` | Softimage\|3D terrain exporter (NOLF Tools 001) | 499 / 559 | 84,208 / 94,699 bytes | `█████████████████░░░` 88.9% | 2 | 0 |
 | `LithMayaExport.mll` | Maya model exporter (1999, AvP2 v1.0) | 47 / 203 | 3,031 / 37,704 bytes | `█░░░░░░░░░░░░░░░░░░░` 8.0% | 140 | 3 |
 | `IMFLithDTX.dll` | Maya .dtx image plug-in (Update 2) | 131 / 186 | 19,243 / 19,893 bytes | `███████████████████░` 96.7% | 0 | 0 |
 | `MaxDTXLoader30.bmi` | 3ds Max .dtx bitmap loader for 3ds Max 3 (Update 2) | 149 / 219 | 19,478 / 20,233 bytes | `███████████████████░` 96.2% | 0 | 0 |
@@ -56,8 +56,8 @@ they are re-implemented.
 | `ModelEdit.exe:rsrc` | model editor (Talon, Update 1/2): resources, not in the total | 86 / 86 resources | 197,632 / 197,632 bytes | `████████████████████` 100.0% | 0 | -- |
 | `Processor.exe (AvP2):rsrc` | world processor, AvP2 (v1.0): resources, not in the total | 7 / 7 resources | 4,754 / 4,754 bytes | `████████████████████` 100.0% | 0 | -- |
 | `Processor.exe (NOLF):rsrc` | world processor, NOLF (Tools 001): resources, not in the total | 7 / 7 resources | 4,528 / 4,528 bytes | `████████████████████` 100.0% | 0 | -- |
-| `LithExport.dll (AvP2):rsrc` | Softimage\|3D model exporter (AvP2 v1.0): resources, not in the total | 0 / 1 resources | 0 / 448 bytes | `░░░░░░░░░░░░░░░░░░░░` 0.0% | 1 | -- |
-| `LithExport.dll (NOLF):rsrc` | Softimage\|3D model exporter, debug build (NOLF Tools 001): resources, not in the total | 0 / 1 resources | 0 / 448 bytes | `░░░░░░░░░░░░░░░░░░░░` 0.0% | 1 | -- |
+| `LithExport.dll (AvP2):rsrc` | Softimage\|3D model exporter (AvP2 v1.0): resources, not in the total | 1 / 1 resources | 448 / 448 bytes | `████████████████████` 100.0% | 0 | -- |
+| `LithExport.dll (NOLF):rsrc` | Softimage\|3D model exporter, debug build (NOLF Tools 001): resources, not in the total | 1 / 1 resources | 448 / 448 bytes | `████████████████████` 100.0% | 0 | -- |
 | `MaxDTXLoader30.bmi:rsrc` | 3ds Max .dtx bitmap loader for 3ds Max 3 (Update 2): resources, not in the total | 1 / 1 resources | 344 / 344 bytes | `████████████████████` 100.0% | 0 | -- |
 | `MaxDTXLoader40.bmi:rsrc` | 3ds Max .dtx bitmap loader for 3ds Max 4 (Update 2): resources, not in the total | 1 / 1 resources | 344 / 344 bytes | `████████████████████` 100.0% | 0 | -- |
 | `MaxModelExport30.dle:rsrc` | 3ds Max model exporter for 3ds Max 3 (Update 2): resources, not in the total | 5 / 5 resources | 3,688 / 3,688 bytes | `████████████████████` 100.0% | 0 | -- |
@@ -66,7 +66,7 @@ they are re-implemented.
 | `MaxWorldExport40.dle:rsrc` | 3ds Max world exporter for 3ds Max 4 (Update 2): resources, not in the total | 4 / 4 resources | 3,062 / 3,062 bytes | `████████████████████` 100.0% | 0 | -- |
 | `MaxWorldImport30.dli:rsrc` | 3ds Max world importer for 3ds Max 3 (Update 2): resources, not in the total | 4 / 4 resources | 2,266 / 2,266 bytes | `████████████████████` 100.0% | 0 | -- |
 | `MaxWorldImport40.dli:rsrc` | 3ds Max world importer for 3ds Max 4 (Update 2): resources, not in the total | 4 / 4 resources | 2,266 / 2,266 bytes | `████████████████████` 100.0% | 0 | -- |
-| **All** | | **15,928 / 21,696** | **2,226,153 / 3,161,589 bytes** | `██████████████░░░░░░` **70.4%** | **2,084** | **308** |
+| **All** | | **16,858 / 21,638** | **2,416,888 / 3,161,590 bytes** | `███████████████░░░░░` **76.4%** | **1,441** | **265** |
 <!-- progress:end -->
 
 A function is *identical* when our object's code is the shipped code byte

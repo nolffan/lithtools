@@ -91,200 +91,8 @@ Processor.exe (NOLF)	ours	basic_string
 Processor.exe (NOLF)	retail	PreProcessor
 
 # UNREVIEWED, recorded at the first link of the Softimage|3D exporters (2026-12-11): mostly strings of code not written yet; drop each entry as its code goes in
-LithExport.dll (AvP2)	ours	.?AVexception@@
-LithExport.dll (AvP2)	ours	.?AVlength_error@std@@
-LithExport.dll (AvP2)	ours	.?AVlogic_error@std@@
-LithExport.dll (AvP2)	ours	.?AVout_of_range@std@@
-LithExport.dll (AvP2)	ours	Child model limit reached.
-LithExport.dll (AvP2)	ours	Model already exists.
-LithExport.dll (AvP2)	ours	Unknown exception
-LithExport.dll (AvP2)	ours	import KERNEL32.dll InterlockedExchange
-LithExport.dll (AvP2)	ours	import KERNEL32.dll Sleep
-LithExport.dll (AvP2)	ours	invalid string position
-LithExport.dll (AvP2)	ours	string too long
-LithExport.dll (AvP2)	retail	%s is an invalid model file, overwrite?
-LithExport.dll (AvP2)	retail	- %s, mode: %s, type: %s, piece: %d\n
-LithExport.dll (AvP2)	retail	- Piece: tris: %d, verts: %d\n
-LithExport.dll (AvP2)	retail	.?AVCLithException@@
-LithExport.dll (AvP2)	retail	.?AVCLithIOException@@
-LithExport.dll (AvP2)	retail	ABC Files (*.abc)
-LithExport.dll (AvP2)	retail	All Files (*.*)
-LithExport.dll (AvP2)	retail	Converting data...
-LithExport.dll (AvP2)	retail	Couldn't find top-level node.
-LithExport.dll (AvP2)	retail	DEBUG: '%s' returned %d (line %d).
-LithExport.dll (AvP2)	retail	DEBUG: '%s' returned %d (line %d).
-LithExport.dll (AvP2)	retail	DebugMode
-LithExport.dll (AvP2)	retail	DebugMode
-LithExport.dll (AvP2)	retail	Envelope %s bound to %s.\n
-LithExport.dll (AvP2)	retail	Error converting model geometry.
-LithExport.dll (AvP2)	retail	Error converting vertex weights.
-LithExport.dll (AvP2)	retail	Error copying model geometry.
-LithExport.dll (AvP2)	retail	Filename
-LithExport.dll (AvP2)	retail	Filename
-LithExport.dll (AvP2)	retail	Filename exists - append current animation to this file?
-LithExport.dll (AvP2)	retail	ForceOverwrite
-LithExport.dll (AvP2)	retail	ForceOverwrite
-LithExport.dll (AvP2)	retail	Generic error in AddAnims().
-LithExport.dll (AvP2)	retail	Geometry in %s is different.
-LithExport.dll (AvP2)	retail	Getting vertex weights...
-LithExport.dll (AvP2)	retail	Invalid animation data.
-LithExport.dll (AvP2)	retail	Invalid vertex index (%d) on node %s.
-LithExport.dll (AvP2)	retail	LithExport
-LithExport.dll (AvP2)	retail	MNODE_REMOVEABLE
-LithExport.dll (AvP2)	retail	MagScale
-LithExport.dll (AvP2)	retail	MessageBox: %s
-LithExport.dll (AvP2)	retail	Monolith Productions
-LithExport.dll (AvP2)	retail	No models found in the scene.
-LithExport.dll (AvP2)	retail	Node %s marked with token 'N', not removing.\n
-LithExport.dll (AvP2)	retail	Node %s: unable to get geometry.
-LithExport.dll (AvP2)	retail	Node %s: unable to get global texture coordinates.
-LithExport.dll (AvP2)	retail	Node %s: unable to get texture width and height.
-LithExport.dll (AvP2)	retail	Out of memory.
-LithExport.dll (AvP2)	retail	Piece %s not enveloped, weighting 100%% to its node.\n
-LithExport.dll (AvP2)	retail	Reading animation...
-LithExport.dll (AvP2)	retail	Reading geometry...
-LithExport.dll (AvP2)	retail	SAA_MBALL
-LithExport.dll (AvP2)	retail	SAA_MFACE
-LithExport.dll (AvP2)	retail	SAA_MJNT
-LithExport.dll (AvP2)	retail	SAA_MMETA
-LithExport.dll (AvP2)	retail	SAA_MNCRV
-LithExport.dll (AvP2)	retail	SAA_MNILL
-LithExport.dll (AvP2)	retail	SAA_MNSRF
-LithExport.dll (AvP2)	retail	SAA_MPTCH
-LithExport.dll (AvP2)	retail	SAA_MSMSH
-LithExport.dll (AvP2)	retail	SAA_MSPLN
-LithExport.dll (AvP2)	retail	SAA_ctrlVertexGetIndices(m_pScene, &pNode->m_Elem, nPolies * 3, verts.GetArray(), vertIndices.GetArray())
-LithExport.dll (AvP2)	retail	SAA_cusvalGetStringLength (cusvals, pName, &nStrLen)
-LithExport.dll (AvP2)	retail	SAA_cusvalGetStringValue (cusvals, pName, nStrLen, pTempStr)
-LithExport.dll (AvP2)	retail	SAA_elementGetHeirarchyLevel returned %d.
-LithExport.dll (AvP2)	retail	SAA_elementGetHierarchyLevel (m_pScene, &elements[i], &nLevel)
-LithExport.dll (AvP2)	retail	SAA_elementGetName(m_pScene, pElem, sizeof(tempName)-1, tempName)
-LithExport.dll (AvP2)	retail	SAA_envelopeGetCtrlVertices(m_pScene, &pSkel->m_Elem, 1, &pNode->m_Elem, &nVertices, verts.GetArray())
-LithExport.dll (AvP2)	retail	SAA_modelGetChildren(m_pScene, pElem, nChildren, childElements.GetArray())
-LithExport.dll (AvP2)	retail	SAA_modelGetCtrlVertices(m_pScene, &pNode->m_Elem, SAA_GEOM_ORIGINAL, 0, nActualVertices, pNode->m_CtrlVertices.GetArray())
-LithExport.dll (AvP2)	retail	SAA_modelGetNbChildren (m_pScene, pElem, &nChildren)
-LithExport.dll (AvP2)	retail	SAA_modelGetNbChildren failed on node %s.
-LithExport.dll (AvP2)	retail	SAA_modelGetNbTriVertices(m_pScene, &pNode->m_Elem, &nVertices)
-LithExport.dll (AvP2)	retail	SAA_modelGetNbTriangles(m_pScene, &pNode->m_Elem, SAA_GEOM_DEFORMED, 0, &nPolies)
-LithExport.dll (AvP2)	retail	SAA_modelGetNbVertices(m_pScene, &pNode->m_Elem, &nActualVertices)
-LithExport.dll (AvP2)	retail	SAA_modelGetTriVertices(m_pScene, &pNode->m_Elem, nVertices, vertexPositions.GetArray())
-LithExport.dll (AvP2)	retail	SAA_modelGetTriangles(m_pScene, &pNode->m_Elem, SAA_GEOM_DEFORMED, 0, nPolies, polies.GetArray())
-LithExport.dll (AvP2)	retail	SAA_modelGetType failed.
-LithExport.dll (AvP2)	retail	SAA_modelGetType(m_pScene, pElem, &pNode->m_ModelType)
-LithExport.dll (AvP2)	retail	SAA_modelGetVertices(m_pScene, &pNode->m_Elem, SAA_GEOM_DEFORMED, 0, nActualVertices, actualVertexPositions.GetArray())
-LithExport.dll (AvP2)	retail	SAA_sceneGetCurrent failed.
-LithExport.dll (AvP2)	retail	SAA_texture2DGetCropMax(m_pScene, &modelTexture, &nWidth, &nHeight)
-LithExport.dll (AvP2)	retail	SAA_texture2DGetCropMax(m_pScene, &modelTexture, &uCropMax, &vCropMax)
-LithExport.dll (AvP2)	retail	SAA_texture2DGetCropMin(m_pScene, &modelTexture, &uCropMin, &vCropMin)
-LithExport.dll (AvP2)	retail	SAA_texture2DSetCropMax(m_pScene, &modelTexture, 32767, 32767)
-LithExport.dll (AvP2)	retail	SAA_texture2DSetCropMax(m_pScene, &modelTexture, uCropMax, vCropMax)
-LithExport.dll (AvP2)	retail	SAA_triCtrlVertexGetGlobalUVTxtCoords(m_pScene, &pNode->m_Elem, nPolies * 3, verts.GetArray(), 1, &modelTexture, uCoords.GetArray(), vCoords.GetArray())
-LithExport.dll (AvP2)	retail	SAA_triangleGetCtrlVertices(m_pScene, &pNode->m_Elem, SAA_GEOM_DEFORMED, 0, nPolies, polies.GetArray(), verts.GetArray())
-LithExport.dll (AvP2)	retail	Select file...
-LithExport.dll (AvP2)	retail	SoftExport
-LithExport.dll (AvP2)	retail	Software
-LithExport.dll (AvP2)	retail	StatusBar: %s\n
-LithExport.dll (AvP2)	retail	UNKNOWN
-LithExport.dll (AvP2)	retail	Unable to get children for node %s.
-LithExport.dll (AvP2)	retail	Unable to get elements in scene.
-LithExport.dll (AvP2)	retail	Unable to match envelope vertex on node %s.
-LithExport.dll (AvP2)	retail	Unable to open %s for writing.
-LithExport.dll (AvP2)	retail	WARNING: Piece %s not enveloped and has no node.  It won't have animation.\n
-LithExport.dll (AvP2)	retail	Writing file...
-LithExport.dll (AvP2)	retail	actualVertexPositions.SetSize(nActualVertices)
-LithExport.dll (AvP2)	retail	c:\\SE_Error.log
-LithExport.dll (AvP2)	retail	childElements.SetSize(nChildren)
-LithExport.dll (AvP2)	retail	import ADVAPI32.dll RegCreateKeyExA
-LithExport.dll (AvP2)	retail	import ADVAPI32.dll RegQueryValueExA
-LithExport.dll (AvP2)	retail	import ADVAPI32.dll RegSetValueExA
-LithExport.dll (AvP2)	retail	import SAA.dll SAA_ctrlVertexGetEnvelopeWeights
-LithExport.dll (AvP2)	retail	import SAA.dll SAA_ctrlVertexGetIndices
-LithExport.dll (AvP2)	retail	import SAA.dll SAA_cusvalGetStringLength
-LithExport.dll (AvP2)	retail	import SAA.dll SAA_cusvalGetStringValue
-LithExport.dll (AvP2)	retail	import SAA.dll SAA_elementGetHierarchyLevel
-LithExport.dll (AvP2)	retail	import SAA.dll SAA_elementGetName
-LithExport.dll (AvP2)	retail	import SAA.dll SAA_elementIsValid
-LithExport.dll (AvP2)	retail	import SAA.dll SAA_envelopeGetCtrlVertices
-LithExport.dll (AvP2)	retail	import SAA.dll SAA_envelopeGetNbCtrlVertices
-LithExport.dll (AvP2)	retail	import SAA.dll SAA_envelopeGetType
-LithExport.dll (AvP2)	retail	import SAA.dll SAA_fcurveGetKeys
-LithExport.dll (AvP2)	retail	import SAA.dll SAA_fcurveGetNbKeys
-LithExport.dll (AvP2)	retail	import SAA.dll SAA_fcurveKeyGetTime
-LithExport.dll (AvP2)	retail	import SAA.dll SAA_frame2Seconds
-LithExport.dll (AvP2)	retail	import SAA.dll SAA_matrixCreateXYZRotation
-LithExport.dll (AvP2)	retail	import SAA.dll SAA_modelFcurveGetRotation
-LithExport.dll (AvP2)	retail	import SAA.dll SAA_modelFcurveGetShapeInterpolation
-LithExport.dll (AvP2)	retail	import SAA.dll SAA_modelFcurveGetTranslation
-LithExport.dll (AvP2)	retail	import SAA.dll SAA_modelGetChildren
-LithExport.dll (AvP2)	retail	import SAA.dll SAA_modelGetCtrlVertices
-LithExport.dll (AvP2)	retail	import SAA.dll SAA_modelGetNbChildren
-LithExport.dll (AvP2)	retail	import SAA.dll SAA_modelGetNbTriVertices
-LithExport.dll (AvP2)	retail	import SAA.dll SAA_modelGetNbTriangles
-LithExport.dll (AvP2)	retail	import SAA.dll SAA_modelGetNbVertices
-LithExport.dll (AvP2)	retail	import SAA.dll SAA_modelGetRotation
-LithExport.dll (AvP2)	retail	import SAA.dll SAA_modelGetScaling
-LithExport.dll (AvP2)	retail	import SAA.dll SAA_modelGetTranslation
-LithExport.dll (AvP2)	retail	import SAA.dll SAA_modelGetTriVertices
-LithExport.dll (AvP2)	retail	import SAA.dll SAA_modelGetTriangles
-LithExport.dll (AvP2)	retail	import SAA.dll SAA_modelGetType
-LithExport.dll (AvP2)	retail	import SAA.dll SAA_modelGetVertices
-LithExport.dll (AvP2)	retail	import SAA.dll SAA_modelRelationGetT2DGlbElements
-LithExport.dll (AvP2)	retail	import SAA.dll SAA_sceneGetCurrent
-LithExport.dll (AvP2)	retail	import SAA.dll SAA_sceneGetModels
-LithExport.dll (AvP2)	retail	import SAA.dll SAA_sceneGetName
-LithExport.dll (AvP2)	retail	import SAA.dll SAA_sceneGetNbModels
-LithExport.dll (AvP2)	retail	import SAA.dll SAA_sceneGetPlayCtrlEndFrame
-LithExport.dll (AvP2)	retail	import SAA.dll SAA_sceneGetPlayCtrlStartFrame
-LithExport.dll (AvP2)	retail	import SAA.dll SAA_sceneInitInternal
-LithExport.dll (AvP2)	retail	import SAA.dll SAA_sceneSetPlayCtrlCurrentFrame
-LithExport.dll (AvP2)	retail	import SAA.dll SAA_seconds2Frame
-LithExport.dll (AvP2)	retail	import SAA.dll SAA_statusBarSet
-LithExport.dll (AvP2)	retail	import SAA.dll SAA_texture2DGetCropMax
-LithExport.dll (AvP2)	retail	import SAA.dll SAA_texture2DGetCropMin
-LithExport.dll (AvP2)	retail	import SAA.dll SAA_texture2DSetCropMax
-LithExport.dll (AvP2)	retail	import SAA.dll SAA_triCtrlVertexGetGlobalUVTxtCoords
-LithExport.dll (AvP2)	retail	import SAA.dll SAA_triangleGetCtrlVertices
-LithExport.dll (AvP2)	retail	import USER32.dll DialogBoxParamA
-LithExport.dll (AvP2)	retail	import USER32.dll EndDialog
-LithExport.dll (AvP2)	retail	import USER32.dll GetDlgItem
-LithExport.dll (AvP2)	retail	import USER32.dll GetWindowTextA
-LithExport.dll (AvP2)	retail	import USER32.dll MessageBoxA
-LithExport.dll (AvP2)	retail	import USER32.dll SendMessageA
-LithExport.dll (AvP2)	retail	import USER32.dll SetWindowTextA
-LithExport.dll (AvP2)	retail	import comdlg32.dll GetSaveFileNameA
-LithExport.dll (AvP2)	retail	model.abc
-LithExport.dll (AvP2)	retail	pAnimNode->m_KeyFrames.SetSize(nKeyframes)
-LithExport.dll (AvP2)	retail	pEnv->m_Weights.SetSize(pPiece->m_Verts.GetSize())
-LithExport.dll (AvP2)	retail	pNode->m_AnimNodes.Append(pAnimNode)
-LithExport.dll (AvP2)	retail	pNode->m_CtrlVertices.SetSize(nActualVertices)
-LithExport.dll (AvP2)	retail	pNode->m_Envelopes.Append(pEnv)
-LithExport.dll (AvP2)	retail	pPiece->m_Tris.SetSize(nPolies)
-LithExport.dll (AvP2)	retail	pPiece->m_Verts.SetSize(nActualVertices)
-LithExport.dll (AvP2)	retail	polies.SetSize(nPolies)
-LithExport.dll (AvP2)	retail	uCoords.SetSize(nPolies * 3)
-LithExport.dll (AvP2)	retail	vCoords.SetSize(nPolies * 3)
-LithExport.dll (AvP2)	retail	vertIndices.SetSize(nPolies * 3)
-LithExport.dll (AvP2)	retail	vertexPositions.SetSize(nVertices)
-LithExport.dll (AvP2)	retail	verts.SetSize(nPolies * 3)
-LithExport.dll (AvP2)	retail	verts.SetSize(nVertices)
-LithExport.dll (AvP2)	retail	weights.SetSize(nVertices)
-
-# UNREVIEWED, recorded at the first link of the Softimage|3D exporters (2026-12-11): mostly strings of code not written yet; drop each entry as its code goes in
-LithExport.dll (NOLF)	retail	!m_KeyFrames
 LithExport.dll (NOLF)	retail	!pDest->m_KeyFrames
 LithExport.dll (NOLF)	retail	%ld bytes in %ld %hs Blocks.\n
-LithExport.dll (NOLF)	retail	%s is an invalid model file, overwrite?
-LithExport.dll (NOLF)	retail	(Press Retry to debug the application - JIT must be enabled)
-LithExport.dll (NOLF)	retail	- %s, mode: %s, type: %s, piece: %d\n
-LithExport.dll (NOLF)	retail	- Piece: tris: %d, verts: %d\n
-LithExport.dll (NOLF)	retail	.?AVCLithException@@
-LithExport.dll (NOLF)	retail	.?AVCLithIOException@@
-LithExport.dll (NOLF)	retail	.?AVtype_info@@
-LithExport.dll (NOLF)	retail	ABC Files (*.abc)
-LithExport.dll (NOLF)	retail	All Files (*.*)
-LithExport.dll (NOLF)	retail	AmbientLight
-LithExport.dll (NOLF)	retail	AnimBindings
-LithExport.dll (NOLF)	retail	Animation
 LithExport.dll (NOLF)	retail	Argentina
 LithExport.dll (NOLF)	retail	Australia
 LithExport.dll (NOLF)	retail	Austria
@@ -292,161 +100,50 @@ LithExport.dll (NOLF)	retail	Basque
 LithExport.dll (NOLF)	retail	Belgium
 LithExport.dll (NOLF)	retail	Canada
 LithExport.dll (NOLF)	retail	Child model limit reached.
-LithExport.dll (NOLF)	retail	ChildModels
 LithExport.dll (NOLF)	retail	Chile
 LithExport.dll (NOLF)	retail	Colombia
-LithExport.dll (NOLF)	retail	Converting data...
 LithExport.dll (NOLF)	retail	Costa Rica
-LithExport.dll (NOLF)	retail	Couldn't find top-level node.
 LithExport.dll (NOLF)	retail	D:\\Proj\\Nolf\\lt2\\engine\\model\\src\\model_load.cpp
-LithExport.dll (NOLF)	retail	DEBUG: '%s' returned %d (line %d).
-LithExport.dll (NOLF)	retail	DebugMode
-LithExport.dll (NOLF)	retail	DirLight
 LithExport.dll (NOLF)	retail	Dominican Republic
 LithExport.dll (NOLF)	retail	Ecuador
 LithExport.dll (NOLF)	retail	English
-LithExport.dll (NOLF)	retail	Envelope %s bound to %s.\n
-LithExport.dll (NOLF)	retail	Error converting model geometry.
-LithExport.dll (NOLF)	retail	Error converting vertex weights.
-LithExport.dll (NOLF)	retail	Error copying model geometry.
-LithExport.dll (NOLF)	retail	FALSE
-LithExport.dll (NOLF)	retail	FadeRangeMax
-LithExport.dll (NOLF)	retail	FadeRangeMin
-LithExport.dll (NOLF)	retail	FadeSpriteSize
-LithExport.dll (NOLF)	retail	File: 
-LithExport.dll (NOLF)	retail	Filename
-LithExport.dll (NOLF)	retail	Filename exists - append current animation to this file?
 LithExport.dll (NOLF)	retail	Finland
 LithExport.dll (NOLF)	retail	Finnish
-LithExport.dll (NOLF)	retail	For information on how your program can cause an assertion\nfailure, see the Visual C++ documentation on asserts
-LithExport.dll (NOLF)	retail	ForceOverwrite
-LithExport.dll (NOLF)	retail	FovXOffset
-LithExport.dll (NOLF)	retail	FovYOffset
 LithExport.dll (NOLF)	retail	France
 LithExport.dll (NOLF)	retail	French
-LithExport.dll (NOLF)	retail	Generic error in AddAnims().
-LithExport.dll (NOLF)	retail	Geometry in %s is different.
 LithExport.dll (NOLF)	retail	German
-LithExport.dll (NOLF)	retail	Getting vertex weights...
 LithExport.dll (NOLF)	retail	Guatemala
-LithExport.dll (NOLF)	retail	Header
 LithExport.dll (NOLF)	retail	Iceland
 LithExport.dll (NOLF)	retail	Icelandic
-LithExport.dll (NOLF)	retail	Invalid animation data.
-LithExport.dll (NOLF)	retail	Invalid vertex index (%d) on node %s.
 LithExport.dll (NOLF)	retail	LC_ALL
 LithExport.dll (NOLF)	retail	LC_COLLATE
 LithExport.dll (NOLF)	retail	LC_CTYPE
 LithExport.dll (NOLF)	retail	LC_MONETARY
 LithExport.dll (NOLF)	retail	LC_NUMERIC
 LithExport.dll (NOLF)	retail	LC_TIME
-LithExport.dll (NOLF)	retail	LTFALSE
 LithExport.dll (NOLF)	retail	Largest number used: %ld bytes.\n
-LithExport.dll (NOLF)	retail	Line: 
-LithExport.dll (NOLF)	retail	LithExport
 LithExport.dll (NOLF)	retail	Luxembourg
-LithExport.dll (NOLF)	retail	MNODE_REMOVEABLE
-LithExport.dll (NOLF)	retail	MagScale
-LithExport.dll (NOLF)	retail	MessageBox: %s
 LithExport.dll (NOLF)	retail	Mexico
 LithExport.dll (NOLF)	retail	Model already exists.
-LithExport.dll (NOLF)	retail	Monolith Productions
-LithExport.dll (NOLF)	retail	No models found in the scene.
-LithExport.dll (NOLF)	retail	NoAnimation
-LithExport.dll (NOLF)	retail	Node %s marked with token 'N', not removing.\n
-LithExport.dll (NOLF)	retail	Node %s: unable to get geometry.
-LithExport.dll (NOLF)	retail	Node %s: unable to get global texture coordinates.
-LithExport.dll (NOLF)	retail	Node %s: unable to get texture width and height.
 LithExport.dll (NOLF)	retail	Node trees differ at node %s.
-LithExport.dll (NOLF)	retail	Nodes
-LithExport.dll (NOLF)	retail	NormalRef
-LithExport.dll (NOLF)	retail	Out of memory.
 LithExport.dll (NOLF)	retail	Panama
 LithExport.dll (NOLF)	retail	Paraguay
-LithExport.dll (NOLF)	retail	Piece %s not enveloped, weighting 100%% to its node.\n
-LithExport.dll (NOLF)	retail	Pieces
-LithExport.dll (NOLF)	retail	Program: 
-LithExport.dll (NOLF)	retail	Reading animation...
-LithExport.dll (NOLF)	retail	Reading geometry...
-LithExport.dll (NOLF)	retail	Rigid
-LithExport.dll (NOLF)	retail	SAA_MBALL
-LithExport.dll (NOLF)	retail	SAA_MFACE
-LithExport.dll (NOLF)	retail	SAA_MJNT
-LithExport.dll (NOLF)	retail	SAA_MMETA
-LithExport.dll (NOLF)	retail	SAA_MNCRV
-LithExport.dll (NOLF)	retail	SAA_MNILL
-LithExport.dll (NOLF)	retail	SAA_MNSRF
-LithExport.dll (NOLF)	retail	SAA_MPTCH
-LithExport.dll (NOLF)	retail	SAA_MSMSH
-LithExport.dll (NOLF)	retail	SAA_MSPLN
-LithExport.dll (NOLF)	retail	SAA_ctrlVertexGetIndices(m_pScene, &pNode->m_Elem, nPolies * 3, verts.GetArray(), vertIndices.GetArray())
 LithExport.dll (NOLF)	retail	SAA_cusvalGetStringLength (cusvals, pName, &nStrLen)
 LithExport.dll (NOLF)	retail	SAA_cusvalGetStringValue (cusvals, pName, nStrLen, pTempStr)
-LithExport.dll (NOLF)	retail	SAA_elementGetHeirarchyLevel returned %d.
-LithExport.dll (NOLF)	retail	SAA_elementGetHierarchyLevel (m_pScene, &elements[i], &nLevel)
-LithExport.dll (NOLF)	retail	SAA_elementGetName(m_pScene, pElem, sizeof(tempName)-1, tempName)
-LithExport.dll (NOLF)	retail	SAA_envelopeGetCtrlVertices(m_pScene, &pSkel->m_Elem, 1, &pNode->m_Elem, &nVertices, verts.GetArray())
-LithExport.dll (NOLF)	retail	SAA_modelGetChildren(m_pScene, pElem, nChildren, childElements.GetArray())
-LithExport.dll (NOLF)	retail	SAA_modelGetCtrlVertices(m_pScene, &pNode->m_Elem, SAA_GEOM_ORIGINAL, 0, nActualVertices, pNode->m_CtrlVertices.GetArray())
-LithExport.dll (NOLF)	retail	SAA_modelGetNbChildren (m_pScene, pElem, &nChildren)
-LithExport.dll (NOLF)	retail	SAA_modelGetNbChildren failed on node %s.
-LithExport.dll (NOLF)	retail	SAA_modelGetNbTriVertices(m_pScene, &pNode->m_Elem, &nVertices)
-LithExport.dll (NOLF)	retail	SAA_modelGetNbTriangles(m_pScene, &pNode->m_Elem, SAA_GEOM_DEFORMED, 0, &nPolies)
-LithExport.dll (NOLF)	retail	SAA_modelGetNbVertices(m_pScene, &pNode->m_Elem, &nActualVertices)
-LithExport.dll (NOLF)	retail	SAA_modelGetTriVertices(m_pScene, &pNode->m_Elem, nVertices, vertexPositions.GetArray())
-LithExport.dll (NOLF)	retail	SAA_modelGetTriangles(m_pScene, &pNode->m_Elem, SAA_GEOM_DEFORMED, 0, nPolies, polies.GetArray())
-LithExport.dll (NOLF)	retail	SAA_modelGetType failed.
-LithExport.dll (NOLF)	retail	SAA_modelGetType(m_pScene, pElem, &pNode->m_ModelType)
-LithExport.dll (NOLF)	retail	SAA_modelGetVertices(m_pScene, &pNode->m_Elem, SAA_GEOM_DEFORMED, 0, nActualVertices, actualVertexPositions.GetArray())
-LithExport.dll (NOLF)	retail	SAA_sceneGetCurrent failed.
-LithExport.dll (NOLF)	retail	SAA_texture2DGetCropMax(m_pScene, &modelTexture, &nWidth, &nHeight)
-LithExport.dll (NOLF)	retail	SAA_texture2DGetCropMax(m_pScene, &modelTexture, &uCropMax, &vCropMax)
-LithExport.dll (NOLF)	retail	SAA_texture2DGetCropMin(m_pScene, &modelTexture, &uCropMin, &vCropMin)
-LithExport.dll (NOLF)	retail	SAA_texture2DSetCropMax(m_pScene, &modelTexture, 32767, 32767)
-LithExport.dll (NOLF)	retail	SAA_texture2DSetCropMax(m_pScene, &modelTexture, uCropMax, vCropMax)
-LithExport.dll (NOLF)	retail	SAA_triCtrlVertexGetGlobalUVTxtCoords(m_pScene, &pNode->m_Elem, nPolies * 3, verts.GetArray(), 1, &modelTexture, uCoords.GetArray(), vCoords.GetArray())
-LithExport.dll (NOLF)	retail	SAA_triangleGetCtrlVertices(m_pScene, &pNode->m_Elem, SAA_GEOM_DEFORMED, 0, nPolies, polies.GetArray(), verts.GetArray())
-LithExport.dll (NOLF)	retail	Select file...
 LithExport.dll (NOLF)	retail	SetupChildModelRelation returned LTFALSE.
-LithExport.dll (NOLF)	retail	ShadowCenterOffset
-LithExport.dll (NOLF)	retail	ShadowEnable
-LithExport.dll (NOLF)	retail	ShadowLightDist
-LithExport.dll (NOLF)	retail	ShadowProjectLength
-LithExport.dll (NOLF)	retail	ShadowSizeX
-LithExport.dll (NOLF)	retail	ShadowSizeY
-LithExport.dll (NOLF)	retail	Sockets
-LithExport.dll (NOLF)	retail	SoftExport
-LithExport.dll (NOLF)	retail	Software
 LithExport.dll (NOLF)	retail	South Africa
 LithExport.dll (NOLF)	retail	Spain
 LithExport.dll (NOLF)	retail	Spanish
 LithExport.dll (NOLF)	retail	Spanish - Modern Sort
 LithExport.dll (NOLF)	retail	Spanish - Traditional Sort
-LithExport.dll (NOLF)	retail	SpecularEnable
-LithExport.dll (NOLF)	retail	StatusBar: %s\n
 LithExport.dll (NOLF)	retail	Sweden
 LithExport.dll (NOLF)	retail	Swedish
 LithExport.dll (NOLF)	retail	Switzerland
 LithExport.dll (NOLF)	retail	Total allocations: %ld bytes.\n
-LithExport.dll (NOLF)	retail	UNKNOWN
-LithExport.dll (NOLF)	retail	Unable to get children for node %s.
-LithExport.dll (NOLF)	retail	Unable to get elements in scene.
-LithExport.dll (NOLF)	retail	Unable to match envelope vertex on node %s.
-LithExport.dll (NOLF)	retail	Unable to open %s for writing.
 LithExport.dll (NOLF)	retail	Uruguay
 LithExport.dll (NOLF)	retail	Venezuela
-LithExport.dll (NOLF)	retail	VisRadius
-LithExport.dll (NOLF)	retail	WARNING: Piece %s not enveloped and has no node.  It won't have animation.\n
-LithExport.dll (NOLF)	retail	Writing file...
 LithExport.dll (NOLF)	retail	_CrtMemDifference: NULL state pointer.\n
-LithExport.dll (NOLF)	retail	_filbuf.c
-LithExport.dll (NOLF)	retail	_open.c
-LithExport.dll (NOLF)	retail	_sftbuf.c
 LithExport.dll (NOLF)	retail	a_cmp.c
-LithExport.dll (NOLF)	retail	actualVertexPositions.SetSize(nActualVertices)
-LithExport.dll (NOLF)	retail	allocCount.m_TotalMemoryAllocated <= testAllocationSize
-LithExport.dll (NOLF)	retail	allocs.CalcAllocationSize(testAllocationSize)
-LithExport.dll (NOLF)	retail	allocs.InitFromModel(this)
 LithExport.dll (NOLF)	retail	am/pm
 LithExport.dll (NOLF)	retail	america
 LithExport.dll (NOLF)	retail	american
@@ -455,17 +152,14 @@ LithExport.dll (NOLF)	retail	american-english
 LithExport.dll (NOLF)	retail	australian
 LithExport.dll (NOLF)	retail	belgian
 LithExport.dll (NOLF)	retail	britain
-LithExport.dll (NOLF)	retail	c:\\SE_Error.log
 LithExport.dll (NOLF)	retail	canadian
 LithExport.dll (NOLF)	retail	cchCount1==0 && cchCount2==1 || cchCount1==1 && cchCount2==0
-LithExport.dll (NOLF)	retail	childElements.SetSize(nChildren)
 LithExport.dll (NOLF)	retail	china
 LithExport.dll (NOLF)	retail	chinese
 LithExport.dll (NOLF)	retail	chinese-hongkong
 LithExport.dll (NOLF)	retail	chinese-simplified
 LithExport.dll (NOLF)	retail	chinese-singapore
 LithExport.dll (NOLF)	retail	chinese-traditional
-LithExport.dll (NOLF)	retail	chsize.c
 LithExport.dll (NOLF)	retail	czech
 LithExport.dll (NOLF)	retail	d:\\proj\\nolf\\lt2\\engine\\model\\src\\model.cpp
 LithExport.dll (NOLF)	retail	d:\\proj\\nolf\\lt2\\engine\\model\\src\\model.h
@@ -489,17 +183,10 @@ LithExport.dll (NOLF)	retail	english-trinidad y tobago
 LithExport.dll (NOLF)	retail	english-uk
 LithExport.dll (NOLF)	retail	english-us
 LithExport.dll (NOLF)	retail	english-usa
-LithExport.dll (NOLF)	retail	file != NULL
-LithExport.dll (NOLF)	retail	filename != NULL
-LithExport.dll (NOLF)	retail	flag == 0 || flag == 1
-LithExport.dll (NOLF)	retail	fopen.c
-LithExport.dll (NOLF)	retail	fprintf.c
 LithExport.dll (NOLF)	retail	french-belgian
 LithExport.dll (NOLF)	retail	french-canadian
 LithExport.dll (NOLF)	retail	french-luxembourg
 LithExport.dll (NOLF)	retail	french-swiss
-LithExport.dll (NOLF)	retail	fseek.c
-LithExport.dll (NOLF)	retail	ftell.c
 LithExport.dll (NOLF)	retail	german-austrian
 LithExport.dll (NOLF)	retail	german-lichtenstein
 LithExport.dll (NOLF)	retail	german-luxembourg
@@ -507,14 +194,9 @@ LithExport.dll (NOLF)	retail	german-swiss
 LithExport.dll (NOLF)	retail	great britain
 LithExport.dll (NOLF)	retail	holland
 LithExport.dll (NOLF)	retail	hong-kong
-LithExport.dll (NOLF)	retail	i == m_nChildModels
 LithExport.dll (NOLF)	retail	iKeyFrame < NumKeyFrames()
-LithExport.dll (NOLF)	retail	import ADVAPI32.dll RegCreateKeyExA
-LithExport.dll (NOLF)	retail	import ADVAPI32.dll RegQueryValueExA
-LithExport.dll (NOLF)	retail	import ADVAPI32.dll RegSetValueExA
 LithExport.dll (NOLF)	retail	import KERNEL32.dll CompareStringA
 LithExport.dll (NOLF)	retail	import KERNEL32.dll CompareStringW
-LithExport.dll (NOLF)	retail	import KERNEL32.dll CreateFileA
 LithExport.dll (NOLF)	retail	import KERNEL32.dll EnumSystemLocalesA
 LithExport.dll (NOLF)	retail	import KERNEL32.dll FatalAppExitA
 LithExport.dll (NOLF)	retail	import KERNEL32.dll GetCurrentThread
@@ -526,71 +208,12 @@ LithExport.dll (NOLF)	retail	import KERNEL32.dll GetUserDefaultLCID
 LithExport.dll (NOLF)	retail	import KERNEL32.dll GetVersionExA
 LithExport.dll (NOLF)	retail	import KERNEL32.dll IsValidCodePage
 LithExport.dll (NOLF)	retail	import KERNEL32.dll IsValidLocale
-LithExport.dll (NOLF)	retail	import KERNEL32.dll ReadFile
 LithExport.dll (NOLF)	retail	import KERNEL32.dll SetConsoleCtrlHandler
-LithExport.dll (NOLF)	retail	import KERNEL32.dll SetEndOfFile
 LithExport.dll (NOLF)	retail	import KERNEL32.dll SetEnvironmentVariableA
 LithExport.dll (NOLF)	retail	import KERNEL32.dll Sleep
 LithExport.dll (NOLF)	retail	import KERNEL32.dll UnhandledExceptionFilter
-LithExport.dll (NOLF)	retail	import SAA.dll SAA_ctrlVertexGetEnvelopeWeights
-LithExport.dll (NOLF)	retail	import SAA.dll SAA_ctrlVertexGetIndices
 LithExport.dll (NOLF)	retail	import SAA.dll SAA_cusvalGetStringLength
 LithExport.dll (NOLF)	retail	import SAA.dll SAA_cusvalGetStringValue
-LithExport.dll (NOLF)	retail	import SAA.dll SAA_elementGetHierarchyLevel
-LithExport.dll (NOLF)	retail	import SAA.dll SAA_elementGetName
-LithExport.dll (NOLF)	retail	import SAA.dll SAA_elementIsValid
-LithExport.dll (NOLF)	retail	import SAA.dll SAA_envelopeGetCtrlVertices
-LithExport.dll (NOLF)	retail	import SAA.dll SAA_envelopeGetNbCtrlVertices
-LithExport.dll (NOLF)	retail	import SAA.dll SAA_envelopeGetType
-LithExport.dll (NOLF)	retail	import SAA.dll SAA_fcurveGetKeys
-LithExport.dll (NOLF)	retail	import SAA.dll SAA_fcurveGetNbKeys
-LithExport.dll (NOLF)	retail	import SAA.dll SAA_fcurveKeyGetTime
-LithExport.dll (NOLF)	retail	import SAA.dll SAA_frame2Seconds
-LithExport.dll (NOLF)	retail	import SAA.dll SAA_matrixCreateXYZRotation
-LithExport.dll (NOLF)	retail	import SAA.dll SAA_modelFcurveGetRotation
-LithExport.dll (NOLF)	retail	import SAA.dll SAA_modelFcurveGetShapeInterpolation
-LithExport.dll (NOLF)	retail	import SAA.dll SAA_modelFcurveGetTranslation
-LithExport.dll (NOLF)	retail	import SAA.dll SAA_modelGetChildren
-LithExport.dll (NOLF)	retail	import SAA.dll SAA_modelGetCtrlVertices
-LithExport.dll (NOLF)	retail	import SAA.dll SAA_modelGetNbChildren
-LithExport.dll (NOLF)	retail	import SAA.dll SAA_modelGetNbTriVertices
-LithExport.dll (NOLF)	retail	import SAA.dll SAA_modelGetNbTriangles
-LithExport.dll (NOLF)	retail	import SAA.dll SAA_modelGetNbVertices
-LithExport.dll (NOLF)	retail	import SAA.dll SAA_modelGetRotation
-LithExport.dll (NOLF)	retail	import SAA.dll SAA_modelGetScaling
-LithExport.dll (NOLF)	retail	import SAA.dll SAA_modelGetTranslation
-LithExport.dll (NOLF)	retail	import SAA.dll SAA_modelGetTriVertices
-LithExport.dll (NOLF)	retail	import SAA.dll SAA_modelGetTriangles
-LithExport.dll (NOLF)	retail	import SAA.dll SAA_modelGetType
-LithExport.dll (NOLF)	retail	import SAA.dll SAA_modelGetVertices
-LithExport.dll (NOLF)	retail	import SAA.dll SAA_modelRelationGetT2DGlbElements
-LithExport.dll (NOLF)	retail	import SAA.dll SAA_sceneGetCurrent
-LithExport.dll (NOLF)	retail	import SAA.dll SAA_sceneGetModels
-LithExport.dll (NOLF)	retail	import SAA.dll SAA_sceneGetName
-LithExport.dll (NOLF)	retail	import SAA.dll SAA_sceneGetNbModels
-LithExport.dll (NOLF)	retail	import SAA.dll SAA_sceneGetPlayCtrlEndFrame
-LithExport.dll (NOLF)	retail	import SAA.dll SAA_sceneGetPlayCtrlStartFrame
-LithExport.dll (NOLF)	retail	import SAA.dll SAA_sceneInitInternal
-LithExport.dll (NOLF)	retail	import SAA.dll SAA_sceneSetPlayCtrlCurrentFrame
-LithExport.dll (NOLF)	retail	import SAA.dll SAA_seconds2Frame
-LithExport.dll (NOLF)	retail	import SAA.dll SAA_statusBarSet
-LithExport.dll (NOLF)	retail	import SAA.dll SAA_texture2DGetCropMax
-LithExport.dll (NOLF)	retail	import SAA.dll SAA_texture2DGetCropMin
-LithExport.dll (NOLF)	retail	import SAA.dll SAA_texture2DSetCropMax
-LithExport.dll (NOLF)	retail	import SAA.dll SAA_triCtrlVertexGetGlobalUVTxtCoords
-LithExport.dll (NOLF)	retail	import SAA.dll SAA_triangleGetCtrlVertices
-LithExport.dll (NOLF)	retail	import USER32.dll DialogBoxParamA
-LithExport.dll (NOLF)	retail	import USER32.dll EndDialog
-LithExport.dll (NOLF)	retail	import USER32.dll GetDlgItem
-LithExport.dll (NOLF)	retail	import USER32.dll GetWindowTextA
-LithExport.dll (NOLF)	retail	import USER32.dll MessageBoxA
-LithExport.dll (NOLF)	retail	import USER32.dll SendMessageA
-LithExport.dll (NOLF)	retail	import USER32.dll SetWindowTextA
-LithExport.dll (NOLF)	retail	import comdlg32.dll GetSaveFileNameA
-LithExport.dll (NOLF)	retail	index < m_nChildModels
-LithExport.dll (NOLF)	retail	index < m_nElements
-LithExport.dll (NOLF)	retail	index < m_nElements && m_pArray
-LithExport.dll (NOLF)	retail	index <= m_nElements
 LithExport.dll (NOLF)	retail	initctyp.c
 LithExport.dll (NOLF)	retail	inithelp.c
 LithExport.dll (NOLF)	retail	initmon.c
@@ -598,46 +221,24 @@ LithExport.dll (NOLF)	retail	initnum.c
 LithExport.dll (NOLF)	retail	inittime.c
 LithExport.dll (NOLF)	retail	irish-english
 LithExport.dll (NOLF)	retail	italian-swiss
-LithExport.dll (NOLF)	retail	m_CommandString
 LithExport.dll (NOLF)	retail	m_Cur.m_iAnim < m_pModel->m_Anims
 LithExport.dll (NOLF)	retail	m_Prev.m_iAnim < m_pModel->m_Anims
-LithExport.dll (NOLF)	retail	m_RefCount == 0
-LithExport.dll (NOLF)	retail	m_RefCount>0
 LithExport.dll (NOLF)	retail	m_nElements>0
-LithExport.dll (NOLF)	retail	m_pFile
 LithExport.dll (NOLF)	retail	m_pRecursePath[m_iCurPath] == m_pModel->GetRootNode()->GetNodeIndex()
 LithExport.dll (NOLF)	retail	min < max
-LithExport.dll (NOLF)	retail	mode != NULL
-LithExport.dll (NOLF)	retail	model.abc
-LithExport.dll (NOLF)	retail	nHeight && nWidth
 LithExport.dll (NOLF)	retail	new-zealand
 LithExport.dll (NOLF)	retail	norwegian
 LithExport.dll (NOLF)	retail	norwegian-bokmal
 LithExport.dll (NOLF)	retail	norwegian-nynorsk
-LithExport.dll (NOLF)	retail	osfinfo.c
-LithExport.dll (NOLF)	retail	pAnimNode->m_KeyFrames.SetSize(nKeyframes)
-LithExport.dll (NOLF)	retail	pEnv->m_Weights.SetSize(pPiece->m_Verts.GetSize())
-LithExport.dll (NOLF)	retail	pInfo->m_pModel != this
-LithExport.dll (NOLF)	retail	pNewAnim->m_pAnim == pAnim
-LithExport.dll (NOLF)	retail	pNode->m_AnimNodes.Append(pAnimNode)
-LithExport.dll (NOLF)	retail	pNode->m_AnimNodes.GetSize() == pSkel->m_AnimNodes.GetSize()
-LithExport.dll (NOLF)	retail	pNode->m_CtrlVertices.SetSize(nActualVertices)
-LithExport.dll (NOLF)	retail	pNode->m_Envelopes.Append(pEnv)
 LithExport.dll (NOLF)	retail	pOutTransform
-LithExport.dll (NOLF)	retail	pPiece->m_Tris.SetSize(nPolies)
-LithExport.dll (NOLF)	retail	pPiece->m_Verts.GetSize() == (DWORD)nActualVertices
-LithExport.dll (NOLF)	retail	pPiece->m_Verts.SetSize(nActualVertices)
 LithExport.dll (NOLF)	retail	pTime && pBaseTransform && pOutTransform
 LithExport.dll (NOLF)	retail	pWeight->m_iNode < NumNodes()
-LithExport.dll (NOLF)	retail	polies.SetSize(nPolies)
 LithExport.dll (NOLF)	retail	portuguese-brazilian
 LithExport.dll (NOLF)	retail	pr china
 LithExport.dll (NOLF)	retail	pr-china
 LithExport.dll (NOLF)	retail	puerto-rico
 LithExport.dll (NOLF)	retail	setenv.c
 LithExport.dll (NOLF)	retail	setlocal.c
-LithExport.dll (NOLF)	retail	setvbuf.c
-LithExport.dll (NOLF)	retail	size >= 0
 LithExport.dll (NOLF)	retail	slovak
 LithExport.dll (NOLF)	retail	south africa
 LithExport.dll (NOLF)	retail	south korea
@@ -662,188 +263,14 @@ LithExport.dll (NOLF)	retail	spanish-peru
 LithExport.dll (NOLF)	retail	spanish-puerto rico
 LithExport.dll (NOLF)	retail	spanish-uruguay
 LithExport.dll (NOLF)	retail	spanish-venezuela
-LithExport.dll (NOLF)	retail	stream.c
 LithExport.dll (NOLF)	retail	swedish-finland
 LithExport.dll (NOLF)	retail	swiss
 LithExport.dll (NOLF)	retail	trinidad & tobago
 LithExport.dll (NOLF)	retail	tzset.c
-LithExport.dll (NOLF)	retail	uCoords.SetSize(nPolies * 3)
 LithExport.dll (NOLF)	retail	united-kingdom
 LithExport.dll (NOLF)	retail	united-states
-LithExport.dll (NOLF)	retail	vCoords.SetSize(nPolies * 3)
-LithExport.dll (NOLF)	retail	vertIndices.SetSize(nPolies * 3)
-LithExport.dll (NOLF)	retail	vertexPositions.SetSize(nVertices)
-LithExport.dll (NOLF)	retail	verts.SetSize(nPolies * 3)
-LithExport.dll (NOLF)	retail	verts.SetSize(nVertices)
-LithExport.dll (NOLF)	retail	weights.SetSize(nVertices)
 LithExport.dll (NOLF)	retail	winsig.c
 LithExport.dll (NOLF)	retail	wtombenv.c
-
-# UNREVIEWED, recorded at the first link of the Softimage|3D exporters (2026-12-11): mostly strings of code not written yet; drop each entry as its code goes in
-LandExport.dll (AvP2)	retail	.?AVCLithException@@
-LandExport.dll (AvP2)	retail	.?AVCLithIOException@@
-LandExport.dll (AvP2)	retail	.?AVCLithMemException@@
-LandExport.dll (AvP2)	retail	.?AVtype_info@@
-LandExport.dll (AvP2)	retail	Brush%d
-LandExport.dll (AvP2)	retail	BrushType
-LandExport.dll (AvP2)	retail	Default
-LandExport.dll (AvP2)	retail	ED Files (*.ed)
-LandExport.dll (AvP2)	retail	LandExport
-LandExport.dll (AvP2)	retail	No models in scene.
-LandExport.dll (AvP2)	retail	SAA_ctrlVertexGetIndices(pScene, pElem, nPolyVerts, polyCtrlVerts.GetArray(), vertIndices.GetArray())
-LandExport.dll (AvP2)	retail	SAA_elementGetWireType(pScene, pElem, &wireType)
-LandExport.dll (AvP2)	retail	SAA_meshGetNbPolygons(pScene, pElem, &nPolies)
-LandExport.dll (AvP2)	retail	SAA_meshGetPolygons(pScene, pElem, SAA_GEOM_DEFORMED, 0, nPolies, polies.GetArray())
-LandExport.dll (AvP2)	retail	SAA_modelGetNbVertices(pScene, pElem, &nActualVertices)
-LandExport.dll (AvP2)	retail	SAA_modelGetVertices(pScene, pElem, SAA_GEOM_DEFORMED, 0, nActualVertices, actualVertexPositions.GetArray())
-LandExport.dll (AvP2)	retail	SAA_polygonGetCtrlVertices(pScene, pElem, 1, &polies[i], &nPolyVerts, polyCtrlVerts.GetArray())
-LandExport.dll (AvP2)	retail	SAA_polygonGetNbCtrlVertices(pScene, pElem, 1, &polies[i], &nPolyVerts)
-LandExport.dll (AvP2)	retail	SAA_sceneGetCurrent failed.
-LandExport.dll (AvP2)	retail	SAA_texture2DGetCropMax(pScene, &modelTexture, &texWidth, &texHeight)
-LandExport.dll (AvP2)	retail	SAA_texture2DSetCropMax(pScene, &modelTexture, 32767, 32767)
-LandExport.dll (AvP2)	retail	Select file...
-LandExport.dll (AvP2)	retail	SomeFile.ed
-LandExport.dll (AvP2)	retail	Terrain%d
-LandExport.dll (AvP2)	retail	Unable to get texture dimensions.
-LandExport.dll (AvP2)	retail	Unable to open %s for writing.
-LandExport.dll (AvP2)	retail	actualVertexPositions.SetSize(nActualVertices)
-LandExport.dll (AvP2)	retail	import KERNEL32.dll CreateFileA
-LandExport.dll (AvP2)	retail	import KERNEL32.dll IsBadReadPtr
-LandExport.dll (AvP2)	retail	import KERNEL32.dll IsBadWritePtr
-LandExport.dll (AvP2)	retail	import KERNEL32.dll SetEndOfFile
-LandExport.dll (AvP2)	retail	import SAA.dll SAA_ctrlVertexGetIndices
-LandExport.dll (AvP2)	retail	import SAA.dll SAA_elementGetWireType
-LandExport.dll (AvP2)	retail	import SAA.dll SAA_materialRelationGetT2DLocElements
-LandExport.dll (AvP2)	retail	import SAA.dll SAA_matrixCreateXYZRotation
-LandExport.dll (AvP2)	retail	import SAA.dll SAA_meshGetNbPolygons
-LandExport.dll (AvP2)	retail	import SAA.dll SAA_meshGetPolygons
-LandExport.dll (AvP2)	retail	import SAA.dll SAA_modelGetBoundingBox
-LandExport.dll (AvP2)	retail	import SAA.dll SAA_modelGetNbVertices
-LandExport.dll (AvP2)	retail	import SAA.dll SAA_modelGetRotation
-LandExport.dll (AvP2)	retail	import SAA.dll SAA_modelGetScaling
-LandExport.dll (AvP2)	retail	import SAA.dll SAA_modelGetTranslation
-LandExport.dll (AvP2)	retail	import SAA.dll SAA_modelGetVertices
-LandExport.dll (AvP2)	retail	import SAA.dll SAA_polygonGetCtrlVertices
-LandExport.dll (AvP2)	retail	import SAA.dll SAA_polygonGetNbCtrlVertices
-LandExport.dll (AvP2)	retail	import SAA.dll SAA_sceneGetCurrent
-LandExport.dll (AvP2)	retail	import SAA.dll SAA_sceneGetModels
-LandExport.dll (AvP2)	retail	import SAA.dll SAA_sceneGetNbModels
-LandExport.dll (AvP2)	retail	import SAA.dll SAA_sceneInitInternal
-LandExport.dll (AvP2)	retail	import SAA.dll SAA_texture2DGetCropMax
-LandExport.dll (AvP2)	retail	import SAA.dll SAA_texture2DGetCropMin
-LandExport.dll (AvP2)	retail	import SAA.dll SAA_texture2DGetPicName
-LandExport.dll (AvP2)	retail	import SAA.dll SAA_texture2DGetUOffset
-LandExport.dll (AvP2)	retail	import SAA.dll SAA_texture2DGetUScale
-LandExport.dll (AvP2)	retail	import SAA.dll SAA_texture2DGetVOffset
-LandExport.dll (AvP2)	retail	import SAA.dll SAA_texture2DGetVScale
-LandExport.dll (AvP2)	retail	import SAA.dll SAA_texture2DSetCropMax
-LandExport.dll (AvP2)	retail	import SAA.dll SAA_triangleGetMaterials
-LandExport.dll (AvP2)	retail	import USER32.dll MessageBoxA
-LandExport.dll (AvP2)	retail	import comdlg32.dll GetSaveFileNameA
-LandExport.dll (AvP2)	retail	incomplete dynamic bit lengths tree
-LandExport.dll (AvP2)	retail	incomplete literal/length tree
-LandExport.dll (AvP2)	retail	incorrect data check
-LandExport.dll (AvP2)	retail	incorrect header check
-LandExport.dll (AvP2)	retail	invalid bit length repeat
-LandExport.dll (AvP2)	retail	invalid block type
-LandExport.dll (AvP2)	retail	invalid distance code
-LandExport.dll (AvP2)	retail	invalid literal/length code
-LandExport.dll (AvP2)	retail	invalid stored block lengths
-LandExport.dll (AvP2)	retail	invalid window size
-LandExport.dll (AvP2)	retail	landexport.tmp
-LandExport.dll (AvP2)	retail	nPolyVerts >= 3
-LandExport.dll (AvP2)	retail	oversubscribed dynamic bit lengths tree
-LandExport.dll (AvP2)	retail	oversubscribed literal/length tree
-LandExport.dll (AvP2)	retail	polies.SetSize(nPolies)
-LandExport.dll (AvP2)	retail	polyCtrlVerts.SetSize(nPolyVerts)
-LandExport.dll (AvP2)	retail	tVerts.SetSize(nPolyVerts)
-LandExport.dll (AvP2)	retail	tex\\land\\%s.dtx
-LandExport.dll (AvP2)	retail	too many length or distance symbols
-LandExport.dll (AvP2)	retail	unknown compression method
-LandExport.dll (AvP2)	retail	vertIndices.SetSize(nPolyVerts)
-
-# UNREVIEWED, recorded at the first link of the Softimage|3D exporters (2026-12-11): mostly strings of code not written yet; drop each entry as its code goes in
-LandExport.dll (NOLF)	retail	.?AVCLithException@@
-LandExport.dll (NOLF)	retail	.?AVCLithIOException@@
-LandExport.dll (NOLF)	retail	.?AVCLithMemException@@
-LandExport.dll (NOLF)	retail	.?AVtype_info@@
-LandExport.dll (NOLF)	retail	Brush%d
-LandExport.dll (NOLF)	retail	BrushType
-LandExport.dll (NOLF)	retail	Default
-LandExport.dll (NOLF)	retail	ED Files (*.ed)
-LandExport.dll (NOLF)	retail	LandExport
-LandExport.dll (NOLF)	retail	No models in scene.
-LandExport.dll (NOLF)	retail	SAA_ctrlVertexGetIndices(pScene, pElem, nPolyVerts, polyCtrlVerts.GetArray(), vertIndices.GetArray())
-LandExport.dll (NOLF)	retail	SAA_elementGetWireType(pScene, pElem, &wireType)
-LandExport.dll (NOLF)	retail	SAA_meshGetNbPolygons(pScene, pElem, &nPolies)
-LandExport.dll (NOLF)	retail	SAA_meshGetPolygons(pScene, pElem, SAA_GEOM_DEFORMED, 0, nPolies, polies.GetArray())
-LandExport.dll (NOLF)	retail	SAA_modelGetNbVertices(pScene, pElem, &nActualVertices)
-LandExport.dll (NOLF)	retail	SAA_modelGetVertices(pScene, pElem, SAA_GEOM_DEFORMED, 0, nActualVertices, actualVertexPositions.GetArray())
-LandExport.dll (NOLF)	retail	SAA_polygonGetCtrlVertices(pScene, pElem, 1, &polies[i], &nPolyVerts, polyCtrlVerts.GetArray())
-LandExport.dll (NOLF)	retail	SAA_polygonGetNbCtrlVertices(pScene, pElem, 1, &polies[i], &nPolyVerts)
-LandExport.dll (NOLF)	retail	SAA_sceneGetCurrent failed.
-LandExport.dll (NOLF)	retail	SAA_texture2DGetCropMax(pScene, &modelTexture, &texWidth, &texHeight)
-LandExport.dll (NOLF)	retail	SAA_texture2DSetCropMax(pScene, &modelTexture, 32767, 32767)
-LandExport.dll (NOLF)	retail	Select file...
-LandExport.dll (NOLF)	retail	SomeFile.ed
-LandExport.dll (NOLF)	retail	Terrain%d
-LandExport.dll (NOLF)	retail	Unable to get texture dimensions.
-LandExport.dll (NOLF)	retail	Unable to open %s for writing.
-LandExport.dll (NOLF)	retail	actualVertexPositions.SetSize(nActualVertices)
-LandExport.dll (NOLF)	retail	import KERNEL32.dll CreateFileA
-LandExport.dll (NOLF)	retail	import KERNEL32.dll IsBadReadPtr
-LandExport.dll (NOLF)	retail	import KERNEL32.dll IsBadWritePtr
-LandExport.dll (NOLF)	retail	import KERNEL32.dll SetEndOfFile
-LandExport.dll (NOLF)	retail	import SAA.dll SAA_ctrlVertexGetIndices
-LandExport.dll (NOLF)	retail	import SAA.dll SAA_elementGetWireType
-LandExport.dll (NOLF)	retail	import SAA.dll SAA_materialRelationGetT2DLocElements
-LandExport.dll (NOLF)	retail	import SAA.dll SAA_matrixCreateXYZRotation
-LandExport.dll (NOLF)	retail	import SAA.dll SAA_meshGetNbPolygons
-LandExport.dll (NOLF)	retail	import SAA.dll SAA_meshGetPolygons
-LandExport.dll (NOLF)	retail	import SAA.dll SAA_modelGetBoundingBox
-LandExport.dll (NOLF)	retail	import SAA.dll SAA_modelGetNbVertices
-LandExport.dll (NOLF)	retail	import SAA.dll SAA_modelGetRotation
-LandExport.dll (NOLF)	retail	import SAA.dll SAA_modelGetScaling
-LandExport.dll (NOLF)	retail	import SAA.dll SAA_modelGetTranslation
-LandExport.dll (NOLF)	retail	import SAA.dll SAA_modelGetVertices
-LandExport.dll (NOLF)	retail	import SAA.dll SAA_polygonGetCtrlVertices
-LandExport.dll (NOLF)	retail	import SAA.dll SAA_polygonGetNbCtrlVertices
-LandExport.dll (NOLF)	retail	import SAA.dll SAA_sceneGetCurrent
-LandExport.dll (NOLF)	retail	import SAA.dll SAA_sceneGetModels
-LandExport.dll (NOLF)	retail	import SAA.dll SAA_sceneGetNbModels
-LandExport.dll (NOLF)	retail	import SAA.dll SAA_sceneInitInternal
-LandExport.dll (NOLF)	retail	import SAA.dll SAA_texture2DGetCropMax
-LandExport.dll (NOLF)	retail	import SAA.dll SAA_texture2DGetCropMin
-LandExport.dll (NOLF)	retail	import SAA.dll SAA_texture2DGetPicName
-LandExport.dll (NOLF)	retail	import SAA.dll SAA_texture2DGetUOffset
-LandExport.dll (NOLF)	retail	import SAA.dll SAA_texture2DGetUScale
-LandExport.dll (NOLF)	retail	import SAA.dll SAA_texture2DGetVOffset
-LandExport.dll (NOLF)	retail	import SAA.dll SAA_texture2DGetVScale
-LandExport.dll (NOLF)	retail	import SAA.dll SAA_texture2DSetCropMax
-LandExport.dll (NOLF)	retail	import SAA.dll SAA_triangleGetMaterials
-LandExport.dll (NOLF)	retail	import USER32.dll MessageBoxA
-LandExport.dll (NOLF)	retail	import comdlg32.dll GetSaveFileNameA
-LandExport.dll (NOLF)	retail	incomplete dynamic bit lengths tree
-LandExport.dll (NOLF)	retail	incomplete literal/length tree
-LandExport.dll (NOLF)	retail	incorrect data check
-LandExport.dll (NOLF)	retail	incorrect header check
-LandExport.dll (NOLF)	retail	invalid bit length repeat
-LandExport.dll (NOLF)	retail	invalid block type
-LandExport.dll (NOLF)	retail	invalid distance code
-LandExport.dll (NOLF)	retail	invalid literal/length code
-LandExport.dll (NOLF)	retail	invalid stored block lengths
-LandExport.dll (NOLF)	retail	invalid window size
-LandExport.dll (NOLF)	retail	landexport.tmp
-LandExport.dll (NOLF)	retail	nPolyVerts >= 3
-LandExport.dll (NOLF)	retail	oversubscribed dynamic bit lengths tree
-LandExport.dll (NOLF)	retail	oversubscribed literal/length tree
-LandExport.dll (NOLF)	retail	polies.SetSize(nPolies)
-LandExport.dll (NOLF)	retail	polyCtrlVerts.SetSize(nPolyVerts)
-LandExport.dll (NOLF)	retail	tVerts.SetSize(nPolyVerts)
-LandExport.dll (NOLF)	retail	tex\\land\\%s.dtx
-LandExport.dll (NOLF)	retail	too many length or distance symbols
-LandExport.dll (NOLF)	retail	unknown compression method
-LandExport.dll (NOLF)	retail	vertIndices.SetSize(nPolyVerts)
 
 # UNREVIEWED, recorded at the first link of TProcessor.exe (2026-12-11): strings of modules not written yet; drop each entry as its code goes in
 TProcessor.exe	ours	WINMM.dll
@@ -1199,3 +626,12 @@ LithMayaExport.mll	retail	rotateZ
 LithMayaExport.mll	retail	translateX
 LithMayaExport.mll	retail	translateY
 LithMayaExport.mll	retail	translateZ
+
+# Build paths, which __FILE__ puts in the NOLF debug build's asserts: Monolith's d:\proj\nolf\lt2\... in retail, our tree's s:\lt2\... in ours
+LithExport.dll (NOLF)	ours	s:\\lt2\\engine\\model\\src\\model.cpp
+LithExport.dll (NOLF)	ours	s:\\lt2\\engine\\model\\src\\model.h
+LithExport.dll (NOLF)	ours	s:\\lt2\\engine\\model\\src\\model_load.cpp
+LithExport.dll (NOLF)	ours	s:\\lt2\\lithshared\\stdlith\\dynarray.h
+LithExport.dll (NOLF)	ours	s:\\lt2\\lithshared\\stdlith\\fileio.cpp
+LithExport.dll (NOLF)	ours	s:\\lt2\\tools\\model\\model_save.cpp
+LithExport.dll (NOLF)	ours	s:\\lt2\\tools\\model\\softexport\\convmodel_soft.cpp
