@@ -155,6 +155,10 @@ nearest one and is brought back to what shipped:
   AvP2 source release's LT2 SDK and libraries, nolfsrc's
   reconstruction of the LT2 engine, and Build 69's DEdit, ModelEdit and
   PreProcessor, their descendants, as a map of their structure;
+- for TProcessor.exe (1998), the processors' ancestor: the 1998 API
+  headers and a 1998 Processor.exe built with asserts (Monolith's file
+  names and module order), from a LithTech developer setup of 1998-05
+  (`progress/TProcessor_map.md`), with the 2001 processors as a guide;
 - for the Softimage|3D exporters of 2000 (`src/LT2/tools/model/SoftExport`):
   the Talon tree's model library and engine files, brought back to 2000,
   and `src/LT2/tools/SDKFiles/SAA`, the part of Softimage's SAAPHIRE API

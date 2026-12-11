@@ -384,8 +384,20 @@ version 85). `progress/Processor_avp2_map.md` is the map.
   the image with Build 69's 2004 sources as a guide. Links; 94.2% (all but
   CRezMgr::Compact matched; the rest of the count is unwind funclets and
   tiny functions to look at).
-- [ ] **TProcessor.exe** (DirectEngine World Processor, 1998, NOLF Tools
-  001): Visual C++ 5.0, 236 KB of code with zlib 1.0.4.
+- [~] **TProcessor.exe** (DirectEngine World Processor, 1998-05-31, NOLF
+  Tools 001): `src/DE/DEdit/TProcessor` (2026-12-11; `src/` stands for
+  Monolith's `F:\Proj`). The map: `progress/TProcessor_map.md`. Its own
+  code (223 KB, 27 modules) is an Intel C/C++ compiler's older than 4.0,
+  which we don't have: icl 4.0 with VC5's headers stands in, so the own
+  code can be correct but not identical until that compiler is found.
+  StdLith (`src/StdLith`, the 2001 copy to bring back to 1998), zlib 1.0.4,
+  the link and the C runtime are VC5 SP3's (build.mk's `TProcessor`,
+  `DE_StdLith`, `DE_ZLib`). The 1998 Processor.exe of `os_ltdev.zip` (the
+  same sources a month earlier, with asserts) is the guide; the API
+  headers of 1998-04 are `src/DE/AppHeaders`. First link: the console
+  front end (TProcessor.cpp) and a stand-in for Processing's two entry
+  points; 94 of 1,305 identical (zlib and StdLith). To write: the modules
+  in the map's order.
 - [~] **LithExport.dll** (Softimage|3D model exporter, AvP2 v1.0 2000-08
   and NOLF Tools 001 2000-09): one source, `src/LT2/tools/model/SoftExport`
   (2026-12-11). AvP2's is the Release configuration (VC6 SP3, cl 8447,
