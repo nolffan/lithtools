@@ -21,6 +21,7 @@
 
 
 	class CPreWorld;
+	class CPreLeaf;
 	class CPrePortal;
 
 
@@ -36,8 +37,8 @@
 		DWORD					m_iEndLeaf;			// +0x08: 0 (with m_iFirstLeaf 0) for all (0x004367c4)
 		BOOL					m_bFast;			// +0x0c: g_pGlobs->m_bFast (0x00430531)
 		void					(*m_ProgressFn)(float fPercent);	// +0x10: 0x0042fb00 (0x0043051f)
-		DWORD					m_Unknown_14;		// talon: +0x14, not known yet (Processing leaves it 0)
-		DWORD					m_Unknown_18;		// talon: +0x18, not known yet (Processing leaves it 0)
+		BOOL					m_Unknown_14;		// talon: +0x14: set, MakePVS empties each leaf's m_Unknown_00 after (0x00436915); Processing leaves it 0 (2001: m_Unknown_18)
+		void					(*m_Unknown_18)(DWORD iFrom, DWORD iTo);	// talon: +0x18: told the leaves done so far (0x004368e4); Processing leaves it 0 (2001: m_Unknown_1c)
 		CPreWorld				*m_pWorld;			// +0x1c (0x0043051c)
 		DWORD					m_nThreads;			// +0x20: clamped to 1..10 (0x0043679b)
 		DWORD					m_nThreadsDone;		// +0x24 (2001 order)
@@ -70,6 +71,11 @@
 			// talon: (g_pGlobs->m_nPoliesRemoved). It calls 0x00434950 and
 			// talon: 0x00434a50 with the world.
 			DWORD				RemoveUnseenPolies(CPreWorld *pWorld);
+
+			// talon: the helpers (names ours, as the 2001 processor's).
+			void				MarkInsideLeaves(CPreWorld *pWorld);	// 0x00434950
+			void				MarkLeaf_R(CPreLeaf *pLeaf);			// 0x004349f0
+			DWORD				RemovePolies(CPreWorld *pWorld);		// 0x00434a50
 	};
 
 #endif  // __VISLISTBUILDER_H__
