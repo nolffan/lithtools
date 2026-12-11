@@ -15,6 +15,11 @@
 class ExportString;
 
 
+// The "DebugMode" setting (softexport.cpp; AvP2 0x1003a548, NOLF
+// 0x100c9e20).
+extern BOOL g_bDebugMode;
+
+
 // The return values of SE_MessageBox.
 #define SE_MB_OK		0
 #define SE_MB_YES		1
