@@ -1,0 +1,47 @@
+Microsoft Developer Studio Workspace File, Format Version 6.00
+# WARNING: DO NOT EDIT OR DELETE THIS WORKSPACE FILE!
+
+# talon: NOLF Tools 001's LithExport.dll (2000-09-11), a debug build.
+# Written for this project (build/build.mk builds it in its "Debug"
+# configuration).
+
+###############################################################################
+
+Project: "LithExportNOLF"=.\LithExport.dsp - Package Owner=<4>
+
+Package=<5>
+{{{
+}}}
+
+Package=<4>
+{{{
+    Begin Project Dependency
+    Project_Dep_Name SoftNOLF_StdLith
+    End Project Dependency
+}}}
+
+###############################################################################
+
+Project: "SoftNOLF_StdLith"=..\..\..\lithshared\stdlith\Lib_StdLith_Soft.dsp - Package Owner=<4>
+
+Package=<5>
+{{{
+}}}
+
+Package=<4>
+{{{
+}}}
+
+###############################################################################
+
+Global:
+
+Package=<5>
+{{{
+}}}
+
+Package=<3>
+{{{
+}}}
+
+###############################################################################

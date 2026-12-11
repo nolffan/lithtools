@@ -186,16 +186,35 @@ TARGETS = [
     # 2000-09 (NOLF Tools 001); the C runtime static. NOLF's LithExport is a
     # debug build (libcmtd: its asserts name d:\proj\nolf\lt2\tools\model\
     # softexport, and _chkesp starts the runtime). LithMayaExport.mll is a
-    # Maya (1.x/2.0) plug-in of 1999-02. Building any of them needs that
-    # package's SDK of the time, which we don't have yet. Ranges: to the
-    # runtime's first member libscan.py finds with msvc-6.00-8447's libcmt
-    # (libcmtd for NOLF's LithExport).
+    # Maya (1.x/2.0) plug-in of 1999-02. The Softimage|3D exporters build
+    # against a reconstructed SAA.h (src/LT2/tools/SDKFiles/SAA); the Maya
+    # one needs Maya's SDK of the time, which we don't have yet. Ranges: to
+    # the runtime's first member libscan.py finds with msvc-6.00-8447's
+    # libcmt (libcmtd for NOLF's LithExport).
+    # LithExport: src/LT2/tools/model/SoftExport/LithExport.dsp, one source
+    # for both images (progress/LithExport-avp2_map.md, -nolf_map.md):
+    # Release (AvP2, cl 8447 /Od) and Debug (NOLF, cl 8168 /ZI /Od /GZ).
+    # AvP2's own code and StdLith (0x10028be0..0x100290d0) to the runtime's
+    # strcmp.obj; the GetSaveFileNameA import thunk at 0x10028bd6 is the
+    # linker's, out of the range.
     dict(label="LithExport.dll (AvP2)", what="Softimage|3D model exporter (AvP2 v1.0)", kind="image",
-         shipped=AVP2 + "/Exporters/LithExport.dll", stem="LithExport-avp2", built=None, optional=True,
-         app=[(0x10001000, 0x100290d0)]),
+         shipped=AVP2 + "/Exporters/LithExport.dll", stem="LithExport-avp2", optional=True,
+         built="src/LT2/built/Release/tools/LithExport/LithExport.dll",
+         partial_objs=["src/LT2/built/Release/tools/LithExport/*.obj",
+                       "src/LT2/lithshared/built/ReleaseSoft/Lib_StdLith/Lib_StdLith.lib"],
+         app=[(0x10001000, 0x10028bd6), (0x10028be0, 0x100290d0)]),
+    # NOLF's is linked incrementally: 0x10001000..0x100056a0 is the
+    # linker's jump table (1,806 five-byte jmps, one for each function, and
+    # int3 padding), not code of Monolith's, and out of the range, as are
+    # the four import thunks at 0x10056ae8. Its own code from 0x100056a0
+    # (conparse.cpp's ConParse::Parse), then StdLith's debug members
+    # (0x10056b00), to _chkesp, the runtime's first member.
     dict(label="LithExport.dll (NOLF)", what="Softimage|3D model exporter, debug build (NOLF Tools 001)", kind="image",
-         shipped=NOLF + "/Exporters/LithExport.dll", stem="LithExport-nolf", built=None, optional=True,
-         app=[(0x10001000, 0x10057800)]),
+         shipped=NOLF + "/Exporters/LithExport.dll", stem="LithExport-nolf", optional=True,
+         built="src/LT2/built/Debug/tools/LithExport/LithExport.dll",
+         partial_objs=["src/LT2/built/Debug/tools/LithExport/*.obj",
+                       "src/LT2/lithshared/built/DebugSoft/Lib_StdLith/Lib_StdLith.lib"],
+         app=[(0x100056a0, 0x10056ae8), (0x10056b00, 0x10057800)]),
     dict(label="LandExport.dll (AvP2)", what="Softimage|3D terrain exporter (AvP2 v1.0)", kind="image",
          shipped=AVP2 + "/Exporters/LandExport.dll", stem="LandExport-avp2", built=None, optional=True,
          app=[(0x10001000, 0x10013950)]),

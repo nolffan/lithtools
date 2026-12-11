@@ -73,6 +73,10 @@ TALON_RCFLAGS ?=
 #   src/LT2/tools/ModelEdit/ModelEdit.dsw  the model editor (Talon), VC6 SP5
 #                                          with the Processor Pack
 #   src/LT2/tools/DEdit/DEdit.dsw          the world editor (Talon), likewise
+#   src/LT2/tools/model/SoftExport/LithExport.dsw  the Softimage|3D model
+#                                          exporter of AvP2 v1.0, VC6 SP3
+#   src/LT2/tools/model/SoftExport/LithExportNOLF.dsw  the same exporter of
+#                                          NOLF Tools 001, a debug build, VC6 RTM
 WORKSPACES := \
     src/LT2/lithshared/lithshared.dsw:LT2_StdLith,LT2_ZLib,LT2_RegMgr \
     src/LT2/tools/PreProcessor/Processor.dsw:Processor \
@@ -81,7 +85,9 @@ WORKSPACES := \
     src/LT2/tools/DEdit/DEdit.dsw:DEdit \
     src/Libs/Libs.dsw:ButeMgr,CryptMgr,DibMgr,GenRegMgr,Lib_Lith,MFCStub,RegMgr,regmgr32,Lib_StdLith,Lib_ZLib \
     src/Engine/tools/Plugins/Plugins.dsw:MayaDTXLoader,MaxDTXLoader30,MaxDTXLoader40,MaxModelExport30,MaxModelExport40,MaxWorldExport30,MaxWorldExport40,MaxWorldImport30,MaxWorldImport40,MayaModelExport30,MayaModelExport40,MayaWorldExport30,MayaWorldExport40 \
-    src/LT2/tools/LithRez/LithRez.dsw:LithRez
+    src/LT2/tools/LithRez/LithRez.dsw:LithRez \
+    src/LT2/tools/model/SoftExport/LithExport.dsw:LithExport \
+    src/LT2/tools/model/SoftExport/LithExportNOLF.dsw@Debug:LithExportNOLF
 
 # ---------------------------------------------------------------------------
 # Wine and the toolchains
@@ -144,6 +150,22 @@ $(foreach p,NOLF_StdLith NOLF_ZLib NOLF_RegMgr ProcessorNOLF__PreWorld,$(eval EN
 ENV_ProcessorNOLF  := $(ENV_ICL40)
 CL_ProcessorNOLF   := $(ICL40)/BIN/icl.exe
 LINK_ProcessorNOLF := $(VC6SP3)/BIN/link.exe
+
+# The Softimage|3D exporters of 2000 (progress/LithExport-nolf_map.md,
+# LithExport-avp2_map.md). AvP2 v1.0's (2000-08-19) are VC6 SP3's (cl
+# 12.00.8447, link 6.00.8447), with that toolchain's libcmt.lib. NOLF Tools
+# 001's (2000-09-11) are VC6 RTM's (cl and link 12.00.8168 / 6.00.8168;
+# LithExport a debug build with its libcmtd.lib). The SAA.dll import
+# library is made from src/LT2/tools/SDKFiles/SAA/SAA.def.
+VC6RTM  := $(TC)/msvc-6.00-8168
+ENV_RTM := WINEPREFIX=$(PFX) WINEPATH='$(call ws,$(VC6RTM))\BIN' \
+    INCLUDE='$(call ws,$(VC6RTM))\INCLUDE;$(call ws,$(VC6RTM))\MFC\INCLUDE' \
+    LIB='$(call ws,$(VC6RTM))\LIB;$(call ws,$(VC6RTM))\MFC\LIB'
+$(foreach p,LithExport Soft_StdLith,$(eval ENV_$(p) := $$(ENV_SP3))$(eval CL_$(p) := $$(VC6SP3)/BIN/cl.exe)\
+    $(eval LINK_$(p) := $$(VC6SP3)/BIN/link.exe)$(eval LIBEXE_$(p) := $$(VC6SP3)/BIN/lib.exe))
+$(foreach p,LithExportNOLF SoftNOLF_StdLith,$(eval ENV_$(p) := $$(ENV_RTM))$(eval CL_$(p) := $$(VC6RTM)/BIN/cl.exe)\
+    $(eval LINK_$(p) := $$(VC6RTM)/BIN/link.exe)$(eval LIBEXE_$(p) := $$(VC6RTM)/BIN/lib.exe))
+SAA_LIB := src/LT2/built/SAA/SAA.lib
 
 # The Talon ModelEdit (2001-12-19; progress/ModelEdit_map.md): its own
 # objects and the LT2 libraries it links (LT2_StdLith_alloc,
@@ -280,6 +302,12 @@ endef
 ws_path = $(firstword $(subst @, ,$(firstword $(subst :, ,$(1)))))
 ws_config = $(or $(word 2,$(subst @, ,$(firstword $(subst :, ,$(1))))),Release)
 $(foreach w,$(WORKSPACES),$(eval $(call workspace,$(call ws_path,$(w)),$(lastword $(subst :, ,$(w))),$(call ws_config,$(w)))))
+
+# The SAA.dll import library the Softimage|3D exporters link
+$(eval $(call tool,$(SAA_LIB),src/LT2/tools/SDKFiles/SAA/SAA.def | wine-drives,\
+    cd $(ROOT)/src/LT2/tools/SDKFiles/SAA && $(ENV_RTM) $(WINE) $(VC6RTM)/BIN/lib.exe /nologo /machine:ix86 \
+    /def:SAA.def '/out:$(call ws,$(ROOT)/$(SAA_LIB))' >/dev/null))
+$(foreach p,LithExport LithExportNOLF,$(if $(P_$(p)_OUT),$(eval $(P_$(p)_OUT): $(SAA_LIB))))
 
 .PHONY: all
 all: $(WANTED)
