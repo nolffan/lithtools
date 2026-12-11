@@ -68,7 +68,7 @@ CVector g_RightVectors[] =
 #define COMMON_CONSTRUCTOR() \
 	m_Sides[1] = NULL; \
 	m_Sides[0] = NULL; \
-	m_Unknown_82 = 0; \
+	m_SurfaceFlags = 0; \
 	m_bOriginAtPt0 = 0; \
 	m_Ambient[0] = 0; \
 	m_Ambient[2] = 0; \
@@ -155,7 +155,7 @@ BOOL CEditPoly::LoadEditPolyTBW( CAbstractIO &file, CStringHolder *pStringHolder
 
 	m_pTextureName = pStringHolder->AddString( texName );
 
-	file >> m_Unknown_82;
+	file >> m_SurfaceFlags;
 	file >> m_Ambient[0];
 	file >> m_Ambient[1];
 	file >> m_Ambient[2];
@@ -171,7 +171,7 @@ void CEditPoly::SaveEditPolyTBW( CAbstractIO &file )
 	SaveBasePolyTBW( file );
 	SaveTextureInfoTBW( file );
 
-	file << m_Unknown_82;
+	file << m_SurfaceFlags;
 	file << m_Ambient[0];
 	file << m_Ambient[1];
 	file << m_Ambient[2];
