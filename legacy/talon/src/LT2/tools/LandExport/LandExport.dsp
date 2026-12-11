@@ -27,16 +27,19 @@ CFG=LandExport - Win32 Release
 # v1.0's (2000-08-19, cl 12.00.8447: build.mk's LandExport, LandExport.dsw),
 # NOLF is NOLF Tools 001's (2000-09-11, cl 12.00.8168: LandExportNOLF,
 # LandExportNOLF.dsw). Both /O2 /GX, static C runtime, no MFC. The DEdit
-# world classes are NOLF's processor's (sharedNOLF), ltengineobjects.cpp
-# the NOLF SDK's, built with AUTO_DEFINE_CLASSES (the ObjectDLLSetup
-# export). The sources are listed in the images' link order.
+# world classes are NOLF's processor's (sharedNOLF). Each configuration
+# uses the SDK headers of its game: Release AvP2's (sdk/inc, PropDef 0x2c
+# bytes), NOLF NOLF's (sdkNOLF/inc, PropDef 0x28 bytes); Release also sets
+# AVP2_BUILD, for the code that differs in the AvP2 image.
+# ltengineobjects.cpp and .h (built with AUTO_DEFINE_CLASSES: the
+# ObjectDLLSetup export) are the 2000 SDK's, in this directory: both
+# images have NOLF's version of the classes (BaseClass is 0x10 bytes, no
+# TrueBaseObj, no VisContainer class), not AvP2's later one in sdk/inc.
+# The sources are listed in the images' link order.
 # genericprop_setup.cpp, ltquatbase.cpp and DEdit's Navigator.cpp give
 # what the world classes call (the map does not place them yet).
-# Provisional: AvP2's build used AvP2's SDK headers (PropDef is 0x2c bytes
-# there, 0x28 in NOLF's) and an older ltengineobjects.cpp; both
-# configurations use NOLF's for now. Both link StdLith and zlib 1.0.4 as
-# the VC6 SP3 builds (Soft_StdLith, NOLF_ZLib): cl 8168 and 8447 give the
-# same code for them.
+# Both link StdLith and zlib 1.0.4 as the VC6 SP3 builds (Soft_StdLith,
+# NOLF_ZLib): cl 8168 and 8447 give the same code for them.
 
 # Begin Project
 # PROP AllowPerConfigDependencies 0
@@ -60,7 +63,7 @@ RSC=rc.exe
 # PROP Ignore_Export_Lib 0
 # PROP Target_Dir ""
 # ADD BASE CPP /nologo /MT /W3 /GX /O2 /D "WIN32" /D "NDEBUG" /D "_WINDOWS" /D "_MBCS" /D "_USRDLL" /YX /FD /c
-# ADD CPP /nologo /MT /W3 /GX /O2 /I "." /I "..\SDKFiles\SAA" /I "..\sharedNOLF\engine" /I "..\sharedNOLF\world" /I "..\DEdit\draw" /I "..\DEdit\lightmap" /I "..\PreProcessorNOLF" /I "..\..\sdkNOLF\inc" /I "..\..\lithshared\stdlithNOLF" /I "..\..\lithshared\stdlith\sys\win" /I "..\..\lithshared\lith" /I "..\..\lithshared\incs" /D "WIN32" /D "NDEBUG" /D "_WINDOWS" /D "_MBCS" /D "_USRDLL" /D "PRE_FLOAT" /D "PREPROCESSOR_BUILD" /D "AUTO_DEFINE_CLASSES" /FD /c
+# ADD CPP /nologo /MT /W3 /GX /O2 /I "." /I "..\SDKFiles\SAA" /I "..\sharedNOLF\engine" /I "..\sharedNOLF\world" /I "..\DEdit\draw" /I "..\DEdit\lightmap" /I "..\PreProcessorNOLF" /I "..\..\sdk\inc" /I "..\..\lithshared\stdlithNOLF" /I "..\..\lithshared\stdlith\sys\win" /I "..\..\lithshared\lith" /I "..\..\lithshared\incs" /D "WIN32" /D "NDEBUG" /D "_WINDOWS" /D "_MBCS" /D "_USRDLL" /D "PRE_FLOAT" /D "PREPROCESSOR_BUILD" /D "AUTO_DEFINE_CLASSES" /D "AVP2_BUILD" /FD /c
 # ADD BASE RSC /l 0x409 /d "NDEBUG"
 # ADD RSC /l 0x409 /d "NDEBUG"
 BSC32=bscmake.exe
@@ -137,7 +140,7 @@ SOURCE=.\LandExport.cpp
 # End Source File
 # Begin Source File
 
-SOURCE=..\..\sdkNOLF\inc\ltengineobjects.cpp
+SOURCE=.\ltengineobjects.cpp
 # End Source File
 # Begin Source File
 
