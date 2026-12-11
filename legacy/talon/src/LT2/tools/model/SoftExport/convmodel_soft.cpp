@@ -2,7 +2,485 @@
 // builds a Model from it: geometry, texture coordinates, the node tree,
 // animation keys and envelope weights.
 //
-// talon: not yet written (NOLF's debug image: 0x1000c290..0x10011910 and
-// the template code before and after it; progress/LithExport-nolf_map.md).
+// talon: NOLF's debug image 0x1000c1b0..0x10011910 (its templates after
+// it), AvP2's 0x10004060..0x10007d40 (progress/LithExport-nolf_map.md).
+// The lines of the SAA_CHECK and BOOL_CHECK calls and of the asserts are
+// the images' __LINE__s: AvP2 pushes them as constants, NOLF adds their
+// distance from the function's opening brace to its /ZI line variable.
+// Each function must stay on its lines: its opening brace is on the line
+// that the comment above it gives (the blank lines before a function
+// keep it there).
 
 #include "convmodel_soft.h"
+#include "exportutils.h"
+
+
+// NOLF 0x1000c1b0, AvP2 0x10004060.
+int CheckSAAResult(int result, const char *pExpr, int line)
+{
+	if(result && g_bDebugMode)
+		SE_MessageBox(0, "DEBUG: '%s' returned %d (line %d).", pExpr, result, line);
+
+	return result;
+}
+
+
+// NOLF 0x1000c220, AvP2 0x10004092.
+int CheckBoolResult(int result, const char *pExpr, int line)
+{
+	if(!result && g_bDebugMode)
+		SE_MessageBox(0, "DEBUG: '%s' returned %d (line %d).", pExpr, result, line);
+
+	return result;
+}
+
+
+// NOLF 0x1000c290, AvP2 0x100040c4. The brace: line 40.
+BOOL GetCusvalString(SAA_CustomValueList cusvals, const char *pName, ExportString *pStr)
+{
+	char *pTempStr;
+	int nStrLen;
+	SI_Error err;
+
+	err = SAA_CHECK(SAA_cusvalGetStringLength (cusvals, pName, &nStrLen));
+	if(err)
+		return FALSE;
+
+	nStrLen++;
+	pTempStr = new char[nStrLen];
+	if(!pTempStr)
+		return FALSE;
+
+	memset(pTempStr, 0, nStrLen);
+	SAA_CHECK(SAA_cusvalGetStringValue (cusvals, pName, nStrLen, pTempStr));
+	*pStr = pTempStr;
+	delete [] pTempStr;
+
+	return TRUE;
+}
+
+
+// NOLF 0x1000c3e0, AvP2 0x10004189.
+EnvVert* Envelope::FindVert(DWORD iVert)
+{
+	DWORD i;
+
+	for(i=0; i < m_Weights.GetSize(); i++)
+	{
+		if(m_Weights[i].m_iVert == iVert)
+			return &m_Weights[i];
+	}
+
+	return NULL;
+}
+
+
+// NOLF 0x1000c480, AvP2 0x100041e5.
+void SoftNode::ChangeVertexReferences(PieceLOD *pPiece, uint32 iFrom, uint32 iTo)
+{
+	DWORD i, iWeight;
+	Envelope *pEnv;
+	EnvVert *pWeight;
+
+	for(i=0; i < m_Envelopes.GetSize(); i++)
+	{
+		pEnv = m_Envelopes[i];
+		if(((ModelPiece*)pPiece)->GetModel()->m_Pieces[pEnv->m_iPiece] != pPiece)
+			continue;
+
+		for(iWeight=0; iWeight < pEnv->m_Weights.GetSize(); iWeight++)
+		{
+			pWeight = &pEnv->m_Weights[iWeight];
+			if(pWeight->m_iVert == iFrom)
+				pWeight->m_iVert = iTo;
+
+			if(pWeight->m_iVert > iFrom)
+				pWeight->m_iVert--;
+		}
+	}
+}
+
+
+// NOLF 0x1000c5c0, AvP2 0x100042b9.
+void SoftNode::SetupKeyframe(AnimNode *pAnimNode, LTMatrix mParent, DWORD iKeyframe)
+{
+	LTMatrix mGlobal, mInverse, mLocal;
+	DWORD i;
+
+	pAnimNode->m_KeyFrames[iKeyframe].ConvertToMatrix(mGlobal);
+	Mat_InverseTransformation(&mParent, &mInverse);
+	MatMul(&mLocal, &mInverse, &mGlobal);
+	pAnimNode->m_KeyFrames[iKeyframe].ConvertFromMatrix(mLocal);
+
+	for(i=0; i < pAnimNode->NumChildren(); i++)
+	{
+		GetChild(i)->SetupKeyframe(pAnimNode->GetChild(i), mGlobal, iKeyframe);
+	}
+}
+
+
+// NOLF 0x1000c710, AvP2 0x1000438d.
+void SoftNode::AddToList(CMoArray<SoftNode*> &list)
+{
+	DWORD i;
+
+	list.Append(this);
+	for(i=0; i < m_Children.GetSize(); i++)
+	{
+		GetChild(i)->AddToList(list);
+	}
+}
+
+
+// NOLF 0x1000c7b0, AvP2 0x100043e9.
+BOOL SoftNode::FindCtrlVertex(SAA_SubElem *pVert, DWORD *pIndex)
+{
+	DWORD i;
+
+	for(i=0; i < m_CtrlVertices.GetSize(); i++)
+	{
+		if(memcmp(&m_CtrlVertices[i], pVert, sizeof(SAA_SubElem)) == 0)
+		{
+			*pIndex = i;
+			return TRUE;
+		}
+	}
+
+	return FALSE;
+}
+
+
+// NOLF 0x1000c860, AvP2 0x10004455.
+BOOL ConvModel_Soft::ConvertScene(SAA_Scene *pScene, BOOL bAnimOnly, char *pAnimName)
+{
+	int startFrame;
+	CMoArray<SAA_Elem> elements;
+	int nElements;
+
+
+	m_pScene = pScene;
+
+	startFrame = 0;
+	SAA_sceneGetPlayCtrlStartFrame(m_pScene, &startFrame);
+	SAA_sceneSetPlayCtrlCurrentFrame(m_pScene, startFrame);
+
+	if(SAA_sceneGetNbModels(m_pScene, &nElements) != SI_SUCCESS ||
+		!elements.SetSize(nElements) ||
+		SAA_sceneGetModels(m_pScene, nElements, elements.GetArray()) != SI_SUCCESS)
+	{
+		SE_MessageBox(0, "Unable to get elements in scene.");
+		goto Error;
+	}
+
+	if(nElements == 0)
+	{
+		SE_MessageBox(0, "No models found in the scene.");
+		goto Error;
+	}
+
+	SE_StatusBar(1, "Reading geometry...");
+	if(!LoadNodes(elements))
+		goto Error;
+
+	SE_StatusBar(1, "Getting vertex weights...");
+	if(!bAnimOnly && !GetVertexWeights())
+		goto Error;
+
+	SE_StatusBar(1, "Reading animation...");
+	if(!ReadAnimation(pAnimName))
+		goto Error;
+
+	PrecalcNodeLists(TRUE);
+	SetupGlobalTransforms(TRUE);
+	ApplyNodeScales();
+	ResetNodeScales();
+	FlipAxisZ();
+
+	if(!bAnimOnly && !SetupEnvelopeVerts())
+		goto Error;
+
+	MarkRemoveableNodes(GetRootSoftNode());
+
+	SE_StatusBar(1, "Converting data...", 1);
+	if(!ProcessModel(!bAnimOnly, TRUE))
+	{
+		SE_MessageBox(0, "Error converting model geometry.");
+		goto Error;
+	}
+
+	return TRUE;
+
+Error:;
+	return FALSE;
+}
+
+
+// NOLF 0x1000cb80, AvP2 0x10004680.
+BOOL ConvModel_Soft::AllocateNodes(CMoArray<ModelNode*, NoCache> &nodes, DWORD nNodes)
+{
+	DWORD i;
+
+	if(!nodes.SetSizeInit2(nNodes, NULL))
+		return FALSE;
+
+	for(i=0; i < nNodes; i++)
+	{
+		nodes[i] = new SoftNode(this);
+		if(!nodes[i])
+		{
+			DeleteAndClearArray(nodes);
+			return FALSE;
+		}
+	}
+
+	return TRUE;
+}
+
+
+// NOLF 0x1000ccd0, AvP2 0x10004764.
+DWORD ConvModel_Soft::FindClosestVertex(SAA_DVector *pPos, CMoArray<SAA_DVector> &positions)
+{
+	DWORD i, iClosest;
+	double closestDist, distSqr;
+	double delta[3];
+
+	iClosest = 0;
+	closestDist = 1000000.0;
+	for(i=0; i < positions.GetSize(); i++)
+	{
+		delta[0] = pPos->x - positions[i].x;
+		delta[1] = pPos->y - positions[i].y;
+		delta[2] = pPos->z - positions[i].z;
+		distSqr = delta[0]*delta[0] + delta[1]*delta[1] + delta[2]*delta[2];
+		if(distSqr < closestDist)
+		{
+			iClosest = i;
+			closestDist = distSqr;
+		}
+	}
+
+	return iClosest;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// NOLF 0x1000ce00, AvP2 0x10004833. The brace: line 311.
+BOOL ConvModel_Soft::LoadGeometry(SoftNode *pNode)
+{
+	CMoArray<SAA_SubElem> polies;
+	CMoArray<SAA_SubElem> verts;
+	CMoArray<int> vertIndices;
+	int nPolies;
+	int nVertices;
+	float uRatio, vRatio, uStart, vStart;
+	CMoArray<float> uCoords;
+	CMoArray<float> vCoords;
+	int uCropMin, uCropMax, vCropMin, vCropMax;
+	int nWidth, nHeight;
+	DWORD i, j;
+	SAA_Elem modelTexture;
+	SI_Error err;
+	CMoArray<SAA_DVector> vertexPositions;
+	int nActualVertices;
+	CMoArray<SAA_DVector> actualVertexPositions;
+	DWORD iVert;
+	ModelPiece *pPiece;
+
+
+	pPiece = GetPiece(pNode->m_iPiece);
+
+
+	// Get the triangles, their vertices and the vertex positions.
+	if(SAA_CHECK(SAA_modelGetNbTriangles(m_pScene, &pNode->m_Elem, SAA_GEOM_DEFORMED, 0, &nPolies)) ||
+		!BOOL_CHECK(polies.SetSize(nPolies)) ||
+		SAA_CHECK(SAA_modelGetTriangles(m_pScene, &pNode->m_Elem, SAA_GEOM_DEFORMED, 0, nPolies, polies.GetArray())) ||
+
+		!BOOL_CHECK(verts.SetSize(nPolies * 3)) ||
+		SAA_CHECK(SAA_triangleGetCtrlVertices(m_pScene, &pNode->m_Elem, SAA_GEOM_DEFORMED, 0, nPolies, polies.GetArray(), verts.GetArray())) ||
+
+		!BOOL_CHECK(vertIndices.SetSize(nPolies * 3)) ||
+		SAA_CHECK(SAA_ctrlVertexGetIndices(m_pScene, &pNode->m_Elem, nPolies * 3, verts.GetArray(), vertIndices.GetArray())) ||
+
+		!BOOL_CHECK(uCoords.SetSize(nPolies * 3)) ||
+		!BOOL_CHECK(vCoords.SetSize(nPolies * 3)) ||
+
+		SAA_CHECK(SAA_modelGetNbTriVertices(m_pScene, &pNode->m_Elem, &nVertices)) ||
+		!BOOL_CHECK(vertexPositions.SetSize(nVertices)) ||
+		SAA_CHECK(SAA_modelGetTriVertices(m_pScene, &pNode->m_Elem, nVertices, vertexPositions.GetArray())) ||
+
+
+		SAA_CHECK(SAA_modelGetNbVertices(m_pScene, &pNode->m_Elem, &nActualVertices)) ||
+		!BOOL_CHECK(actualVertexPositions.SetSize(nActualVertices)) ||
+		SAA_CHECK(SAA_modelGetVertices(m_pScene, &pNode->m_Elem, SAA_GEOM_DEFORMED, 0, nActualVertices, actualVertexPositions.GetArray())) ||
+
+		!BOOL_CHECK(pNode->m_CtrlVertices.SetSize(nActualVertices)) ||
+		SAA_CHECK(SAA_modelGetCtrlVertices(m_pScene, &pNode->m_Elem, SAA_GEOM_ORIGINAL, 0, nActualVertices, pNode->m_CtrlVertices.GetArray())))
+	{
+		SE_MessageBox(0, "Node %s: unable to get geometry.", pNode->GetName());
+		return FALSE;
+	}
+
+
+
+
+	if(!BOOL_CHECK(pPiece->m_Tris.SetSize(nPolies)) ||
+		!BOOL_CHECK(pPiece->m_Verts.SetSize(nActualVertices)))
+	{
+		SE_OutOfMemory();
+		return FALSE;
+	}
+
+
+
+
+
+
+	// Each triangle vertex is the nearest of the model's vertices.
+	for(i=0; i < pPiece->m_Tris.GetSize(); i++)
+	{
+		for(j=0; j < 3; j++)
+		{
+			iVert = vertIndices[i*3+j];
+			if(iVert >= vertexPositions.GetSize())
+			{
+				SE_MessageBox(0, "Invalid vertex index (%d) on node %s.", iVert, pNode->GetName());
+				return FALSE;
+			}
+
+			pPiece->m_Tris[i].m_Indices[2-j] = (unsigned short)FindClosestVertex(&vertexPositions[iVert], actualVertexPositions);
+		}
+	}
+
+	ASSERT(pPiece->m_Verts.GetSize() == (DWORD)nActualVertices);
+	for(i=0; i < pPiece->NumVerts(); i++)
+	{
+		pPiece->m_Verts[i].m_Vec.x = (float)actualVertexPositions[i].x;
+		pPiece->m_Verts[i].m_Vec.y = (float)actualVertexPositions[i].y;
+		pPiece->m_Verts[i].m_Vec.z = (float)actualVertexPositions[i].z;
+	}
+
+
+
+
+	// The texture coordinates, in the texture's crop rectangle.
+	err = SAA_modelRelationGetT2DGlbElements(m_pScene, &pNode->m_Elem, 1, &modelTexture);
+	if(err == SI_SUCCESS)
+	{
+		if(SAA_CHECK(SAA_triCtrlVertexGetGlobalUVTxtCoords(m_pScene, &pNode->m_Elem, nPolies * 3, verts.GetArray(), 1, &modelTexture, uCoords.GetArray(), vCoords.GetArray())) ||
+			SAA_CHECK(SAA_texture2DGetCropMin(m_pScene, &modelTexture, &uCropMin, &vCropMin)) ||
+			SAA_CHECK(SAA_texture2DGetCropMax(m_pScene, &modelTexture, &uCropMax, &vCropMax)))
+		{
+			SE_MessageBox(0, "Node %s: unable to get global texture coordinates.", pNode->GetName());
+			return FALSE;
+		}
+
+
+
+		if(SAA_CHECK(SAA_texture2DSetCropMax(m_pScene, &modelTexture, 32767, 32767)) ||
+			SAA_CHECK(SAA_texture2DGetCropMax(m_pScene, &modelTexture, &nWidth, &nHeight)) ||
+			SAA_CHECK(SAA_texture2DSetCropMax(m_pScene, &modelTexture, uCropMax, vCropMax)))
+		{
+			SE_MessageBox(0, "Node %s: unable to get texture width and height.", pNode->GetName());
+			return FALSE;
+		}
+
+		nWidth++;
+		nHeight++;
+		ASSERT(nHeight && nWidth);
+		uRatio = (float)(uCropMax - uCropMin) / nWidth;
+		vRatio = (float)(vCropMax - vCropMin) / nHeight;
+		uStart = (float)uCropMin / nWidth;
+		vStart = (float)vCropMin / nHeight;
+	}
+	else
+	{
+		uRatio = vRatio = 1.0f;
+		uStart = vStart = 0.0f;
+	}
+
+	for(i=0; i < pPiece->m_Tris.GetSize(); i++)
+	{
+		for(j=0; j < 3; j++)
+		{
+			pPiece->m_Tris[i].m_UVs[2-j].tu = uRatio * uCoords[i*3+j] + uStart;
+			pPiece->m_Tris[i].m_UVs[2-j].tv = vRatio * vCoords[i*3+j] + vStart;
+		}
+	}
+
+	return TRUE;
+}
+
+
+
+// ------------------------------------------------------------------------
+// talon: stand-ins for other parts' functions (sx-conv2's half of this
+// file, module "X" and softexport.cpp), so that the DLL links. Delete this
+// block at the merge.
+// ------------------------------------------------------------------------
+BOOL ConvModel_Soft::LoadNodes(CMoArray<SAA_Elem> &elements) {return FALSE;}
+BOOL ConvModel_Soft::ReadAnimation(char *pAnimName) {return FALSE;}
+BOOL ConvModel_Soft::GetVertexWeights() {return FALSE;}
+void ConvModel_Soft::SetupGlobalTransforms(BOOL bFlipZ) {}
+BOOL ConvModel_Soft::SetupEnvelopeVerts() {return FALSE;}
+void ConvModel_Soft::MarkRemoveableNodes(SoftNode *pNode) {}
+void ConvModel_Soft::ApplyNodeScales() {}
+void ConvModel_Soft::ResetNodeScales() {}
+ConvNode::ConvNode(Model *pModel) : ModelNode(pModel) {}
+ConvNode::~ConvNode() {}
+void ConvNode::ChangeVertexReferences(PieceLOD *pPiece, uint32 iFrom, uint32 iTo) {}
+ConvModel::ConvModel() {}
+ConvModel::~ConvModel() {}
+BOOL ConvModel::ProcessModel(BOOL bArg1, BOOL bArg2) {return FALSE;}
+BOOL ConvModel::AllocateNodes(CMoArray<ModelNode*, NoCache> &nodes, DWORD nNodes) {return FALSE;}
+BOOL ConvModel::AllocateAnimNodes(CMoArray<AnimNode*, NoCache> &nodes, DWORD nNodes, ModelAnim *pAnim, AnimNode *pParent) {return FALSE;}
+BOOL ConvModel::ProcessAnim(DWORD iAnim) {return FALSE;}
+DWORD ConvModel::FindPieceNodeIndex(DWORD iPiece) {return (DWORD)-1;}
+ConvNode* ConvModel::FindPieceNode(DWORD iPiece) {return NULL;}
+void ConvModel::FlipAxisZ() {}
+BOOL g_bDebugMode = FALSE;
+int SE_MessageBox(int bYesNo, const char *pFormat, ...) {return 0;}
+ExportString& ExportString::operator=(const char *pStr) {return *this;}
+void SE_OutOfMemory() {}
+void SE_StatusBar(int bLog, const char *pFormat, ...) {}
