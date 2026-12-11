@@ -126,7 +126,7 @@ objects, and 12 of them have a copy of `g_QNext`.
 | 1 | 0x10001000..0x100010d0 | 3 | 0x10019050 | the string class (`Clear`, `operator=`, `Dup`; the 2000 Softimage\|3D exporter has the same class, in an object of its own) | `exportutils.cpp`: all match |
 | 2 | 0x100010d0..0x10001930 | 17 | 0x1001905c | the scene (0x48 bytes), its nodes (0x38, vtable 0x10016294), its animations (0x48, vtable 0x10016290) and their nodes (0x30); then `ExportString`'s destructor (0x10001430) and the deleting destructors, after the functions that need them first, and the `CMoArray` `SetSize` code (0x10001860, 0x100018d0) | `ExpScene.cpp`: all match but `CExpAnimNode::Term` |
 | 3 | 0x10001930..0x100027c0 | 14 (0x100026a0 and 0x100026bf are one function) | 0x10019068, then 0x10019074 (8 bytes, {short 1, short 2, 0}, no reference) | the conversion of a scene to a model (0x10001930) and of its animations (0x10001d00); then its `CMoArray` code (`Insert` 0x100026a0, `_AllocateTArray` 0x10002730) | `ExpConvert.cpp`: near: `ConvertGeometry`, `BuildVertexAnim`, `CopyTransforms` |
-| 4 | 0x100027c0..? | 100 rows for objects 4 to 6 | 0x1001907c, and the float 500.0 at 0x10019088 that the model constructor reads | the LithTech 1.x model: five global arrays with their initializers (0x100027c0..0x100029b0), the model's constructor (0x10002be0, 0x100 bytes) and destructor (0x10002d90), the animation (0x10002aa0, 0x78 bytes), `quat_ConvertToMatrix` (0x10003070), `MatMul` (0x10003370), `quat_ConvertFromMatrix` (0x10003590), the transforms (0x10003860) | none |
+| 4 | 0x100027c0..0x100040b0 | 47 | 0x1001907c, and `g_CV_DefaultDrawIndexedDist` (500.0, 0x10019088) that the model constructor reads | the LithTech 1.x model's classes (see "The model's object"): five static objects with their initializers (0x100027c0..0x100029b0), `AnimKeyFrame` (0x2c bytes) and `ModelAnim` (0x78), `Model` (0x100) and its node removal (`RemoveNode`, 0x10003860, and the functions that move the transforms), `quat_ConvertToMatrix` (0x10003070), `MatMul` (0x10003370), `quat_ConvertFromMatrix` (0x10003590), then the template code (0x10003e60..0x100040b0) | `model.cpp`: written |
 | 5 | ?..? | -- | 0x1001908c | in 0x10003860..0x100068a0: compressed normals (0x100041d0: 127.0, 1/127), the model allocations (0x10005290: `new Model`, 0x100052f0: DestroyModel, and the create and free pairs to 0x100057f0), the triangle strips (0x100057f0..0x10006150, 0x100058d0 2,128 bytes) | none |
 | 6 | ?..0x10007380 | -- | 0x10019098, then "TransformInfo" .. "Header" | the model save: 0x100068a0 writes the "Header", "Geometry", "Nodes", "Animation", "AnimDims", "TriStrips" and "TransformInfo" sections through a `CAbstractIO` | none |
 | 7 | 0x10007380..0x10007430 | 5 | 0x10019114 | the model's callback list (LT2's `modelcallbacks.cpp`: the model's constructor makes one, 0x10007380) | `modelcallbacks.cpp`: LT2's, all match |
@@ -158,6 +158,51 @@ the range: `ltquatbase.cpp`'s `quat_ConvertToMatrix` and
 2001: it has no allocator argument, and its cache size is a WORD at +0xa
 (5 for the arrays in the scene), with a WORD count of cached elements at
 +8 (0x100098a0 is its `Insert`).
+
+## The model's object
+
+Object 4, `model.cpp`, is 0x100027c0..0x100040b0. Its order is the order
+in which VC6 emits the functions of a file:
+
+1. The initializers of the static objects (for each, a function that
+   calls the initializer and registers the destructor with atexit), in
+   the order of their definitions. Their .bss is in another order
+   (0x1001c5f0, 0x1001c608, 0x1001c620, 0x1001c630, 0x1001c638).
+2. Two template functions that only object 5 calls: `Init` of an array
+   of 0x18-byte elements (0x100029b0) and `_AllocateTArray` of an array
+   of 0x1c-byte elements (0x10002a40). The code of object 4 that brought
+   them in is not in the image (the link removed it).
+3. The functions of the file in the order of their definitions. A static
+   or inline function that VC6 does not expand comes after the first
+   function that calls it, and the functions that it brings in come in
+   the order of their definitions: `UnrotateAnimNode` (0x10002fd0), then
+   `quat_ConvertToMatrix` (static in quatbase.h), `ApplyMatrixToKeyframes`
+   (static), `MatMul` (matrix_ops.h's __inline one), and then
+   `quat_ConvertFromMatrix`, which the file defines (the animation builder
+   calls it, 0x10008875, so it is not static). That MatMul is before
+   quat_ConvertFromMatrix shows that bdefs.h includes matrix_ops.h before
+   quatbase.h, as the 1998 basetypes_de.h does. The static functions of
+   RemoveNode (0x10003d40, 0x10003d80, 0x10003dc0) follow RemoveNode.
+4. The template code: the destructors, `SetSize` and `Insert` of the
+   arrays that the file uses (0x10003e60..0x100040b0).
+
+0x100040b0 and 0x10004120 (they copy `Model::m_TriUVs` to and from a
+`CMoArray`) start object 5: they are not template code, and only object
+5 calls them.
+
+The classes (model.h) follow the 2000 model.cpp, which comes from this
+one: `Model` starts with a `DLink` (its `m_pData` is the model), has the
+callback list at 0x34 and its root node at 0x44, and `~Model` frees the
+string list (0xd0) and eleven dalloc'd arrays. `RemoveNode` first moves
+the node's translation into its children (`UntranslateNode`, 0x10003810,
+not in 2000) and then its rotation (`UnrotateNode`). Then it merges the
+node's children into its parent's array, in the model and in each
+animation, and maps the node indices of the vertices and triangles.
+
+Near: `RemoveNode` (the shipped `CMoArray` constructor calls
+`_InitArray`, 0x10005270, where our build expands it: the caller's inline
+budget, as the scene's constructors expand it too) and
+`ApplyMatrixToKeyframes` (the FPU order of the dot products).
 
 ## The translator
 
