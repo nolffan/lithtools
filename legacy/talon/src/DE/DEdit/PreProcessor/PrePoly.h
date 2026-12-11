@@ -22,6 +22,7 @@
 #define __PREPOLY_H__
 
 	#include "PreBasePoly.h"
+	#include "goodlinklist.h"		// talon: CGLLNode
 
 
 	class CPreSurface;
@@ -45,7 +46,12 @@
 	typedef char TALON_SIZE_CPrePolyIndexList[sizeof(CPrePolyIndexList) == 0x14 ? 1 : -1];
 
 
-	class CPrePoly
+	// talon: the 2001 CGLLNode base is at +0x08 (Intel C/C++ 2.4 puts a
+	// talon: base without a vtable after the vtable, at +0x08 in a class
+	// talon: with doubles): RaySelecter's ReplaceTexturesInWorld converts a
+	// talon: GPOS to the poly as pos-8 with a NULL test (0x00433814..
+	// talon: 0x0043383e).
+	class CPrePoly : public CGLLNode
 	{
 		public:
 
@@ -79,11 +85,9 @@
 
 		public:
 
-			// talon: +0x00 is the vtable; +0x04 is padding (Intel C/C++ 2.4
-			// talon: puts the first member of a class with doubles at +0x08).
-			// talon: A CGLLNode base would come before the vtable with this
-			// talon: compiler, so the 2001 base is not here in that form.
-			DWORD				m_Unknown_08[6];	// talon: +0x08..+0x1f, not known yet
+			// talon: +0x00 is the vtable; +0x04 is padding; the CGLLNode base
+			// talon: is +0x08..+0x0f.
+			DWORD				m_Unknown_10[4];	// talon: +0x10..+0x1f, not known yet
 			PVector				m_PolyO;			// +0x20 (CalculateTextureSize)
 			DWORD				m_Unknown_38;		// talon: +0x38, 0 in the ctor; not known yet
 			CPrePolyIndexList	m_IndexList[1];		// +0x3c: talon: the ctor uses the vector constructor iterator (0x0043ba30) with count 1
