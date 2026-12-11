@@ -34,6 +34,13 @@
 
 							CPreSurface();		// 0x00423f20
 
+			// talon: 0x00423fc0. No caller in the image. FALSE for sky
+			// talon: and hull maker surfaces, and for a SURF_NOSUBDIV
+			// talon: surface that is not light mapped. The name is the
+			// talon: 2001 one (CPreSurface::ShouldSubdivide, same tests).
+			BOOL			ShouldSubdivide() const;
+			BOOL			IsDetail() const;	// 0x00423ff0
+
 		public:
 
 			// talon: +0x08. 8 bytes: the count, then the head. Its
@@ -55,8 +62,13 @@
 
 			const char		*m_pTextureName;	// +0x9c (0x00426c7b: from CPreWorld::m_TextureNames)
 			CPrePlane		*m_pPlane;			// +0xa0 (0x00426cb0: the plane of the index read)
-			WORD			m_Unknown_a4;		// talon: +0xa4, not known yet; the constructor clears it; the load reads it last (0x00426dc5)
-			WORD			m_Unknown_a6;		// talon: +0xa6, flags; LightMapMaker tests 0x10 (0x00419ac0); name not known yet
+			// talon: +0xa4. The constructor clears it; the load reads it
+			// talon: last (0x00426dc5). The 2001 constructor clears
+			// talon: m_TextureFlags at the same place in its order.
+			WORD			m_TextureFlags;
+			// talon: +0xa6, the SURF_ flags of FindWorldModel.h (ShouldSubdivide, 0x00423fc0;
+			// talon: LightMapMaker tests 0x10, 0x00419ac0).
+			WORD			m_Flags;
 			DWORD			m_Unknown_a8;		// talon: +0xa8, not known yet
 			BYTE			m_bDetail;			// +0xac (0x00426cdd; the 2001 order: m_bDetail, then m_Ambient)
 			BYTE			m_Ambient[3];		// +0xad..+0xaf (the constructor clears them, 0x00423f79..)
