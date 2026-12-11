@@ -121,6 +121,10 @@ SOURCE=..\Shared\node_ops.cpp
 # End Source File
 # Begin Source File
 
+SOURCE=..\Shared\PalMgr.cpp
+# End Source File
+# Begin Source File
+
 SOURCE=..\PreProcessor\PreBrush.cpp
 # End Source File
 # Begin Source File
