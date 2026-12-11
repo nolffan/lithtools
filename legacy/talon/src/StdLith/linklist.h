@@ -114,7 +114,7 @@
 		// talon: the address of the data first, the data last, and pos
 		// talon: read again in the else (EditRegion 0x00413f50, 0x0041404e;
 		// talon: RaySelecter's ReplaceTextures 0x00433a0c..0x00433a27).
-		inline T		GetNext( LPOS &pos ) const
+		inline T&		GetNext( LPOS &pos ) const
 		{
 			T &ret = ((CLLNode<T>*)pos)->m_pData;
 
