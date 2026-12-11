@@ -127,6 +127,10 @@ SOURCE=.\convmodel_soft.cpp
 # End Source File
 # Begin Source File
 
+SOURCE=.\exportutils.cpp
+# End Source File
+# Begin Source File
+
 SOURCE=..\..\shared\engine\genltstream.cpp
 # End Source File
 # Begin Source File
@@ -188,6 +192,10 @@ SOURCE=..\..\..\engine\model\src\transformmaker.cpp
 # Begin Source File
 
 SOURCE=.\convmodel_soft.h
+# End Source File
+# Begin Source File
+
+SOURCE=.\exportutils.h
 # End Source File
 # End Group
 # End Target
