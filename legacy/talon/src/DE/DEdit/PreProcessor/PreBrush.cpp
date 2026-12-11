@@ -196,7 +196,7 @@ TempBrush* MakeTempBrush(CEditBrush *pBrush)
 	pBrush->UpdateBoundingInfo();
 
 	// Big enough to cross the brush.
-	polySize = (pBrush->m_BoundingMax - pBrush->m_BoundingMin).Mag() * 2.0f;
+	polySize = (pBrush->m_BoundingBox.m_Max - pBrush->m_BoundingBox.m_Min).Mag() * 2.0f;
 
 	pPlanes = new CPrePlane[pBrush->m_Polies.GetSize()];
 	pPts = new PVector[pBrush->m_Polies.GetSize()*3];
