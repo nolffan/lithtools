@@ -201,10 +201,26 @@
 			T&				Last() const	{ ASSERT(m_nElements > 0); return m_pArray[m_nElements-1]; }
 			DWORD			LastI() const	{ ASSERT(m_nElements > 0); return m_nElements-1; }
 
+			// talon: the debug Processor.exe asserts (m_nElements > 0) at
+			// talon: line 95 for the next index and at line 107 for the
+			// talon: previous one (CEditBrush::FindPoliesWithEdge, dbg
+			// talon: 0x0040eb40, 0x0040eae0; JoinPolygons, dbg 0x0040f9c3).
+			// talon: Next and Prev read the element without Get.
+			// talon: TProcessor.exe has them inline (0x0040c4f2, 0x0040cd60).
+			DWORD			NextI( DWORD i ) const	{ ASSERT(m_nElements > 0); return (i < m_nElements-1) ? (i+1) : 0; }
+			DWORD			PrevI( DWORD i ) const	{ ASSERT(m_nElements > 0); return (i == 0) ? (m_nElements-1) : (i-1); }
+			T&				Next( DWORD i ) const	{ return m_pArray[NextI(i)]; }
+			T&				Prev( DWORD i ) const	{ return m_pArray[PrevI(i)]; }
+
 			// talon: out of line in TProcessor.exe (CMoArray<DWORD>,
 			// talon: 0x00436fa0; dbg 0x0043c9c0): the index of the first
 			// talon: element equal to x, or BAD_INDEX.
 			DWORD			FindElement( const T &x ) const;
+
+			// talon: out of line in TProcessor.exe (CMoArray<CEditPoly*>,
+			// talon: 0x0040e830): Append each element of other; FALSE when
+			// talon: an Append fails.
+			BOOL			AppendArray( const CMoArray<T> &other );
 			#endif
 
 			// Number of elements
@@ -472,6 +488,19 @@
 		}
 
 		--m_nElements;
+	}
+
+
+	template<class T>
+	MOARRAY_INLINE BOOL CMoArray<T>::AppendArray( const CMoArray<T> &other )
+	{
+		DWORD i;
+
+		for( i=0; i < other; i++ )
+			if( !Append(other[i]) )
+				return FALSE;
+
+		return TRUE;
 	}
 
 
