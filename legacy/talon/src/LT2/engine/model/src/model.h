@@ -1014,6 +1014,11 @@
 		LTBOOL			Init(void *pUser);				// 0x4330b8
 		LTRESULT		Term();							// 0x4330c8: Notify(0, &1)
 		LTRESULT		Notify(uint32 a1, void *a2);	// 0x4330e0
+#ifdef LITHEXPORT
+		// talon: the 2000 copy's (LithExport AvP2 0x10025244, 0x10025292).
+		void			RemoveRegistration(void *pReg);
+		void*			FindRegistration(void *pCallbacks);
+#endif
 
 	public:
 

@@ -71,18 +71,73 @@ LTRESULT CModelCallbackList::Term()
 // 0x4330e0
 LTRESULT CModelCallbackList::Notify(uint32 a1, void *a2)
 {
-	ModelCallbackReg *pReg, *pNext;
+	// talon: LithExport's AvP2 release frame (cl 8447 /Od orders the locals
+	// by a hash of their names; AvP2 0x100251e1) gives the names.
+	ModelCallbackReg *pCur, *pNext;
 	ModelCallback *pCallback;
 
-	for(pReg=(ModelCallbackReg*)m_pHead; pReg; pReg=pNext)
+	for(pCur=(ModelCallbackReg*)m_pHead; pCur; pCur=pNext)
 	{
-		pNext = pReg->m_pNext;
+		pNext = pCur->m_pNext;
 
-		for(pCallback=pReg->m_pCallbacks; pCallback; pCallback=pCallback->m_pNext)
+#ifdef LITHEXPORT
+		// talon: the 2000 copy walks the callbacks with a while (LithExport
+		// AvP2 0x100251e1).
+		pCallback = pCur->m_pCallbacks;
+		while(pCallback)
 		{
-			pCallback->m_Fn(this, pReg, a1, a2);
+			pCallback->m_Fn(this, pCur, a1, a2);
+			pCallback = pCallback->m_pNext;
 		}
+#else
+		for(pCallback=pCur->m_pCallbacks; pCallback; pCallback=pCallback->m_pNext)
+		{
+			pCallback->m_Fn(this, pCur, a1, a2);
+		}
+#endif
 	}
 
 	return LT_OK;
 }
+
+
+#ifdef LITHEXPORT
+// talon: two functions that only the 2000 copy has (LithExport.dll: AvP2
+// 0x10025244 and 0x10025292, NOLF 0x100504f0 and 0x10050570, after
+// Notify); ModelEdit's 2001 copy has neither. Nothing in LithExport calls
+// them. The names are ours.
+
+// Takes pReg out of the list (it doesn't free it).
+void CModelCallbackList::RemoveRegistration(void *pReg)
+{
+	ModelCallbackReg **ppPrev;
+	ModelCallbackReg *pCur;
+
+	ppPrev = (ModelCallbackReg**)&m_pHead;
+	for(pCur=(ModelCallbackReg*)m_pHead; pCur; pCur=pCur->m_pNext)
+	{
+		if(pCur == pReg)
+		{
+			*ppPrev = pCur->m_pNext;
+			return;
+		}
+
+		ppPrev = &pCur->m_pNext;
+	}
+}
+
+
+// The registration whose callback list is pCallbacks, or NULL.
+void* CModelCallbackList::FindRegistration(void *pCallbacks)
+{
+	ModelCallbackReg *pCur;
+
+	for(pCur=(ModelCallbackReg*)m_pHead; pCur; pCur=pCur->m_pNext)
+	{
+		if(pCur->m_pCallbacks == pCallbacks)
+			return pCur;
+	}
+
+	return LTNULL;
+}
+#endif

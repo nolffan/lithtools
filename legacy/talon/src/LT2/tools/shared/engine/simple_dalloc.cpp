@@ -37,8 +37,9 @@ void* dalloc(uint32 size)
 }
 
 
-#ifdef DIRECTEDITOR_BUILD
-// talon: DEdit's (2001) has dalloc_z between dalloc and dfree (0x460433:
+#if defined(DIRECTEDITOR_BUILD) || defined(LITHEXPORT)
+// talon: LithExport's (2000) has it too (AvP2 0x1002539b, NOLF
+// 0x100507b0). DEdit's (2001) has dalloc_z between dalloc and dfree (0x460433:
 // zero size gives null, no exception, and a failed malloc isn't zeroed).
 void* dalloc_z(uint32 size)
 {
