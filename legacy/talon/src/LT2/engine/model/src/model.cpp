@@ -2282,6 +2282,9 @@ void Model::SetNodeParentOffsets()
 // This is the 'reference' function for how to get the vertex positions on a given 
 // frame of animation.
 // ------------------------------------------------------------------------	
+// talon: NOLF's assert (0x10029bc6) is 46 lines after the function's
+// first line, one more than in the 2001 copy: the place of the extra line
+// is not known.
 LTBOOL Model::GetVertexPositions(GVPStruct *pStruct, LTBOOL bSetupTransforms, LTBOOL bWeight)
 {
 	uint32 i, j, k;
@@ -2310,6 +2313,7 @@ LTBOOL Model::GetVertexPositions(GVPStruct *pStruct, LTBOOL bSetupTransforms, LT
 
 	pTransforms = m_Transforms.GetArray();
 	
+
 	// Copy the vertex positions over.
 	pCurOut = (uint8*)pStruct->m_Vertices;
 	for(i=0; i < NumPieces(); i++)
