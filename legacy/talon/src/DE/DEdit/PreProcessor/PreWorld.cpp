@@ -1624,6 +1624,134 @@ void CPreWorld::RemoveAllNodes()
 }
 
 
+// 0x0042b910. Joins the polies of each surface: for each edge of a poly,
+// talon: a later poly of the same surface with the same edge (its two
+// talon: points in the other order) is joined to it. If the joined poly is
+// talon: convex (PostJoinFixup), it takes the place of the two and the
+// talon: search starts again at the surface's first poly. 1998 has no
+// talon: vertex count limit and no convex threshold (2001 has both), and it
+// talon: does not test JoinPolygons' return for NULL (it never is).
+void CPreWorld::JoinPolies()
+{
+	GPOS surfacePos;
+	MPOS polyPos;
+	CPreSurface *pSurface;
+	CPrePoly *pPoly, *pOther, *pJoined;
+	DWORD i;
+	WORD otherIndex1, otherIndex2;
+
+	BuildSurfacePolyLists(m_Surfaces, m_Polies);
+
+	for(surfacePos=m_Surfaces; surfacePos; )
+	{
+		pSurface = m_Surfaces.GetNext(surfacePos);
+
+StartOver:
+		for(polyPos=pSurface->m_PolyList; polyPos; )
+		{
+			pPoly = pSurface->m_PolyList.GetNext(polyPos);
+
+			for(i=0; i < pPoly->NumVerts(); i++)
+			{
+				pOther = FindPolyWithEdge(pSurface->m_PolyList, polyPos,
+					&pPoly->Pt(i), &pPoly->Pt((i+1) % pPoly->NumVerts()), otherIndex1, otherIndex2);
+
+				if(pOther)
+				{
+					pJoined = JoinPolygons(pPoly, pOther, (WORD)i, otherIndex1,
+						(WORD)((i+1) % pPoly->NumVerts()), otherIndex2);
+
+					if(pJoined->PostJoinFixup())
+					{
+						pSurface->m_PolyList.RemoveAt(&pPoly->m_PolyListNode);
+						pSurface->m_PolyList.RemoveAt(&pOther->m_PolyListNode);
+						m_Polies.RemoveAt(pPoly);
+						m_Polies.RemoveAt(pOther);
+						DeletePoly(pPoly);
+						DeletePoly(pOther);
+
+						pSurface->m_PolyList.AddTail(pJoined, &pJoined->m_PolyListNode);
+						m_Polies.AddTail(pJoined);
+						goto StartOver;
+					}
+					else
+					{
+						DeletePoly(pJoined);
+					}
+				}
+			}
+		}
+	}
+
+	TermSurfacePolyLists(m_Surfaces);
+}
+
+
+// 0x0042bce0: the first poly from pos on with the edge pPt1-pPt2 (as
+// talon: pPt2-pPt1, the other winding); pt1Index and pt2Index get the
+// talon: indices of its two vertices.
+CPrePoly* CPreWorld::FindPolyWithEdge(CMultiLinkList<CPrePoly*> &polies, MPOS pos,
+	PVector *pPt1, PVector *pPt2, WORD &pt1Index, WORD &pt2Index)
+{
+	DWORD i, nextI;
+	CPrePoly *pPoly;
+
+	while(pos)
+	{
+		pPoly = polies.GetNext(pos);
+
+		for(i=0; i < pPoly->NumVerts(); i++)
+		{
+			nextI = (i+1) % pPoly->NumVerts();
+
+			if(pPoly->Pt(i).Equals(*pPt2, 0.0001f) && pPoly->Pt(nextI).Equals(*pPt1, 0.0001f))
+			{
+				pt1Index = (WORD)nextI;
+				pt2Index = (WORD)i;
+				return pPoly;
+			}
+		}
+	}
+
+	return NULL;
+}
+
+
+// 0x0042bdf0: a new poly of pPoly1's vertices after poly1v2 up to poly1v1,
+// talon: then all of pPoly2's from poly2v1. The two are left as they are.
+// talon: Only the points are copied (not the colours), with their indices.
+CPrePoly* CPreWorld::JoinPolygons(CPrePoly *pPoly1, CPrePoly *pPoly2,
+	WORD poly1v1, WORD poly2v1, WORD poly1v2, WORD poly2v2)
+{
+	CPrePoly *pNew;
+	DWORD i, nNewPolyVerts, end;
+
+	nNewPolyVerts = (pPoly1->NumVerts() + pPoly2->NumVerts()) - 2;
+	pNew = CreatePoly(CPrePoly, nNewPolyVerts, FALSE);
+	pNew->m_pIndices = new WORD[nNewPolyVerts];
+
+	pNew->m_pSurface = pPoly1->m_pSurface;
+
+	i = (poly1v2+1) % pPoly1->NumVerts();
+	do
+	{
+		pNew->Index(pNew->NumVerts()) = pPoly1->Index(i);
+		pNew->AddVert(pPoly1->Pt(i));
+		i = (i+1) % pPoly1->NumVerts();
+	} while(i != poly1v1);
+
+	i = end = poly2v1;
+	do
+	{
+		pNew->Index(pNew->NumVerts()) = pPoly2->Index(i);
+		pNew->AddVert(pPoly2->Pt(i));
+		i = (i+1) % pPoly2->NumVerts();
+	} while(i != end);
+
+	return pNew;
+}
+
+
 // 0x0042ad40
 // talon: the box of the polies' points, moved by m_WorldTranslation.
 void CPreWorld::GetBoundingBox(PVector *pMin, PVector *pMax)

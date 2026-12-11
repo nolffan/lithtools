@@ -39,6 +39,8 @@
 	class CPrePlane;
 	class CPreSurface;
 	class CBaseEditObj;
+	class CMLLNode;
+	template<class T> class CMultiLinkList;
 
 
 	// talon: the length of m_WorldName (CPreWorld+0xc4..+0x127; the load
@@ -173,6 +175,17 @@
 			// talon: no argument.
 			void				InitPolyVertexIndices();	// 0x00425350
 			void				JoinPolies();				// 0x0042b910
+
+			// talon: JoinPolies' helpers (thiscall, ret 0x18). 1998 finds
+			// talon: the other poly by its vertices (PVector::Equals), not by
+			// talon: the vertex indices as the 2001 FindPolyWithEdge2 does,
+			// talon: and only in the polies after pos in the surface's list.
+			// talon: The names are ours (FindPolyWithEdge) and the 2001 one
+			// talon: (JoinPolygons).
+			CPrePoly*			FindPolyWithEdge(CMultiLinkList<CPrePoly*> &polies, CMLLNode *pos,
+									PVector *pPt1, PVector *pPt2, WORD &pt1Index, WORD &pt2Index);	// 0x0042bce0
+			CPrePoly*			JoinPolygons(CPrePoly *pPoly1, CPrePoly *pPoly2,
+									WORD poly1v1, WORD poly2v1, WORD poly1v2, WORD poly2v2);		// 0x0042bdf0
 
 			// talon: BspGen calls this one (the 2001 name). It goes down
 			// talon: the tree from m_RootNode (0x0042afc0).
