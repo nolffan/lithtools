@@ -67,13 +67,13 @@
 				return pRet;
 			}
 
-			// talon: CPrePoly has a virtual destructor, and its scalar
-			// talon: deleting destructor (0x00423ef0) calls operator delete
-			// talon: (0x00437830). Thus 1998 deletes the polies with delete,
-			// talon: not with ~T() and free() (the 2001 code). Not proven.
+			// talon: CPreWorld::TermGeometry (0x00425200) calls the
+			// talon: destructor through the vtable (slot 0, with 0: not
+			// talon: deleting), then free (0x0043b800), as 2001 does.
 			static void FreePoly(T *pPoly)
 			{
-				delete pPoly;
+				pPoly->~T();
+				free(pPoly);
 			}
 	};
 
