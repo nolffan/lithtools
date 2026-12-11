@@ -23,25 +23,54 @@
 
 	class CPrePoly;
 	class CPrePortal;
+	class CNode;
 
 
-	// talon: the 0x10-byte member at CPreLeaf+0x20. Its constructor
-	// talon: (0x00421b40, a COMDAT) makes the array with a cache of 5
-	// talon: (CMoArray::Init(0, 5), the COMDAT 0x00405330) and
-	// talon: sets +0xc to 0xffff; its destructor is 0x00421ab0. The class
-	// talon: name and the names are ours. The array's element is 4 bytes
-	// talon: (its Allocate, 0x00405410, takes 4 * n), and its type is not
-	// talon: known yet.
+	// talon: a list of the leaves that a leaf can see: run-length coded
+	// talon: bits (VisListBuilder's 0x00435690), and m_Unknown_0c: -1 for
+	// talon: the leaves the leaf sees with no vis user between, else the
+	// talon: index of the surface user (+0x10 of what CPreSurface+0x58
+	// talon: points to) that it sees through (0x00435e58, 0x00435f74). It is
+	// talon: 0x10 bytes (`new` 0x10, 0x00435dcb). Its constructor (0x0042eb00:
+	// talon: Init(0, 5), COMDAT 0x00405100) and destructor (0x00405c50:
+	// talon: SetSize(0), 0x00401500) are out of line. The 2001 processor has
+	// talon: the same class (PreLeaf.h: CPreLeafList, 0x18 bytes there).
+	// talon: The name of m_Data is the 2001 one; the other name is ours.
 	class CPreLeafList
 	{
 		public:
-							CPreLeafList() : m_Data(5)		{ m_Unknown_0c = 0xffff; }
 
-			CMoArray<void*>	m_Data;			// +0x00
-			WORD			m_Unknown_0c;	// talon: +0x0c, not known yet
+							CPreLeafList()	{}
+
+			CMoArray<BYTE>	m_Data;			// +0x00
+			DWORD			m_Unknown_0c;	// talon: +0x0c (the 2001 m_Unknown_14)
 	};
 
 	typedef char TALON_SIZE_CPreLeafList[sizeof(CPreLeafList) == 0x10 ? 1 : -1];
+
+
+	// talon: the 0x10-byte member at CPreLeaf+0x20: the leaf's lists of
+	// talon: visible leaves (VisListBuilder's 0x00435bc0 fills them), or,
+	// talon: when m_iSameAs is not 0xffff, those of the leaf with that index
+	// talon: (0x00435fcc). Its constructor (0x00421b40, a COMDAT) makes the
+	// talon: array with a cache of 5 (CMoArray::Init(0, 5), the COMDAT
+	// talon: 0x00405330) and sets +0xc to 0xffff; its destructor is
+	// talon: 0x00421ab0. The names are the 2001 ones (PreLeaf.h:
+	// talon: CLeafListArray).
+	class CLeafListArray
+	{
+		public:
+							CLeafListArray() : m_Lists(5)		{ m_iSameAs = 0xffff; }
+
+							// talon: 0x00421ab0: DeleteAndClearArray (0x004039b0),
+							// talon: then the array's destructor.
+							~CLeafListArray()				{ DeleteAndClearArray(m_Lists); }
+
+			CMoArray<CPreLeafList*>	m_Lists;		// +0x00 (Insert 0x00424b00)
+			WORD					m_iSameAs;		// +0x0c
+	};
+
+	typedef char TALON_SIZE_CLeafListArray[sizeof(CLeafListArray) == 0x10 ? 1 : -1];
 
 
 	class CPreLeaf
@@ -55,8 +84,9 @@
 
 			// talon: two arrays of the same type (both made with a cache of 5:
 			// talon: Init(0, 5), the COMDAT 0x00421a30). The element is 4 bytes
-			// talon: (Allocate 0x0040a250); the type is the 2001 one, not
-			// talon: checked yet.
+			// talon: (Allocate 0x0040a250). m_Portals has the leaf's own
+			// talon: portals; m_Unknown_00 has their partners, the portals out
+			// talon: of the leaf (VisListBuilder's 0x00436480 makes it).
 			CMoArray<CPrePortal*>	m_Unknown_00;	// +0x00
 			CMoArray<CPrePortal*>	m_Portals;		// +0x0c
 
@@ -65,9 +95,12 @@
 			// talon: from a struct bank (0x00459ec0) that all the CLinkedLists
 			// talon: share: the destructor (0x00421a80) gives each link back to
 			// talon: the bank's free list (0x00459ed8), then clears both fields.
-			CLinkedList<CPrePoly*>	m_Polies;
+			// talon: The data are nodes, not polies: the unseen-poly removal
+			// talon: reads the poly at +0x30 of each (CNode::m_pPoly,
+			// talon: 0x00434b32). The 2001 name is kept.
+			CLinkedList<CNode*>		m_Polies;
 
-			CPreLeafList			m_LeafList;		// +0x20; talon: name ours
+			CLeafListArray			m_LeafLists;	// +0x20; talon: the 2001 name
 
 			// talon: +0x30. Bit 0 is cleared on each leaf before the
 			// talon: visibility pass (0x00434987). The constructor clears
