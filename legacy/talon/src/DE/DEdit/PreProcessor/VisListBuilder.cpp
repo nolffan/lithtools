@@ -132,7 +132,7 @@ DWORD CUnseenPolyRemover::RemovePolies(CPreWorld *pWorld)
 	for(pos=pWorld->m_Polies; pos; )
 	{
 		pPoly = pWorld->m_Polies.GetNext(pos);
-		pPoly->m_Unknown_38 = TRUE;
+		pPoly->m_bPostRemove = TRUE;
 	}
 
 	for(i=0; i < pWorld->m_Leaves; i++)
@@ -145,7 +145,7 @@ DWORD CUnseenPolyRemover::RemovePolies(CPreWorld *pWorld)
 			{
 				pNode = pLeaf->m_Polies.GetNext(leafPos);
 				if(pNode->m_pPoly)
-					pNode->m_pPoly->m_Unknown_38 = FALSE;
+					pNode->m_pPoly->m_bPostRemove = FALSE;
 			}
 		}
 	}
@@ -154,7 +154,7 @@ DWORD CUnseenPolyRemover::RemovePolies(CPreWorld *pWorld)
 	{
 		pPoly = pWorld->m_Polies.GetNext(pos);
 
-		if(pPoly->m_Unknown_38 && !(pPoly->GetSurface()->m_Flags & SURF_HULLMAKER))
+		if(pPoly->m_bPostRemove && !(pPoly->GetSurface()->m_Flags & SURF_HULLMAKER))
 		{
 			++nRemoved;
 			pWorld->m_Polies.RemoveAt(pPoly);

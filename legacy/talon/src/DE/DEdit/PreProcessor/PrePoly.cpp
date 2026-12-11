@@ -86,7 +86,7 @@ static void AdjustForVec(CPrePoly *pPoly, const PVector &dir, const PVector &inv
 CPrePoly::CPrePoly()
 {
 	m_pIndices = NULL;
-	m_Unknown_38 = 0;
+	m_bPostRemove = 0;
 }
 
 
