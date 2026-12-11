@@ -23,6 +23,11 @@
 # exe takes less than 2 seconds for each case; a run that has not finished
 # in a minute has failed. The shipped .dat does not change from run to run,
 # or with the length of the paths.
+#
+# The .dat files are compared by tests/datcmp98.py: byte for byte, but for
+# the two DWORDs of each poly that the processor never sets (RETAIL_BUGS.md,
+# "TProcessor saves two uninitialised DWORDs in each poly"). They hold heap
+# garbage, which follows the image layout and the heap.
 
 SHIPPED="$REFERENCE/nolftools001/Tools/TProcessor.exe"
 OURS=${TPROCESSOR_OURS:-$TALON/src/DE/built/Release/TProcessor/TProcessor.exe}
@@ -61,10 +66,10 @@ suite_tprocessor() {
                 fi
                 [ -f "$wd/$w.dat" ] || { fail "$case/$w: the $side exe wrote no .dat"; wine_tail "$wd"; continue 2; }
             done
-            if cmp -s "$dir/ship/$case/$w/$w.dat" "$dir/ours/$case/$w/$w.dat"; then
-                pass "$case/$w.dat ($(stat -c %s "$dir/ours/$case/$w/$w.dat") bytes): identical"
+            if verdict=$(python3 -I "$TALON/tests/datcmp98.py" "$dir/ship/$case/$w/$w.dat" "$dir/ours/$case/$w/$w.dat"); then
+                pass "$case/$w.dat ($(stat -c %s "$dir/ours/$case/$w/$w.dat") bytes): $verdict"
             else
-                fail "$case/$w.dat differs: $(cmp "$dir/ship/$case/$w/$w.dat" "$dir/ours/$case/$w/$w.dat" 2>&1 | head -1)"
+                fail "$case/$w.dat differs: $verdict"
             fi
         done
     done
