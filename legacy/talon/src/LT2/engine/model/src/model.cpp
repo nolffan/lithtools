@@ -1430,9 +1430,9 @@ Model::Model(LAlloc *pAlloc, LAlloc *pDefAlloc) :
 	m_fShadowSizeY = 50.0f;
 	m_vShadowCenterOffset.Init();
 
+	m_bRigid = FALSE;
 	m_iNormalRefNode = INVALID_MODEL_NODE;
 	m_iNormalRefAnim = INVALID_MODEL_ANIM;
-	m_bRigid = FALSE;
 	m_bNormalRef = FALSE;
 
 	m_Transforms = LTNULL;
