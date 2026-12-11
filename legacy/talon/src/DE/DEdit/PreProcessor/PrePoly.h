@@ -23,6 +23,7 @@
 
 	#include "PreBasePoly.h"
 	#include "goodlinklist.h"		// talon: CGLLNode
+	#include "MultiLinkList.h"		// talon: CMLLNode
 
 
 	class CPreSurface;
@@ -87,7 +88,12 @@
 
 			// talon: +0x00 is the vtable; +0x04 is padding; the CGLLNode base
 			// talon: is +0x08..+0x0f.
-			DWORD				m_Unknown_10[4];	// talon: +0x10..+0x1f, not known yet
+			// talon: +0x10. The link in its surface's m_PolyList
+			// talon: (BuildSurfacePolyLists, 0x00424068: lea 0x10). The
+			// talon: name is the 2001 one.
+			CMLLNode			m_PolyListNode;
+
+			// talon: +0x1c, 4 bytes to align the double vector.
 			PVector				m_PolyO;			// +0x20 (CalculateTextureSize)
 			DWORD				m_Unknown_38;		// talon: +0x38, 0 in the ctor; not known yet
 			CPrePolyIndexList	m_IndexList[1];		// +0x3c: talon: the ctor uses the vector constructor iterator (0x0043ba30) with count 1
