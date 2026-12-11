@@ -365,7 +365,7 @@
 			// Make sure it allocated the array .. if it didn't, just have
 			// it slide all the elements down (this guarantees that Remove()
 			// won't fail.)
-			if( pNewArray || newAllocSize == 0 )
+			if( pNewArray )		// talon: 1999 tests only this (0x10005130, 0x1000477c)
 			{
 				for( i=0; i < index; i++ )
 					pNewArray[i] = m_pArray[i];
