@@ -117,6 +117,10 @@ void SetNodeIndices(CNodeList &theList)
 static CPreWorld *g_pRecursionWorld;	// 0x00459c14
 static int g_MaxRecursionDepth;			// 0x00459c10
 
+// talon: the node stack of CalcNodeBoundingBoxes_R (0x00459c18; its
+// talon: static initializer is 0x0042dc20). The 2001 name.
+static CMoArray<NODEREF> g_NodeStack;
+
 // 0x00424120
 static void RecurseAndGetTreeDepth(NODEREF iRoot, int depth)
 {
@@ -1437,6 +1441,105 @@ void CPreWorld::ClearPolyLightMaps()
 		pPoly->m_IndexList[0].m_Unknown_00 = 0;
 		pPoly->m_IndexList[0].m_Indices.SetSize(0);
 	}
+}
+
+
+// 0x0042afc0
+// talon: the 2001 code; 1998 widens 1e37 as a double and adds the
+// talon: radius' 1.0 as a double. It keeps the node (the image keeps it at
+// talon: 0x130(%esp), 0x0042b660) and walks the subtree with another
+// talon: pointer (pCur, name ours).
+// talon: near (1760 bytes against 1736): the image returns FALSE in
+// talon: place after the test of pNode (0x0042b01d); ours puts that return
+// talon: at the end. `!(a && b)`, a block with a store and a BOOL local
+// talon: change nothing or give other code.
+BOOL CPreWorld::CalcNodeBoundingBoxes_R(NODEREF pNode, PVector &vMin, PVector &vMax)
+{
+	PVector vChildMin, vChildMax, vPt;
+	CPrePoly *pPoly;
+	DWORD i;
+	int nStack;
+	PReal fDist;
+	NODEREF pCur;
+
+	vMin.Init((PReal)MAX_CREAL, (PReal)MAX_CREAL, (PReal)MAX_CREAL);
+	vMax.Init((PReal)-MAX_CREAL, (PReal)-MAX_CREAL, (PReal)-MAX_CREAL);
+	nStack = 0;
+
+	if(pNode == NODE_IN || pNode == NODE_OUT)
+		return FALSE;
+
+	pCur = pNode;
+	pPoly = pNode->m_pPoly;
+
+	CalcNodeBoundingBoxes_R(pNode->m_Sides[0], vMin, vMax);
+	if(CalcNodeBoundingBoxes_R(pNode->m_Sides[1], vChildMin, vChildMax))
+	{
+		if(vChildMin.x < vMin.x) vMin.x = vChildMin.x;
+		if(vChildMin.y < vMin.y) vMin.y = vChildMin.y;
+		if(vChildMin.z < vMin.z) vMin.z = vChildMin.z;
+
+		if(vChildMax.x > vMax.x) vMax.x = vChildMax.x;
+		if(vChildMax.y > vMax.y) vMax.y = vChildMax.y;
+		if(vChildMax.z > vMax.z) vMax.z = vChildMax.z;
+	}
+
+	for(i=0; i < pPoly->NumVerts(); i++)
+	{
+		vPt = pPoly->Pt(i);
+
+		if(vPt.x < vMin.x) vMin.x = vPt.x;
+		if(vPt.y < vMin.y) vMin.y = vPt.y;
+		if(vPt.z < vMin.z) vMin.z = vPt.z;
+
+		if(vPt.x > vMax.x) vMax.x = vPt.x;
+		if(vPt.y > vMax.y) vMax.y = vPt.y;
+		if(vPt.z > vMax.z) vMax.z = vPt.z;
+	}
+
+	pNode->m_vCenter = vMin + (vMax - vMin) * 0.5;
+	pNode->m_fRadius = -1.0;
+
+	// The radius: the farthest vertex of the subtree's polies.
+	for(;;)
+	{
+		while(pCur == NODE_IN || pCur == NODE_OUT)
+		{
+			if(nStack == 0)
+				goto Done;
+
+			pCur = g_NodeStack[--nStack];
+		}
+
+		pPoly = pCur->m_pPoly;
+		for(i=0; i < pPoly->NumVerts(); i++)
+		{
+			fDist = (pPoly->Pt(i) - pNode->m_vCenter).Mag();
+			if(fDist > pNode->m_fRadius)
+				pNode->m_fRadius = fDist;
+		}
+
+		if(nStack >= (int)g_NodeStack.GetSize())
+			g_NodeStack.Append(pCur->m_Sides[0]);
+		else
+			g_NodeStack[nStack] = pCur->m_Sides[0];
+
+		nStack++;
+		pCur = pCur->m_Sides[1];
+	}
+
+Done:
+	pNode->m_fRadius += 1.0;
+	return TRUE;
+}
+
+
+// 0x0042b690
+void CPreWorld::CalcNodeBoundingBoxes()
+{
+	PVector vMin, vMax;
+
+	CalcNodeBoundingBoxes_R(m_RootNode, vMin, vMax);
 }
 
 
