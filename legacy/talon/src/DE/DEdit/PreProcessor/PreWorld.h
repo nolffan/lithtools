@@ -177,6 +177,9 @@
 			// talon: BspGen calls this one (the 2001 name). It goes down
 			// talon: the tree from m_RootNode (0x0042afc0).
 			void				CalcNodeBoundingBoxes();	// 0x0042b690
+			// talon: its recursion (each node's center and radius); the
+			// talon: 2001 name.
+			BOOL				CalcNodeBoundingBoxes_R(NODEREF pNode, PVector &vMin, PVector &vMax);	// 0x0042afc0
 
 			// talon: other functions of this module that another module
 			// talon: calls, not named yet (shipped address <- callers):
