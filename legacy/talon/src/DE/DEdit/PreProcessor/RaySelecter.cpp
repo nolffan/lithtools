@@ -138,10 +138,10 @@ int ReplaceTexturesInWorld(CMoArray<CTempSurface*> &surfaces, CPreWorld *pWorld)
 		if(pTempSurface)
 		{
 			if(strcmp(pTempSurface->m_pPoly->m_pTextureName, pPoly->m_pSurface->m_pTextureName) != 0 ||
-				pTempSurface->m_pPoly->m_Unknown_82 != pPoly->m_pSurface->m_Flags)
+				pTempSurface->m_pPoly->m_SurfaceFlags != pPoly->m_pSurface->m_Flags)
 			{
 				pPoly->m_pSurface->m_pTextureName = pWorld->m_StringHolder.AddString(pTempSurface->m_pPoly->m_pTextureName);
-				pPoly->m_pSurface->m_Flags = (WORD)GetBrushType(pTempSurface->m_pBrush) | pTempSurface->m_pPoly->m_Unknown_82;
+				pPoly->m_pSurface->m_Flags = (WORD)GetBrushType(pTempSurface->m_pBrush) | pTempSurface->m_pPoly->m_SurfaceFlags;
 				++nReplaced;
 			}
 		}
