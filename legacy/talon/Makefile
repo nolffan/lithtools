@@ -89,7 +89,7 @@ progress-ci:
 	$(DOCKER_RUN) bash build/progress.sh ci
 
 test: reference-if-needed
-	$(DOCKER_RUN) bash tests/run.sh $(TESTS)
+	docker run $(DOCKER_ARGS) -e CONTROL $(IMAGE) bash tests/run.sh $(TESTS)
 
 shell:
 	docker run -it $(DOCKER_ARGS) $(IMAGE) bash
