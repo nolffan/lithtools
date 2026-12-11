@@ -31,18 +31,7 @@
 #include "FindWorldModel.h"		// talon: SURF_SKY, SURF_HULLMAKER
 
 
-// talon: the thread functions of Threads.cpp (0x00434630..0x00434900), as
-// talon: BspGen calls them. The 2001 names (Win\Threads.h); the 1998
-// talon: header is not known, thus they are declared here.
-typedef void*	THREAD_ID;
-void*		thd_CreateCriticalSection();						// 0x00434630
-void		thd_DeleteCriticalSection(void *pCS);				// 0x00434660
-void		thd_EnterCriticalSection(void *pCS);				// 0x00434680
-void		thd_LeaveCriticalSection(void *pCS);				// 0x004346a0
-THREAD_ID	thd_BeginThread(void (*pFn)(void *pData), void *pArg);	// 0x004346f0
-void		thd_EndThread();									// 0x00434770
-void		thd_WaitForFinish(THREAD_ID id);					// 0x00434790
-void		thd_Sleep(DWORD nMilliseconds);						// 0x004348a0
+#include "Threads.h"			// talon: the thread functions (0x00434630..0x00434900)
 
 
 // Defines....
