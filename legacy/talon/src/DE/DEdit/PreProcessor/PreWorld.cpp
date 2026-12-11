@@ -6,6 +6,24 @@
 // talon: shipped bytes. Names that no source gives are ours: the comments
 // talon: say so.
 
+// talon: the SGI STL 2.03 (src/incs/sgistl203/SOURCE.txt). The shipped code
+// talon: has no thread support of the STL: the node allocator takes no
+// talon: lock (0x00425392) and the static initializer (0x0042dc20) makes
+// talon: no critical section. /MT defines _MT, and with _MT 2.03's
+// talon: stl_config.h defines __STL_WIN32THREADS, which gives both. So the
+// talon: STL is read here without _MT (alloc.h then defines _NOTHREADS).
+// talon: How the 1998 build kept _MT from it is not known. Before
+// talon: windows.h: 2.03's algobase.h defines min and max, which windows.h
+// talon: has as macros.
+#ifdef _MT
+	#undef _MT
+	#include <list.h>
+	#include <stack.h>
+	#define _MT 1
+#else
+	#include <list.h>
+	#include <stack.h>
+#endif
 #include <windows.h>
 #include "PreWorld.h"
 #include "PrePoly.h"
@@ -135,6 +153,75 @@ static void RecurseAndGetTreeDepth(NODEREF iRoot, int depth)
 }
 
 
+// ----------------------------------------------------------------------- //
+// InitPolyVertexIndices' points. The classes and the names are the 2001
+// talon: ones (PreWorld.cpp), with the 1998 WORD index.
+// ----------------------------------------------------------------------- //
+
+// Points closer than this are one.
+// talon: a double, 0.0001 (0x0045ff68).
+#define POINT_TOLERANCE	((PReal)0.0001)
+
+// talon: 16 bytes (the heap functions, 0x00424470 and 0x00424550, move
+// talon: four DWORDs). operator< puts the smallest magnitude at the top
+// talon: (0x004244b4: fcoml, jb).
+class PointElement
+{
+	public:
+
+				PointElement() {}
+				PointElement(PVector *pVec, WORD *pIndex)
+				{
+					m_pPoint = pVec;
+					m_pIndex = pIndex;
+					m_Mag = m_pPoint->Mag();
+				}
+
+		bool operator<(const PointElement &other) const
+		{
+			return m_Mag > other.m_Mag;
+		}
+
+		PReal	m_Mag;
+		PVector	*m_pPoint;
+		WORD	*m_pIndex;
+};
+
+
+// talon: 16 bytes (`new` 0x10, 0x00425783); the constructor (0x0042e700)
+// talon: and the deleting destructor (0x0042edf0) are the compiler's.
+class PointStackEl
+{
+	public:
+
+		PReal		m_Mag;
+		PVector		*m_pPoint;
+
+		// All the WORD pointers that depend on this coordinate.
+		list<WORD*>	m_Attachments;
+};
+
+
+// 0x00424170: adds the point to the world's points and gives each
+// talon: attached index the new point's index. 2001 has it as a member of
+// talon: PointStackEl; the 1998 one is a cdecl function of two arguments,
+// talon: the world first. The name is the 2001 one.
+static void AddToWorld(CPreWorld *pWorld, PointStackEl *pEl)
+{
+	list<WORD*>::iterator iAttachment;
+	PVertex vert;
+
+	vert.PVector::operator=(*pEl->m_pPoint);
+	pWorld->m_Points.Append(vert);
+
+	for(iAttachment=pEl->m_Attachments.begin();
+		iAttachment != pEl->m_Attachments.end(); iAttachment++)
+	{
+		*(*iAttachment) = (WORD)(pWorld->m_Points.GetSize() - 1);
+	}
+}
+
+
 // 0x004246c0: the surface's P and Q, each without its part along the
 // talon: normal of the surface's plane. Name ours.
 static void ProjectTextureVectors(CPreSurface *pSurface, PVector *pP, PVector *pQ)
@@ -212,6 +299,126 @@ void CPreWorld::TermGeometry()
 	m_WorldTranslation.x = 0.0f;
 	m_WorldTranslation.y = 0.0f;
 	m_WorldTranslation.z = 0.0f;
+}
+
+
+// 0x00425350. Makes m_Points: one point for each set of poly vertices
+// talon: closer than POINT_TOLERANCE, and each poly's m_pIndices. The
+// talon: vertices go into a queue by their distance from the origin; a
+// talon: vertex joins a stack element of the same place, or starts one.
+// talon: Retail bug: the loop uses iStack after it erased it (the `--`
+// talon: reads the erased node's prev, 0x0042573b); the node allocator
+// talon: writes only the node's next, so it works (RETAIL_BUGS.md).
+void CPreWorld::InitPolyVertexIndices()
+{
+	priority_queue<PointElement> theQueue;
+	list<PointStackEl*> theStack;
+	list<PointStackEl*>::iterator iStack;
+	GPOS pos;
+	DWORD i;
+	CPrePoly *pPoly;
+	PointElement testElement;
+	PointStackEl *pNewStackEl, *pStackEl;
+	bool bAddToStack;
+	PReal dist;
+
+
+	ClearPolyIndices();
+
+	m_Points.Term();
+	m_Points.SetCacheSize(1000);
+
+
+	// Sort all the poly points into the queue.
+	for(pos=m_Polies; pos; )
+	{
+		pPoly = m_Polies.GetNext(pos);
+
+		if(pPoly->m_pIndices)
+		{
+			delete pPoly->m_pIndices;
+			pPoly->m_pIndices = NULL;
+		}
+
+		pPoly->m_pIndices = new WORD[pPoly->NumVerts()];
+		memset(pPoly->m_pIndices, 0xFF, sizeof(WORD)*pPoly->NumVerts());
+
+		for(i=0; i < pPoly->NumVerts(); i++)
+		{
+			theQueue.push(PointElement(&pPoly->Pt(i), &pPoly->Index(i)));
+		}
+	}
+
+	// Go over the sorted list, adding necessary ones.
+	while(!theQueue.empty())
+	{
+		testElement = theQueue.top();
+
+		bAddToStack = true;
+		for(iStack=theStack.begin(); iStack != theStack.end(); iStack++)
+		{
+			pStackEl = *iStack;
+
+			if(testElement.m_Mag - pStackEl->m_Mag > POINT_TOLERANCE)
+			{
+				// We've passed out of range of this stack element.. add it to the world.
+				AddToWorld(this, pStackEl);
+				theStack.erase(iStack);
+				delete pStackEl;
+				--iStack;
+			}
+			else
+			{
+				// Ok, they're close enough on X, see if their real distance is close enough.
+				dist = (*testElement.m_pPoint - *pStackEl->m_pPoint).Mag();
+				if(dist < POINT_TOLERANCE)
+				{
+					// They are close enough, so add the testElement's index to the stackEl.
+					pStackEl->m_Attachments.push_back(testElement.m_pIndex);
+					bAddToStack = false;
+					break;
+				}
+			}
+		}
+
+		if(bAddToStack)
+		{
+			pNewStackEl = new PointStackEl;
+			pNewStackEl->m_Mag = testElement.m_Mag;
+			pNewStackEl->m_pPoint = testElement.m_pPoint;
+			pNewStackEl->m_Attachments.push_back(testElement.m_pIndex);
+			theStack.push_back(pNewStackEl);
+		}
+
+		theQueue.pop();
+	}
+
+
+	// Add the dangling stack elements to the world.
+	for(iStack=theStack.begin(); iStack != theStack.end(); iStack++)
+	{
+		AddToWorld(this, *iStack);
+		delete (*iStack);
+	}
+}
+
+
+// 0x004259f0: deletes each poly's m_pIndices. Name ours.
+void CPreWorld::ClearPolyIndices()
+{
+	GPOS pos;
+	CPrePoly *pPoly;
+
+	for(pos=m_Polies; pos; )
+	{
+		pPoly = m_Polies.GetNext(pos);
+
+		if(pPoly->m_pIndices)
+		{
+			delete pPoly->m_pIndices;
+			pPoly->m_pIndices = NULL;
+		}
+	}
 }
 
 

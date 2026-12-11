@@ -174,6 +174,7 @@
 			// talon: and JoinPolies, thus the 2001 names. 1998 JoinPolies has
 			// talon: no argument.
 			void				InitPolyVertexIndices();	// 0x00425350
+			void				ClearPolyIndices();			// 0x004259f0 (InitPolyVertexIndices' first call; talon: name ours)
 			void				JoinPolies();				// 0x0042b910
 
 			// talon: JoinPolies' helpers (thiscall, ret 0x18). 1998 finds
