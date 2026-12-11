@@ -77,15 +77,13 @@ BOOL CHelpers::UpperStrcmp( const char *pInputString1, const char *pInputString2
 #endif
 
 
+// talon: 0x43a860. The 1998 copy looks for the backslash only; the 2001
+// talon: one also takes a forward slash.
 BOOL CHelpers::ExtractPathAndFileName( const char *pInputPath, char *pPathName, char *pFileName )
 {
-	char delimiters[2];
 	int i, len, lastDelimiter;
 
 	
-	delimiters[0] = '\\';
-	delimiters[1] = '/';
-		
 	pPathName[0] = pFileName[0] = 0;
 
 	len = strlen(pInputPath);
@@ -93,7 +91,7 @@ BOOL CHelpers::ExtractPathAndFileName( const char *pInputPath, char *pPathName, 
 	
 	for( i=0; i < len; i++ )
 	{
-		if( pInputPath[i] == delimiters[0] || pInputPath[i] == delimiters[1] )
+		if( pInputPath[i] == '\\' )
 		{
 			lastDelimiter = i;
 		}
