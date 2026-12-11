@@ -33,6 +33,16 @@
 
 			PReal		DistTo(PVector &vec)	{ return m_Normal.Dot(vec) - m_Dist; }
 
+			// talon: the argument is a copy (also SplitPoly<CPrePortal>,
+			// talon: 0x004091b6, which is 1856 bytes only with it): a CPrePlane copy (CopyPortal,
+			// talon: 0x0041703d; SplitPolySide's end, 0x004174e3) reads
+			// talon: all eight DWORDs of the source plane before it writes
+			// talon: one, and then copies the CGLLNode part through a base
+			// talon: pointer that it tests for NULL (0x00417070). A plain
+			// talon: copy, or an operator= with a reference, interleaves the
+			// talon: reads and the writes and has no test.
+			void		operator=(PPlane plane)	{ m_Normal = plane.m_Normal; m_Dist = plane.m_Dist; }
+
 		public:
 
 			PVector		m_Normal;		// +0x00
