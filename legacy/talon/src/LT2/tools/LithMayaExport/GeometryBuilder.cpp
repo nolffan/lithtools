@@ -111,7 +111,7 @@ void CGeometryBuilder::BuildNode(CExpNode *pNode, CExpNode *pRoot, MObject node)
 }
 
 
-// 0x10009e50
+// 0x10009e50. The "d_" test is on the mesh, not on the transform.
 BOOL CGeometryBuilder::AddMesh(CExpNode *pNode, MObject transform, MObject mesh)
 {
 	MStatus stat;
@@ -120,7 +120,7 @@ BOOL CGeometryBuilder::AddMesh(CExpNode *pNode, MObject transform, MObject mesh)
 	if (!AddPoints(pNode, transform, mesh))
 		return FALSE;
 
-	if (IsMeshDeformation(transform))
+	if (IsMeshDeformation(mesh))
 		pNode->m_Flags = MNODE_DEFORMATION;
 	else
 		pNode->m_Flags = MNODE_TRIS;
