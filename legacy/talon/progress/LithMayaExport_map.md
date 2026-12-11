@@ -132,8 +132,8 @@ objects, and 12 of them have a copy of `g_QNext`.
 | 7 | 0x10007380..0x10007430 | 5 | 0x10019114 | the model's callback list (LT2's `modelcallbacks.cpp`: the model's constructor makes one, 0x10007380) | `modelcallbacks.cpp`: LT2's, all match |
 | 8 | 0x10007430..0x100074a0 | 3 | 0x10019120 | `dalloc`, `dalloc_z`, `dfree` (LT2's `simple_dalloc.cpp`) | `simple_dalloc.cpp`: LT2's, all match |
 | 9 | 0x100074a0..0x10007d30 | 18 | 0x1001912c, then "Unable to add animation: geometry does not match" .. "abc" | the translator class, and the helpers that the builders use: IsMeshDeformation (its message names it `CAnimationBuilder::IsMeshDeformation`), the selection test, the save, the debug output | `AbcTranslator.cpp`: written |
-| 10 | 0x10007d30..0x100099d0 | 21 | 0x10019254, then "Failure in DAG iterator setup" .. "translateX" | `CAnimationBuilder` (0xc bytes, vtable 0x100162fc): the key times of the translate and rotate curves (0x10008ed0, 0x10009250, 0x10009410), the transforms of each node at each key (0x10008690), the meshes' deformation (0x10008b10); and its template code (0x10009740..0x100099d0) | `AnimationBuilder.cpp`: the constructor and destructor; Build is a stand-in |
-| 11 | 0x100099d0..0x1000a4d0 | 7 | 0x100192d4, then "Geometry ****" .. "Warning: Polygon found without exactly 3 vertices" | the geometry builder (4 bytes, vtable 0x10016300): the DAG walk (0x10009a10, 0x10009b40), the triangles and UVs of a mesh (0x10009e50), its points (0x1000a150) | `GeometryBuilder.cpp`: the constructor and destructor; Build is a stand-in |
+| 10 | 0x10007d30..0x100099d0 | 21 | 0x10019254, then "Failure in DAG iterator setup" .. "translateX" | `CAnimationBuilder` (0xc bytes, vtable 0x100162fc): the key times of the translate and rotate curves (0x10008ed0, 0x10009250, 0x10009410), the transforms of each node at each key (0x10008690), the meshes' deformation (0x10008b10); and its template code (0x10009740..0x100099d0) | `AnimationBuilder.cpp` (and `dmatrix.h`): written; 0x10008690, 0x10008b10 and 0x10009750 near |
+| 11 | 0x100099d0..0x1000a4d0 | 7 | 0x100192d4, then "Geometry ****" .. "Warning: Polygon found without exactly 3 vertices" | the geometry builder (4 bytes, vtable 0x10016300): the DAG walk (0x10009a10, 0x10009b40), the triangles and UVs of a mesh (0x10009e50), its points (0x1000a150) | `GeometryBuilder.cpp`: written; 0x10009e50 near |
 | 12 | 0x1000a4d0..0x1000a670 | 3 | "101" (`MApiVersion`), 0x100193cc, then "registerFileTranslator" .. "Unknown" | `DllMain` (from `MFnPlugin.h`), `initializePlugin`, `uninitializePlugin` | `PluginMain.cpp`: written |
 | -- | 0x1000a670 | 1 | -- | the linker's thunk for the imported `MPxFileTranslator::reader` (the translator's vtable has it): out of the scored ranges | -- |
 | -- | 0x1000a680..0x1000a930 | 15 | -- | StdLith: abstractio.obj, fileio.obj (`CMoFileIO`, which the save uses) | `lithshared/stdlith` (Soft_StdLith): all match |
@@ -247,6 +247,38 @@ Maya's own.
 6. The model's field at 0xd4 is set to 1, and the model is written
    (0x10007aa0: a `CMoFileIO` opened "wb", the model save 0x100068a0)
    and freed (0x100052f0).
+
+## The builders
+
+The two builders walk the DAG breadth first (`MItDag(kBreadthFirst)`),
+from the first selected node when the export is of the selection
+(0x10007920). They are not in alphabetical order: the animation builder
+(object 10) is before the geometry builder (object 11).
+
+- **The geometry builder** makes one scene node for each transform that
+  has a mesh child. The first one is the scene's root. The name of the
+  node is the transform's name. The "d_" test (0x10009ef9) is on the
+  mesh, and it sets the node's flags to 4 (deformation); else the flags
+  are 2 (abc6.py's `NODE_TRIS`). The triangles' vertex and UV order is
+  reversed, and v is 1 - v. The points are in object space, scaled by
+  the transform's `getScale` (0x1000a150).
+- **The animation builder** first reads the key times (0x10008ed0): 0,
+  then the times in milliseconds of the keys of the anim curves that
+  drive `translateX`..`rotateZ` of each transform (found through the
+  plug's source connections, `MFn::kAnimCurve`), sorted, with no time two
+  times. It makes the animation (its key times are DWORDs) and its nodes
+  in the geometry builder's order (0x10008090). Then, for each key time,
+  it sets the view frame and adds a key to the last animation
+  (0x10008320): for a transform, the translation, turned by the X, Y and
+  Z rotations of `getRotation`, and the rotation matrix (transposed) as a
+  quaternion (`quat_ConvertFromMatrix`, object 4); for a transform whose
+  name starts with "d_", the world-space points of its mesh child.
+- `CExpAnimNode`'s field at 0x2c is the index of the next child that a key
+  reads (0x10008573); `ClearDone` sets it to zero before each key.
+- The template code at the end of object 10 (0x10009740..0x100099d0) also
+  holds a small matrix class's `SetupRot` (0x10009750) and `Apply`
+  (0x10009840): thiscall, the vector by value. The first rotation of
+  0x10008690 is expanded, the two others call them.
 
 ## The score
 
