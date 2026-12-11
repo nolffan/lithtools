@@ -34,13 +34,14 @@ is also why the exception is no narrower: garbage can be 255, so a poly
 can be all 255 in one retail run and not in another.
 
 `pending.txt`'s suites are failing ones, not covered ones: the default
-`make test` covers the AvP2 processor only, not NOLF's processor, the
+`make test` covers the AvP2 processor only, not NOLF's processors, the
 editors, the packer or the Max and Maya plug-ins.
 
 | Suite | What it runs | Inputs |
 |---|---|---|
 | `processor-avp2` | `Processor.exe <world.ed> -skipdialog` (default options), shipped (AvP2 v1.0) and ours | the seven sample worlds of the AvP2 Editing Tools v1.0 |
 | `processor-nolf` (pending) | `Processor.exe <world>` with `processor.opt` (`-skipdialog`): DEdit's default options, and with lighting and full visibility; shipped (NOLF Tools 001) and ours | the six sample worlds of the NOLF Tools 001 (from NOLFTOOLS001.REZ) |
+| `tprocessor` (pending) | `TProcessor.exe <world> -logfile [options] -ProjectDir <project>`: no option (the objects only), `-bsp`, `-bsp -light`, and `-bsp -light -optimize` (full visibility); shipped (NOLF Tools 001) and ours | the two worlds of version 1245 that we have: `demo` and `sample1` of the 1998 developer setup (os_ltdev.zip of the LithTech FTP dump), with their textures; `make reference` links them from an installed copy of the dump (`build/reference.sh`) |
 
 A suite listed in `pending.txt` is one ours doesn't pass yet: `make test` skips it
 and `make test TESTS=<suite>` runs it. It leaves the list when it passes.
