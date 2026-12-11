@@ -455,7 +455,7 @@ BOOL ConvModel_Soft::LoadGeometry(SoftNode *pNode)
 
 
 // ------------------------------------------------------------------------
-// talon: the second half of the module (sx-conv2's): the node tree, the
+// talon: the second half of the module: the node tree, the
 // animation and the envelopes, NOLF 0x1000e0d0..0x10011863 (AvP2
 // 0x100055a8..0x10007aa1), in the image's order.
 //
@@ -1389,52 +1389,3 @@ BOOL ConvModel_Soft::BuildVertexWeights()
 
 	return TRUE;
 }
-
-
-// ------------------------------------------------------------------------
-// talon: stand-ins for other parts' functions, so that this half links
-// alone. They are not the image's code: the merge deletes this block.
-// ------------------------------------------------------------------------
-BOOL g_bDebugMode = FALSE;
-int CheckSAAResult(int result, const char *pExpr, int line) {return result;}
-int CheckBoolResult(int result, const char *pExpr, int line) {return result;}
-int SE_MessageBox(int bYesNo, const char *pFormat, ...) {return 0;}
-void SE_OutOfMemory() {}
-void SE_DebugPrint(const char *pFormat, ...) {}
-BOOL ConvModel_Soft::LoadGeometry(SoftNode *pNode) {return FALSE;}
-BOOL ConvModel_Soft::AllocateNodes(CMoArray<ModelNode*, NoCache> &nodes, DWORD nNodes) {return FALSE;}
-void SoftNode::AddToList(CMoArray<SoftNode*> &list) {}
-BOOL SoftNode::FindCtrlVertex(SAA_SubElem *pVert, DWORD *pIndex) {return FALSE;}
-void SoftNode::SetupKeyframe(AnimNode *pAnimNode, LTMatrix mParent, DWORD iKeyframe) {}
-
-
-// ------------------------------------------------------------------------
-// talon: stand-ins for other parts' functions (sx-conv2's half of this
-// file, module "X" and softexport.cpp), so that the DLL links. Delete this
-// block at the merge.
-// ------------------------------------------------------------------------
-BOOL ConvModel_Soft::LoadNodes(CMoArray<SAA_Elem> &elements) {return FALSE;}
-BOOL ConvModel_Soft::ReadAnimation(char *pAnimName) {return FALSE;}
-BOOL ConvModel_Soft::GetVertexWeights() {return FALSE;}
-void ConvModel_Soft::SetupGlobalTransforms(BOOL bFlipZ) {}
-BOOL ConvModel_Soft::SetupEnvelopeVerts() {return FALSE;}
-void ConvModel_Soft::MarkRemoveableNodes(SoftNode *pNode) {}
-void ConvModel_Soft::ApplyNodeScales() {}
-void ConvModel_Soft::ResetNodeScales() {}
-ConvNode::ConvNode(Model *pModel) : ModelNode(pModel) {}
-ConvNode::~ConvNode() {}
-void ConvNode::ChangeVertexReferences(PieceLOD *pPiece, uint32 iFrom, uint32 iTo) {}
-ConvModel::ConvModel() {}
-ConvModel::~ConvModel() {}
-BOOL ConvModel::ProcessModel(BOOL bArg1, BOOL bArg2) {return FALSE;}
-BOOL ConvModel::AllocateNodes(CMoArray<ModelNode*, NoCache> &nodes, DWORD nNodes) {return FALSE;}
-BOOL ConvModel::AllocateAnimNodes(CMoArray<AnimNode*, NoCache> &nodes, DWORD nNodes, ModelAnim *pAnim, AnimNode *pParent) {return FALSE;}
-BOOL ConvModel::ProcessAnim(DWORD iAnim) {return FALSE;}
-DWORD ConvModel::FindPieceNodeIndex(DWORD iPiece) {return (DWORD)-1;}
-ConvNode* ConvModel::FindPieceNode(DWORD iPiece) {return NULL;}
-void ConvModel::FlipAxisZ() {}
-BOOL g_bDebugMode = FALSE;
-int SE_MessageBox(int bYesNo, const char *pFormat, ...) {return 0;}
-ExportString& ExportString::operator=(const char *pStr) {return *this;}
-void SE_OutOfMemory() {}
-void SE_StatusBar(int bLog, const char *pFormat, ...) {}
