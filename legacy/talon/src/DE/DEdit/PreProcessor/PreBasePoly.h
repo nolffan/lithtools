@@ -34,7 +34,11 @@
 		public:
 
 			PVector		m_Vec;				// +0x00
-			DWORD		m_Unknown_18[4];	// talon: +0x18..+0x27, not known yet (2001 has a colour and a normal: they do not fit)
+
+			// talon: +0x18, the vertex colour (0..255). The .dat load
+			// talon: (0x00426f77..0x00426fe5) reads three bytes and stores
+			// talon: them as floats. The 2001 name; +0x24 is padding.
+			CVector		m_Color;
 	};
 
 	typedef char TALON_SIZE_CPolyVert[sizeof(CPolyVert) == 0x28 ? 1 : -1];
