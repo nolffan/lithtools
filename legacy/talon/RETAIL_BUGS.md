@@ -1153,7 +1153,7 @@ the same heap as new.
 
 Not fixed yet.
 
-### The Processor's brush sort reads an empty list
+### TProcessor's brush sort reads an empty list
 
 TProcessor.exe 0x404a30 (SortIntersecters, src/DE/DEdit/PreProcessor/
 BrushToWorld.cpp; identical). The bubble sort gets the count of brushes
@@ -1164,7 +1164,7 @@ first.
 
 Not fixed yet.
 
-### The Processor's "BTW poly splits" count goes back to zero at 29499
+### TProcessor's "BTW poly splits" count goes back to zero at 29499
 
 TProcessor.exe 0x403de0 (ClipPoly, src/DE/DEdit/PreProcessor/
 BrushToWorld.cpp; near). ClipPoly increments the split count 0x4597b4, and
@@ -1265,5 +1265,154 @@ iterator"): the stack walk erases an element, deletes it, then does
 nothing). It reads the prev link of a freed list
 node. It works only because the SGI STL's node allocator writes only the
 first word (the next link) of a freed node.
+
+Not fixed yet.
+
+### TProcessor's list AddHead does not link the old head back
+
+TProcessor.exe 0x415040 (CLinkedList::AddHead, src/StdLith/linklist.h;
+identical). On a list that is not empty, the function does not set the
+m_pNext link that goes to the new head. A walk of the list in one
+direction can then miss the new element. No caller in TProcessor adds to
+the head of a list that is not empty, so the output does not change.
+
+Not fixed yet.
+
+### TProcessor's "nocliplight" option does nothing
+
+TProcessor.exe 0x42f090 (InitProcessOptions, src/DE/DEdit/PreProcessor/
+Processing.cpp; identical). No code sets m_bClipLight to TRUE: the
+option "nocliplight" only sets it to FALSE again. Thus light clipping is
+always off, and the option has no effect.
+
+Not fixed yet.
+
+### TProcessor's "LeakFile" option does not skip its argument
+
+TProcessor.exe 0x42f090 (InitProcessOptions, src/DE/DEdit/PreProcessor/
+Processing.cpp; identical). The option takes the next argument as its
+file name, but the loop does not step past that argument. The loop then
+reads the file name as an option that it does not know. The output does
+not change.
+
+Not fixed yet.
+
+### TProcessor's property list copy leaks the old properties
+
+TProcessor.exe 0x433180 (CPropList::CopyValues, src/DE/DEdit/Shared/
+PropList.cpp; identical). When the destination list is not empty, the
+function puts the new properties in the list but does not free the old
+ones.
+
+Not fixed yet.
+
+### TProcessor's brush creation passes NULL on a failed allocation
+
+TProcessor.exe 0x41f790 (no_CreateNewBrush, src/DE/DEdit/Shared/
+node_ops.cpp; identical). When `new` fails, the function gives the NULL
+brush to the next call, which writes through it. No code calls the
+function, so it does not occur.
+
+Not fixed yet.
+
+### TProcessor's brush load uses WORD counters and keeps bad polies
+
+TProcessor.exe 0x40b9c0 (CEditBrush::LoadTBW, src/DE/DEdit/Shared/
+EditBrush.cpp; identical). The loop counters are WORDs, so a brush with
+more than 65,535 points or polies does not load correctly. When the load
+of a poly fails, the polies that follow stay uninitialised in the brush.
+
+Not fixed yet.
+
+### TProcessor's brush scale uses the half extent as the centre
+
+TProcessor.exe 0x40be70 (CEditBrush::Scale, src/DE/DEdit/Shared/
+EditBrush.cpp; near). The function scales the points around (max - min)
+/ 2, which is the half extent, not around (max + min) / 2, the centre of
+the box. A brush that is not at the origin moves when it is scaled.
+
+Not fixed yet.
+
+### TProcessor's brush split leaks memory
+
+TProcessor.exe 0x40ddd7 (MakeCap, src/DE/DEdit/Shared/EditBrush.cpp;
+identical): it deletes the split piece through the non-virtual deleting
+destructor of CBasePoly, so the m_Triangles of the poly leak. 0x40de61
+(SplitBrushPolies; identical): a `new CEditBrush` is never freed.
+
+Not fixed yet.
+
+### TProcessor's edge removal ignores its thresholds
+
+TProcessor.exe (RemoveExtraEdges, src/DE/DEdit/Shared/EditBrush.cpp;
+identical). The function takes thresholds as arguments but does not use
+them.
+
+Not fixed yet.
+
+### TProcessor's world load leaks the brushes when it fails
+
+TProcessor.exe 0x412600 (CEditRegion::LoadFile, src/DE/DEdit/Shared/
+EditRegion.cpp; identical). When the load stops on an error, the
+function does not free the brushes that it has made.
+
+Not fixed yet.
+
+### TProcessor's map export has no limit on its line buffer
+
+TProcessor.exe 0x4131b0 (MapPrintf, src/DE/DEdit/Shared/EditRegion.cpp;
+identical). The function writes with `vsprintf` into a buffer of 1,000
+bytes and does not limit the length. A longer line overruns the buffer.
+
+Not fixed yet.
+
+### TProcessor's node load discards the unique IDs
+
+TProcessor.exe 0x412c90 (RecurseAndLoadNode, src/DE/DEdit/Shared/
+EditRegion.cpp; identical). The function reads the unique ID of each node
+but does not keep it.
+
+Not fixed yet.
+
+### TProcessor's collinear vertex removal stops at the first bad poly
+
+TProcessor.exe 0x414010 (CEditRegion::RemoveCollinearVertices,
+src/DE/DEdit/Shared/EditRegion.cpp; identical). When the function finds a
+poly that it cannot correct, it stops. The polies after it are not
+examined.
+
+Not fixed yet.
+
+### TProcessor's duplicate point removal leaves the plane out of date
+
+TProcessor.exe 0x4140e0 (CEditRegion::RemoveDuplicatePoints, src/DE/DEdit/
+Shared/EditRegion.cpp; identical). The function removes points from a
+poly but does not calculate its plane again.
+
+Not fixed yet.
+
+### TProcessor's .dat save reports success when the user does not overwrite
+
+TProcessor.exe 0x43015e (SaveDATFile, src/DE/DEdit/PreProcessor/
+Processing.cpp; identical). When the .dat file exists and the user
+answers "No" to the overwrite question, the function writes nothing but
+returns TRUE. The processing then continues as if the file were saved.
+
+Not fixed yet.
+
+### TProcessor's problem brush status call has an unused argument
+
+TProcessor.exe 0x4321be (DoProcessing, src/DE/DEdit/PreProcessor/
+Processing.cpp; identical). The "Selecting problem brushes" status call
+passes an argument that the format string does not use. The output does
+not change.
+
+Not fixed yet.
+
+### TProcessor never sets a surface's detail flag
+
+TProcessor.exe 0x430b54 (SetupSurfaces, src/DE/DEdit/PreProcessor/
+Processing.cpp; identical). The function calls GetDetailLevel but does
+not keep the result, so m_bDetail of each surface is always 0.
 
 Not fixed yet.
