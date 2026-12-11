@@ -26,6 +26,10 @@
 #ifndef __PROPLIST_H__
 	#define __PROPLIST_H__
 
+	// talon: winuser.h makes GetProp GetPropA. Each user of CPropList must
+	// talon: see the same name, so this header takes <windows.h> first:
+	// talon: then CPropList::GetProp is GetPropA everywhere.
+	#include <windows.h>
 	#include "dynarray.h"
 	#include "abstractio.h"
 	#include "DVector.h"
