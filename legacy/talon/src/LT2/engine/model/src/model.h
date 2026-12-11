@@ -240,52 +240,6 @@
 	};
 
 	// ------------------------------------------------------------------------
-	// CDefVertexLst
-	// This is a frame of animation for vertex animation
-	// (for now all vals are floats)
-	// ------------------------------------------------------------------------
-	class CDefVertexLst {
-	public :
-
-		CDefVertexLst();
-		CDefVertexLst(LAlloc *alloc):m_pAlloc(alloc) {;}
-		CDefVertexLst( int size, LAlloc *alloc );
-		~CDefVertexLst();
-
-		// pre set the size of the array
-		void setSize( int size , LAlloc *alloc );
-		
-		// size of the list
-		int  size()                                  { return m_vVertexList.GetSize();}
-		// memory size of data.
-		int mem_size() 								 { return m_vVertexList.GetSize() * sizeof(defVert) ; }
-		
-		// get value at index (copy of data )
-		void getValue( int index, float val[3] ) ;   
-		
-		// get value at index (pointer to actual data )
-		// the value may not be continuous, so allways use getValue to get the next elem.
-		float* getValue( int index );
-		
-		// kludge/ accessor to raw data.
-		float* getArray()                  { return (float*)m_vVertexList.GetArray(); }
-		
-		// add values at the end of the list
-		void append( float val[3] );
-		void append( float x, float y, float z);
-
-	private :
-		// internal type 
-		struct defVert {
-			float pos[3];
-		};
-		
-		// data array
-		CMoArray<defVert, NoCache> m_vVertexList ;
-		LAlloc                    *m_pAlloc ;
-	};
-	
-	// ------------------------------------------------------------------------
 	// ModelVert
 	// Model Vertex. encompasses weight values base pos, and normal
 	// ------------------------------------------------------------------------
@@ -433,10 +387,6 @@
 		LTBOOL				PasteKeyFrame(AnimNode *pSrc, uint32 iBefore);
 		LTBOOL				RemoveKeyFrame(uint32 iKeyFrame);
 
-		// talon: 2001's (0x429dd3; the name is ours): keyframe iDest = the
-		// interpolation of iFrom and iTo at t.
-		LTBOOL				InterpolateKeyFrame(uint32 iDest, uint32 iFrom, uint32 iTo, float t);
-
 		// talon: load (model_load) and save (model_save), part 7's.
 		LTBOOL				Load(ILTStream &file);	// 0x42fddf
 		LTBOOL				Save(ILTStream &file);	// 0x4320ad
@@ -539,10 +489,6 @@
 
 		LTBOOL			PasteKeyFrame(ModelAnim *pFrame, uint32 iBefore);
 		LTBOOL			RemoveKeyFrame(uint32 iKeyFrame);
-
-		// talon: 2001's (0x42a213; the name is ours): the keyframe times, then
-		// AnimNode::InterpolateKeyFrame over the tree.
-		LTBOOL			InterpolateKeyFrame(uint32 iDest, uint32 iFrom, uint32 iTo, float t);
 
 		// talon: load (model_load) and save (model_save), part 7's.
 		LTBOOL			Load(ILTStream &file);	// 0x42ff10
@@ -1300,10 +1246,6 @@
 		ChildInfo*		AddChildModel( Model *pChild, char *pFilename, 
 										char *pErrStr, 
 										LTBOOL bScaleSkeleton);
-		// Creates a reference to a child model, no actually child model is assigned. 
-		// This message should only be used by tools that just need the child model filename and 
-		// params.
-		ChildInfo*		AddChildModelRef( char *pFilename, char *errStr );
 
 		// Remove the specified child model.
 		LTBOOL			RemoveChildModel(uint32 index);

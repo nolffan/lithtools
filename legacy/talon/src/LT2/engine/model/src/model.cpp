@@ -492,88 +492,6 @@ NewVertexWeight* ModelVert::AddWeight()
 	return &m_Weights[m_nWeights-1];
 }
 
-// ------------------------------------------------------------------------
-// CDefVertexList
-/* CDefVertexList's data :
-	
-		struct defVert {
-			float pos[3];
-		};
-		// data array
-		CMoArray<defVert, NoCache> m_vVertexList ;
-		LAlloc                    *m_pAlloc ;
-*/
-// ------------------------------------------------------------------------
-
-// default constructor 	
-CDefVertexLst::	CDefVertexLst()
-{
-	//nothing 
-}
-
-// array create constructor
-CDefVertexLst::CDefVertexLst( int size, LAlloc *alloc )
-{
-	m_pAlloc = alloc ;
-	m_vVertexList.SetSize2( size, alloc );
-}
-
-CDefVertexLst::~CDefVertexLst()
-{
-	m_vVertexList.Term(m_pAlloc);
-	m_pAlloc = NULL ;
-}
-
-// pre set the size of the array
-void CDefVertexLst::setSize( int size , LAlloc *alloc )
-{
-	/* possible weirdness :
-		if m_vVertexList is alloced already and alloc is different from m_pAlloc.
-	*/
-	m_pAlloc = alloc ;
-	m_vVertexList.SetSize2( size, alloc );
-}
-
-// get value at index (copy of data )
-// index is unchecked
-void CDefVertexLst::getValue( int index, float val[3] )    
-{
-	defVert & dv = m_vVertexList[index];
-	memcpy(val, dv.pos, sizeof(float)*3);
-}
-
-// get value at index (pointer to actual data )
-// note: don't use pointer as the head of an array, defVert may 
-// change..
-float * CDefVertexLst::getValue( int index )
-{
-	defVert & dv = m_vVertexList[index];
-	return (float*)&dv.pos;
-}
-
-// add values at the end of the list
-void CDefVertexLst::append( float val[3] )
-{
-	defVert dv ;
-	for( int i = 0 ;i < 3 ; i++ )
-		dv.pos[i] = val[i];
-	//memcpy( dv.pos, val, sizeof(float)*3);
-	//int lsize = m_vVertexList.GetSize();
-	//m_vVertexList.Insert2(lsize, dv , m_pAlloc );
-	m_vVertexList.Append( dv );
-}
-
-// append 
-void CDefVertexLst::append( float x, float y, float z)
-{
-	defVert dv;
-	dv.pos[0] = x ;dv.pos[1] = y ;dv.pos[2] = z ;
-	//int lsize = m_vVertexList.GetSize();
-	//m_vVertexList.Insert2(lsize, dv, m_pAlloc );
-	m_vVertexList.Append( dv );
-}
-
-
 // ------------------------------------------------------------------------ //
 // ChildModel.
 // ------------------------------------------------------------------------ //
@@ -805,45 +723,6 @@ LTBOOL AnimNode::PasteKeyFrame(AnimNode *pSrc, uint32 iBefore)
 	return true;
 }
 
-// talon: 2001's (0x429dd3), not in Build 69; the name is ours. Sets keyframe
-// iDest to the interpolation of iFrom and iTo at t, over the tree. Retail
-// bug: the indices are checked with > against NumKeyFrames(), so an index
-// equal to the count gets through (RETAIL_BUGS.md).
-LTBOOL AnimNode::InterpolateKeyFrame(uint32 iDest, uint32 iFrom, uint32 iTo, float t)
-{
-	NodeKeyFrame *pDest, *pFrom, *pTo;
-	uint32 i;
-
-	if(iDest > NumKeyFrames() || iFrom > NumKeyFrames() || iTo > NumKeyFrames() || iFrom > iTo)
-		return FALSE;
-
-	if(t < 0.0f || t > 1.0f)
-		return FALSE;
-
-	pDest = &m_KeyFrames[iDest];
-	pFrom = &m_KeyFrames[iFrom];
-	pTo = &m_KeyFrames[iTo];
-	if(!pDest || !pFrom || !pTo)
-		return FALSE;
-
-	pDest->m_Quaternion.Slerp(pFrom->m_Quaternion, pTo->m_Quaternion, t);
-
-	if(!(m_pNode->m_Flags & MNODE_ROTATIONONLY))
-	{
-		pDest->m_Translation.x = pFrom->m_Translation.x + (pTo->m_Translation.x - pFrom->m_Translation.x) * t;
-		pDest->m_Translation.y = pFrom->m_Translation.y + (pTo->m_Translation.y - pFrom->m_Translation.y) * t;
-		pDest->m_Translation.z = pFrom->m_Translation.z + (pTo->m_Translation.z - pFrom->m_Translation.z) * t;
-	}
-
-	for(i=0; i < m_Children; i++)
-	{
-		if(m_Children[i])
-			m_Children[i]->InterpolateKeyFrame(iDest, iFrom, iTo, t);
-	}
-
-	return TRUE;
-}
-
 // ------------------------------------------------------------------------ //
 // ModelAnim functions.
 // ------------------------------------------------------------------------ //
@@ -1023,34 +902,6 @@ ModelAnim* ModelAnim::CutKeyFrame(uint32 iKeyFrame)
 	}
 
 	return false;
-}
-
-
-// talon: 2001's (0x42a213), not in Build 69; the name is ours. ModelEditDlg
-// calls it after pasting a copy of a keyframe (0x42084e). The same > checks
-// as AnimNode's.
-LTBOOL ModelAnim::InterpolateKeyFrame(uint32 iDest, uint32 iFrom, uint32 iTo, float t)
-{
-	AnimKeyFrame *pDest, *pFrom, *pTo;
-
-	if(iDest > NumKeyFrames() || iFrom > NumKeyFrames() || iTo > NumKeyFrames() || iFrom > iTo)
-		return FALSE;
-
-	if(t < 0.0f || t > 1.0f)
-		return FALSE;
-
-	pDest = &m_KeyFrames[iDest];
-	pFrom = &m_KeyFrames[iFrom];
-	pTo = &m_KeyFrames[iTo];
-	if(!pDest || !pFrom || !pTo)
-		return FALSE;
-
-	pDest->m_Time = pFrom->m_Time + (uint32)((float)(pTo->m_Time - pFrom->m_Time) * t + 0.5f);
-
-	if(!GetRootNode()->InterpolateKeyFrame(iDest, iFrom, iTo, t))
-		return FALSE;
-
-	return TRUE;
 }
 
 
@@ -2880,102 +2731,6 @@ ChildInfo* Model::AddChildModel(
 			pAnim->m_pChildInfo = pChildModel;
 		}
 	}
-
-	return pChildModel;
-}
-
-// ------------------------------------------------------------------------
-// Add ChildModel as References 
-// ------------------------------------------------------------------------
-ChildInfo* Model::AddChildModelRef( char *pFilename, 
-								char *pErrStr 
-							   )
-							   	
-{
-	ChildInfo *pChildModel;
-	uint32 index ;
-
-	
-	// Check if there's already a child by filenames.
-	if(FindChildModelByFilename(pFilename, &index) != LTNULL)
-	{
-		ASSERT(false);
-		sprintf(pErrStr, "Model already exists.");
-		return LTNULL;
-	}
-
-
-	// Can't have too many.
-	if(m_nChildModels >= MAX_CHILD_MODELS)
-	{
-		sprintf(pErrStr, "Child model limit reached.");
-		return LTNULL;
-	}
-
-	// Make sure it's valid.
-#if(0)
-	// we can't there's no real data.
-	if(pChild)
-	{
-		if(!VerifyChildModelTree(pChild, pErrNode))
-		{
-			sprintf(pErrStr, "Node trees differ at node %s.", pErrNode->GetName());
-			return false;
-		}
-	}
-#endif
-
-	// Add it..
-	pChildModel = new ChildInfo;
-	if(!pChildModel)
-		return LTNULL;
-
-#if(0)
-	// ?? 
-	if(!SetupChildModelRelation(pChildModel, pChild, bScaleSkeleton))
-	{
-		sprintf(pErrStr, "SetupChildModelRelation returned LTFALSE.");
-		delete pChildModel;
-		return LTNULL;
-	}
-#endif
-
-	pChildModel->m_pFilename = AddString(pFilename);
-	if(!pChildModel->m_pFilename)
-	{
-		delete pChildModel;
-		return LTNULL;
-	}
-
-	// Add it to the list.
-	m_ChildModels[m_nChildModels] = pChildModel;
-	m_nChildModels++;
-
-	// Set it up.
-	pChildModel->m_pParentModel = this;
-	pChildModel->m_pModel = LTNULL; // danger here, the child model is technically broken.
-	pChildModel->m_AnimOffset = 0;
-
-#if(0)
-	if(pChild)
-	{
-		pChild->AddRef();
-
-		pChildModel->m_AnimOffset = m_Anims.GetSize();
-		if(!m_Anims.NiceSetSize(m_Anims.GetSize() + pChild->m_Anims.GetSize()))
-		{
-			sprintf(pErrStr, "Out of memory.");
-			return LTNULL;
-		}
-
-		for(i=0; i < pChild->m_Anims; i++)
-		{
-			pAnim = GetAnimInfo(pChildModel->m_AnimOffset+i);
-			*pAnim = pChild->m_Anims[i];
-			pAnim->m_pChildInfo = pChildModel;
-		}
-	}
-#endif
 
 	return pChildModel;
 }
