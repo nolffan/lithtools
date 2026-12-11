@@ -68,6 +68,11 @@
 			BOOL				Equals( _CVector<T> &v, T variance=ZERO ) const;
 
 			// Operators
+			// talon: by value, as the 2001 one; it returns a reference so that
+			// talon: CBoundingBox::Init can chain it. The copies load the three
+			// talon: floats first, then store z, y, x (0x004113ad..0x004113bc).
+			_CVector<T>& operator	= (_CVector<T> v) { x = v.x; y = v.y; z = v.z; return *this; }
+
 			_CVector<T> operator		- () const { return _CVector<T>(-x, -y, -z); }
 
 			_CVector<T> operator		+ (_CVector<T> v) const { return _CVector<T>(x + v.x, y + v.y, z + v.z); }
