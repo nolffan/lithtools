@@ -29,7 +29,7 @@ RSC=rc.exe
 # PROP Target_Dir ""
 # ADD CPP /nologo /MT /W3 /GX /Zi /O2 /I "..\PreProcessor" /I "..\Shared" /I "..\..\AppHeaders" /I "..\..\..\StdLith" /I "..\..\..\incs" /D "WIN32" /D "NDEBUG" /D "_CONSOLE" /D "_MBCS" /FD /c
 LINK32=link.exe
-# ADD LINK32 kernel32.lib winmm.lib /nologo /subsystem:console /machine:I386
+# ADD LINK32 kernel32.lib winmm.lib /nologo /subsystem:console /machine:I386 /nodefaultlib:"\proj\libs\release\zlib.lib"
 
 !ENDIF
 
