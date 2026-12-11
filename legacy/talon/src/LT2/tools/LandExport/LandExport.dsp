@@ -30,7 +30,9 @@ CFG=LandExport - Win32 Release
 # world classes are NOLF's processor's (sharedNOLF). Each configuration
 # uses the SDK headers of its game: Release AvP2's (sdk/inc, PropDef 0x2c
 # bytes), NOLF NOLF's (sdkNOLF/inc, PropDef 0x28 bytes); Release also sets
-# AVP2_BUILD, for the code that differs in the AvP2 image.
+# AVP2_BUILD, for the code that differs in the AvP2 image. Both set
+# TOOLS_2000: the shared files (sharedNOLF) are the 2001 processor's, and
+# the code that the 2000 images have in another form is under it.
 # ltengineobjects.cpp and .h (built with AUTO_DEFINE_CLASSES: the
 # ObjectDLLSetup export) are the 2000 SDK's, in this directory: both
 # images have NOLF's version of the classes (BaseClass is 0x10 bytes, no
@@ -63,7 +65,7 @@ RSC=rc.exe
 # PROP Ignore_Export_Lib 0
 # PROP Target_Dir ""
 # ADD BASE CPP /nologo /MT /W3 /GX /O2 /D "WIN32" /D "NDEBUG" /D "_WINDOWS" /D "_MBCS" /D "_USRDLL" /YX /FD /c
-# ADD CPP /nologo /MT /W3 /GX /O2 /I "." /I "..\SDKFiles\SAA" /I "..\sharedNOLF\engine" /I "..\sharedNOLF\world" /I "..\DEdit\draw" /I "..\DEdit\lightmap" /I "..\PreProcessorNOLF" /I "..\..\sdk\inc" /I "..\..\lithshared\stdlithNOLF" /I "..\..\lithshared\stdlith\sys\win" /I "..\..\lithshared\lith" /I "..\..\lithshared\incs" /D "WIN32" /D "NDEBUG" /D "_WINDOWS" /D "_MBCS" /D "_USRDLL" /D "PRE_FLOAT" /D "PREPROCESSOR_BUILD" /D "AUTO_DEFINE_CLASSES" /D "AVP2_BUILD" /FD /c
+# ADD CPP /nologo /MT /W3 /GX /O2 /I "." /I "..\SDKFiles\SAA" /I "..\sharedNOLF\engine" /I "..\sharedNOLF\world" /I "..\DEdit\draw" /I "..\DEdit\lightmap" /I "..\PreProcessorNOLF" /I "..\..\sdk\inc" /I "..\..\lithshared\stdlithNOLF" /I "..\..\lithshared\stdlith\sys\win" /I "..\..\lithshared\lith" /I "..\..\lithshared\incs" /D "WIN32" /D "NDEBUG" /D "_WINDOWS" /D "_MBCS" /D "_USRDLL" /D "PRE_FLOAT" /D "PREPROCESSOR_BUILD" /D "AUTO_DEFINE_CLASSES" /D "TOOLS_2000" /D "AVP2_BUILD" /FD /c
 # ADD BASE RSC /l 0x409 /d "NDEBUG"
 # ADD RSC /l 0x409 /d "NDEBUG"
 BSC32=bscmake.exe
@@ -87,7 +89,7 @@ LINK32=link.exe
 # PROP Ignore_Export_Lib 0
 # PROP Target_Dir ""
 # ADD BASE CPP /nologo /MT /W3 /GX /O2 /D "WIN32" /D "NDEBUG" /D "_WINDOWS" /D "_MBCS" /D "_USRDLL" /YX /FD /c
-# ADD CPP /nologo /MT /W3 /GX /O2 /I "." /I "..\SDKFiles\SAA" /I "..\sharedNOLF\engine" /I "..\sharedNOLF\world" /I "..\DEdit\draw" /I "..\DEdit\lightmap" /I "..\PreProcessorNOLF" /I "..\..\sdkNOLF\inc" /I "..\..\lithshared\stdlithNOLF" /I "..\..\lithshared\stdlith\sys\win" /I "..\..\lithshared\lith" /I "..\..\lithshared\incs" /D "WIN32" /D "NDEBUG" /D "_WINDOWS" /D "_MBCS" /D "_USRDLL" /D "PRE_FLOAT" /D "PREPROCESSOR_BUILD" /D "AUTO_DEFINE_CLASSES" /FD /c
+# ADD CPP /nologo /MT /W3 /GX /O2 /I "." /I "..\SDKFiles\SAA" /I "..\sharedNOLF\engine" /I "..\sharedNOLF\world" /I "..\DEdit\draw" /I "..\DEdit\lightmap" /I "..\PreProcessorNOLF" /I "..\..\sdkNOLF\inc" /I "..\..\lithshared\stdlithNOLF" /I "..\..\lithshared\stdlith\sys\win" /I "..\..\lithshared\lith" /I "..\..\lithshared\incs" /D "WIN32" /D "NDEBUG" /D "_WINDOWS" /D "_MBCS" /D "_USRDLL" /D "PRE_FLOAT" /D "PREPROCESSOR_BUILD" /D "AUTO_DEFINE_CLASSES" /D "TOOLS_2000" /FD /c
 # ADD BASE RSC /l 0x409 /d "NDEBUG"
 # ADD RSC /l 0x409 /d "NDEBUG"
 BSC32=bscmake.exe

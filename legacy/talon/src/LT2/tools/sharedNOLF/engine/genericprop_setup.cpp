@@ -7,6 +7,7 @@
 // the rotation is set straight from the angles.
 
 
+#ifndef TOOLS_2000
 // talon: the 2001 file constructs an unused global (0x484e04) at startup,
 // whose constructor (0x411fa0) fills an eight-byte table (0x484e08) that
 // nothing reads, and whose destructor is empty (0x42dd40, registered with
@@ -42,6 +43,9 @@ CGPUnknown_484e04::~CGPUnknown_484e04()
 
 uint8 CGPUnknown_484e04::s_Table[8];
 static CGPUnknown_484e04 g_GPUnknown_484e04;
+#endif // TOOLS_2000: the 2000 file (both LandExport images, AvP2
+       // 0x10006190..0x10006370) has no such global; its functions are
+       // these.
 
 
 static void _SetNumProp(GenericProp *pProp, float val)
