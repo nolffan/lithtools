@@ -915,15 +915,9 @@
 		// If iLOD is PIECELOD_BASE, then it just returns the piece's LOD, otherwise
 		// it returns the correct LOD.
 		// (0x432dd3, 0x42fa68: NULL past the end; the dec, 0x42185c).
-		PieceLOD*		GetLOD(uint32 iLOD)
-		{
-			if(iLOD == 0)
-				return this;
-			iLOD--;
-			if(iLOD < m_LODs.GetSize())
-				return &m_LODs[iLOD];
-			return NULL;
-		}
+		// talon: in 2000 an inline below the classes, with an assert
+		// (NOLF 0x1002c8b0).
+		PieceLOD*		GetLOD(uint32 iLOD);
 
 		float			GetLODWeight() {return m_LODWeight;}
 		void			SetLODWeight(float fWeight) {m_LODWeight = fWeight;}
@@ -1592,6 +1586,20 @@
 	inline LAlloc* ModelPiece::GetAlloc()
 	{
 		return GetModel()->GetAlloc();
+	}
+
+	inline PieceLOD* ModelPiece::GetLOD(uint32 iLOD)
+	{
+		if(iLOD == 0)
+			return this;
+
+		iLOD--;
+		if(iLOD < m_LODs.GetSize())
+			return &m_LODs[iLOD];
+
+		// Invalid LOD index.
+		ASSERT(FALSE);
+		return NULL;
 	}
 
 	inline LAlloc* WeightSet::GetAlloc()
