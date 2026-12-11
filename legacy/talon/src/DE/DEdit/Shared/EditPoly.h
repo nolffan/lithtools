@@ -10,7 +10,7 @@
 // talon: CEditPoly(CEditBrush*)), with a vtable (0x00455170, one slot:
 // talon: CopyAttributes, 0x00411360). The destructor is not virtual (its
 // talon: scalar deleting destructor, 0x0040f2e0, is called directly).
-// talon: EditPoly.cpp is 0x00410b30..0x00411f50 (the map has it inside
+// talon: EditPoly.cpp is 0x00410b30..0x00411ed0 (the map has it inside
 // talon: "EditObjects"): first DeleteAndClearArray for the triangles
 // talon: (0x00410b30, a template instance), then the constructors with the
 // talon: texture name "Default", and the static initializer of the texture
@@ -86,15 +86,23 @@
 		public:
 
 			// talon: +0x00..+0x23: CBasePoly.
-			DWORD				m_Unknown_24;		// talon: +0x24, cleared by the ctors and Term; not known yet
-			DWORD				m_Unknown_28;		// talon: +0x28, cleared by the ctors and Term; not known yet
+			// talon: +0x24, +0x28: the BSP children (BackSide, FrontSide).
+			// talon: EditBrush's SplitPolyList (0x0040dfc0) walks them as an
+			// talon: array (0x0040e181..0x0040e1e3); the brush split indexes
+			// talon: 0x20(%esi,%ebx,4) with ebx 1..2 (0x0040d509). The ctors and
+			// talon: Term clear them. Name ours.
+			CEditPoly			*m_Sides[2];
 			BYTE				m_Ambient[3];		// +0x2c: talon: 2001 name (loaded after the WORD at +0x82)
 			CMoArray<CBasePoly*>	m_Triangles;	// +0x30 (constructed with (0, 5); UpdateTriangles fills it)
 			CVector				O, P, Q;			// +0x3c, +0x48, +0x54: the texture vectors (P = (1,0,0), Q = (0,0,1) in the ctors)
-			CVector				m_Unknown_60;		// talon: +0x60, three floats loaded and copied; zero in the ctors; not known yet
-			CReal				m_Unknown_6c;		// talon: +0x6c, loaded and copied; 1.0 in the ctors; not known yet
-			CReal				m_Unknown_70;		// talon: +0x70, loaded and copied; 1.0 in the ctors; not known yet
-			DWORD				m_Unknown_74;		// talon: +0x74, loaded and copied; 0 in the ctors; not known yet
+			// talon: the texture alignment that SetupBaseTextureSpace
+			// talon: (0x00411700) makes O, P and Q from. The names are ours.
+			CReal				m_xOffset;			// +0x60: O += P * m_xOffset
+			CReal				m_yOffset;			// +0x64: O += Q * m_yOffset
+			CReal				m_Rotation;			// +0x68: P and Q turn this many radians about P x Q
+			CReal				m_xScale;			// +0x6c: P *= 1 / m_xScale (1.0 in the ctors)
+			CReal				m_yScale;			// +0x70: Q *= 1 / m_yScale (1.0 in the ctors)
+			DWORD				m_bOriginAtPt0;		// +0x74: if not 0, O starts at Pt(0), else at (0,0,0)
 			char				*m_pTextureName;	// +0x78: "Default" in the ctors (0x0045ebe0)
 			void				*m_pUser1;			// +0x7c: talon: 2001 name; PreBrush (0x00420fe9) copies it into its poly's +0x10
 			WORD				m_Unknown_80;		// talon: +0x80, not set by the ctors; not known yet
