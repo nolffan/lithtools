@@ -57,6 +57,10 @@ SOURCE=..\PreProcessor\BspHullMaker.cpp
 # End Source File
 # Begin Source File
 
+SOURCE=..\Shared\conparse.cpp
+# End Source File
+# Begin Source File
+
 SOURCE=..\Shared\dtxmgr.cpp
 # End Source File
 # Begin Source File
