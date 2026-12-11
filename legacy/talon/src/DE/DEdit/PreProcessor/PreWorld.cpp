@@ -131,6 +131,15 @@ static void RecurseAndGetTreeDepth(NODEREF iRoot, int depth)
 }
 
 
+// 0x004246c0: the surface's P and Q, each without its part along the
+// talon: normal of the surface's plane. Name ours.
+static void ProjectTextureVectors(CPreSurface *pSurface, PVector *pP, PVector *pQ)
+{
+	*pP = pSurface->P - pSurface->m_pPlane->m_Normal * pSurface->P.Dot(pSurface->m_pPlane->m_Normal);
+	*pQ = pSurface->Q - pSurface->m_pPlane->m_Normal * pSurface->Q.Dot(pSurface->m_pPlane->m_Normal);
+}
+
+
 
 
 // ----------------------------------------------------------------------- //
@@ -1154,6 +1163,47 @@ WORD CPreWorld::FindEdge(CMoArray<EdgeHashEntry*> &edgeHash, DWORD iPt1, DWORD i
 	}
 
 	return 0xFFFF;
+}
+
+
+// 0x0042a430
+// talon: the 1998 code: the texture origin goes onto the plane along
+// talon: P x Q, P and Q go onto the plane, Q becomes perpendicular to P,
+// talon: and the inverse vectors are P and Q over their squared lengths.
+// talon: 2001 (SetupSurface, SetupSurfaceLMVectors) is other code.
+void CPreWorld::SetupSurfaceTextureVectors()
+{
+	GPOS pos;
+	CPreSurface *pSurface;
+	CPrePlane *pPlane;
+	PVector vNormal, newP, newQ;
+	PReal t;
+
+
+	for(pos=m_Surfaces; pos; )
+	{
+		pSurface = m_Surfaces.GetNext(pos);
+
+		// Move the texture origin onto the plane.
+		vNormal = pSurface->P.Cross(pSurface->Q);
+		pPlane = pSurface->m_pPlane;
+		t = (pPlane->m_Dist - pPlane->m_Normal.Dot(pSurface->m_TextureO)) / pPlane->m_Normal.Dot(vNormal);
+		pSurface->m_TextureO = pSurface->m_TextureO + (vNormal * t);
+
+		// P and Q onto the plane, Q perpendicular to P.
+		ProjectTextureVectors(pSurface, &newP, &newQ);
+		pSurface->P = newP;
+		pSurface->Q = newQ;
+		pSurface->Q = pSurface->Q + (pSurface->P * (-pSurface->P.Dot(pSurface->Q) / pSurface->P.Dot(pSurface->P)));
+
+		// The inverses.
+		pSurface->InverseP = pSurface->P;
+		pSurface->InverseQ = pSurface->Q;
+		pSurface->InverseP.Norm();
+		pSurface->InverseQ.Norm();
+		pSurface->InverseP *= ((PReal)1.0 / pSurface->P.Mag());
+		pSurface->InverseQ *= ((PReal)1.0 / pSurface->Q.Mag());
+	}
 }
 
 
