@@ -34,14 +34,22 @@
 	{
 		public:
 
-			// talon: 0x0040a760 (dbg 0x0040c970): the array, the vertex
-			// talon: list, then these four stores in this order.
+			// talon: 0x0040a760 (dbg 0x0040c970; BspHullMaker's COMDAT
+			// talon: copy). The 2001 order of the statements gives its
+			// talon: registers; the code stores +0x10, +0x0c, +0x48, +0x4c.
 			CPrePortal()
 			{
-				m_Index		= 0xFFFF;
-				m_pNode		= NULL;
-				m_pLeaf		= NULL;
 				m_pPartner	= NULL;
+				m_pLeaf		= NULL;
+				m_pNode		= NULL;
+				m_Index		= 0xFFFF;
+			}
+
+			// talon: 0x0040a6a0 (BspHullMaker's COMDAT copy).
+			~CPrePortal()
+			{
+				if(m_pPartner)
+					m_pPartner->m_pPartner = NULL;
 			}
 
 			// talon: SplitPolySide's end (0x004174d6) copies these three.
@@ -75,7 +83,9 @@
 			// The same portal seen from the leaf on its other side.
 			CPrePortal			*m_pPartner;		// +0x4c
 
-			DWORD				m_Unknown_50[6];	// talon: +0x50..+0x67, not known yet (2001: a vector)
+			// talon: +0x50. The center of the portal (VisListBuilder,
+			// talon: 0x00436598..0x00436639). The 2001 name.
+			PVector				m_vCenter;
 
 			// talon: +0x68. The elements are bytes (its SetSize, 0x00401500,
 			// talon: allocates n bytes, 0x00401590).
@@ -100,6 +110,9 @@
 		CPrePortal		*m_pPortals[2];
 	};
 
+
+	// A copy of pPortal: its vertices, plane and index (0x00416f30).
+	CPrePortal* ClonePortal(CPrePortal *pPortal);
 
 	// pSrc's vertices, plane and index into pDest (0x00417010). talon: name
 	// ours.
