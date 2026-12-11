@@ -52,6 +52,8 @@ CVector g_RightVectors[] =
 	CVector(1.0f, 0.0f, 0.0f),	
 };
 
+#define NUM_TEXTURE_PLANES	(sizeof(g_TexturePlanes) / sizeof(CVector))
+
 
 inline void CEditPoly::CommonConstructor( )
 {
@@ -251,6 +253,48 @@ BOOL CEditPoly::CopyEditPoly( CEditPoly *pPoly, BOOL bCopyIndices, CStringHolder
 	m_pBrush = pPoly->m_pBrush;
 
 	return TRUE;
+}
+
+
+// talon: the 2000 one, in both LandExport images (AvP2 0x10004ac0, NOLF
+// 0x10004980; LandExport.cpp calls it for each new poly) and not in the
+// processor's: Build 69's for its one texture. A SURF_XZONLY poly takes
+// the first plane (each branch sets closestPlane: the shipped code clears
+// it in both, 0x10004adb and 0x10004adf). The loop counter is a uint32 in AvP2's build (`jb`,
+// 0x10004b36) and an int in NOLF's (`jl`, 0x100049f6).
+void CEditPoly::SetupBaseTextureSpace()
+{
+#ifdef AVP2_BUILD
+	uint32 i, closestPlane;
+#else
+	int i, closestPlane;
+#endif
+	CReal dot, maxDot;
+
+
+	// Find the closest texture alignment plane to this poly.
+	maxDot = (CReal)-MAX_CREAL;
+
+	if( m_SurfaceFlags & SURF_XZONLY )
+	{
+		closestPlane = 0;
+	}
+	else
+	{
+		closestPlane = 0;
+		for( i=0; i < NUM_TEXTURE_PLANES; i++ )
+		{
+			dot = Normal().Dot( g_TexturePlanes[i] );
+			if( dot > maxDot )
+			{
+				maxDot = dot;
+				closestPlane = i;
+			}
+		}
+	}
+
+	P = g_RightVectors[closestPlane];
+	Q = P.Cross( g_TexturePlanes[closestPlane] );
 }
 
 

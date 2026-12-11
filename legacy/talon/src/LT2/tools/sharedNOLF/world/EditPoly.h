@@ -97,7 +97,9 @@
 			
 			void				Flip();
 			
-			void				SetupBaseTextureSpace(uint32 nTex);
+			// talon: 2000 (LandExport's, AvP2 0x10004ac0): one texture, no
+			// texture index.
+			void				SetupBaseTextureSpace();
 
 			void				SetTextureSpace(uint32 nTex, const LTVector& newO, const LTVector& newP, const LTVector& newQ);
 
