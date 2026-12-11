@@ -253,8 +253,6 @@ The static initializers (`.CRT$XCU`, 0x455020..0x455080, one in each
 - `TProcessor.cpp` is the console front end, written from the image.
   `..\PreProcessor\Processing.h` declares what it calls and what it
   implements (CProcessorGlobs: 972 bytes, the first four fields known).
-- `standin.cpp` is a stand-in: empty InitProcessOptions and DoProcessing,
-  so that the program links. It goes when Processing.cpp is written.
 - `src/StdLith` is the 1998 StdLith (see "StdLith (1998)" below). The
   program must define `dalloc` and `dfree` (Processing.cpp's first
   functions, 0x42f000 and 0x42f050: `malloc` that throws

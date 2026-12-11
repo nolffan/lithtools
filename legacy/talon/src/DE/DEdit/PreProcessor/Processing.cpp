@@ -46,10 +46,20 @@
 #include "LightMapMaker.h"
 #include "VisListBuilder.h"
 #include "FindWorldModel.h"
+#include "BrushToWorld.h"
+#include "RaySelecter.h"
+#include "gettextureflags.h"
+#include "LeakFile.h"
+#include "Threads.h"
+#include "PropList.h"
 
 
 // talon: the maximum of "numthreads" (0x0042f772). The 2001 name.
 #define MAX_THREADS		40
+
+// talon: the start of GetRegionExtents' box (0x004315ca: 1e37f). The
+// talon: name and value are the 2001 bdefs.h ones.
+#define	MAX_CREAL		1E+37
 
 
 // ------------------------------------------------------------------------ //
@@ -548,7 +558,7 @@ BOOL MakeBsp(CPreWorld *pWorld, BOOL bUnknown1, BOOL bUnknown2)
 	CPrePoly	*pPoly;
 
 	StartProgressStage(PROGRESS_BSP);
-	bspGen.m_ProgressFn = (void (*)(float))BspProgressFn;
+	bspGen.m_ProgressFn = BspProgressFn;
 	bspGen.GenerateBspTree(pWorld, bUnknown1, bUnknown2, g_pGlobs->m_nThreads);
 	EndProgressStage(PROGRESS_BSP, FALSE);
 
@@ -666,4 +676,551 @@ void RemoveHullMakers(CPreWorld *pWorld)
 			delete pSurface;
 		}
 	}
+}
+
+
+// Makes a surface for each poly of the brushes (0x004307a0; the name is
+// ours). A portal surface with a "Name" gets a PreSurfaceUser.
+void SetupSurfaces(CMoArray<CEditBrush*> &brushes, CPreWorld *pWorld)
+{
+	DWORD			i, j;
+	CEditBrush		*pBrush;
+	CEditPoly		*pPoly;
+	CPreSurface		*pSurface;
+	CBaseProp		*pProp;
+	PreSurfaceUser	*pUser;
+
+	for(i=0; i < brushes.GetSize(); i++)
+	{
+		pBrush = brushes[i];
+
+		for(j=0; j < pBrush->m_Polies.GetSize(); j++)
+		{
+			pPoly = pBrush->m_Polies[j];
+
+			pSurface = new CPreSurface;
+			pSurface->m_TextureO = PVector(pPoly->O.x, pPoly->O.y, pPoly->O.z);
+			pSurface->P = PVector(pPoly->P.x, pPoly->P.y, pPoly->P.z);
+			pSurface->Q = PVector(pPoly->Q.x, pPoly->Q.y, pPoly->Q.z);
+			pSurface->m_pTextureName = pPoly->m_pTextureName;
+			pSurface->m_pPlane = pWorld->FindOrAddPlane(
+				PVector(pPoly->Normal().x, pPoly->Normal().y, pPoly->Normal().z), pPoly->Dist());
+			pSurface->m_Flags = (WORD)GetBrushType(pBrush) | pPoly->m_SurfaceFlags;
+
+			pProp = pBrush->m_PropList.GetProp("Effect");
+			if(pProp && pProp->m_Type == PT_STRING && ((CStringProp*)pProp)->m_String[0])
+			{
+				pSurface->m_Unknown_b4 = pWorld->m_StringHolder.AddString(((CStringProp*)pProp)->m_String, TRUE);
+
+				pProp = pBrush->m_PropList.GetProp("EffectParam");
+				if(pProp && pProp->m_Type == PT_STRING)
+					pSurface->m_Unknown_b8 = pWorld->m_StringHolder.AddString(((CStringProp*)pProp)->m_String, TRUE);
+				else
+					pSurface->m_Unknown_b8 = "";
+			}
+
+			// talon: the detail level is got, then not used: m_bDetail
+			// talon: is always 0 (0x00430b54..0x00430b5e).
+			GetDetailLevel(pBrush);
+			pSurface->m_bDetail = FALSE;
+			pSurface->m_Ambient[0] = pPoly->m_Ambient[0];
+			pSurface->m_Ambient[1] = pPoly->m_Ambient[1];
+			pSurface->m_Ambient[2] = pPoly->m_Ambient[2];
+			pPoly->m_pUser1 = pSurface;
+
+			pWorld->m_Surfaces.AddTail(pSurface);
+
+			if((pSurface->m_Flags & SURF_PORTAL) && g_pGlobs->m_bPortals)
+			{
+				pProp = pBrush->m_PropList.GetProp("Name");
+				if(pProp && pProp->m_Type == PT_STRING)
+				{
+					pUser = new PreSurfaceUser;
+					pUser->m_Index = pWorld->m_SurfaceUsers.GetSize();
+					pUser->m_pName = pWorld->m_StringHolder.AddString(((CStringProp*)pProp)->m_String, TRUE);
+					pWorld->m_SurfaceUsers.AddTail(pUser);
+
+					pSurface->m_pUser = pUser;
+					pUser->m_pSurface = pSurface;
+				}
+			}
+		}
+	}
+
+	pWorld->SetupSurfaceTextureVectors();
+}
+
+
+void DeleteWorldModelDefs(CMoArray<CWorldModelDef*> &worldModels);
+
+// Makes a world for each world model and adds it to the main world
+// (0x00430d10; the name is the 2001 one).
+void AddWorldModels(CEditRegion *pRegion, CPreWorld *pMainWorld)
+{
+	CMoArray<CWorldModelDef*>	worldModels(5);
+	CLightMapMaker				lightMapMaker;
+	CWorldModelDef				*pDef;
+	CBaseProp					*pNameProp;
+	CPreWorld					*pWorld;
+	PVector						vMin, vMax;
+	DWORD						i;
+
+	FindWorldModels(pRegion, worldModels);
+
+	for(i=0; i < worldModels.GetSize(); i++)
+	{
+		pDef = worldModels[i];
+
+		pNameProp = pDef->m_pObject->m_PropList.GetProp("Name");
+		if(!pNameProp)
+			continue;
+
+		if(!pMainWorld->m_Objects[pDef->m_iObject]->m_PropList.GetProp(g_PosName))
+			continue;
+
+		pWorld = new CPreWorld;
+		if(!pNameProp)
+		{
+			DrawStatusText("----- Adding WorldModel: (noname) ------");
+		}
+		else
+		{
+			DrawStatusText("----- Adding WorldModel: %s ------", ((CStringProp*)pNameProp)->m_String);
+			strncpy(pWorld->m_WorldName, ((CStringProp*)pNameProp)->m_String, MAX_WORLDNAME_LEN);
+		}
+
+		SetupSurfaces(pDef->m_Brushes, pWorld);
+		BrushToWorld(pDef->m_Brushes, pWorld, NULL);
+		MakeBsp(pWorld, TRUE, FALSE);
+		BuildWorldHulls(pWorld, 100);
+
+		lightMapMaker.Init(pRegion, pWorld, !g_pGlobs->m_bUnderSample, &g_pGlobs->m_AmbientLight,
+			g_pGlobs->m_bClipLight, NULL);
+		lightMapMaker.Process();
+
+		pWorld->GetBoundingBox(&vMin, &vMax);
+		pWorld->m_WorldTranslation = vMin + (vMax - vMin) * 0.5;
+
+		pMainWorld->m_WorldModels.Append(pWorld);
+	}
+
+	DeleteWorldModelDefs(worldModels);
+}
+
+
+// Deletes the CWorldModelDefs (0x004311d0; the name is ours).
+void DeleteWorldModelDefs(CMoArray<CWorldModelDef*> &worldModels)
+{
+	DWORD i;
+
+	for(i=0; i < worldModels.GetSize(); i++)
+	{
+		if(worldModels[i])
+			delete worldModels[i];
+	}
+
+	worldModels.SetSize(0);
+}
+
+
+// Puts the world's numbers into g_pGlobs (0x00431220; the name is the
+// 2001 one).
+void GetWorldStats(CPreWorld *pWorld)
+{
+	g_pGlobs->m_nOutputPolies = pWorld->m_Polies.GetSize();
+	g_pGlobs->m_nOutputVertices = pWorld->m_nPointsSaved;
+	g_pGlobs->m_TreeDepth = pWorld->GetTreeDepth();
+	g_pGlobs->m_VisListMemory = pWorld->CalcVisListMemory();
+	g_pGlobs->m_nLeaves = pWorld->m_Leaves.GetSize();
+	g_pGlobs->m_nVisibleLeaves = pWorld->NumVisibleLeaves();
+	g_pGlobs->m_nLightMapNodes = pWorld->NumLightMapNodes();
+}
+
+
+// 0x004312a0. The 2001 name.
+void ShowStatusText(DWORD startTime, DWORD endTime)
+{
+	DrawStatusText("Done in %.2f minutes", ((endTime - startTime) / 1000.0f) / 60.0f);
+
+	DrawStatusText("");
+
+	DrawStatusText("Number of input polies: %d", g_pGlobs->m_nInputPolies);
+	DrawStatusText("Number of input vertices: %d", g_pGlobs->m_nInputVertices);
+
+	DrawStatusText("");
+
+	DrawStatusText("Number of output polies: %d", g_pGlobs->m_nOutputPolies);
+	DrawStatusText("Number of output vertices: %d", g_pGlobs->m_nOutputVertices);
+	DrawStatusText("Tree depth: %d", g_pGlobs->m_TreeDepth);
+	DrawStatusText("Memory for vis lists: %d", g_pGlobs->m_VisListMemory);
+
+	DrawStatusText("");
+
+	DrawStatusText("Number of leaves: %d", g_pGlobs->m_nLeaves);
+	DrawStatusText("Number of visible leaves: %d", g_pGlobs->m_nVisibleLeaves);
+
+	DrawStatusText("");
+
+	DrawStatusText("Number of light map nodes: %d", g_pGlobs->m_nLightMapNodes);
+	DrawStatusText("Number of objects: %d", g_pGlobs->m_nInputObjects);
+
+	DrawStatusText("");
+}
+
+
+// "AllGouraud": each surface that is not "AlwaysLightMap" becomes
+// gouraud shaded (0x00431430; the name is ours).
+void MakeAllGouraud(CPreWorld *pWorld)
+{
+	GPOS		pos;
+	CPreSurface	*pSurface;
+
+	for(pos=pWorld->m_Surfaces; pos; )
+	{
+		pSurface = pWorld->m_Surfaces.GetNext(pos);
+
+		if(!(pSurface->m_Flags & SURF_ALWAYSLIGHTMAP))
+		{
+			pSurface->m_Flags &= ~SURF_LIGHTMAP;
+			pSurface->m_Flags |= SURF_GOURAUDSHADE;
+			pSurface->m_Flags |= SURF_NOSUBDIV;
+		}
+	}
+}
+
+
+// "AllLightmap": each surface becomes light mapped (0x004314b0; the
+// name is ours).
+void MakeAllLightmap(CPreWorld *pWorld)
+{
+	GPOS		pos;
+	CPreSurface	*pSurface;
+
+	for(pos=pWorld->m_Surfaces; pos; )
+	{
+		pSurface = pWorld->m_Surfaces.GetNext(pos);
+
+		pSurface->m_Flags &= ~SURF_GOURAUDSHADE;
+		pSurface->m_Flags &= ~SURF_NOSUBDIV;
+		pSurface->m_Flags |= SURF_LIGHTMAP;
+	}
+}
+
+
+// TRUE if a poly or a surface is still a hull maker or a portal
+// (0x00431520; the name is ours).
+BOOL HasHullMakers(CPreWorld *pWorld)
+{
+	GPOS		pos;
+	CPrePoly	*pPoly;
+	CPreSurface	*pSurface;
+
+	for(pos=pWorld->m_Polies; pos; )
+	{
+		pPoly = pWorld->m_Polies.GetNext(pos);
+
+		if(pPoly->m_pSurface->m_Flags & (SURF_HULLMAKER|SURF_PORTAL))
+			return TRUE;
+	}
+
+	for(pos=pWorld->m_Surfaces; pos; )
+	{
+		pSurface = pWorld->m_Surfaces.GetNext(pos);
+
+		if(pSurface->m_Flags & (SURF_HULLMAKER|SURF_PORTAL))
+			return TRUE;
+	}
+
+	return FALSE;
+}
+
+
+// The box of the region's brush points and object positions (0x004315c0;
+// the name is ours).
+void GetRegionExtents(CEditRegion *pRegion, PVector *pMin, PVector *pMax)
+{
+	CVector		vMin((float)MAX_CREAL, (float)MAX_CREAL, (float)MAX_CREAL);
+	CVector		vMax((float)-MAX_CREAL, (float)-MAX_CREAL, (float)-MAX_CREAL);
+	LPOS		pos;
+	CEditBrush	*pBrush;
+	CEditPoly	*pPoly;
+	CVector		*pPos;
+	DWORD		i, j, k;
+
+	for(pos=pRegion->m_Brushes; pos; )
+	{
+		pBrush = pRegion->m_Brushes.GetNext(pos);
+
+		for(i=0; i < pBrush->m_Polies.GetSize(); i++)
+		{
+			pPoly = pBrush->m_Polies[i];
+
+			for(j=0; j < pPoly->NumVerts(); j++)
+			{
+				VEC_MIN(vMin, vMin, pPoly->Pt(j));
+				VEC_MAX(vMax, vMax, pPoly->Pt(j));
+			}
+		}
+	}
+
+	for(k=0; k < pRegion->m_Objects.GetSize(); k++)
+	{
+		pPos = &pRegion->m_Objects[k]->GetPos();
+		if(pPos)
+		{
+			VEC_MIN(vMin, vMin, *pPos);
+			VEC_MAX(vMax, vMax, *pPos);
+		}
+	}
+
+	pMin->x = vMin.x;
+	pMin->y = vMin.y;
+	pMin->z = vMin.z;
+	pMax->x = vMax.x;
+	pMax->y = vMax.y;
+	pMax->z = vMax.z;
+}
+
+
+void DoProcessing(CProcessorGlobs *pGlobs)
+{
+	CPreWorld				world;
+	CMoArray<CEditBrush*>	brushes;
+	DWORD					startTime, endTime;
+	char					timeStr[100], dateStr[100];
+	DWORD					nProcessors;
+	DWORD					i;
+
+	startTime = ProcessorApp_GetTime();
+	g_pGlobs = pGlobs;
+	g_InputRegion = new CEditRegion;
+
+	CHelpers::ExtractNames(g_pGlobs->m_InputFile, NULL, NULL, g_InputFileTitle, NULL);
+	OpenLogFile();
+
+	thd_GetTimeString(timeStr);
+	thd_GetDateString(dateStr);
+	DrawStatusText("Date: %s, Time: %s", dateStr, timeStr);
+
+	nProcessors = thd_Init();
+	DrawStatusText("This machine has %d processor%s.", nProcessors, (nProcessors > 1) ? "s" : "");
+	DrawStatusText("Using %d threads.", g_pGlobs->m_nThreads);
+	DrawStatusText("Max detail level: %d.", g_pGlobs->m_MaxDetail);
+	DrawStatusText("Max vis detail level: %d.", g_pGlobs->m_MaxVisDetail);
+	DrawStatusText("Ambient light level: (%.1f, %.1f, %.1f).",
+		g_pGlobs->m_AmbientLight.x, g_pGlobs->m_AmbientLight.y, g_pGlobs->m_AmbientLight.z);
+
+	g_InputRegion->m_pStringHolder = &g_StringHolder;
+
+	try
+	{
+		DrawStatusText("Getting objects from ED file.");
+		if(LoadEDFile())
+		{
+			LoadDATFile(&world, FALSE);
+			CopyRegionObjects(g_InputRegion->m_Objects, world.m_Objects);
+
+			if(pGlobs->m_bReplaceTextures)
+			{
+				DrawStatusText("Replacing textures...");
+				DrawStatusText("Replaced %d textures", ReplaceTextures(g_InputRegion, &world));
+
+				if(pGlobs->m_bTextureFlags)
+					GetTextureFlags(&world);
+			}
+
+			if(!SaveDATFile(&world))
+				goto Done;
+
+			GetWorldStats(&world);
+			world.Term();
+
+			if(pGlobs->m_bReplaceTextures)
+				goto Done;
+		}
+
+		if(g_pGlobs->m_bBsp)
+		{
+			DrawStatusText("");
+			DrawStatusText("-------------------");
+			DrawStatusText("Loading ED file for BSP.");
+			if(!LoadEDFile())
+				goto Done;
+
+			DrawStatusText("Getting objects from the DAT file.");
+			if(!LoadDATFile(&world, TRUE))
+				goto Done;
+
+			world.TermGeometry();
+
+			GetMainWorldBrushes(g_InputRegion, brushes);
+			if(brushes.GetSize() == 0)
+			{
+				DrawStatusText("Must have at least one brush!");
+				goto Done;
+			}
+
+			DrawStatusText("Merging %d brushes.", brushes.GetSize());
+			StartProgressStage(PROGRESS_SETUP);
+			SetupSurfaces(brushes, &world);
+			if(!BrushToWorld(brushes, &world, UnknownProgressFn))
+			{
+				DrawStatusText("");
+				DrawStatusText("---------------");
+				DrawStatusText("Found an invalid (unprocessable) brush!");
+				DrawStatusText("---------------");
+				goto Done;
+			}
+			EndProgressStage(PROGRESS_SETUP, FALSE);
+
+			DrawStatusText("Found %d problem brushes", g_ProblemBrushes.GetSize());
+			if(g_pGlobs->m_bSelectProblemBrushes)
+			{
+				DrawStatusText("");
+				DrawStatusText("---------------");
+				// talon: one argument too many (0x004321be).
+				DrawStatusText("Selecting problem brushes", g_ProblemBrushes.GetSize());
+				DrawStatusText("---------------");
+
+				for(i=0; i < g_ProblemBrushes.GetSize(); i++)
+					g_InputRegion->SelectNode(g_ProblemBrushes[i]);
+
+				SaveEDFile();
+				goto Done;
+			}
+
+			if(g_pGlobs->m_bAllGouraud)
+			{
+				DrawStatusText("** Turning all polies to gouraud");
+				MakeAllGouraud(&world);
+			}
+			else if(g_pGlobs->m_bAllLightmap)
+			{
+				DrawStatusText("** Turning all polies to lightmapped");
+				MakeAllLightmap(&world);
+			}
+
+			if(!g_pGlobs->m_bHullMakers)
+			{
+				DrawStatusText("** Removing hull makers");
+				RemoveHullMakers(&world);
+				if(HasHullMakers(&world))
+				{
+					DrawStatusText("** INTERNAL ERROR: LEFTOVER HULL MAKERS");
+					goto Done;
+				}
+			}
+
+			DrawStatusText("Creating BSP.");
+			if(!MakeBsp(&world, !g_pGlobs->m_bUnseen, !g_pGlobs->m_bUnseen))
+				goto Done;
+
+			if(g_pGlobs->m_bUnseen)
+			{
+				DrawStatusText("Removing unseen geometry.");
+				RemoveUnseenPolies(&world);
+				world.JoinPolies();
+				world.TermLeaves();
+				world.RemoveAllNodes();
+
+				DrawStatusText("Recreating BSP.");
+				MakeBsp(&world, TRUE, TRUE);
+			}
+
+			DrawStatusText("Finding leaves.");
+			BuildWorldHulls(&world, g_pGlobs->m_MaxVisDetail);
+
+			if(g_pGlobs->m_LeakFile[0])
+				MakeLeakFile(&world, g_pGlobs->m_LeakFile);
+
+			if(g_InputRegion->m_Objects.GetSize() != world.m_Objects.GetSize())
+			{
+				DrawStatusText("ERROR: world object counts don't match!");
+				goto Done;
+			}
+
+			AddWorldModels(g_InputRegion, &world);
+
+			if(pGlobs->m_bTextureFlags)
+				GetTextureFlags(&world);
+
+			GetRegionExtents(g_InputRegion, &world.m_PosMin, &world.m_PosMax);
+
+			if(!SaveDATFile(&world))
+				goto Done;
+
+			GetWorldStats(&world);
+			world.Term();
+		}
+
+		if(g_pGlobs->m_bLight)
+		{
+			DrawStatusText("");
+			DrawStatusText("-------------------");
+			DrawStatusText("Loading DAT file for lighting.");
+			if(!LoadDATFile(&world, TRUE))
+				goto Done;
+
+			DrawStatusText("Lighting the world.");
+			LightWorld(g_InputRegion, &world);
+			if(!SaveDATFile(&world))
+				goto Done;
+
+			GetWorldStats(&world);
+			world.Term();
+		}
+
+		if(g_pGlobs->m_bLightmapToGouraud)
+		{
+			DrawStatusText("");
+			DrawStatusText("-------------------");
+			DrawStatusText("Lightmap to gouraud: loading DAT file.");
+			if(LoadDATFile(&world, TRUE))
+			{
+				DrawStatusText("Changed %d polies to gouraud", LightmapToGouraud(&world));
+				if(!SaveDATFile(&world))
+					goto Done;
+			}
+
+			world.Term();
+		}
+
+		if(g_pGlobs->m_bOptimize)
+		{
+			DrawStatusText("");
+			DrawStatusText("-------------------");
+			DrawStatusText("Loading DAT file for PVS generator.");
+			if(!LoadDATFile(&world, TRUE))
+				goto Done;
+
+			DrawStatusText("Making PVS.");
+			if(!MakeWorldPVS(&world))
+				goto Done;
+
+			if(!SaveDATFile(&world))
+				goto Done;
+
+			GetWorldStats(&world);
+			world.Term();
+		}
+
+		endTime = ProcessorApp_GetTime();
+		DrawStatusText("");
+		DrawStatusText("-------------------");
+		ShowStatusText(startTime, endTime);
+	}
+	catch(CLithException &exception)
+	{
+		if(exception.GetExceptionType() == LITH_MEMEXCEPTION)
+			DrawStatusText("Ran out of memory!");
+		else
+			DrawStatusText("Internal error!  (Old file format?)");
+	}
+
+Done:
+	g_InputRegion->Term();
+	delete g_InputRegion;
+
+	thd_Term();
+	CloseLogFile();
 }

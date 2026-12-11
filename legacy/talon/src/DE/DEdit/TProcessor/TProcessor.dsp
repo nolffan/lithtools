@@ -169,10 +169,6 @@ SOURCE=.\TProcessor.cpp
 # End Source File
 # Begin Source File
 
-SOURCE=.\standin.cpp
-# End Source File
-# Begin Source File
-
 SOURCE=..\PreProcessor\Threads.cpp
 # End Source File
 # Begin Source File
