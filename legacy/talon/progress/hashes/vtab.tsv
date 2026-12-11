@@ -5188,6 +5188,26 @@ W	LandExport.dll (NOLF)	_deflate_fast	196,382,438,507	8204e103a5802db5467f0ad511
 W	LandExport.dll (NOLF)	_deflate_slow	279,449,512,552,655,703	8c2f633579661d92ad6c89132b00c0b083110148d4d19bc4c0bf9abe31f459cb
 W	LandExport.dll (NOLF)	_deflate_stored	126,195	22b57c9bbc9e7c5ba622440d645b52ec967a0179d140571f574eff0e310a5bd1
 W	LandExport.dll (NOLF)	_read_buf	55	70c4d45ea46fe80bd1d2e605b54cc8a5e2e3b4c241105c22f354431e4fac45b4
+T	LithMayaExport.mll	??_7CAbcTranslator@@6B@	8	f214b721975d33ff618961d0a50314404ef261eefad1f29a0373ae7c2ab4a62f
+T	LithMayaExport.mll	??_7CAbstractIO@@6B@	7	57dda5457ef181b83feea43fd9857e9b8d7897ce9a390f1257aed658588a1755
+T	LithMayaExport.mll	??_7CAnimationBuilder@@6B@	1	f6f20cd8418cbf3efee8975d8b168403fd83dbfc4b082398ca0159a6ad5ab39c
+T	LithMayaExport.mll	??_7CMoFileIO@@6B@	7	d0cacbc1bc2c835f5bdc815a6bae14ddc52c07fceb17e2fe509069bae5ae2584
+W	LithMayaExport.mll	??0CAbcTranslator@@QAE@XZ	31+0,47,60,70+0	f6ad2d4af80302b9e22e6d00398794b5474caf793ea07099f4b2ff8d7ea8f948
+W	LithMayaExport.mll	??0CAbstractIO@@QAE@XZ	4+0	0182143fb5faf505b1b169b4913d98bc99e210162fbe4ed03f1b53b1a429e268
+W	LithMayaExport.mll	??0CAnimationBuilder@@QAE@XZ	8+0,14+0	9acc6f75c97107fbd6a7e48135ceb4fd389f19ce4e3954e443dbe0d7d4a79cc8
+W	LithMayaExport.mll	??0CMoFileIO@@QAE@XZ	4,10+0	688cd031f0c35c4046ba6c1faa4d56d0542c1ed0228191e4fb720853231f7dc7
+W	LithMayaExport.mll	??1CAbcTranslator@@UAE@XZ	31+0,47,60,76+0	be2bb5ef92f2318c1112f1b745cbdf38667b13e78eac0c1069e625a3b682d021
+W	LithMayaExport.mll	??1CMoFileIO@@QAE@XZ	31+0,44,59	96646a0c27efea7b6a0509830bd83706d0917ca0d8f2fc9e78df34bbc7fee18a
+W	LithMayaExport.mll	?MaybeThrowIOException@CAbstractIO@@IAEXW4LithIOExceptionType@@@Z	16+0,23+0	303f9ca4e1be4b784ec6adf517966e274c30ca42de5515a83c76c52bafbc29de
+W	LithMayaExport.mll	?Read@CMoFileIO@@UAEHPAXK@Z	47	ecab421b007ef089b108352ee00bbd22cf9bfffc504d0f13ebee383dae30cf48
+W	LithMayaExport.mll	?SaveModel@CAbcTranslator@@QAEHPBDPAVModel@@@Z	29,38+0,56,77,134,151	5376266c6c1427eeb19a8280a433d8da093ed84db0613947d6c7e3399931a6d7
+W	LithMayaExport.mll	?SeekTo@CMoFileIO@@UAEHK@Z	45	ecab421b007ef089b108352ee00bbd22cf9bfffc504d0f13ebee383dae30cf48
+W	LithMayaExport.mll	?Write@CMoFileIO@@UAEHPAXK@Z	47	ecab421b007ef089b108352ee00bbd22cf9bfffc504d0f13ebee383dae30cf48
+W	LithMayaExport.mll	?creator@CAbcTranslator@@SAPAXXZ	51	664c4121f6398cfd3f30b68f94f759e243bf8ce563c91e7663a54c59836b5d58
+W	LithMayaExport.mll	?defaultExtension@CAbcTranslator@@UBE?AVMString@@XZ	7+0,23+0	b510317bf446cd6e2e999677d8c3974dfc21d0fd74581ac992429cb698719c1e
+W	LithMayaExport.mll	_DllMain@12	5+0	7139eb563d5a77106f2dc4874bc4c2ac6fce41653e6d3949ac13db2fbe9b42c4
+W	LithMayaExport.mll	_initializePlugin	10+0,17+0,22+0,31+0,42+0,47+0,57+0,64+0,69+0,83+0,99+0,110+0,120+0,133+0,143+0,167+0,177+0,187+0	d94fd19fa432af14a6d77f26a065e4d604cb219b8ced5affd1173b6d986b9af1
+W	LithMayaExport.mll	_uninitializePlugin	10+0,17+0,22+0,31+0,42+0,47+0,57+0,77+0,88+0,98+0,111+0,121+0,145+0,155+0,165+0	0d4040b07bc0a32f2ddb3b3f7ea976dfe0fb1470f9fb4ca9ec0bfff6fb933f3d
 T	IMFLithDTX.dll	??_7ILTStream@@6B@	11	8a7297ffc7a22eaadab4bb3c5cb8a1b9d03cfec7c647d9a352b177330957d408
 T	IMFLithDTX.dll	??_7PFormat@@6B@	1	d295ace375be198a88cf6407fbfb41201b6822d78da0a79a681c0628e4f87799
 T	IMFLithDTX.dll	??_7SSFile@@6B@	11	04efbaf60fb05ae1fcd5001f01dcd1cb3c0067ca6ce839bd326ac5bf0f8d166c
