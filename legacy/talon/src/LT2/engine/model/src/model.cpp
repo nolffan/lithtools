@@ -2042,10 +2042,10 @@ LTBOOL Model::RemoveRemovableNodes()
 {
 	uint32 i;
 	ModelNode *pNode;
-	bool bRet;
+	LTBOOL bRet;
 
 
-	bRet = true;
+	bRet = TRUE;
 	for(i=0; i < NumNodes(); i++)
 	{
 		pNode = GetNode(i);
@@ -2059,7 +2059,7 @@ LTBOOL Model::RemoveRemovableNodes()
 			}
 			else
 			{
-				bRet = false;
+				bRet = FALSE;
 			}
 		}
 	}
