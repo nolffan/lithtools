@@ -427,8 +427,8 @@ version 85). `progress/Processor_avp2_map.md` is the map.
   RTM (cl 8168), `/O2 /GX /MT`, against the Maya 1.0 developer kit
   (`toolchains/maya-1.0-devkit`: it has all 95 Maya imports; the 3.0 kit
   lacks 6), with StdLith. The map: `progress/LithMayaExport_map.md`.
-  Written: the translator and the plug-in's entry points (41 of 203 rows,
-  7.5%). To write: the LithTech 1.x model library and the exporter's
+  Written: the translator, the plug-in's entry points, and LT2's model
+  callback list and dalloc (47 of 203 rows, 8.0%). To write: the LithTech 1.x model library and the exporter's
   scene (0x10001000..0x100074a0, about 25 KB, no source of that time:
   the 1999 `CMoArray` first), then the two builders (about 10 KB).
 
