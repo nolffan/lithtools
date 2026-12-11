@@ -100,8 +100,9 @@
 
 		public:
 
-			// talon: +0x04, not known yet: the constructor does not set it.
-			DWORD						m_Unknown_04;
+			// talon: +0x04 is padding: Intel C/C++ 2.4 puts the first
+			// talon: member of a class with doubles at +0x08 (the
+			// talon: destructor's funclets clear m_Unknown_08 at +0x08).
 
 			// talon: +0x08, a list; its type is not known yet (2001:
 			// talon: m_Unknown_04, CGLinkedList<void*>).
