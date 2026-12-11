@@ -1448,7 +1448,12 @@ Model::Model(LAlloc *pAlloc, LAlloc *pDefAlloc) :
 	SetSaveIndex((uint32)rand());
 
 	// Memory tracking
+	// talon: debug only. NOLF's debug build counts g_ModelMemory in the
+	// constructor (0x100268f0), the destructor (0x10026e20) and model_load
+	// (0x1004b49f); AvP2's release build writes it nowhere.
+#ifdef _DEBUG
 	g_ModelMemory += sizeof(Model);
+#endif
 }
 
 
@@ -1458,8 +1463,10 @@ Model::~Model()
 	Term(true);
 
 	// Memory tracking
+#ifdef _DEBUG
 	g_ModelMemory -= sizeof(Model);
 	g_ModelMemory -= m_BlockAlloc.GetBlockSize();
+#endif
 }
 						  
 
