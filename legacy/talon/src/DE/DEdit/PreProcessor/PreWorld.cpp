@@ -17,6 +17,7 @@
 #include "EditObjects.h"
 #include "CompressedIO.h"
 #include "LithException.h"
+#include "MemoryIO.h"
 
 
 // ----------------------------------------------------------------------- //
@@ -288,6 +289,44 @@ DWORD CPreWorld::LoadFile(CAbstractIO &file)
 	}
 
 	return 0;
+}
+
+
+// 0x00425ef0
+// talon: the header (version, the object and the world positions) is
+// talon: written twice: first with zeros, then again at the end. The fourth
+// talon: DWORD is the count of the world models; LoadFile does not read it.
+// talon: memFile and compressedIO are not used (the debug image has them
+// talon: too, dbg 0x00429428..0x0042943d).
+BOOL CPreWorld::SaveFile(CAbstractIO &file)
+{
+	CMemoryIO		memFile;
+	CCompressedIO	compressedIO;
+	DWORD			objectDataPos, worldDataPos;
+
+
+	CalcSurfaceColors();
+	memFile.SetCacheSize(65000);
+
+	file << (DWORD)CURRENT_DAT_VERSION;
+	file << (DWORD)0 << (DWORD)0;
+	file << m_WorldModels.GetSize();
+
+	objectDataPos = file.GetCurPos();
+	SaveObjectList(file, m_Objects);
+
+	worldDataPos = file.GetCurPos();
+	if(!SaveWorlds(file))
+		return FALSE;
+
+	file << (float)m_PosMin.x << (float)m_PosMin.y << (float)m_PosMin.z;
+	file << (float)m_PosMax.x << (float)m_PosMax.y << (float)m_PosMax.z;
+
+	file.SeekTo(0);
+	file << (DWORD)CURRENT_DAT_VERSION;
+	file << objectDataPos << worldDataPos;
+
+	return TRUE;
 }
 
 
@@ -613,6 +652,511 @@ void CPreWorld::LoadLightMapData(CAbstractIO &file)
 }
 
 
+// 0x00427b60
+// talon: each world's data follows the position of its end, which is
+// talon: written when the world is saved.
+BOOL CPreWorld::SaveWorlds(CAbstractIO &file)
+{
+	DWORD i, markerPos, endPos;
+
+
+	markerPos = file.GetCurPos();
+	file << markerPos;
+	SaveWorld(file);
+	endPos = file.GetCurPos();
+	file.SeekTo(markerPos);
+	file << endPos;
+	file.SeekTo(endPos);
+
+	file << m_WorldModels.GetSize();
+	for(i=0; i < m_WorldModels.GetSize(); i++)
+	{
+		markerPos = file.GetCurPos();
+		file << markerPos;
+		m_WorldModels[i]->SaveWorld(file);
+		endPos = file.GetCurPos();
+		file.SeekTo(markerPos);
+		file << endPos;
+		file.SeekTo(endPos);
+	}
+
+	return TRUE;
+}
+
+
+// 0x00427cf0
+// talon: the 2001 CPreWorld::SaveFile is the guide; 1998 writes fewer
+// talon: things (no world info flags, no light animations, no vertex
+// talon: normals) and writes the plane, the center and the radius of
+// talon: each node.
+// talon: near (5296 bytes, the same instructions): the image gives the
+// talon: inline write of NodeToIndex(m_Sides[0]) the first temporary slot
+// talon: (-0x12c), ours the last (-0x264), so 115 frame offsets differ by 8.
+// talon: A cast, an if in place of the ?: and a WORD constant change nothing
+// talon: or give other code.
+void CPreWorld::SaveWorld(CAbstractIO &file)
+{
+	CMoArray<const char*>	unused;
+	CMoByteArray			pointsUsed;
+	CMoWordArray			indexMap;
+	PolyEdges				edges;
+	DWORD					i, j, iPoly, nPointsUsed, nameLen, endPosPos, endPos;
+	GPOS					pos;
+	LPOS					lPos;
+	CPrePoly				*pPoly;
+	CPrePlane				*pPlane;
+	CPreSurface				*pSurface;
+	CPreLeaf				*pLeaf;
+	CPreLeafList			*pList;
+	CNode					*pNode;
+	PreSurfaceUser			*pUser;
+	PVector					vMin, vMax, vBoxMin, vBoxMax, vCenter, vDims;
+	BYTE					r, g, b;
+
+
+	file << (DWORD)GetTreeDepth();
+
+	m_Unknown_a4 = MakePolyEdges(edges);
+
+	m_TextureNames.Term();
+	m_TextureNames.SetCacheSize(100);
+	GetTextureNames(m_TextureNames);
+
+	SetNodeIndices(m_Nodes);
+
+	SetupIndexMap(pointsUsed, indexMap, nPointsUsed);
+	m_nPointsSaved = nPointsUsed;
+
+	file.WriteString(m_WorldName);
+	endPosPos = file.GetCurPos();
+	file << endPosPos;
+	file << nPointsUsed;
+	file << m_Planes.GetSize();
+	file << TagUsedSurfaces();
+	file << m_SurfaceUsers.GetSize();
+	file << m_Polies.GetSize();
+	file << m_Leaves.GetSize();
+	file << NumPolyVerts();
+	file << CalcVisListMemory();
+	file << CalcVisListCount();
+	file << m_Nodes.GetSize();
+	file << NumLeafPolies();
+
+	GetBoundingBox(&vMin, &vMax);
+	file << (float)vMin.x << (float)vMin.y << (float)vMin.z;
+	file << (float)vMax.x << (float)vMax.y << (float)vMax.z;
+	file << (float)m_WorldTranslation.x << (float)m_WorldTranslation.y << (float)m_WorldTranslation.z;
+
+	// The texture names.
+	nameLen = 0;
+	for(i=0; i < m_TextureNames; i++)
+		nameLen += strlen(m_TextureNames[i]) + 1;
+
+	file << nameLen;
+	file << m_TextureNames.GetSize();
+	for(i=0; i < m_TextureNames; i++)
+		file.Write((void*)m_TextureNames[i], strlen(m_TextureNames[i]) + 1);
+
+	// The indices.
+	i = 0;
+	for(pos=m_Polies; pos; )
+	{
+		m_Polies.GetNext(pos)->m_Index = (WORD)i;
+		i++;
+	}
+
+	i = 0;
+	for(pos=m_Planes; pos; )
+	{
+		m_Planes.GetNext(pos)->m_Index = i;
+		i++;
+	}
+
+	SetLeafIndices();
+
+	// The polies' vertex counts.
+	for(pos=m_Polies; pos; )
+		file << (DWORD)m_Polies.GetNext(pos)->NumVerts();
+
+	// The leaves.
+	for(i=0; i < m_Leaves; i++)
+	{
+		pLeaf = m_Leaves[i];
+
+		if(pLeaf->m_LeafLists.m_iSameAs == 0xFFFF)
+		{
+			file << (WORD)pLeaf->m_LeafLists.m_Lists.GetSize();
+			for(j=0; j < pLeaf->m_LeafLists.m_Lists; j++)
+			{
+				pList = pLeaf->m_LeafLists.m_Lists[j];
+
+				file << (WORD)pList->m_Unknown_0c;
+				file << (WORD)pList->m_Data.GetSize();
+				file.Write(pList->m_Data.GetArray(), pList->m_Data.GetSize());
+			}
+		}
+		else
+		{
+			file << (WORD)0xFFFF;
+			file << (WORD)pLeaf->m_LeafLists.m_iSameAs;
+		}
+
+		file << (WORD)pLeaf->m_Polies.GetSize();
+		for(lPos=pLeaf->m_Polies; lPos; )
+			file << (DWORD)pLeaf->m_Polies.GetNext(lPos)->m_Index;
+	}
+
+	// The planes.
+	for(pos=m_Planes; pos; )
+	{
+		pPlane = m_Planes.GetNext(pos);
+
+		file << (float)pPlane->m_Normal.x;
+		file << (float)pPlane->m_Normal.y;
+		file << (float)pPlane->m_Normal.z;
+		file << (float)pPlane->m_Dist;
+	}
+
+	// The surfaces.
+	for(pos=m_Surfaces; pos; )
+	{
+		pSurface = m_Surfaces.GetNext(pos);
+
+		if(pSurface->m_bUsed)
+		{
+			file << (float)pSurface->m_TextureO.x;
+			file << (float)pSurface->m_TextureO.y;
+			file << (float)pSurface->m_TextureO.z;
+			file << (float)pSurface->P.x;
+			file << (float)pSurface->P.y;
+			file << (float)pSurface->P.z;
+			file << (float)pSurface->Q.x;
+			file << (float)pSurface->Q.y;
+			file << (float)pSurface->Q.z;
+			file << pSurface->m_Unknown_90.x;
+			file << pSurface->m_Unknown_90.y;
+			file << pSurface->m_Unknown_90.z;
+
+			file << FindTextureName(pSurface->m_pTextureName, m_TextureNames);
+			file << pSurface->m_pPlane->m_Index;
+			file << pSurface->m_Flags;
+			file << pSurface->m_bDetail;
+			file << pSurface->m_Ambient[0];
+			file << pSurface->m_Ambient[1];
+			file << pSurface->m_Ambient[2];
+
+			if(pSurface->m_Unknown_b4 && pSurface->m_Unknown_b8)
+			{
+				file << (BYTE)1;
+				file.WriteString((char*)pSurface->m_Unknown_b4);
+				file.WriteString((char*)pSurface->m_Unknown_b8);
+			}
+			else
+			{
+				file << (BYTE)0;
+			}
+
+			file << pSurface->m_TextureFlags;
+		}
+	}
+
+	// The polies.
+	// talon: iPoly is not used (2001 uses it for the light animations),
+	// talon: but without it the loop has other code (0x00428600).
+	iPoly = 0;
+	for(pos=m_Polies; pos; )
+	{
+		pPoly = m_Polies.GetNext(pos);
+
+		file << pPoly->m_LMWidth << pPoly->m_LMHeight;
+		file << (int)pPoly->m_Unknown_54 << (int)pPoly->m_Unknown_58;
+		file << pPoly->m_pSurface->m_UseIndex;
+
+		for(j=0; j < pPoly->NumVerts(); j++)
+		{
+			file << indexMap[pPoly->m_pIndices[j]];
+			r = (BYTE)pPoly->Vert(j).m_Color.x;
+			g = (BYTE)pPoly->Vert(j).m_Color.y;
+			b = (BYTE)pPoly->Vert(j).m_Color.z;
+			file << r << g << b;
+		}
+
+		iPoly++;
+	}
+
+	// The nodes.
+	for(pos=m_Nodes; pos; )
+	{
+		pNode = m_Nodes.GetNext(pos);
+
+		file << pNode->m_pPlane->m_Index;
+		file << (DWORD)pNode->m_pPoly->m_Index;
+		file << (WORD)(pNode->m_pLeaf ? pNode->m_pLeaf->m_Index : 0xFFFF);
+		file << NodeToIndex(pNode->m_Sides[0]);
+		file << NodeToIndex(pNode->m_Sides[1]);
+		file << (float)pNode->m_vCenter.x;
+		file << (float)pNode->m_vCenter.y;
+		file << (float)pNode->m_vCenter.z;
+		file << (float)pNode->m_fRadius;
+	}
+
+	// The surface users.
+	for(pos=m_SurfaceUsers; pos; )
+	{
+		pUser = m_SurfaceUsers.GetNext(pos);
+
+		file.WriteString((char*)pUser->m_pName);
+		file << (DWORD)0;
+		file << (WORD)pUser->m_pSurface->m_UseIndex;
+
+		GetSurfaceBoundingBox(pUser, &vBoxMin, &vBoxMax);
+		vCenter = vBoxMin + (vBoxMax - vBoxMin) * 0.5;
+		vDims = vBoxMax - vCenter;
+
+		file << (float)vCenter.x;
+		file << (float)vCenter.y;
+		file << (float)vCenter.z;
+		file << (float)vDims.x;
+		file << (float)vDims.y;
+		file << (float)vDims.z;
+	}
+
+	// The points.
+	for(i=0; i < m_Points; i++)
+	{
+		if(pointsUsed[i])
+		{
+			file << (float)m_Points[i].x;
+			file << (float)m_Points[i].y;
+			file << (float)m_Points[i].z;
+		}
+	}
+
+	file << NodeToIndex(m_RootNode);
+
+	endPos = file.GetCurPos();
+	file.SeekTo(endPosPos);
+	file << endPos;
+	file.SeekTo(endPos);
+
+	SaveLightMapData(file);
+}
+
+
+// 0x004291b0
+void CPreWorld::SaveLightMapData(CAbstractIO &file)
+{
+	DWORD size;
+	GPOS pos;
+	CPrePoly *pPoly;
+
+
+	file << m_Unknown_a4;
+	for(pos=m_Polies; pos; )
+	{
+		pPoly = m_Polies.GetNext(pos);
+
+		file << (float)pPoly->m_PolyO.x;
+		file << (float)pPoly->m_PolyO.y;
+		file << (float)pPoly->m_PolyO.z;
+	}
+
+	size = 0;
+	for(pos=m_Polies; pos; )
+	{
+		pPoly = m_Polies.GetNext(pos);
+
+		// talon: two statements: one gives other code (0x00429327).
+		if(pPoly->GetSurface()->m_Flags & SURF_LIGHTMAP)
+		{
+			size += 2;	// The width and the height.
+			size += pPoly->m_IndexList[0].m_Indices.GetSize() * sizeof(WORD);
+		}
+	}
+
+	file << size;
+	for(pos=m_Polies; pos; )
+	{
+		pPoly = m_Polies.GetNext(pos);
+
+		if(pPoly->GetSurface()->m_Flags & SURF_LIGHTMAP)
+		{
+			file << (BYTE)pPoly->m_IndexList[0].m_Unknown_00 << (BYTE)pPoly->m_IndexList[0].m_Unknown_04;
+			file.Write(pPoly->m_IndexList[0].m_Indices.GetArray(), pPoly->m_IndexList[0].m_Indices.GetSize() * sizeof(WORD));
+		}
+	}
+}
+
+
+// ----------------------------------------------------------------------- //
+// The save's helpers (the 2001 names).
+// ----------------------------------------------------------------------- //
+
+// 0x00429af0
+DWORD CPreWorld::TagUsedSurfaces()
+{
+	GPOS		pos;
+	DWORD		nUsed;
+	CPreSurface	*pSurface;
+
+	for(pos=m_Surfaces.GetHeadPosition(); pos; )
+		m_Surfaces.GetNext(pos)->m_bUsed = FALSE;
+
+	for(pos=m_Polies; pos; )
+		m_Polies.GetNext(pos)->GetSurface()->m_bUsed = TRUE;
+
+	for(pos=m_SurfaceUsers; pos; )
+		m_SurfaceUsers.GetNext(pos)->m_pSurface->m_bUsed = TRUE;
+
+	nUsed = 0;
+	for(pos=m_Surfaces.GetHeadPosition(); pos; )
+	{
+		pSurface = m_Surfaces.GetNext(pos);
+
+		pSurface->m_UseIndex = (WORD)nUsed;
+		nUsed += pSurface->m_bUsed;
+	}
+
+	return nUsed;
+}
+
+
+// 0x00429c30
+void CPreWorld::SetupIndexMap( CMoByteArray &pointsUsed, CMoWordArray &indexMap, DWORD &nPointsUsed )
+{
+	DWORD i, k, subtract;
+	CPrePoly *pPoly;
+	GPOS pos;
+
+
+	// Init the structures.
+	pointsUsed.SetSize( m_Points.GetSize() );
+	indexMap.SetSize( m_Points.GetSize() );
+
+	memset( pointsUsed.GetArray(), 0, m_Points.GetSize() );
+
+	for( i=0; i < indexMap; i++ )
+		indexMap[i] = (WORD)i;
+
+
+	// Mark which points are used.
+	for(pos=m_Polies; pos; )
+	{
+		pPoly = m_Polies.GetNext(pos);
+
+		for( k=0; k < pPoly->NumVerts(); k++ )
+			pointsUsed[pPoly->m_pIndices[k]] = TRUE;
+	}
+
+
+	// Decrement index map stuff.
+	subtract = 0;
+	nPointsUsed = 0;
+
+	for( i=0; i < pointsUsed; i++ )
+	{
+		if( pointsUsed[i] )
+			++nPointsUsed;
+		else
+			subtract++;
+
+		indexMap[i] -= subtract;
+	}
+}
+
+
+// talon: an edge of MakePolyEdges' hash (0x10 bytes, `new` 0x10 at
+// talon: 0x00429efa). The 2001 struct; the names are ours there too.
+struct EdgeHashEntry
+{
+	DWORD			m_iPt1, m_iPt2;		// m_iPt1 < m_iPt2.
+	WORD			m_Index;
+	EdgeHashEntry	*m_pNext;
+};
+
+
+// 0x00429d80
+DWORD CPreWorld::MakePolyEdges(PolyEdges &edges)
+{
+	CMoArray<EdgeHashEntry*> edgeHash;
+	EdgeHashEntry *pEntry, *pNext;
+	GPOS pos;
+	CPrePoly *pPoly;
+	WORD *pPolyEdges;
+	DWORD i, iPoly, iPt1, iPt2, nEdges;
+
+	nEdges = m_Polies.GetSize();
+	edges.m_nPolies = nEdges;
+	edges.m_pEdges = new WORD*[nEdges];
+
+	// talon: iPoly is set before the hash (0x00429df8).
+	nEdges = 0;
+	iPoly = 0;
+	edgeHash.SetSize(m_Points.GetSize());
+	memset(edgeHash.GetArray(), 0, sizeof(EdgeHashEntry*)*edgeHash.GetSize());
+
+	for(pos=m_Polies; pos; )
+	{
+		pPoly = m_Polies.GetNext(pos);
+
+		pPolyEdges = edges.m_pEdges[iPoly] = new WORD[pPoly->NumVerts()];
+		for(i=0; i < pPoly->NumVerts(); i++)
+		{
+			iPt1 = pPoly->m_pIndices[i];
+			iPt2 = pPoly->m_pIndices[(i+1) % pPoly->NumVerts()];
+
+			pPolyEdges[i] = FindEdge(edgeHash, iPt1, iPt2);
+			if(pPolyEdges[i] == 0xFFFF)
+			{
+				pEntry = new EdgeHashEntry;
+				pEntry->m_iPt1 = iPt1 < iPt2 ? iPt1 : iPt2;
+				pEntry->m_iPt2 = iPt1 > iPt2 ? iPt1 : iPt2;
+				pEntry->m_Index = (WORD)nEdges;
+				pEntry->m_pNext = edgeHash[pEntry->m_iPt1];
+				edgeHash[pEntry->m_iPt1] = pEntry;
+
+				pPolyEdges[i] = (WORD)nEdges;
+				nEdges++;
+			}
+		}
+
+		iPoly++;
+	}
+
+	for(i=0; i < edgeHash; i++)
+	{
+		pEntry = edgeHash[i];
+		while(pEntry)
+		{
+			pNext = pEntry;
+			pEntry = pEntry->m_pNext;
+			delete pNext;
+		}
+	}
+
+	return nEdges;
+}
+
+
+// 0x0042a020
+WORD CPreWorld::FindEdge(CMoArray<EdgeHashEntry*> &edgeHash, DWORD iPt1, DWORD iPt2)
+{
+	EdgeHashEntry *pEntry;
+	DWORD iMin, iMax;
+
+	iMin = iPt1 < iPt2 ? iPt1 : iPt2;
+	iMax = iPt1 > iPt2 ? iPt1 : iPt2;
+
+	for(pEntry=edgeHash[iMin]; pEntry; pEntry=pEntry->m_pNext)
+	{
+		if(pEntry->m_iPt2 == iMax)
+			return pEntry->m_Index;
+	}
+
+	return 0xFFFF;
+}
+
+
 // 0x0042a2d0
 void CPreWorld::SetPolyIndices()
 {
@@ -842,6 +1386,80 @@ void CPreWorld::ClearPolyLightMaps()
 		pPoly->m_IndexList[0].m_Unknown_04 = 0;
 		pPoly->m_IndexList[0].m_Unknown_00 = 0;
 		pPoly->m_IndexList[0].m_Indices.SetSize(0);
+	}
+}
+
+
+// 0x0042b6d0
+// talon: m_Unknown_90 of each surface is the mean colour of the vertices
+// talon: of its polies.
+void CPreWorld::CalcSurfaceColors()
+{
+	GPOS pos;
+	MPOS polyPos;
+	CPreSurface *pSurface;
+	CPrePoly *pPoly;
+	CVector total;
+	int count;
+	DWORD i;
+
+
+	BuildSurfacePolyLists(m_Surfaces, m_Polies);
+
+	for(pos=m_Surfaces; pos; )
+	{
+		pSurface = m_Surfaces.GetNext(pos);
+
+		total.Init();
+		count = 0;
+		for(polyPos=pSurface->m_PolyList; polyPos; )
+		{
+			pPoly = pSurface->m_PolyList.GetNext(polyPos);
+
+			for(i=0; i < pPoly->NumVerts(); i++)
+			{
+				total += pPoly->Vert(i).m_Color;
+				count++;
+			}
+		}
+
+		pSurface->m_Unknown_90 = total * (1.0f / count);
+	}
+
+	TermSurfacePolyLists(m_Surfaces);
+}
+
+
+// 0x0042c1f0
+// talon: the box of the polies of the user's surface.
+void CPreWorld::GetSurfaceBoundingBox(PreSurfaceUser *pUser, PVector *pMin, PVector *pMax)
+{
+	GPOS pos;
+	CPrePoly *pPoly;
+	DWORD i;
+
+	pMin->Init((CReal)MAX_CREAL, (CReal)MAX_CREAL, (CReal)MAX_CREAL);
+	pMax->x = -pMin->x;
+	pMax->y = -pMin->y;
+	pMax->z = -pMin->z;
+
+	for(pos=m_Polies; pos; )
+	{
+		pPoly = m_Polies.GetNext(pos);
+
+		if(pPoly->m_pSurface == pUser->m_pSurface)
+		{
+			for(i=0; i < pPoly->NumVerts(); i++)
+			{
+				if(pPoly->Pt(i).x < pMin->x) pMin->x = pPoly->Pt(i).x;
+				if(pPoly->Pt(i).y < pMin->y) pMin->y = pPoly->Pt(i).y;
+				if(pPoly->Pt(i).z < pMin->z) pMin->z = pPoly->Pt(i).z;
+
+				if(pPoly->Pt(i).x > pMax->x) pMax->x = pPoly->Pt(i).x;
+				if(pPoly->Pt(i).y > pMax->y) pMax->y = pPoly->Pt(i).y;
+				if(pPoly->Pt(i).z > pMax->z) pMax->z = pPoly->Pt(i).z;
+			}
+		}
 	}
 }
 
