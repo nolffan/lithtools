@@ -143,7 +143,7 @@ SOURCE=..\..\shared\engine\geomroutines.cpp
 # End Source File
 # Begin Source File
 
-SOURCE=..\..\..\sdk\inc\ltquatbase.cpp
+SOURCE=..\..\..\sdkNOLF\inc\ltquatbase.cpp
 # End Source File
 # Begin Source File
 
