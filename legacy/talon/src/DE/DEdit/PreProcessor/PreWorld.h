@@ -94,15 +94,26 @@
 			void				TermGeometry();			// 0x00425200
 
 			void				GetBoundingBox(PVector *pMin, PVector *pMax);	// 0x0042ad40 (MakeHulls 0x00409b4d: max - min)
+			CPrePlane*			FindOrAddPlane(PVector normal, PReal dist);	// 0x0042a0f0 (the 2001 name)
 			void				SetLeafIndices();		// 0x0042a310
 			void				SetPolyIndices();		// 0x0042a2d0 (MakePVS 0x00436808: each poly's +0x60 = its index in m_Polies; talon: the 2001 name)
+			void				GetTextureNames(CMoArray<const char*> &texNames);	// 0x0042a340
+			WORD				FindTextureName(const char *pName, CMoArray<const char*> &texNames);	// 0x0042a3e0
 
 			// talon: the world stats (GetWorldStats, 0x00431220, and
 			// talon: 0x004301e0's "Num detail nodes: %d").
 			int					GetTreeDepth();			// 0x0042af80
+			void				TermLeaves();			// 0x0042b840 (the 2001 name)
+			void				ClearPolyLightMaps();	// 0x0042b890; talon: name ours
+			PVector				GetCenter();			// 0x0042ac20; talon: name ours (the box's center)
+			void				RemoveAllNodes();		// 0x0042b900 (the 2001 name)
 			DWORD				CalcVisListMemory();	// 0x0042c120
 			DWORD				NumVisibleLeaves();		// 0x0042c190
 			DWORD				NumDetailNodes();		// 0x0042c010
+			DWORD				NumNodes();				// 0x0042c070 (the 2001 name)
+			DWORD				NumPolyVerts();			// 0x0042c080 (the 2001 name)
+			DWORD				CalcVisListCount();		// 0x0042c160 (the 2001 name)
+			DWORD				NumLeafPolies();		// 0x0042c1c0 (the 2001 name)
 			DWORD				NumLightMapNodes();		// 0x0042c0d0; talon: name ours ("Number of light map nodes: %d")
 
 			// talon: other functions of this module that another module
@@ -110,15 +121,8 @@
 			// talon:   0x00424010 <- LightMapMaker, 0x0042b690, 0x0042b900, 0x0042b910
 			// talon:   0x00424090 <- LightMapMaker, 0x00423fc0
 			// talon:   0x00425350 <- BrushToWorld, BspGen
-			// talon:   0x0042a0f0 <- BspGen, Processing
-			// talon:   0x0042a430 <- Processing
-			// talon:   0x0042ac20 <- LightMapMaker
 			// talon:   0x0042b690 <- BspGen
-			// talon:   0x0042b840 <- BspHullMaker, Processing
-			// talon:   0x0042b890 <- LightMapMaker (the light map setup)
-			// talon:   0x0042b900 <- BspGen (GenerateBspTree's first call), Processing
 			// talon:   0x0042b910 <- BrushToWorld, Processing
-			// talon:   0x0042c070 <- BspHullMaker
 			// talon:   0x0042c3b0, 0x0042c3e0, 0x0042ca70, 0x0042ca90 <- Processing
 			// talon: The .dat load of one world is 0x004262a0 and its save
 			// talon: 0x00427cf0 (each called for the main world and for each
