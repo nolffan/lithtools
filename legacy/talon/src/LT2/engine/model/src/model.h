@@ -142,8 +142,9 @@
 	// ------------------------------------------------------------------------
 	// ModelLoadRequest
 	// ------------------------------------------------------------------------
-	// talon: 0x24 bytes in 2001 (the inline constructor at 0x417678, part
-	// 4's DoLoadModel 0x417194): m_pLoadedSet at 0xc and LTBOOL flags.
+	// talon: 0x20 bytes in 2000, with no m_pLoadedSet (the inline
+	// constructor, LithExport AvP2 0x10022430; Model::Load's myLoadRequest,
+	// AvP2 0x10021a2d: m_pFilename at 0xc, m_bAllChildrenLoaded at 0x1c).
 	class ModelLoadRequest
 	{
 	public:
@@ -159,7 +160,6 @@
 								m_bTreesValid = TRUE;
 								m_bSaveCountValid = TRUE;
 								m_bAllChildrenLoaded = TRUE;
-								m_pLoadedSet = NULL;
 							}
 
 		LTBOOL				IsValid() {return m_pFilename && m_pFile && m_LoadChildFn;}
@@ -174,12 +174,6 @@
 		// The model loader will call this when it wants a child model.
 		LoadChildFn			m_LoadChildFn;
 		void				*m_pLoadFnUserData;
-
-		// talon: a container the caller news before Model::Load (0x417194;
-		// the name is part 4's). Its type is the caller's and the loader's to
-		// settle: model.h can't name it, since a map of strings would need
-		// <string> and model.cpp and transformmaker have no ctype initializer.
-		void				*m_pLoadedSet;
 
 
 	// Stuff automatically set for m_LoadChildFn.
@@ -1239,6 +1233,10 @@
 		LTBOOL			LoadSockets(ILTStream &file);								// 0x430722
 		LTBOOL			LoadWeightSets(ILTStream &file);							// 0x430807
 		LTBOOL			LoadHeader(ILTStream &file, ModelAllocations &allocs);	// 0x431233
+
+		// talon: 2000's (LithExport AvP2 0x10022391): reads the header and
+		// makes m_BlockAlloc, of the size the header asks for, the allocator.
+		LTRESULT		SetupBlockAllocator(ILTStream &file, LAlloc *pAlloc);
 
 		LTBOOL			SaveAnimBindings(ILTStream &file, uint32 &chunkPos);		// 0x432286
 		LTBOOL			SaveSockets(ILTStream &file);								// 0x432742

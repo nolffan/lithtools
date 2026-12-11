@@ -32,6 +32,10 @@ class ModelAllocations;
 		LTBOOL		Load(ILTStream &str);
 		LTBOOL		Save(ILTStream &str);
 
+		// talon: 2000's (LithExport AvP2 0x10024986): the size of the block
+		// a model of these counts needs.  FALSE if there is no node.
+		LTBOOL		CalcAllocationSize(uint32 &size);
+
 	public:
 
 		// Note that the AnimInfos aren't handled in here because it can't pre-store

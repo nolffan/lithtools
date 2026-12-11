@@ -3,9 +3,10 @@
 #include "bdefs.h"
 #include "modelallocations.h"
 
-// talon: the module opens with std::ctype<unsigned short>::id's 21-byte
-// initializer (0x432cbb), which only <xlocale> (via <string>) gives it.
-#include <string>
+// talon: 2000's has no std::ctype<unsigned short>::id initializer (it
+// opens with the constructor, LithExport AvP2 0x10024410): no <string>.
+
+static uint32 WordAlign(uint32 total);
 
 //-----------------------------------------------------------------------------
 //-----------------------------------------------------------------------------
@@ -153,4 +154,55 @@ LTBOOL ModelAllocations::Save(ILTStream &str)
 	str << m_StringLengths;
 
 	return str.ErrorStatus() == LT_OK;
+}
+
+
+//-----------------------------------------------------------------------------
+// talon: 2000's (LithExport AvP2 0x10024986, NOLF 0x1004f800): the size of
+// the block that a model of these counts needs, each element word aligned.
+//-----------------------------------------------------------------------------
+LTBOOL ModelAllocations::CalcAllocationSize(uint32 &size)
+{
+	uint32 nChildNodes;
+
+	if(m_nLODs < 1)
+		return LTFALSE;
+
+	size = 0;
+	nChildNodes = m_nNodes - 1;
+
+	size += m_nStrings * WordAlign(sizeof(ModelString));					// All the strings.
+	size += WordAlign(m_StringLengths + m_nStrings*3);
+	size += WordAlign(sizeof(NodeKeyFrame)) * m_nKeyFrames * m_nNodes;		// AnimNode::m_KeyFrames.
+	size += WordAlign(sizeof(AnimNode*)) * nChildNodes * m_nParentAnims;	// AnimNode::m_Children arrays.
+	size += WordAlign(sizeof(AnimNode)) * nChildNodes * m_nParentAnims;		// AnimNodes.
+	size += WordAlign(sizeof(AnimKeyFrame)) * m_nKeyFrames;					// ModelAnim::m_KeyFrames.
+	size += WordAlign(sizeof(AnimNode*)) * m_nNodes * m_nParentAnims;		// ModelAnim::m_AnimNodes.
+	size += WordAlign(sizeof(ModelNode*)) * nChildNodes;					// ModelNode::m_Children arrays.
+	size += WordAlign(sizeof(ModelNode)) * nChildNodes;						// ModelNodes.
+	size += WordAlign(sizeof(CIRelation)) * m_nChildModels * m_nNodes;		// ChildInfo::m_Relation.
+	size += WordAlign(sizeof(ModelTri)) * m_nTris;							// PieceLOD::m_Tris.
+	size += WordAlign(sizeof(ModelVert)) * m_nVerts;						// PieceLOD::m_Verts.
+	size += WordAlign(sizeof(PieceLOD)) * (m_nLODs - 1) * m_nPieces;		// ModelPiece::m_LODs.
+	size += WordAlign(sizeof(ModelPiece*)) * m_nPieces;						// Model::m_Pieces array.
+	size += WordAlign(sizeof(ModelPiece)) * m_nPieces;						// Model::m_Pieces.
+	size += WordAlign(sizeof(float)) * m_nWeightSets * m_nNodes;			// WeightSet::m_Weights.
+	size += WordAlign(sizeof(WeightSet*)) * m_nWeightSets;					// Model::m_WeightSets array.
+	size += WordAlign(sizeof(WeightSet)) * m_nWeightSets;					// Model::m_WeightSets.
+	size += WordAlign(sizeof(ModelSocket*)) * m_nSockets;					// Model::m_Sockets array.
+	size += WordAlign(sizeof(ModelSocket)) * m_nSockets;					// Model::m_Sockets.
+	size += WordAlign(sizeof(float)) * (m_nLODs - 1);						// Model::m_LODs.
+	size += WordAlign(sizeof(NewVertexWeight)) * m_nVertexWeights;			// Model::m_VertexWeights.
+	size += WordAlign(sizeof(LTMatrix)) * m_nNodes;							// Model::m_Transforms.
+	size += WordAlign(sizeof(ModelNode*)) * m_nNodes;						// Model::m_FlatNodeList.
+	size += WordAlign(sizeof(ChildInfo)) * (m_nChildModels - 1);			// Model::m_ChildModels.
+	size += WordAlign(sizeof(ModelAnim)) * m_nParentAnims;					// Model::m_Anims.
+
+	return LTTRUE;
+}
+
+
+static uint32 WordAlign(uint32 total)
+{
+	return (total + 3) & ~3;
 }
