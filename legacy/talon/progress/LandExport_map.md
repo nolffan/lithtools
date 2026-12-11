@@ -69,10 +69,13 @@ sources as the tree has them now, not changed).
 | EditObjects.cpp | 0x100032c0 | 0x10003310 | 28 / 30 | 14, 1,935 of 3,605 B | 16, 1,494 of 3,164 B | sharedNOLF/world |
 | EditPoly.cpp | 0x10004180 | 0x10004040 | 14 / 15 | 11, 2,266 of 2,602 B | 12, 2,528 of 2,864 B | sharedNOLF/world |
 | EditRegion.cpp | 0x10004c10 | 0x10004be0 | 46 / 40 | 31, 4,757 of 5,705 B | 26, 4,191 of 5,135 B | sharedNOLF/world |
+| genericprop_setup.cpp | 0x10006190 | 0x10005f00 | 6 / 6 | 6, all | 6, all | sharedNOLF/engine (2026-12-11; no 2001 global, TOOLS_2000) |
 | geomroutines.cpp | 0x10006370 | 0x100060e0 | 6 / 6 | 6, all | 6, all | sharedNOLF/engine |
 | LandExport.cpp (the exporter) | 0x10006760 | 0x100064d0 | 75 / 76 | 2 (templates) | 3 (templates) | none: to write |
-| ltengineobjects.cpp | 0x1000bd70 | 0x1000bb20 | 112 / 112 | 4, 128 of 14,675 B | 22, 9,452 of 14,303 B | sdkNOLF/inc (NOLF); AvP2's SDK headers for AvP2 |
-| node_ops.cpp | 0x1000f9d0 | 0x1000f640 | 12 / 12 | 7, 1,495 of 2,741 B | 7, 1,723 of 2,969 B | sharedNOLF/world |
+| ltengineobjects.cpp | 0x1000bd70 | 0x1000bb20 | 112 / 112 | 4, 128 of 14,675 B | 22, 9,452 of 14,303 B | LandExport/ (2026-12-11: sdkNOLF/inc's copy for both, with the headers of each game's SDK) |
+| ltquatbase.cpp | 0x1000f9d0 | 0x1000f640 | 1 / 1 | 1, all | 1, all | the SDK of each game (2026-12-11): quat_ConvertFromMatrix, which MatrixToRotation calls |
+| Navigator.cpp | 0x1000fae0 | 0x1000f750 | 3 / 3 | 3, all | 3, all | DEdit/draw (2026-12-11): the three SaveTBW, which CEditRegion::SaveFile calls |
+| node_ops.cpp | 0x1000fd40 | 0x1000f9b0 | 8 / 8 | (2026-12-11) all but templates | all but templates | sharedNOLF/world |
 | PropList.cpp | 0x100104e0 | 0x10010230 | 48 / 49 | 40, 1,905 of 2,110 B | 40, 1,905 of 2,120 B | sharedNOLF/world |
 | WorldNode.cpp | 0x10010ea0 | 0x10010c00 | 31 / 34 | 21, 1,868 of 2,152 B | 25, 2,235 of 2,509 B | sharedNOLF/world |
 | StdLith (library) | 0x100117e0 | 0x100116b0 | 78 / 77 | 59, 7,356 of 8,004 B | 58, 7,405 of 7,989 B | lithshared/stdlith, stdlithNOLF headers |
@@ -175,9 +178,21 @@ reason:
   the same in the two images.
 - **ltengineobjects.cpp** is also a little older in AvP2: sdkNOLF's copy
   matches 79 of its functions in NOLF's image and 56 in AvP2's.
-- One function at AvP2 0x10004ac0 (267 bytes, near the end of EditPoly's
-  part) has no equal in the NOLF image, and NOLF has one at 0x10004ad0
-  (262 bytes) that AvP2 has not.
+- CEditPoly::SetupBaseTextureSpace (AvP2 0x10004ac0, NOLF 0x10004980,
+  267 bytes; 2026-12-11) is in both images. Its loop counter is a uint32
+  in AvP2's build (`jb`) and an int in NOLF's (`jl`): the one function
+  whose code differs, under AVP2_BUILD. NOLF's 0x10004ad0 is a folded
+  CMoArray GenAppend that many vtables share.
+- The AvP2 image's SDK is neither NOLF's nor AvP2's retail one
+  (2026-12-11): ObjectCreateStruct has no m_UserFlags (the strings at
+  +0x2fc, not +0x300) but four skins; ILTServer's function-pointer members
+  are 0xc bytes later than in the retail header (GetPropGeneric +0x13c,
+  not +0x130), m_pCommonLT is at +0x274 (retail +0x8), and the vtable
+  differs (GetObjectFlags at 0x140, retail 0x1b4). ltengineobjects'
+  EngineMessageFns stay near in the AvP2 image until that header is
+  written. NOLF's image has one ILTServer virtual fewer before
+  RemoveObject than sdkNOLF (RemoveObject 0xd8, GetObjectFlags 0x1a4,
+  FindNamedObjects 0x13c); nothing in the image says which one.
 - `init` and the rest of LandExport.cpp are the same code at other
   addresses.
 
