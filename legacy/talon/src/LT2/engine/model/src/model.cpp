@@ -3137,6 +3137,51 @@ LTBOOL Model::GetSocketTransform(ModelSocket *pSocket, LTMatrix *pSocketTransfor
 }
 
 
+// talon: 2000's (NOLF 0x1002bbb0; the names are ours, the argument names
+// are the assert's): the socket's transform for one animation time.
+LTBOOL Model::GetSocketTransform(AnimTimeRef *pTime, uint32 iSocket, 
+	LTMatrix *pBaseTransform, LTMatrix *pOutTransform)
+{
+	TransformMaker tMaker;
+
+	ASSERT(pTime && pBaseTransform && pOutTransform);
+	if(!pTime || !pBaseTransform || !pOutTransform)
+		return FALSE;
+
+	tMaker.m_Anims[0] = *pTime;
+	tMaker.m_nAnims = 1;
+	tMaker.m_pStartMat = pBaseTransform;
+	return GetSocketTransform(&tMaker, iSocket, pOutTransform);
+}
+
+
+// talon: 2000's (NOLF 0x1002bd90, one function of 238 bytes: the table
+// splits it at 0x1002be1a): the socket's transform with the transforms
+// of the nodes from the root to the socket's node.
+LTBOOL Model::GetSocketTransform(TransformMaker *pMaker, uint32 iSocket, LTMatrix *pOutTransform)
+{
+	ModelSocket *pSocket;
+	LTMatrix mSocket;
+
+
+	ASSERT(pOutTransform);
+	if(!pOutTransform || iSocket >= NumSockets())
+		return FALSE;
+
+	pSocket = GetSocket(iSocket);
+	if(pSocket->m_iNode >= NumNodes())
+		return FALSE;
+
+	pMaker->m_pOutput = LTNULL;
+	if(!pMaker->GetNodeTransform(pSocket->m_iNode))
+		return FALSE;
+
+	pSocket->ConvertToMatrix(mSocket);
+	MatMul(pOutTransform, &m_Transforms[pSocket->m_iNode], &mSocket);
+	return TRUE;
+}
+
+
 // talon: 2001's looks at the base LOD only (0x42c6c5).
 LTBOOL Model::AnyVertsWeightedToNode(uint32 iNode)
 {

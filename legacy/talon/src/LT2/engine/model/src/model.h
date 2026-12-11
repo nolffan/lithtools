@@ -1450,6 +1450,12 @@
 		
 		// Gets the socket's transform, assumes the transforms for the model are already setup.
 		LTBOOL			GetSocketTransform(ModelSocket *pSocket, LTMatrix *pSocketTransform);
+
+		// talon: 2000's (NOLF 0x1002bbb0, 0x1002bd90): the socket's transform
+		// for one animation time, or with a TransformMaker set up already.
+		LTBOOL			GetSocketTransform(AnimTimeRef *pTime, uint32 iSocket, 
+			LTMatrix *pBaseTransform, LTMatrix *pOutTransform);
+		LTBOOL			GetSocketTransform(TransformMaker *pMaker, uint32 iSocket, LTMatrix *pOutTransform);
 		
 		CMoArray<ModelSocket*,NoCache>	m_Sockets;
 		
