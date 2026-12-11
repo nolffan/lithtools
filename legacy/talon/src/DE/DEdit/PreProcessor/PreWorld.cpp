@@ -206,6 +206,11 @@ void CPreWorld::TermGeometry()
 // ----------------------------------------------------------------------- //
 
 // The .dat file's version (the name is ours).
+// talon: the 2001 value (engine/bdefs.h). The image stores it as the
+// talon: float 1e37 widened to a double (0x479e17b8 40000000, 0x0042ad4f), so
+// talon: the casts go through CReal.
+#define MAX_CREAL	1E+37
+
 #define CURRENT_DAT_VERSION		50
 
 
@@ -818,8 +823,9 @@ void CPreWorld::TermLeaves()
 }
 
 
-// 0x0042b890: the light map of each poly is cleared. Name ours.
-void CPreWorld::TermLightMaps()
+// 0x0042b890: the light map of each poly is cleared. Name ours (tp-c's,
+// talon: LightMapMaker calls it).
+void CPreWorld::ClearPolyLightMaps()
 {
 	GPOS pos;
 	CPrePoly *pPoly;
@@ -844,4 +850,46 @@ void CPreWorld::TermLightMaps()
 void CPreWorld::RemoveAllNodes()
 {
 	GDeleteAndRemoveElements(m_Nodes);
+}
+
+
+// 0x0042ad40
+// talon: the box of the polies' points, moved by m_WorldTranslation.
+void CPreWorld::GetBoundingBox(PVector *pMin, PVector *pMax)
+{
+	GPOS pos;
+	CPrePoly *pPoly;
+	PVector vec;
+	DWORD i;
+
+	pMin->Init((CReal)MAX_CREAL, (CReal)MAX_CREAL, (CReal)MAX_CREAL);
+	pMax->Init((CReal)-MAX_CREAL, (CReal)-MAX_CREAL, (CReal)-MAX_CREAL);
+
+	for(pos=m_Polies; pos; )
+	{
+		pPoly = m_Polies.GetNext(pos);
+
+		for(i=0; i < pPoly->NumVerts(); i++)
+		{
+			vec = pPoly->Pt(i) + m_WorldTranslation;
+
+			if(vec.x < pMin->x) pMin->x = vec.x;
+			if(vec.y < pMin->y) pMin->y = vec.y;
+			if(vec.z < pMin->z) pMin->z = vec.z;
+
+			if(vec.x > pMax->x) pMax->x = vec.x;
+			if(vec.y > pMax->y) pMax->y = vec.y;
+			if(vec.z > pMax->z) pMax->z = vec.z;
+		}
+	}
+}
+
+
+// 0x0042ac20: the center of the bounding box. Name ours.
+PVector CPreWorld::GetCenter()
+{
+	PVector vMin, vMax;
+
+	GetBoundingBox(&vMin, &vMax);
+	return vMin + (vMax - vMin) * 0.5;
 }
