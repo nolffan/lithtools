@@ -2,60 +2,25 @@
 // model_save.cpp
 // tools
 // create binary data from lta.
-// talon: 2001's .abc writer, written from the image (0x43208c..0x432cbb):
-// the same chunks model_load reads, file version 12.  Build 69's
-// model_save.cpp (an LTB-era writer with compressed animation) kept only
-// the shape of the Save members; their bodies here are the image's.
+// talon: the .abc writer of 2000, written from the two LithExport.dll
+// images (AvP2 0x10023140..0x100240d0, NOLF 0x1004cc00..0x1004e7e0): the
+// chunks model_load reads, file version 12.  The local names give the AvP2
+// image's frame slots (cl 8447 /Od orders a scope's locals by a hash of
+// their names); the NOLF image gives their order.
 // ------------------------------------------------------------------------
 #include <windows.h>
 #include "stdlith.h"
 #include "model.h"
-
-// talon: the module opens with std::ctype<unsigned short>::id's 21-byte
-// initializer (0x43208c), which only <xlocale> (via <string>) gives it.
-#include <string>
 #include "sysstreamsim.h"
 #include "modelallocations.h"
 
-#include <vector>
-
-using namespace std ;
-
-// talon: the LT2 SDK's ltrotation.h has no stream operators for a rotation;
-// the image's are out of line (0x435b08, 0x435b46, after pixelformat), so
-// simple_dalloc.cpp defines them.
+// talon: the SDK's ltrotation.h has no stream functions for a rotation;
+// simple_dalloc.cpp defines them, out of line.
 void LTStream_Write(ILTStream *pStream, LTRotation &quat);
 
-
-// ------------------------------------------------------------------------
-// mod_StartChunk (0x43236e)
-// Ends the previous chunk (writes the new chunk's offset into its "next"
-// slot) and starts a new one: its name and a -1 "next" slot.  Returns
-// where that slot is.
-// ------------------------------------------------------------------------
-static uint32 mod_StartChunk(ILTStream *pStream, const char *pName, uint32 prevChunk)
-{
-	uint32 nextPos;
-
-	if(prevChunk != (uint32)-1)
-	{
-		uint32 curPos;
-
-		pStream->GetPos(&curPos);
-		pStream->SeekTo(prevChunk);
-		pStream->WriteVal(curPos);
-		pStream->SeekTo(curPos);
-	}
-
-	pStream->WriteString((char*)pName);
-	pStream->GetPos(&nextPos);
-	pStream->WriteVal((uint32)-1);
-
-	return nextPos;
-}
+uint32 mod_StartChunk(ILTStream *pStream, const char *pName, uint32 prevChunk);
 
 
-// 0x4320ad
 LTBOOL AnimNode::Save(ILTStream &file)
 {
 	uint32 i;
@@ -78,7 +43,6 @@ LTBOOL AnimNode::Save(ILTStream &file)
 }
 
 
-// 0x43211e
 LTBOOL ModelAnim::Save(ILTStream &file)
 {
 	uint32 i;
@@ -89,7 +53,7 @@ LTBOOL ModelAnim::Save(ILTStream &file)
 	file << m_InterpolationMS;
 
 	file.WriteVal(m_KeyFrames.GetSize());
-	for(i=0; i < m_KeyFrames; i++)
+	for(i=0; i < m_KeyFrames.GetSize(); i++)
 	{
 		pKeyFrame = &m_KeyFrames[i];
 
@@ -97,11 +61,10 @@ LTBOOL ModelAnim::Save(ILTStream &file)
 		file.WriteString(pKeyFrame->m_pString);
 	}
 
-	return m_pRootNode->Save(file);
+	return GetRootNode()->Save(file);
 }
 
 
-// 0x4321a7
 LTBOOL ModelNode::Save(ILTStream &file)
 {
 	uint32 i, j;
@@ -129,46 +92,42 @@ LTBOOL ModelNode::Save(ILTStream &file)
 }
 
 
-// 0x432242
 LTBOOL AnimInfo::Save(ILTStream &file)
 {
-	file << m_vDims.x;
-	file << m_vDims.y;
-	file << m_vDims.z;
+	file << m_vDims.x << m_vDims.y << m_vDims.z;
 
 	return m_pAnim ? m_pAnim->Save(file) : LTFALSE;
 }
 
 
-// 0x432286
-// talon: 2001's starts its own chunk (chunkPos is the previous one's).
+// Starts its own chunk (chunkPos is the previous one's).
 LTBOOL Model::SaveAnimBindings(ILTStream &file, uint32 &chunkPos)
 {
-	uint32 i, j, nAnims;
+	uint32 i, j, nParentAnims;
 	ChildInfo *pInfo;
 	AnimInfo *pAnimInfo;
 
 	chunkPos = mod_StartChunk(&file, "AnimBindings", chunkPos);
 
-	for(i=0; i < m_nChildModels; i++)
+	for(i=0; i < NumChildModels(); i++)
 	{
-		pInfo = m_ChildModels[i];
+		pInfo = GetChildModel(i);
 
 		if(pInfo->m_pModel)
 		{
-			nAnims = pInfo->m_pModel->CalcNumParentAnims();
-			file << nAnims;
+			nParentAnims = pInfo->m_pModel->CalcNumParentAnims();
+			file << nParentAnims;
 
-			for(j=0; j < nAnims; j++)
+			for(j=0; j < nParentAnims; j++)
 			{
 				pAnimInfo = &m_Anims[pInfo->m_AnimOffset + j];
 
-				if(pAnimInfo->m_pChildInfo->m_pParentModel == this)
-				{
-					file.WriteString(pAnimInfo->m_pAnim->GetName());
-					LTStream_Write(&file, pAnimInfo->m_vDims);
-					LTStream_Write(&file, pAnimInfo->m_vTranslation);
-				}
+				if(pAnimInfo->m_pChildInfo->m_pParentModel != this)
+					continue;
+
+				file.WriteString(pAnimInfo->m_pAnim->GetName());
+				file << pAnimInfo->m_vDims;
+				file << pAnimInfo->m_vTranslation;
 			}
 		}
 		else
@@ -181,12 +140,35 @@ LTBOOL Model::SaveAnimBindings(ILTStream &file, uint32 &chunkPos)
 }
 
 
-// 0x4323da
+// ------------------------------------------------------------------------
+// Ends the previous chunk (writes the new chunk's offset into its "next"
+// slot) and starts a new one: its name and a -1 "next" slot.  Returns
+// where that slot is.
+// ------------------------------------------------------------------------
+uint32 mod_StartChunk(ILTStream *pStream, const char *pName, uint32 prevChunk)
+{
+	uint32 curPos, nextPos;
+
+	if(prevChunk != (uint32)-1)
+	{
+		curPos = pStream->GetPos();
+		pStream->SeekTo(prevChunk);
+		*pStream << curPos;
+		pStream->SeekTo(curPos);
+	}
+
+	pStream->WriteString((char*)pName);
+	nextPos = pStream->GetPos();
+	pStream->WriteVal((uint32)-1);
+
+	return nextPos;
+}
+
+
 LTBOOL ChildInfo::Save(ILTStream &file)
 {
 	uint32 i;
-	CIRelation defRelation;
-	LTRotation *pRot;
+	CIRelation rel;
 
 	if(!m_pParentModel)
 		return LTFALSE;
@@ -197,43 +179,39 @@ LTBOOL ChildInfo::Save(ILTStream &file)
 	{
 		if(i < m_Relation.GetSize())
 		{
-			LTStream_Write(&file, m_Relation[i].m_Pos);
-			pRot = &m_Relation[i].m_Rot;
+			file << m_Relation[i].m_Pos;
+			file << m_Relation[i].m_Rot;
 		}
 		else
 		{
-			defRelation.m_Pos.Init();
-			defRelation.m_Rot.Init();
-			LTStream_Write(&file, defRelation.m_Pos);
-			pRot = &defRelation.m_Rot;
+			rel.m_Pos.Init(0.0f, 0.0f, 0.0f);
+			rel.m_Rot.Init(0.0f, 0.0f, 0.0f, 1.0f);
+			file << rel.m_Pos;
+			file << rel.m_Rot;
 		}
-
-		LTStream_Write(&file, *pRot);
 	}
 
 	return LTTRUE;
 }
 
 
-// 0x43247d
 LTBOOL PieceLOD::Save(ILTStream &file)
 {
-	uint32 i, j;
 	ModelVert *pVert;
+	uint32 i, j;
 
-	file.WriteVal(m_Tris.GetSize());
-	for(i=0; i < m_Tris; i++)
+	file.WriteVal((uint32)m_Tris);
+	for(i=0; i < m_Tris.GetSize(); i++)
 	{
 		for(j=0; j < 3; j++)
 		{
-			file << m_Tris[i].m_UVs[j].tu;
-			file << m_Tris[i].m_UVs[j].tv;
+			file << m_Tris[i].m_UVs[j].tu << m_Tris[i].m_UVs[j].tv;
 			file << m_Tris[i].m_Indices[j];
 		}
 	}
 
 	file.WriteVal(m_Verts.GetSize());
-	for(i=0; i < m_Verts; i++)
+	for(i=0; i < m_Verts.GetSize(); i++)
 	{
 		pVert = &m_Verts[i];
 
@@ -243,30 +221,22 @@ LTBOOL PieceLOD::Save(ILTStream &file)
 		for(j=0; j < pVert->m_nWeights; j++)
 		{
 			file << pVert->m_Weights[j].m_iNode;
-			file << pVert->m_Weights[j].m_Vec[0];
-			file << pVert->m_Weights[j].m_Vec[1];
-			file << pVert->m_Weights[j].m_Vec[2];
-			file << pVert->m_Weights[j].m_Vec[3];
+			file << pVert->m_Weights[j].m_Vec[0] << pVert->m_Weights[j].m_Vec[1] << pVert->m_Weights[j].m_Vec[2] << pVert->m_Weights[j].m_Vec[3];
 		}
 
-		file << pVert->m_Vec.x;
-		file << pVert->m_Vec.y;
-		file << pVert->m_Vec.z;
-		file << pVert->m_Normal.x;
-		file << pVert->m_Normal.y;
-		file << pVert->m_Normal.z;
+		file << pVert->m_Vec.x << pVert->m_Vec.y << pVert->m_Vec.z;
+		file << pVert->m_Normal.x << pVert->m_Normal.y << pVert->m_Normal.z;
 	}
 
 	return LTTRUE;
 }
 
 
-// 0x43263f
 LTBOOL ModelPiece::Save(ILTStream &file)
 {
 	uint32 i;
 
-	if(NumLODs() != m_pModel->NumLODs())
+	if(NumLODs() != GetModel()->NumLODs())
 		return LTFALSE;
 
 	file.WriteVal((uint16)m_iTexture);
@@ -281,7 +251,7 @@ LTBOOL ModelPiece::Save(ILTStream &file)
 	if(!PieceLOD::Save(file))
 		return LTFALSE;
 
-	for(i=0; i < m_LODs; i++)
+	for(i=0; i < m_LODs.GetSize(); i++)
 	{
 		if(!m_LODs[i].Save(file))
 			return LTFALSE;
@@ -291,7 +261,6 @@ LTBOOL ModelPiece::Save(ILTStream &file)
 }
 
 
-// 0x4326f5
 LTBOOL WeightSet::Save(ILTStream &file)
 {
 	uint32 i;
@@ -299,7 +268,7 @@ LTBOOL WeightSet::Save(ILTStream &file)
 	file.WriteString(m_Name);
 
 	file.WriteVal(m_Weights.GetSize());
-	for(i=0; i < m_Weights; i++)
+	for(i=0; i < m_Weights.GetSize(); i++)
 	{
 		file << m_Weights[i];
 	}
@@ -308,36 +277,34 @@ LTBOOL WeightSet::Save(ILTStream &file)
 }
 
 
-// 0x432742
 LTBOOL Model::SaveSockets(ILTStream &file)
 {
 	uint32 i;
 	ModelSocket *pSocket;
 
-	file.WriteVal(m_Sockets.GetSize());
-	for(i=0; i < m_Sockets; i++)
+	file.WriteVal(NumSockets());
+	for(i=0; i < NumSockets(); i++)
 	{
-		pSocket = m_Sockets[i];
+		pSocket = GetSocket(i);
 
 		file << pSocket->m_iNode;
 		file.WriteString(pSocket->m_Name);
-		LTStream_Write(&file, pSocket->m_Rot);
-		LTStream_Write(&file, pSocket->m_Pos);
+		file << pSocket->m_Rot;
+		file << pSocket->m_Pos;
 	}
 
 	return LTTRUE;
 }
 
 
-// 0x4327c1
 LTBOOL Model::SaveWeightSets(ILTStream &file)
 {
 	uint32 i;
 
-	file.WriteVal(m_WeightSets.GetSize());
-	for(i=0; i < m_WeightSets; i++)
+	file.WriteVal(NumWeightSets());
+	for(i=0; i < NumWeightSets(); i++)
 	{
-		if(!m_WeightSets[i]->Save(file))
+		if(!GetWeightSet(i)->Save(file))
 			return LTFALSE;
 	}
 
@@ -345,18 +312,24 @@ LTBOOL Model::SaveWeightSets(ILTStream &file)
 }
 
 
-// 0x43280b (the name is ours: Save's body)
+// (the name is ours: Save's body)
 LTBOOL Model::SaveToStream(ILTStream &file)
 {
-	uint32 i, chunkPos, nodesPos;
+	uint32 i, lastChunkPos;
+	ChildInfo *pChildModel;
+	AnimInfo *pAnim;
 	ModelAllocations allocs;
-	ChildInfo *pInfo;
-	AnimInfo *pAnimInfo;
 
-	// Our save index changes with each save.
-	m_SelfChildModel.m_SaveIndex++;
 
-	chunkPos = mod_StartChunk(&file, "Header", (uint32)-1);
+	// Our save index changes with each save.  (It is how a model that
+	// binds this one as a child model sees that its animation bindings are
+	// out of date.)
+	// talon: NOLF's assert below is on the function's line + 0xc.
+	SetSaveIndex(GetSaveIndex() + 1);
+	ASSERT(m_CommandString);
+
+	lastChunkPos = (uint32)-1;
+	lastChunkPos = mod_StartChunk(&file, "Header", lastChunkPos);
 	file.WriteVal((uint32)12);
 
 	if(!allocs.InitFromModel(this) || !allocs.Save(file))
@@ -370,52 +343,67 @@ LTBOOL Model::SaveToStream(ILTStream &file)
 	for(i=0; i < 62; i++)
 		file.WriteVal((uint8)0);
 
-	for(i=0; i < m_LODs; i++)
+	for(i=0; i < m_LODs.GetSize(); i++)
 		file << m_LODs[i].m_Dist;
 
 	// Pieces.
-	chunkPos = mod_StartChunk(&file, "Pieces", chunkPos);
+	lastChunkPos = mod_StartChunk(&file, "Pieces", lastChunkPos);
 	file.WriteVal(CalcNumVertexWeights());
-	file.WriteVal(m_Pieces.GetSize());
-	for(i=0; i < m_Pieces; i++)
+	file.WriteVal(NumPieces());
+	for(i=0; i < NumPieces(); i++)
 	{
-		if(!m_Pieces[i]->Save(file))
+		if(!GetPiece(i)->Save(file))
 			return LTFALSE;
 	}
 
 	// Nodes.
-	nodesPos = mod_StartChunk(&file, "Nodes", chunkPos);
-	if(!GetRootNode()->Save(file) || !SaveWeightSets(file))
+	lastChunkPos = mod_StartChunk(&file, "Nodes", lastChunkPos);
+	if(!GetRootNode()->Save(file))
+		return LTFALSE;
+
+	if(!SaveWeightSets(file))
 		return LTFALSE;
 
 	// Child models.
-	chunkPos = mod_StartChunk(&file, "ChildModels", nodesPos);
-	file.WriteVal(m_nChildModels);
-	for(i=0; i < m_nChildModels; i++)
+	lastChunkPos = mod_StartChunk(&file, "ChildModels", lastChunkPos);
+	file.WriteVal(NumChildModels());
+	for(i=0; i < NumChildModels(); i++)
 	{
-		pInfo = m_ChildModels[i];
+		pChildModel = GetChildModel(i);
 
-		if(i != 0)
-			file.WriteString(pInfo->m_pFilename);
+		// The first is the model itself: it has no file name.
+		if(i == 0)
+		{
+		}
+		else
+		{
+			file.WriteString(pChildModel->m_pFilename);
+		}
 
-		if(!pInfo->Save(file))
+		if(!pChildModel->Save(file))
 			return LTFALSE;
 	}
 
 	// Animations.
-	chunkPos = mod_StartChunk(&file, "Animation", chunkPos);
+	lastChunkPos = mod_StartChunk(&file, "Animation", lastChunkPos);
 	file.WriteVal(CalcNumParentAnims());
-	for(i=0; i < m_Anims; i++)
+	for(i=0; i < m_Anims.GetSize(); i++)
 	{
-		pAnimInfo = &m_Anims[i];
+		pAnim = GetAnimInfo(i);
 
-		if(pAnimInfo->GetAnimOwner() == this && !pAnimInfo->Save(file))
-			return LTFALSE;
+		if(pAnim->GetAnimOwner() == this)
+		{
+			if(!pAnim->Save(file))
+				return LTFALSE;
+		}
 	}
 
 	// Sockets and animation bindings.
-	chunkPos = mod_StartChunk(&file, "Sockets", chunkPos);
-	if(!SaveSockets(file) || !SaveAnimBindings(file, chunkPos))
+	lastChunkPos = mod_StartChunk(&file, "Sockets", lastChunkPos);
+	if(!SaveSockets(file))
+		return LTFALSE;
+
+	if(!SaveAnimBindings(file, lastChunkPos))
 		return LTFALSE;
 
 	return file.ErrorStatus() == LT_OK;
@@ -457,13 +445,60 @@ LTBOOL Model::ForceAnimOrder()
 }
 
 
-// 0x432bb7
+// ------------------------------------------------------------------------
+// The NOLF image's debug build then saves the model again to memory, loads
+// it into a model that counts its allocations, and asserts that the header's
+// allocation size is enough (NOLF 0x1004e180).
+// ------------------------------------------------------------------------
 LTBOOL Model::Save(ILTStream &file)
 {
 	ModelLoadRequest request;
 
 	ForceAnimOrder();
-	return SaveToStream(file) != LTFALSE;
+	if(!SaveToStream(file))
+		return LTFALSE;
+
+#ifdef _DEBUG
+	ILTStream *pStream;
+	LAllocCount allocCount(&g_DefAlloc);
+	Model testModel(&allocCount, &g_DefAlloc);
+	uint32 testAllocationSize;
+	ModelAllocations allocs;
+
+	pStream = streamsim_OpenMemStream(1024*1024);
+	if(!pStream || !SaveToStream(*pStream))
+	{
+		if(pStream)
+			pStream->Release();
+		return LTFALSE;
+	}
+
+	pStream->SeekTo(0);
+	request.m_pFile = pStream;
+	request.m_bLoadChildModels = LTFALSE;
+	if(testModel.Load(&request) != LT_OK)
+	{
+		pStream->Release();
+		return LTFALSE;
+	}
+
+	pStream->Release();
+
+	// The model that was loaded from the copy counted each allocation.
+	// The header's counts of this model give the size of the block that the
+	// engine allocates for it.  If the loaded model used more memory than
+	// that, the counts (or the sizes CalcAllocationSize gives to them) are
+	// wrong, and the engine's block would be too small.
+	// talon: the NOLF image's asserts are on the function's lines + 0x2a,
+	// + 0x2b and + 0x2c (0x1004e334); these comment lines keep that
+	// distance from the function's first line.
+	//
+	ASSERT(allocs.InitFromModel(this));
+	ASSERT(allocs.CalcAllocationSize(testAllocationSize));
+	ASSERT(allocCount.m_TotalMemoryAllocated <= testAllocationSize);
+#endif
+
+	return LTTRUE;
 }
 
 
@@ -471,8 +506,8 @@ LTBOOL Model::Save(ILTStream &file)
 // Copies pSrc into this model by saving it to memory and loading it back.
 LTBOOL Model::CopyModel(Model *pSrc)
 {
-	ModelLoadRequest request;
 	LTBOOL bRet;
+	ModelLoadRequest request;
 
 	bRet = LTFALSE;
 	request.m_pFile = streamsim_OpenMemStream(0xFFFF);
