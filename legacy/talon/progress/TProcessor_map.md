@@ -1,0 +1,208 @@
+# TProcessor.exe (NOLF Tools 001): the map of the image
+
+The DirectEngine World Processor: a console program that compiles an `.ed`
+world into a `.dat` file. Built 1998-05-31. The PDB path is
+`F:\Proj\DE\DEdit\TProcessor\Release\TProcessor.pdb`. NOLF Tools 001
+(2001-01) still ships it, unchanged since 1998. The image has 1,841 rows in
+its function table, and 0x51082 bytes of `.text`.
+
+## What built it
+
+There is no Rich header. The linker is 5.10 (Visual C++ 5.0). The image has
+code of two compilers:
+
+- **Its own code is Intel C/C++, a version older than 4.0.** We do not
+  have this compiler. These are the signs:
+  - every function starts on a 16-byte boundary, with `lea 0x0(%esi),%esi`
+    and `mov %esi,%esi` as padding (0x401056);
+  - the literals and the floating-point constants are in a `.data1`
+    section (0x45e000..0x461770), and the EH tables too;
+  - the stack frame is aligned to 8, not 16: a call with one argument
+    reserves it with `push %esi` (0x4014e0);
+  - there is an `fwait` before the `ret` of each function that uses the
+    FPU (0x4015c8, 0x43433f);
+  - floating-point compares read the status word with `fnstsw %ax; and
+    $0x4000,%eax` (0x4015f2), not `sahf`;
+  - Intel's `libm` is linked (0x43ad40..0x43b2f0: `sin`, `cos`, `floor`,
+    `ceil`, `fmod`, `modf`, and the `CONST` section). Its SCCS strings
+    (0x455496: `floor.c 1.3.6.1 08/01/96`) are older than icl 4.0's
+    (`1.6.7.1 08/28/98`) and icl 4.5's (1999).
+
+  icl 4.0 (`toolchains/icl-4.0`, build 99100) makes code of the same kind,
+  but not the same code: it aligns frames to 16 (`sub $0xc,%esp`), uses
+  `sahf`, and writes no `fwait`. `/G5`, `/Op`, `/QIfdiv` and
+  `/Qsfalign8`/`-` do not change this. Our icl 4.0 objects of NOLF's
+  Processor.exe (1,599 of its functions identical) match no function of
+  this image (exematch.py). The compiler is probably Intel C/C++ 2.4 or 3.0
+  (1997-1998), as a plug-in to Visual C++ 5.0. Until we have it, icl 4.0
+  stands in (build.mk's `TProcessor` variables, with VC5's headers). Thus a
+  function of the own code can be correct but not identical.
+- **StdLith, zlib and the C runtime are Visual C++ 5.0 SP3's**
+  (`toolchains/msvc-5.00-7303`, cl 11.00.7303), the compiler of
+  lithrez.exe:
+  - libcmt.lib: libscan.py finds 303 functions of VC5 SP3's libcmt.lib at
+    one address each, and 27 of VC6 RTM's. The image imports `TlsAlloc`:
+    the multithreaded runtime.
+  - libcimt.lib (the old iostreams: `ostream`, `filebuf`, `streambuf`):
+    45 functions of VC5 SP3's, none of VC6's.
+  - zlib 1.0.4 (`src/LT2/lithshared/zlib`, unchanged): VC5 SP3 `/O2`
+    compiles 63 of its functions to the image's bytes, VC6 SP5 only 16.
+    `inflate` (0x44ce80) does not match yet. gzio, compress, uncompress and
+    crc32 are not linked.
+  - StdLith: the 2001 sources compiled with VC5 SP3 `/O2` give 30 of its
+    functions (struct_bank, abstractio, memoryio, stringholder, helpers,
+    fileio). The rest (0x4393d0..0x43a7a0) is the 1998 code (CompressedIO,
+    an older DynArray and LinkList), still to bring back.
+
+## The 1998 sources (the LithTech FTP dump)
+
+`downloads/lithtech-ftp-dump/LithTech FTP Dump.7z` has two archives of
+this time:
+
+- `os_ltdev.zip`, a developer setup of 1998-05-04. It has a
+  **TProcessor.exe of 1998-05-01** (383,488 bytes, `.text` 0x50ce2: the
+  same program one month earlier), and a **Processor.exe of 1998-05-01
+  built with assertions** (1,070,080 bytes, MFC, Visual C++). Its assert
+  strings give Monolith's file names and the module order (see below). It
+  also has the API headers of 1998-04 (`appheaders`), now in
+  `src/DE/AppHeaders`.
+- `ltsdk242.zip`, the LithTech SDK of 1998-12 (headers of 1998-12, and
+  later builds of DEdit and Processor.exe). No tool source.
+
+The assert strings of the 1998 Processor.exe name these files:
+`F:\Proj\DE\DEdit\PreProcessor\` BrushToWorld.cpp, BspGen.cpp,
+BspHullMaker.cpp, FindWorldModel.cpp, LightMapMaker.cpp, PrePoly.cpp,
+PreProcessor.cpp, PreProcessorDlg.cpp, PreProcessorThread.cpp,
+Processing.cpp, ProcessingOptionsDlg.cpp, VisListBuilder.cpp,
+PreBasePoly.h, PrePoly.h, PreWorld.h, SplitPoly.h;
+`F:\Proj\DE\DEdit\Shared\` BasePoly.cpp, EditBrush.cpp, EditObjects.cpp,
+EditPlane.cpp, EditPoly.cpp, EditRegion.cpp, node_ops.cpp, PropList.cpp,
+WorldNode.cpp, WorldNode.h; `F:\Proj\StdLith\` CompressedIO.cpp,
+FileIO.cpp, StringHolder.cpp, DynArray.h; `f:\proj\incs\../StdLith/`
+(the include directory); `..\..\common\GeomRoutines.h`. Its modules are
+in this order: BasePoly, BrushToWorld, BspGen, BspHullMaker, (dtxmgr),
+EditBrush, EditObjects, EditPlane, EditPoly, EditRegion, FindWorldModel,
+(texture flags, leak file), LightMapMaker, node_ops, (NoSnap,
+GameStartPoint), PrePoly, PreProcessorThread, Processing, PropList,
+VisListBuilder, WorldNode. TProcessor.exe has the same order.
+
+So `src/` stands for `F:\Proj`: the project is
+`src/DE/DEdit/TProcessor`, the shared processor sources go to
+`src/DE/DEdit/PreProcessor` and `src/DE/DEdit/Shared`, and the 1998
+StdLith is `src/StdLith`.
+
+## Layout
+
+| Range | What | Built by |
+|---|---|---|
+| 0x00401000..0x004377e0 | the processor's own objects, with the COMDAT copies of the inline and template functions they call | Intel C/C++ (pre-4.0) |
+| 0x004377e0..0x00437822 | import thunks (WINMM, KERNEL32) | the linker |
+| 0x00437830..0x00438fa0 | `operator delete`, then libcimt.lib (cerrinit, cloginit, ostream, filebuf, ios, iostrini, streamb) | VC5 SP3 |
+| 0x00438fa0..0x0043ad40 | StdLith (1998): struct_bank, abstractio, memoryio, stringholder, ..., helpers, fileio | VC5 SP3 `/O2` |
+| 0x0043ad40..0x0043b2e0 | Intel's libm | Intel |
+| 0x0043b2e0..0x0044b9a0 | `operator new`, libcmt.lib (from exsup.obj's `__global_unwind2` to strdup.obj) | VC5 SP3 |
+| 0x0044b9a0..0x00451710 | zlib 1.0.4: deflate, inflate, zutil, adler32, trees, infblock, inftrees, infcodes, infutil, inffast | VC5 SP3 `/O2` |
+| 0x00451710..0x004518d0 | import thunks (KERNEL32) | the linker |
+| 0x004518d0..0x00451dd0 | libcmt.lib (getch, putch, kbhit, ...) | VC5 SP3 |
+| 0x00451dd0..0x00452082 | the C++ unwind funclets of the VC5 objects | VC5 SP3 |
+
+`progress/targets.py` scores the three ranges of Monolith's code:
+0x00401000..0x004377e0 (1,171 rows, 223,200 bytes), StdLith (68 rows,
+7,584 bytes) and zlib (65 rows, 23,920 bytes).
+
+The function table starts at 0x4010c0. 0x401000 and 0x401060 are two
+functions that nothing refers to (a three-way compare of two byte ranges);
+they are not in the table.
+
+## The modules of the own code
+
+The `.data1` section has the literals, constants and EH tables of each
+object in link order. A function refers to the block of its own object,
+except to pooled strings (`/Gf`: the first object that has the string
+keeps it). Thus the strings and the `.data1` blocks give the module of each
+function. The names come from the 1998 Processor.exe's order (above), or,
+where it has no assert, from the 2001 processor's file that has the same
+code (marked *2001*). A boundary is exact where it is on a module's first
+`.data1` reference; elsewhere it can move by some small functions. The
+module's own functions come first, then the COMDAT copies of the inline
+functions it calls first (CMoArray, the vector operators).
+
+| Range | Rows | Module | What shows it |
+|---|--:|---|---|
+| 0x00401000..0x00403a00 | 50 | Shared\BasePoly.cpp | CBasePoly's normal and center (0x4010c0), the poly vertex accessors (0x403790); CMoArray<WORD> (0x401260..), DVector::Norm (0x4015d0) |
+| 0x00403a00..0x00405d10 | 62 | PreProcessor\BrushToWorld.cpp | "Creating temp brushes" .. "%d polies left." (0x404f20); "Bad poly found" (SplitPoly.h, 0x404490); its globals 0x4597b0..0x4597d0; its static initializer 0x405a90 |
+| 0x00405d10..0x00408900 | 54 | PreProcessor\BspGen.cpp | "%d polies added for lightmapping." (0x408570) |
+| 0x00408900..0x0040a9b0 | 44 | PreProcessor\BspHullMaker.cpp | "Found leak at (%.2f, %.2f, %.2f)" (0x4099d0); globals 0x459800 |
+| 0x0040a9b0..0x0040b6f0 | 13 | dtxmgr (*2001*) | dtx_Create, dtx_Save with the DE_* codes (0x40abf0, 0x40b040) |
+| 0x0040b6f0..0x00410250 | 103 | Shared\EditBrush.cpp | vtable 0x455110; 1998 has no assert to confirm the start |
+| 0x00410250..0x00411f50 | 36 | Shared\EditObjects.cpp | "Default" (the properties, 0x410b80..0x410db0; vtables 0x455130, 0x455170); static initializer 0x411c00 |
+| 0x00411f50..0x004131b0 | 30 | Shared\EditPlane.cpp, EditPoly.cpp | "CWorld" (0x4121d0); where EditPlane ends is not known |
+| 0x004131b0..0x00415510 | 45 | Shared\EditRegion.cpp | the .map export ("worldspawn", "info_player_start", 0x4131b0, 0x413839) |
+| 0x00415510..0x00416410 | 27 | PreProcessor\FindWorldModel.cpp | the surface flags "Solid" .. "DetailLevel" (0x415610, 0x415870); static initializer 0x415db0 |
+| 0x00416410..0x00416860 | 17 | gettextureflags (*2001*) | "Imported %d texture flags" (0x416450) |
+| 0x00416860..0x00417010 | 10 | gettextureinfo (*2001*) | "center", "dirlight", "LIGHTDEFS" (0x416860, 0x416ad0) |
+| 0x00417010..0x004189c0 | 17 | not named | between the texture info and the leak file (2001: LeafPortals) |
+| 0x004189c0..0x004191e0 | 11 | LeakFile (*2001*) | "Creating leak file %s", "OutsideDef" (0x4189d0) |
+| 0x004191e0..0x00419f10 | 14 | not named | between the leak file and LightMapMaker (2001: light_table, lightmap_compress, lightmap_planes) |
+| 0x00419f10..0x0041fd10 | 56 | PreProcessor\LightMapMaker.cpp | "Created %d texture lights." (0x41a190), the light objects' properties (0x41abb0); static initializer 0x41ee10 |
+| 0x0041fd10..0x00420a20 | 4 | Shared\node_ops.cpp (by the 1998 order) | no string |
+| 0x00420a20..0x004216f0 | 8 | PreBrush (*2001*) | "NoSnap", "** Unable to generate a plane (%d)" (0x420a20) |
+| 0x004216f0..0x00421a20 | 12 | pregeometry (*2001*) | "GameStartPoint" (0x4216f0) |
+| 0x00421a20..0x0042d390 | 203 | the other Pre* modules (PrePoly.cpp, the leaf, lightmap and world code): to split | vtables 0x4551b0, 0x4551d0, 0x455270; static initializer 0x42dc20 is in the next row |
+| 0x0042d390..0x0042f090 | 97 | not named (PreProcessorThread.cpp's place in the 1998 order) | "out of memory" (0x42d580); vtables 0x4551dc..0x455250; static initializer 0x42dc20 |
+| 0x0042f090..0x00432950 | 80 | PreProcessor\Processing.cpp | InitProcessOptions (0x42f090, the option names), the .ed and .dat loading (0x42fc60..), the log (0x42f970), DoProcessing (0x431960, called by main); static initializer 0x432560 |
+| 0x00432950..0x004342e0 | 79 | Shared\PropList.cpp | the property classes' vtables 0x455310..0x455370 |
+| 0x004342e0..0x00434630 | 8 | TProcessor\TProcessor.cpp | the console front end: GetTime, the status text, the progress bar, AskQuestion, main; **written** |
+| 0x00434630..0x00434950 | 16 | the threads (*2001*: Threads.cpp) | the critical-section and thread imports (0x434647..0x4348a2) |
+| 0x00434950..0x004371a0 | 59 | not named (VisListBuilder.cpp's place in the 1998 order) | globals 0x459d90..0x459d9c |
+| 0x004371a0..0x004377e0 | 16 | Shared\WorldNode.cpp | a 0x94-byte class (0x437780) with vtable 0x4553c0; static initializer 0x4376e0 |
+
+The static initializers (`.CRT$XCU`, 0x455020..0x455080, one in each
+16 bytes) are the icl objects with globals that need construction:
+0x405a90, 0x411c00, 0x415db0, 0x41ee10, 0x42dc20, 0x432560, 0x4376e0.
+
+## The project (src/DE/DEdit/TProcessor)
+
+- `TProcessor.dsw`: TProcessor (the program), DE_StdLith
+  (`src/StdLith/StdLith.dsp`) and DE_ZLib
+  (`src/LT2/lithshared/zlib/Lib_ZLib_DE.dsp`). build.mk: `WORKSPACES +=`,
+  and `ENV_`/`CL_`/`LINK_TProcessor` (icl 4.0 with VC5's headers and
+  libraries; VC5's link), VC5 for the two libraries. The outputs are in
+  `src/DE/built/Release`.
+- `TProcessor.dsp`: a Win32 console program, `/MT /GX /O2`, with
+  `kernel32.lib winmm.lib`. The icl flags are not known (the compiler is
+  not ours); `/O2` is icl's default. The sources are to be listed in the
+  image's module order (the table above), with the shared ones as
+  `..\PreProcessor\*.cpp` and `..\Shared\*.cpp`.
+- `TProcessor.cpp` is the console front end, written from the image.
+  `..\PreProcessor\Processing.h` declares what it calls and what it
+  implements (CProcessorGlobs: 972 bytes, the first four fields known).
+- `standin.cpp` is a stand-in: empty InitProcessOptions and DoProcessing,
+  so that the program links. It goes when Processing.cpp is written.
+- `src/StdLith` is the 2001 StdLith as it was copied; it is to be brought
+  back to 1998 (CompressedIO, DynArray, LinkList).
+- `src/DE/AppHeaders` has the API headers of 1998-04 (basetypes_de.h,
+  de_codes.h and others), from os_ltdev.zip.
+
+## The first link (2026-12-11)
+
+TProcessor.exe links with TProcessor.cpp, the stand-in and the two
+libraries. `make progress`: 94 identical of 1,305 rows (24,036 of 252,839
+bytes, 9.5%): zlib 63 (all but `inflate`, near), StdLith 29 (10 near: the
+1998 code), and two small functions of the own code by chance. The other
+targets do not change. The new target's text differences (the strings of
+the modules not yet written) are to be recorded when the branch is merged.
+
+## For the rounds
+
+- The own code cannot become identical with icl 4.0. Write each module so
+  that it is correct, and compare its structure with fndiff.py (the
+  mnemonic diff, the frame size); the score of the own code stays near
+  zero until the right compiler is found. StdLith (VC5) can become
+  identical now.
+- The 1998 Processor.exe of os_ltdev.zip is the best guide that we have:
+  the same sources, a month earlier, with assertions. Its asserts give the
+  file and the line of each check, and its code is Visual C++'s.
+- The 2001 processors (`src/LT2/tools/PreProcessor`,
+  `PreProcessorNOLF`) are the descendants: most of the strings are the
+  same, and most of the modules have the same names.
