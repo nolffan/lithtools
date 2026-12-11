@@ -679,6 +679,15 @@ void RemoveHullMakers(CPreWorld *pWorld)
 }
 
 
+// talon: a CVector as a PVector. Inline, it gives the extra copy of each
+// talon: result that SetupSurfaces has (0x00430838..0x00430874), as in
+// talon: PreBrush's EditVertToPVector. Name ours.
+static inline PVector CVecToPVec(CVector &vec)
+{
+	return PVector(vec.x, vec.y, vec.z);
+}
+
+
 // Makes a surface for each poly of the brushes (0x004307a0; the name is
 // ours). A portal surface with a "Name" gets a PreSurfaceUser.
 void SetupSurfaces(CMoArray<CEditBrush*> &brushes, CPreWorld *pWorld)
@@ -699,12 +708,11 @@ void SetupSurfaces(CMoArray<CEditBrush*> &brushes, CPreWorld *pWorld)
 			pPoly = pBrush->m_Polies[j];
 
 			pSurface = new CPreSurface;
-			pSurface->m_TextureO = PVector(pPoly->O.x, pPoly->O.y, pPoly->O.z);
-			pSurface->P = PVector(pPoly->P.x, pPoly->P.y, pPoly->P.z);
-			pSurface->Q = PVector(pPoly->Q.x, pPoly->Q.y, pPoly->Q.z);
+			pSurface->m_TextureO = CVecToPVec(pPoly->O);
+			pSurface->P = CVecToPVec(pPoly->P);
+			pSurface->Q = CVecToPVec(pPoly->Q);
 			pSurface->m_pTextureName = pPoly->m_pTextureName;
-			pSurface->m_pPlane = pWorld->FindOrAddPlane(
-				PVector(pPoly->Normal().x, pPoly->Normal().y, pPoly->Normal().z), pPoly->Dist());
+			pSurface->m_pPlane = pWorld->FindOrAddPlane(CVecToPVec(pPoly->Normal()), pPoly->Dist());
 			pSurface->m_Flags = (WORD)GetBrushType(pBrush) | pPoly->m_SurfaceFlags;
 
 			pProp = pBrush->m_PropList.GetProp("Effect");
@@ -762,7 +770,7 @@ void AddWorldModels(CEditRegion *pRegion, CPreWorld *pMainWorld)
 	CWorldModelDef				*pDef;
 	CBaseProp					*pNameProp;
 	CPreWorld					*pWorld;
-	PVector						vMin, vMax;
+	PVector						vMin, vMax, vCenter;
 	DWORD						i;
 
 	FindWorldModels(pRegion, worldModels);
@@ -779,14 +787,14 @@ void AddWorldModels(CEditRegion *pRegion, CPreWorld *pMainWorld)
 			continue;
 
 		pWorld = new CPreWorld;
-		if(!pNameProp)
-		{
-			DrawStatusText("----- Adding WorldModel: (noname) ------");
-		}
-		else
+		if(pNameProp)
 		{
 			DrawStatusText("----- Adding WorldModel: %s ------", ((CStringProp*)pNameProp)->m_String);
 			strncpy(pWorld->m_WorldName, ((CStringProp*)pNameProp)->m_String, MAX_WORLDNAME_LEN);
+		}
+		else
+		{
+			DrawStatusText("----- Adding WorldModel: (noname) ------");
 		}
 
 		SetupSurfaces(pDef->m_Brushes, pWorld);
@@ -799,7 +807,10 @@ void AddWorldModels(CEditRegion *pRegion, CPreWorld *pMainWorld)
 		lightMapMaker.Process();
 
 		pWorld->GetBoundingBox(&vMin, &vMax);
-		pWorld->m_WorldTranslation = vMin + (vMax - vMin) * 0.5;
+		// talon: the center of the box, stored x, y, z (0x004310cc..):
+		// talon: a VEC_COPY, not an assignment.
+		vCenter = (vMax - vMin) * 0.5 + vMin;
+		VEC_COPY(pWorld->m_WorldTranslation, vCenter);
 
 		pMainWorld->m_WorldModels.Append(pWorld);
 	}
@@ -814,10 +825,7 @@ void DeleteWorldModelDefs(CMoArray<CWorldModelDef*> &worldModels)
 	DWORD i;
 
 	for(i=0; i < worldModels.GetSize(); i++)
-	{
-		if(worldModels[i])
-			delete worldModels[i];
-	}
+		delete worldModels[i];
 
 	worldModels.SetSize(0);
 }
@@ -919,7 +927,7 @@ BOOL HasHullMakers(CPreWorld *pWorld)
 	{
 		pPoly = pWorld->m_Polies.GetNext(pos);
 
-		if(pPoly->m_pSurface->m_Flags & (SURF_HULLMAKER|SURF_PORTAL))
+		if((pPoly->m_pSurface->m_Flags & SURF_HULLMAKER) || (pPoly->m_pSurface->m_Flags & SURF_PORTAL))
 			return TRUE;
 	}
 
@@ -927,7 +935,7 @@ BOOL HasHullMakers(CPreWorld *pWorld)
 	{
 		pSurface = pWorld->m_Surfaces.GetNext(pos);
 
-		if(pSurface->m_Flags & (SURF_HULLMAKER|SURF_PORTAL))
+		if((pSurface->m_Flags & SURF_HULLMAKER) || (pSurface->m_Flags & SURF_PORTAL))
 			return TRUE;
 	}
 
@@ -985,13 +993,13 @@ void GetRegionExtents(CEditRegion *pRegion, PVector *pMin, PVector *pMax)
 void DoProcessing(CProcessorGlobs *pGlobs)
 {
 	CPreWorld				world;
+	DWORD					startTime = ProcessorApp_GetTime();
 	CMoArray<CEditBrush*>	brushes;
-	DWORD					startTime, endTime;
+	DWORD					endTime;
 	char					timeStr[100], dateStr[100];
 	DWORD					nProcessors;
 	DWORD					i;
 
-	startTime = ProcessorApp_GetTime();
 	g_pGlobs = pGlobs;
 	g_InputRegion = new CEditRegion;
 
@@ -1158,16 +1166,20 @@ void DoProcessing(CProcessorGlobs *pGlobs)
 			DrawStatusText("");
 			DrawStatusText("-------------------");
 			DrawStatusText("Loading DAT file for lighting.");
-			if(!LoadDATFile(&world, TRUE))
-				goto Done;
+			if(LoadDATFile(&world, TRUE))
+			{
+				DrawStatusText("Lighting the world.");
+				LightWorld(g_InputRegion, &world);
+				if(!SaveDATFile(&world))
+					goto Done;
 
-			DrawStatusText("Lighting the world.");
-			LightWorld(g_InputRegion, &world);
-			if(!SaveDATFile(&world))
+				GetWorldStats(&world);
+				world.Term();
+			}
+			else
+			{
 				goto Done;
-
-			GetWorldStats(&world);
-			world.Term();
+			}
 		}
 
 		if(g_pGlobs->m_bLightmapToGouraud)
@@ -1190,24 +1202,23 @@ void DoProcessing(CProcessorGlobs *pGlobs)
 			DrawStatusText("");
 			DrawStatusText("-------------------");
 			DrawStatusText("Loading DAT file for PVS generator.");
-			if(!LoadDATFile(&world, TRUE))
-				goto Done;
+			if(LoadDATFile(&world, TRUE))
+			{
+				DrawStatusText("Making PVS.");
+				if(!MakeWorldPVS(&world))
+					goto Done;
 
-			DrawStatusText("Making PVS.");
-			if(!MakeWorldPVS(&world))
-				goto Done;
+				if(!SaveDATFile(&world))
+					goto Done;
 
-			if(!SaveDATFile(&world))
+				GetWorldStats(&world);
+				world.Term();
+			}
+			else
+			{
 				goto Done;
-
-			GetWorldStats(&world);
-			world.Term();
+			}
 		}
-
-		endTime = ProcessorApp_GetTime();
-		DrawStatusText("");
-		DrawStatusText("-------------------");
-		ShowStatusText(startTime, endTime);
 	}
 	catch(CLithException &exception)
 	{
@@ -1215,7 +1226,14 @@ void DoProcessing(CProcessorGlobs *pGlobs)
 			DrawStatusText("Ran out of memory!");
 		else
 			DrawStatusText("Internal error!  (Old file format?)");
+
+		goto Done;
 	}
+
+	endTime = ProcessorApp_GetTime();
+	DrawStatusText("");
+	DrawStatusText("-------------------");
+	ShowStatusText(startTime, endTime);
 
 Done:
 	g_InputRegion->Term();
