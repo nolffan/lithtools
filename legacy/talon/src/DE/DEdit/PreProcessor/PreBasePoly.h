@@ -1,0 +1,155 @@
+//------------------------------------------------------------------
+//
+//	FILE	  : PreBasePoly.h
+//
+//	PURPOSE	  : Defines CPreBasePoly, the vertex list of the
+//              preprocessor's polies.
+//
+//------------------------------------------------------------------
+// talon: the 1998 class, as TProcessor.exe (1998-05-31) and the debug
+// talon: Processor.exe of os_ltdev (1998-05-01) have it. It is smaller than
+// talon: the 2001 class: no center, radius or vertex normals. It is 0x88
+// talon: bytes with three vertices: CPrePoly has it at +0x68 and is 0xf0
+// talon: bytes. All members are inline; the debug image has the asserts of
+// talon: Pt (PreBasePoly.h line 68) and RemoveVert (lines 116, 117).
+// talon:
+// talon: The vtable is 0x00455100 (dbg 0x004f61a0), one slot:
+// talon: CopySplitAttributes, 0x00405c10, an empty `ret 4`. The owners
+// talon: (CPrePoly's ctor, 0x00422650; TempPoly's, 0x00405ba0) write the
+// talon: vtable address inline.
+
+#ifndef __PREBASEPOLY_H__
+#define __PREBASEPOLY_H__
+
+	#include "stdlithdefs.h"		// talon: ASSERT before DynArray.h
+	#include "PreprocessorBase.h"
+	#include <new.h>			// talon: placement new
+	#include <malloc.h>
+
+
+	// talon: 40 bytes (the splitters copy a vertex with ten DWORDs,
+	// talon: 0x00404721). The splitters write only m_Vec.
+	class CPolyVert
+	{
+		public:
+
+			PVector		m_Vec;				// +0x00
+			DWORD		m_Unknown_18[4];	// talon: +0x18..+0x27, not known yet (2001 has a colour and a normal: they do not fit)
+	};
+
+	typedef char TALON_SIZE_CPolyVert[sizeof(CPolyVert) == 0x28 ? 1 : -1];
+
+
+	// talon: CreatePoly for CPrePoly is 0x0042e5e0 (cdecl): malloc
+	// talon: (0x0043b870) of sizeof(T) + 40*(nVerts-3), the constructor
+	// talon: (0x00422650) when malloc does not return NULL, then m_nVerts.
+	// talon: The debug image inlines it (SplitPoly, dbg 0x00404a30) with
+	// talon: ASSERT(nVerts >= 3) at PreBasePoly.h line 30.
+	template<class T>
+	class CPreBasePolyInitializer
+	{
+		public:
+
+			static T* CreatePoly(DWORD nVerts, BOOL bSetNumVerts)
+			{
+				ASSERT(nVerts >= 3);
+
+				DWORD size = sizeof(T) + sizeof(CPolyVert)*(nVerts-3);
+				T *pRet = (T*)malloc(size);
+
+				::new(pRet) T;
+
+				if(bSetNumVerts)
+					pRet->m_BasePoly.m_nVerts = (WORD)nVerts;
+				else
+					pRet->m_BasePoly.m_nVerts = 0;
+
+				return pRet;
+			}
+
+			// talon: CPrePoly has a virtual destructor, and its scalar
+			// talon: deleting destructor (0x00423ef0) calls operator delete
+			// talon: (0x00437830). Thus 1998 deletes the polies with delete,
+			// talon: not with ~T() and free() (the 2001 code). Not proven.
+			static void FreePoly(T *pPoly)
+			{
+				delete pPoly;
+			}
+	};
+
+
+	class CPreBasePoly
+	{
+		public:
+
+			CPreBasePoly() {}
+
+		public:
+
+			// Accessors
+			PVector&				Pt(DWORD i)				{ASSERT(i < m_nVerts); return m_Verts[i].m_Vec;}
+			PVector&				NextPt(DWORD i)			{return Pt((i+1) % m_nVerts);}
+			PVector&				PrevPt(DWORD i)			{return Pt((i==0) ? (m_nVerts-1) : (i-1));}
+
+			DWORD					NumVerts()				{return m_nVerts;}
+
+			// talon: SplitPoly (dbg 0x00404a30) copies only the 24 bytes
+			// talon: of the position, with no assert.
+			void					AddVert(PVector &vec)	{m_Verts[m_nVerts++].m_Vec = vec;}
+
+			// talon: the debug image asserts (i < m_nVerts) and
+			// talon: (m_nVerts > 0) here (lines 116, 117; dbg 0x00424c4e).
+			void					RemoveVert(DWORD i)
+			{
+				DWORD j;
+
+				ASSERT(i < m_nVerts);
+				ASSERT(m_nVerts > 0);
+
+				for(j=i; j < (DWORD)(m_nVerts-1); j++)
+					m_Verts[j] = m_Verts[j+1];
+
+				--m_nVerts;
+			}
+
+			// talon: the only slot of 0x00455100 (0x00405c10, empty).
+			virtual void			CopySplitAttributes(CPreBasePoly *pInPoly) {}
+
+		public:
+
+			// talon: +0x00 is the vtable. Intel C/C++ 2.4 puts the first
+			// talon: member of a class with doubles at +0x08, so +0x04 is
+			// talon: padding, not a member.
+			WORD		m_nVerts;			// +0x08
+			CPolyVert	m_Verts[3];			// +0x10 (eight-byte alignment for the doubles)
+	};
+
+	typedef char TALON_SIZE_CPreBasePoly[sizeof(CPreBasePoly) == 0x88 ? 1 : -1];
+
+
+	// talon: the 2001 macro. It puts the vertex list into a poly class.
+	#define BASEPOLY_MEMBER() \
+		CPolyVert&			Vert(DWORD i) {return m_BasePoly.m_Verts[i];}\
+		DWORD				NumVerts() {return m_BasePoly.NumVerts();}\
+		PVector&			Pt(DWORD i) {return m_BasePoly.Pt(i);}\
+		PVector&			NextPt(DWORD i) {return m_BasePoly.NextPt(i);}\
+		PVector&			PrevPt(DWORD i) {return m_BasePoly.PrevPt(i);}\
+		void				AddVert(PVector &vec) {m_BasePoly.AddVert(vec);}\
+		void				RemoveVert(DWORD i) {m_BasePoly.RemoveVert(i);}\
+		CPreBasePoly		m_BasePoly;
+
+
+	// CPreBasePoly-derived classes must be created with these routines.
+	template<class T>
+	inline void InternalFreePoly(T *pPoly)
+	{
+		CPreBasePolyInitializer<T>::FreePoly(pPoly);
+	}
+
+	#define CreatePoly(type, nVerts, bSetNumVerts) \
+		CPreBasePolyInitializer<type>::CreatePoly(nVerts, bSetNumVerts)
+
+	#define DeletePoly(poly) \
+		InternalFreePoly(poly)
+
+#endif // __PREBASEPOLY_H__

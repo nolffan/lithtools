@@ -1,0 +1,107 @@
+//------------------------------------------------------------------
+//
+//	FILE	  : PrePoly.h
+//
+//	PURPOSE	  : Defines the CPrePoly class, the preprocessor's poly.
+//
+//------------------------------------------------------------------
+// talon: the 1998 class, as TProcessor.exe (1998-05-31) and the debug
+// talon: Processor.exe of os_ltdev (1998-05-01) have it. It is 0xf0 bytes
+// talon: with three vertices; CreatePoly (0x0042e5e0) adds 40 bytes for
+// talon: each other vertex. The vtable is 0x004551b0 (dbg 0x004f6440), one
+// talon: slot: the scalar deleting destructor 0x00423ef0.
+// talon:
+// talon:   ctor  0x00422650 (dbg 0x00424130)
+// talon:   dtor  0x00422700 (dbg 0x004241e0): Term
+// talon:   Term  0x004227b0 (dbg 0x00424290)
+// talon:
+// talon: The ctor writes only the vtables, +0x38 and +0x64 and makes the
+// talon: array at +0x3c. Thus +0x08..+0x1f have no constructor.
+
+#ifndef __PREPOLY_H__
+#define __PREPOLY_H__
+
+	#include "PreBasePoly.h"
+
+
+	class CPreSurface;
+	class CPrePlane;
+
+
+	// talon: the 20-byte element at +0x3c (ctor 0x00423e60, dtor 0x00423dd0;
+	// talon: dbg 0x00425ca0, 0x00425c10). CPrePoly::Term clears the two
+	// talon: DWORDs and empties the array. Name ours.
+	class CPrePolyIndexList
+	{
+		public:
+
+			CPrePolyIndexList()		{ m_Unknown_00 = 0; m_Unknown_04 = 0; }
+
+			DWORD			m_Unknown_00;	// talon: +0x00, not known yet
+			DWORD			m_Unknown_04;	// talon: +0x04, not known yet
+			CMoWordArray	m_Indices;		// +0x08. talon: name ours
+	};
+
+	typedef char TALON_SIZE_CPrePolyIndexList[sizeof(CPrePolyIndexList) == 0x14 ? 1 : -1];
+
+
+	class CPrePoly
+	{
+		public:
+
+			CPrePoly();								// 0x00422650
+			virtual ~CPrePoly();					// 0x00422700
+
+			void			Term();					// 0x004227b0
+
+			// talon: 0x004227f0 (ret 8; dbg 0x004242d0). Callers: BspGen
+			// talon: (0x00407430, 0x00408570), LightMapMaker (0x0041a190).
+			// talon: It is probably FindTextureOrigin (2001 name); the
+			// talon: arguments are not known yet.
+			void			FindTextureOrigin( DWORD unknown1, DWORD unknown2 );
+
+			// talon: 0x00422ce0 (ret 4; dbg 0x00424820). Callers: BspGen
+			// talon: (0x00407430, 0x00408570). It sets m_PolyO and the
+			// talon: lightmap size (+0x50, +0x52; ceil, 0x0043ae60). The
+			// talon: argument is not known yet.
+			void			CalculateTextureSize( DWORD unknown );
+
+			// talon: 0x004231a0 (dbg 0x00424db0); the caller is 0x0042b910.
+			// talon: It calls 0x00422290 and 0x00422fc0 (dbg 0x00424ad0 and
+			// talon: 0x00423cb0). Names and arguments not known yet.
+
+			// talon: dbg 0x00425b60 only (inline in the shipped image): the
+			// talon: index of the WORD in m_pIndices, with asserts at
+			// talon: PrePoly.h lines 124, 125.
+
+			CPreSurface*	GetSurface()		{ return m_pSurface; }
+
+
+		public:
+
+			// talon: +0x00 is the vtable; +0x04 is padding (Intel C/C++ 2.4
+			// talon: puts the first member of a class with doubles at +0x08).
+			// talon: A CGLLNode base would come before the vtable with this
+			// talon: compiler, so the 2001 base is not here in that form.
+			DWORD				m_Unknown_08[6];	// talon: +0x08..+0x1f, not known yet
+			PVector				m_PolyO;			// +0x20 (CalculateTextureSize)
+			DWORD				m_Unknown_38;		// talon: +0x38, 0 in the ctor; not known yet
+			CPrePolyIndexList	m_IndexList[1];		// +0x3c: talon: the ctor uses the vector constructor iterator (0x0043ba30) with count 1
+			WORD				m_LMWidth;			// +0x50 (CalculateTextureSize)
+			WORD				m_LMHeight;			// +0x52
+			DWORD				m_Unknown_54;		// talon: +0x54, not known yet
+			DWORD				m_Unknown_58;		// talon: +0x58, not known yet
+			CPreSurface			*m_pSurface;		// +0x5c (its plane pointer is at CPreSurface +0xa0)
+			DWORD				m_Unknown_60;		// talon: +0x60, not known yet
+			WORD				*m_pIndices;		// +0x64: 0 in the ctor; Term deletes it. talon: name ours
+
+			// talon: last, as in 2001: m_BasePoly at +0x68 (CreatePoly
+			// talon: writes m_nVerts at +0x70).
+			BASEPOLY_MEMBER()
+	};
+
+	typedef char TALON_SIZE_CPrePoly[sizeof(CPrePoly) == 0xf0 ? 1 : -1];
+
+	#define CPrePolyPtrArray	CMoArray<CPrePoly*>
+
+#endif  // __PREPOLY_H__

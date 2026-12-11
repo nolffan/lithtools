@@ -1,0 +1,165 @@
+//------------------------------------------------------------------
+//
+//	FILE	  : PreWorld.h
+//
+//	PURPOSE	  : Defines the CPreWorld class: the world (and each
+//              world model) as the processor makes it.
+//
+//------------------------------------------------------------------
+// talon: the 1998 class, as TProcessor.exe (1998-05-31) and the debug
+// talon: Processor.exe of os_ltdev (1998-05-01) have it. The debug image
+// talon: asserts in "PreWorld.h" and "preworld.h" (dbg 0x00409472..0x0040b6a5,
+// talon: 0x00422ffe). The names are the 2001 processor's (PreWorld.h),
+// talon: whose CPreWorld has the same fields in nearly the same order.
+// talon:
+// talon: In 1998 one class is the main world and each world model: the
+// talon: main world keeps the world models in m_WorldModels (SaveFile
+// talon: saves the main world, then each world model, 0x00427b60). 2001
+// talon: puts the main world's part in CPreMainWorld.
+// talon:
+// talon: The size, 0x148, is in the `new` calls (0x00425a60, the load of the
+// talon: world models; dbg 0x00403eb7, 0x004066a7: push 0x148) and in
+// talon: DoProcessing's frame (0x00431960: the world at ebp-0x270). The
+// talon: constructor (0x00424bf0; dbg 0x00428100) sets the fields in the
+// talon: same order in both images. The vtable is 0x004551d0 (dbg
+// talon: 0x004f6830), two slots.
+
+#ifndef __PREWORLD_H__
+#define __PREWORLD_H__
+
+	#include "PreprocessorBase.h"
+	#include "GoodLinkList.h"
+	#include "StringHolder.h"
+	#include "AbstractIO.h"
+	#include "Node.h"
+
+
+	class CPrePoly;
+	class CPreLeaf;
+	class CPrePlane;
+	class CPreSurface;
+	class CBaseEditObj;
+
+
+	// talon: the length of m_WorldName (CPreWorld+0xc4..+0x127; the load
+	// talon: reads 0x64 bytes, 0x004263d6). The name is the 2001 one.
+	#define MAX_WORLDNAME_LEN	100
+
+
+	class CPreWorld
+	{
+		public:
+
+								CPreWorld();				// 0x00424bf0 (dbg 0x00428100)
+								~CPreWorld();				// 0x00424f00
+
+		public:
+
+			// talon: vtable 0x004551d0 (dbg 0x004f6830).
+			// talon: Slot 0. Loads a .dat file (0x0042ff70, "DAT file %s is
+			// talon: corrupt."). It makes a CPreWorld (`new` 0x148) for each
+			// talon: world model. dbg 0x00428f70.
+			virtual DWORD		LoadFile(CAbstractIO &file);		// 0x00425a60
+			// talon: Slot 1. Writes the .dat file (version 50, 0x00425f49),
+			// talon: called through the vtable by 0x004300e0. dbg 0x00429400.
+			virtual BOOL		SaveFile(CAbstractIO &file);		// 0x00425ef0
+
+			void				Term();					// 0x004251c0 (clears the name, TermGeometry, the objects, the strings; m_RootNode = NODE_OUT)
+			void				TermGeometry();			// 0x00425200
+
+			void				GetBoundingBox(PVector *pMin, PVector *pMax);	// 0x0042ad40 (MakeHulls 0x00409b4d: max - min)
+			void				SetLeafIndices();		// 0x0042a310
+
+			// talon: the world stats (GetWorldStats, 0x00431220, and
+			// talon: 0x004301e0's "Num detail nodes: %d").
+			int					GetTreeDepth();			// 0x0042af80
+			DWORD				CalcVisListMemory();	// 0x0042c120
+			DWORD				NumVisibleLeaves();		// 0x0042c190
+			DWORD				NumDetailNodes();		// 0x0042c010
+			DWORD				NumLightMapNodes();		// 0x0042c0d0; talon: name ours ("Number of light map nodes: %d")
+
+			// talon: other functions of this module that another module
+			// talon: calls, not named yet (shipped address <- callers):
+			// talon:   0x00424010 <- LightMapMaker, 0x0042b690, 0x0042b900, 0x0042b910
+			// talon:   0x00424090 <- LightMapMaker, 0x00423fc0
+			// talon:   0x00425350 <- BrushToWorld, BspGen
+			// talon:   0x0042a0f0 <- BspGen, Processing
+			// talon:   0x0042a2d0 <- VisListBuilder's code
+			// talon:   0x0042a430 <- Processing
+			// talon:   0x0042ac20 <- LightMapMaker
+			// talon:   0x0042b690 <- BspGen
+			// talon:   0x0042b840 <- BspHullMaker, Processing
+			// talon:   0x0042b890 <- LightMapMaker (the light map setup)
+			// talon:   0x0042b900 <- BspGen (GenerateBspTree's first call), Processing
+			// talon:   0x0042b910 <- BrushToWorld, Processing
+			// talon:   0x0042c070 <- BspHullMaker
+			// talon:   0x0042c3b0, 0x0042c3e0, 0x0042ca70, 0x0042ca90 <- Processing
+			// talon: The .dat load of one world is 0x004262a0 and its save
+			// talon: 0x00427cf0 (each called for the main world and for each
+			// talon: world model by LoadFile and by 0x00427b60).
+
+		public:
+
+			// talon: +0x04, not known yet: the constructor does not set it.
+			DWORD						m_Unknown_04;
+
+			// talon: +0x08, a list; its type is not known yet (2001:
+			// talon: m_Unknown_04, CGLinkedList<void*>).
+			CGLinkedList<void*>			m_Unknown_08;
+
+			// talon: +0x10. GetWorldStats (0x0043122f) gives its count
+			// talon: as the number of output polies. The polies' list
+			// talon: link is at CPrePoly+8 (AddTail 0x0042e9e0).
+			CGLinkedList<CPrePoly*>		m_Polies;
+
+			// talon: +0x18. The cache is 500 (0x00424d6c: 0x1f4 at +0x22).
+			// talon: GetWorldStats gives its count (+0x1c) as the number
+			// talon: of leaves.
+			CMoArray<CPreLeaf*>			m_Leaves;
+
+			// talon: +0x24. The load puts the 0x30-byte planes here
+			// talon: (0x004269b6). 2001 has m_OriginalBrushPolies and
+			// talon: m_PBlocks before it; 1998 has neither.
+			CGLinkedList<CPrePlane*>	m_Planes;
+			CGLinkedList<CPreSurface*>	m_Surfaces;		// +0x2c (AddTail 0x0042e870)
+			CNodeList					m_Nodes;		// +0x34 (AddTail 0x0042e7e0)
+
+			// talon: +0x3c, 4 bytes to align the doubles (not used).
+
+			// talon: +0x40, +0x58. Saved as floats (SaveFile 0x0042609e..).
+			PVector						m_PosMin, m_PosMax;
+
+			// talon: +0x70. SaveFile gives it to the objects' save
+			// talon: (0x0040fb80); Term frees it (0x0040fca0). 2001 keeps
+			// talon: it in CPreMainWorld.
+			CMoArray<CBaseEditObj*>		m_Objects;
+
+			PVertexArray				m_Points;		// +0x7c (0x18-byte elements, 0x0042c5d0)
+			NODEREF						m_RootNode;		// +0x88 (NODE_OUT in the constructor and in Term)
+
+			// talon: +0x8c. The world models (0x00427b60 saves each one).
+			// talon: 2001 keeps them in CPreMainWorld.
+			CMoArray<CPreWorld*>		m_WorldModels;
+
+			// talon: +0x98. The load reads the count, then each name into
+			// talon: m_StringHolder (0x004265b0..0x00426650).
+			CMoArray<const char*>		m_TextureNames;
+
+			DWORD						m_Unknown_a4;	// talon: +0xa4, not known yet (2001: m_Unknown_e8, after m_TextureNames)
+
+			// talon: +0xa8 (the 1998 CStringHolder: 0x1c bytes). The
+			// talon: constructor sets its allocation size to 600 (0x00439390).
+			CStringHolder				m_StringHolder;
+
+			char						m_WorldName[MAX_WORLDNAME_LEN];	// +0xc4
+			DWORD						m_nPointsSaved;	// +0x128 (GetWorldStats: the number of output vertices)
+
+			// talon: +0x12c, 4 bytes to align the double vector.
+
+			// talon: +0x130. The load reads three floats (0x0042656c..).
+			PVector						m_WorldTranslation;
+	};
+
+	typedef char TALON_SIZE_CPreWorld[sizeof(CPreWorld) == 0x148 ? 1 : -1];
+
+#endif  // __PREWORLD_H__

@@ -50,7 +50,7 @@ void StartProgressStage(int iStage)
 }
 
 
-void EndProgressStage()
+void EndProgressStage(int iStage, BOOL bUnknown)
 {
 	SetProgressBar(1.0f);
 	g_iProgressStage = -1;
