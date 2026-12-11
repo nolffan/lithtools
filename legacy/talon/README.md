@@ -105,7 +105,7 @@ make test                        # behaviour: shipped tools vs ours on the same 
 ```
 
 Needs docker, the `cjacksrc-build` image, and the compilers
-`ext/toolchains/msvc-6.00-8966` and `msvc-6.00-9044` (`ext/toolchains/README.md`).
+`ext/toolchains/msvc-6.00-8966`, `msvc-6.00-9044`, `msvc-6.00-8447`, `msvc-6.00-8168` and `icl-4.0` (`ext/toolchains/README.md`).
 `make` and `make progress-ci` need nothing more. CI
 (`../../.github/workflows/talon.yml`) runs them.
 
@@ -154,7 +154,12 @@ nearest one and is brought back to what shipped:
 - for DEdit, ModelEdit and the processors (no source of any version): the
   AvP2 source release's LT2 SDK and libraries, nolfsrc's
   reconstruction of the LT2 engine, and Build 69's DEdit, ModelEdit and
-  PreProcessor, their descendants, as a map of their structure.
+  PreProcessor, their descendants, as a map of their structure;
+- for the Softimage|3D exporters of 2000 (`src/LT2/tools/model/SoftExport`):
+  the Talon tree's model library and engine files, brought back to 2000,
+  and `src/LT2/tools/SDKFiles/SAA`, the part of Softimage's SAAPHIRE API
+  that they use, reconstructed (the SDK they were built with, 1.7, is
+  lost).
 
 Every file is committed as it was taken, and each change to it is a commit
 of its own.

@@ -16,7 +16,8 @@
 # Needs docker and the two submodules in the repository's ext/ (`git
 # submodule update --init`): ext/toolchains/ (the compilers:
 # ext/toolchains/README.md; this project uses msvc-6.00-8966 and
-# msvc-6.00-9044, and for NOLF's processor msvc-6.00-8447 and icl-4.0) and
+# msvc-6.00-9044, for NOLF's processor msvc-6.00-8447 and icl-4.0, and for
+# the Softimage|3D exporters msvc-6.00-8447 and msvc-6.00-8168) and
 # ext/tools/ (the reconstruction tools). make reference, make progress and
 # make test also need your own disc images of the shipped tools: put them
 # in isos/ at the root of the repository, or set LITHTOOLS_ISOS
@@ -36,7 +37,7 @@ DOCKER_ARGS = --rm --init -u $(shell id -u):$(shell id -g) -e HOME=/tmp/home \
 DOCKER_RUN = docker run $(DOCKER_ARGS) $(IMAGE)
 
 TOOLCHAIN_FILES = $(addprefix $(EXT)/toolchains/,msvc-6.00-8966/BIN/cl.exe msvc-6.00-9044/BIN/cl.exe \
-	msvc-6.00-8447/BIN/cl.exe icl-4.0/BIN/icl.exe)
+	msvc-6.00-8447/BIN/cl.exe msvc-6.00-8168/BIN/cl.exe icl-4.0/BIN/icl.exe)
 
 .PHONY: all reference reference-if-needed progress progress-update progress-ci test shell clean help check-toolchain
 
@@ -56,7 +57,7 @@ help:
 check-toolchain:
 	@for f in $(TOOLCHAIN_FILES); do [ -f $$f ] || { \
 	  echo "missing $$f: build the compilers first (ext/toolchains/README.md:"; \
-	  echo "  bash ext/toolchains/fetch.sh msvc-6.00-8966 msvc-6.00-9044 msvc-6.00-8447 icl-4.0, in the build container)"; exit 1; }; done
+	  echo "  bash ext/toolchains/fetch.sh msvc-6.00-8966 msvc-6.00-9044 msvc-6.00-8447 msvc-6.00-8168 icl-4.0, in the build container)"; exit 1; }; done
 
 # build/discs.py exits 3, with a message that says what to supply, if the
 # disc images are not there

@@ -386,9 +386,31 @@ version 85). `progress/Processor_avp2_map.md` is the map.
   tiny functions to look at).
 - [ ] **TProcessor.exe** (DirectEngine World Processor, 1998, NOLF Tools
   001): Visual C++ 5.0, 236 KB of code with zlib 1.0.4.
-- [ ] **LithExport.dll**, **LandExport.dll** (Softimage|3D exporters, AvP2
-  v1.0 and NOLF Tools 001; NOLF's LithExport a debug build) and
-  **LithMayaExport.mll** (Maya, 1999): need those packages' SDKs of the time.
+- [~] **LithExport.dll** (Softimage|3D model exporter, AvP2 v1.0 2000-08
+  and NOLF Tools 001 2000-09): one source, `src/LT2/tools/model/SoftExport`
+  (2026-12-11). AvP2's is the Release configuration (VC6 SP3, cl 8447,
+  `/Od`: not optimized), NOLF's the Debug configuration (VC6 RTM, cl 8168,
+  `/ZI /Od /GZ`, incremental link). Both link the LT2 model library
+  (`src/LT2/engine/model/src`, `src/LT2/tools/model`: the Talon copy, to
+  bring back to 2000), the Talon engine files they use, and StdLith
+  (`Lib_StdLith_Soft.dsp`). The SAAPHIRE SDK 1.7 they were built with is
+  lost: `src/LT2/tools/SDKFiles/SAA` reconstructs the part they use. The
+  maps: `progress/LithExport-avp2_map.md`, `LithExport-nolf_map.md`. First
+  link: AvP2 1,055 of 1,391 functions identical, NOLF 1,456 of 1,898. To
+  write: `convmodel_soft.cpp`, the exporter (`init`), and two objects
+  whose names the images do not give ("X", "S"); then the model library's
+  2000 form.
+- [~] **LandExport.dll** (Softimage|3D terrain exporter, AvP2 v1.0 and NOLF
+  Tools 001): one source, `src/LT2/tools/LandExport` (2026-12-11), `/O2`;
+  Release is AvP2's (cl 8447), NOLF NOLF's (cl 8168). It links DEdit's
+  world classes (`sharedNOLF/world`: it saves the terrain as an `.ed`
+  world), the SDK's engine object classes (`ltengineobjects.cpp`, its
+  `ObjectDLLSetup` export), StdLith and zlib 1.0.4 (linked after the C
+  runtime: a second range). The map: `progress/LandExport_map.md`. To
+  write: `LandExport.cpp` (21.5 KB); AvP2's build used AvP2's SDK headers
+  (`PropDef` 0x2c bytes) and an older `ltengineobjects.cpp`, both still
+  NOLF's here.
+- [ ] **LithMayaExport.mll** (Maya, 1999): needs Maya's SDK of the time.
 
 ## 3. The editors (cl 12.00.9044, static MFC)
 
