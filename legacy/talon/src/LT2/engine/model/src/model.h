@@ -942,6 +942,11 @@
 		// Returns FALSE if the geometries on the two models don't match.
 		LTBOOL			CopyUVs(ModelPiece *pSrc);
 
+		// talon: 2000's (NOLF 0x10026100): finds the triangle with these
+		// vertex positions (to 0.1).
+		LTBOOL			FindTriByPosition(LTVector *pVertPositions, 
+			LTVector *pVert1, LTVector *pVert2, LTVector *pVert3, uint32 &triIndex);
+
 		LTBOOL			ReplaceVertex(uint32 iVert, uint32 iReplaceWith);
 
 		// talon: load (model_load) and save (model_save), part 7's.

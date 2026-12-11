@@ -1304,6 +1304,30 @@ void ModelPiece::SetName(const char *pName)
 }
 
 
+// talon: 2000's (NOLF 0x10026100). Build 69 has it #if(0)'d out.
+LTBOOL ModelPiece::FindTriByPosition(LTVector *pVertPositions, 
+	LTVector *pVert1, LTVector *pVert2, LTVector *pVert3, uint32 &triIndex)
+{
+	uint32 i;
+	ModelTri *pTri;
+
+	for(i=0; i < m_Tris; i++)
+	{
+		pTri = &m_Tris[i];
+
+		if(	pVertPositions[pTri->m_Indices[0]].Equals(*pVert1, 0.1f) && 
+			pVertPositions[pTri->m_Indices[1]].Equals(*pVert2, 0.1f) &&
+			pVertPositions[pTri->m_Indices[2]].Equals(*pVert3, 0.1f))
+		{
+			triIndex = i;
+			return TRUE;
+		}
+	}
+
+	return TRUE;
+}
+
+
 // talon: 2001's (0x42a7e4) copies; Build 69 had it #if(0)'d out.
 LTBOOL ModelPiece::CopyUVs(ModelPiece *pSrc)
 {
