@@ -127,8 +127,8 @@ objects, and 12 of them have a copy of `g_QNext`.
 | 4 | 0x100027c0..? | 100 rows for objects 4 to 6 | 0x1001907c, and the float 500.0 at 0x10019088 that the model constructor reads | the LithTech 1.x model: five global arrays with their initializers (0x100027c0..0x100029b0), the model's constructor (0x10002be0, 0x100 bytes) and destructor (0x10002d90), the animation (0x10002aa0, 0x78 bytes), `quat_ConvertToMatrix` (0x10003070), `MatMul` (0x10003370), `quat_ConvertFromMatrix` (0x10003590), the transforms (0x10003860) | none |
 | 5 | ?..? | -- | 0x1001908c | in 0x10003860..0x100068a0: compressed normals (0x100041d0: 127.0, 1/127), the model allocations (0x10005290: `new Model`, 0x100052f0: DestroyModel, and the create and free pairs to 0x100057f0), the triangle strips (0x100057f0..0x10006150, 0x100058d0 2,128 bytes) | none |
 | 6 | ?..0x10007380 | -- | 0x10019098, then "TransformInfo" .. "Header" | the model save: 0x100068a0 writes the "Header", "Geometry", "Nodes", "Animation", "AnimDims", "TriStrips" and "TransformInfo" sections through a `CAbstractIO` | none |
-| 7 | 0x10007380..0x10007430 | 5 | 0x10019114 | the model's callback list (LT2's `modelcallbacks.cpp`: the model's constructor makes one, 0x10007380) | none |
-| 8 | 0x10007430..0x100074a0 | 3 | 0x10019120 | `dalloc`, `dalloc_z`, `dfree` (LT2's `simple_dalloc.cpp`) | none |
+| 7 | 0x10007380..0x10007430 | 5 | 0x10019114 | the model's callback list (LT2's `modelcallbacks.cpp`: the model's constructor makes one, 0x10007380) | `modelcallbacks.cpp`: LT2's, all match |
+| 8 | 0x10007430..0x100074a0 | 3 | 0x10019120 | `dalloc`, `dalloc_z`, `dfree` (LT2's `simple_dalloc.cpp`) | `simple_dalloc.cpp`: LT2's, all match |
 | 9 | 0x100074a0..0x10007d30 | 18 | 0x1001912c, then "Unable to add animation: geometry does not match" .. "abc" | the translator class, and the helpers that the builders use: IsMeshDeformation (its message names it `CAnimationBuilder::IsMeshDeformation`), the selection test, the save, the debug output | `AbcTranslator.cpp`: written |
 | 10 | 0x10007d30..0x100099d0 | 21 | 0x10019254, then "Failure in DAG iterator setup" .. "translateX" | `CAnimationBuilder` (0xc bytes, vtable 0x100162fc): the key times of the translate and rotate curves (0x10008ed0, 0x10009250, 0x10009410), the transforms of each node at each key (0x10008690), the meshes' deformation (0x10008b10); and its template code (0x10009740..0x100099d0) | `AnimationBuilder.cpp`: the constructor and destructor; Build is a stand-in |
 | 11 | 0x100099d0..0x1000a4d0 | 7 | 0x100192d4, then "Geometry ****" .. "Warning: Polygon found without exactly 3 vertices" | the geometry builder (4 bytes, vtable 0x10016300): the DAG walk (0x10009a10, 0x10009b40), the triangles and UVs of a mesh (0x10009e50), its points (0x1000a150) | `GeometryBuilder.cpp`: the constructor and destructor; Build is a stand-in |
@@ -177,7 +177,10 @@ Maya's own.
 
 First link (2026-12-11, the translator and the entry points written, the
 rest stand-ins): 41 identical of 203 rows, 2,836 of 37,704 bytes (7.5%).
-9 rows are near: the writer (the shipped code keeps zero in ebx), and
-stand-ins that the scorer pairs with shipped functions. The 2 unplaced
-rows are stand-ins, and the 115 text differences are the strings of the
-code that is not written yet.
+With LT2's model callback list and dalloc (objects 7 and 8): 47
+identical, 3,031 bytes (8.0%). The writer is near: the shipped code keeps
+zero in ebx (the EH states, the count and `pModel` tests, `kSuccess`)
+where ours uses immediates. The other near rows are stand-ins that the
+scorer pairs with shipped functions. The 3 unplaced rows are stand-ins,
+and the 115 text differences are the strings of the code that is not
+written yet.
