@@ -25,7 +25,9 @@
 	{
 	public:
 						CEditVert() {}
-						CEditVert( CVector vec ) : CVector(vec) {}
+						// talon: by reference: by value, MakeCap (0x0040d5f0) copies
+						// talon: the temporaries in another order.
+						CEditVert( CVector &vec ) : CVector(vec) {}
 
 			void		operator = ( CEditVert other )	{ x=other.x; y=other.y; z=other.z; }
 			void		operator = ( CVector other )	{ x=other.x; y=other.y; z=other.z; }
