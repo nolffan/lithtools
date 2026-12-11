@@ -2916,7 +2916,7 @@ LTBOOL Model::GetSocketTransform(AnimTimeRef *pTime, uint32 iSocket,
 LTBOOL Model::GetSocketTransform(TransformMaker *pMaker, uint32 iSocket, LTMatrix *pOutTransform)
 {
 	ModelSocket *pSocket;
-	LTMatrix mSocket;
+	LTMatrix socketTransform;
 
 
 	ASSERT(pOutTransform);
@@ -2931,8 +2931,8 @@ LTBOOL Model::GetSocketTransform(TransformMaker *pMaker, uint32 iSocket, LTMatri
 	if(!pMaker->GetNodeTransform(pSocket->m_iNode))
 		return FALSE;
 
-	pSocket->ConvertToMatrix(mSocket);
-	MatMul(pOutTransform, &m_Transforms[pSocket->m_iNode], &mSocket);
+	pSocket->ConvertToMatrix(socketTransform);
+	MatMul(pOutTransform, &m_Transforms[pSocket->m_iNode], &socketTransform);
 	return TRUE;
 }
 
