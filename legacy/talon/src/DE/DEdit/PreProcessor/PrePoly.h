@@ -102,7 +102,12 @@
 			DWORD				m_Unknown_54;		// talon: +0x54, not known yet
 			DWORD				m_Unknown_58;		// talon: +0x58, not known yet
 			CPreSurface			*m_pSurface;		// +0x5c (its plane pointer is at CPreSurface +0xa0)
-			DWORD				m_Unknown_60;		// talon: +0x60, not known yet
+			// talon: +0x60, the poly's index in CPreWorld::m_Polies
+			// talon: (SetPolyIndices, 0x0042a2d0, and the .dat save,
+			// talon: 0x0042817b, write it as a WORD). Name ours (2001 keeps
+			// talon: the index in m_nName).
+			WORD				m_Index;
+			WORD				m_Unknown_62;		// talon: +0x62, not known yet
 			WORD				*m_pIndices;		// +0x64: 0 in the ctor; Term deletes it. talon: name ours
 
 			// talon: last, as in 2001: m_BasePoly at +0x68 (CreatePoly
