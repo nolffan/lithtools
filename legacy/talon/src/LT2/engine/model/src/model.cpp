@@ -1484,7 +1484,13 @@ Model::Model(LAlloc *pAlloc, LAlloc *pDefAlloc) :
 Model::~Model()
 {
 	ASSERT(m_RefCount == 0);
+	// talon: AvP2's (0x10010bb4) keeps the child models; NOLF's
+	// (0x10026e8b) deletes them.
+#ifdef LITHEXPORT_NOLF
 	Term(true);
+#else
+	Term(false);
+#endif
 
 	// Memory tracking
 #ifdef _DEBUG
