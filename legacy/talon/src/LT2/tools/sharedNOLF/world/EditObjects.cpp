@@ -29,6 +29,9 @@
 #include "editobjects.h"
 #include "editplane.h"
 #include "stringholder.h"
+#ifdef TOOLS_2000
+#include "editregion.h"
+#endif
 
 
 // The basic properties (0x47e488, 0x47e48c, 0x47e490), and the dummies, whose
@@ -69,6 +72,212 @@ CBaseProp* CreatePropFromCode( int code, char *pName )
 
 	return pRet;
 }
+
+
+#ifdef TOOLS_2000
+// talon: the 2000 file has the class setup functions here (both LandExport
+// images: AvP2 0x100034a0..0x10003a50, NOLF 0x100034f0..0x10003aa0; called
+// by LandExport.cpp), Build 69's without the DirectEditor parts; the 2001
+// processor has none of them but SetupWorldNode (below). SetupNewProp
+// copies the default vectors with VEC_COPY (field by field, 0x1000354f).
+
+void SetupNewProp(CBaseProp *pProp, PropDef *pVar)
+{
+	pProp->m_PropFlags |= pVar->m_PropFlags;
+	pProp->m_pPropDef = pVar;
+
+	// Fill in the default values.
+	if(pProp->m_Type == PT_BOOL)
+	{
+		((CBoolProp*)pProp)->m_Value = (char)pVar->m_DefaultValueFloat;
+	}
+	else if(pProp->m_Type == PT_REAL || pProp->m_Type == PT_LONGINT ||
+		pProp->m_Type == PT_FLAGS)
+	{
+		((CRealProp*)pProp)->m_Value = pVar->m_DefaultValueFloat;
+	}
+	else if(pProp->m_Type == PT_STRING && pVar->m_DefaultValueString)
+	{
+		strncpy(((CStringProp*)pProp)->m_String, pVar->m_DefaultValueString, MAX_STRINGPROP_LEN);
+	}
+	else if(pProp->m_Type == PT_COLOR)
+	{
+		VEC_COPY(((CColorProp*)pProp)->m_Vector, pVar->m_DefaultValueVector);
+	}
+	else if(pProp->m_Type == PT_VECTOR)
+	{
+		VEC_COPY(((CVectorProp*)pProp)->m_Vector, pVar->m_DefaultValueVector);
+	}
+	else if(pProp->m_Type == PT_ROTATION)
+	{
+		((CRotationProp*)pProp)->InitEulerAngles();
+	}
+	else
+	{
+		ASSERT(FALSE);
+	}
+}
+
+
+PropDef* FindPropInList(CMoArray<PropDef*> &propList, char *pPropName, uint32 *pIndex)
+{
+	uint32 i;
+
+	for(i=0; i < propList.GetSize(); i++)
+	{
+		if(strcmp(propList[i]->m_PropName, pPropName) == 0)
+		{
+			if(pIndex)
+				*pIndex = i;
+
+			return propList[i];
+		}
+	}
+
+	return NULL;
+}
+
+
+void GetClassDefProps(ClassDef *pClass, CMoArray<PropDef*> &propList)
+{
+	int i, chainLen;
+	uint32 j, propIndex, curPropIndex;
+	ClassDef *pCurClass;
+	CMoArray<ClassDef*> classChain;
+	PropDef *pProp, *pAlreadyThere;
+	CMoArray<PropDef*> unhiddenProps, hiddenProps;
+
+	propList.Term();
+
+	// Unwind the chain.
+	chainLen = 0;
+	pCurClass = pClass;
+	while(pCurClass)
+	{
+		pCurClass = pCurClass->m_ParentClass;
+		++chainLen;
+	}
+
+	classChain.SetSize(chainLen);
+	--chainLen;
+	pCurClass = pClass;
+	while(pCurClass)
+	{
+		classChain[chainLen] = pCurClass;
+		pCurClass = pCurClass->m_ParentClass;
+		--chainLen;
+	}
+
+	// Now go up the chain and add properties.
+	for(i=0; i < (int)classChain; i++)
+	{
+		pCurClass = classChain[i];
+
+		for(j=0; j < (uint32)pCurClass->m_nProps; j++)
+		{
+			pProp = &pCurClass->m_Props[j];
+
+			pAlreadyThere = FindPropInList(propList, pProp->m_PropName, &propIndex);
+			if(pAlreadyThere)
+			{
+				propList.Remove(propIndex);
+			}
+			
+			propList.Append(pProp);
+		}
+	}
+
+	// Move hidden properties to the end of the list.
+	for(i=0; i < (int)propList; i++)
+	{
+		if((propList[i]->m_PropFlags & PF_HIDDEN) || 
+			((propList[i]->m_PropFlags & PF_GROUPMASK) && !(propList[i]->m_PropFlags & PF_GROUPOWNER)))
+		{
+			hiddenProps.Append(propList[i]);
+		}
+		else
+		{
+			unhiddenProps.Append(propList[i]);
+		}
+	}
+
+	curPropIndex = 0;
+	for(i=0; i < (int)unhiddenProps; i++)
+		propList[curPropIndex++] = unhiddenProps[i];
+
+	for(i=0; i < (int)hiddenProps; i++)
+		propList[curPropIndex++] = hiddenProps[i];
+}
+
+
+BOOL SetupWorldNodeFromClass(
+	ClassDef *pClass, 
+	TemplateClass *pTemplate,
+	CWorldNode *pNode, 
+	CEditRegion *pRegion,
+	char *pNameOverride)
+{
+	int i, iName;
+	PropDef *pVar;
+	CBaseProp *pProp;
+	CMoArray<PropDef*> propList;
+	char testName[256];
+	CStringProp *pNameProp;
+
+
+	// talon: the class name straight into the node (a strncpy of 30
+	// characters, NOLF 0x1000392f), as LoadNodeProperties does.
+	strncpy(pNode->m_TypeName, pClass->m_ClassName, TYPENAME_LEN);
+	pNode->SetNodeLabel(pClass->m_ClassName);
+	
+	GetClassDefProps(pClass, propList);
+	
+	for(i=0; i < (int)propList; i++)
+	{
+		pVar = propList[i];
+		
+		pProp = CreatePropFromCode(pVar->m_PropType, pVar->m_PropName);
+		if(!pProp)
+			continue;
+
+		SetupNewProp(pProp, pVar);
+
+		pNode->m_PropList.m_Props.Append(pProp);
+	}
+
+	// Give it a unique name.
+	if(pNameProp = (CStringProp*)pNode->m_PropList.GetMatchingProp(g_NameName, PT_STRING))
+	{
+		if(pNameOverride)
+		{
+			SAFE_STRCPY(pNameProp->m_String, pNameOverride);
+		}
+		else
+		{
+			for(iName=0; iName < 1000; iName++)
+			{
+				sprintf(testName, "%s%d", pClass->m_ClassName, iName);
+				if(pRegion->FindNodeByName(testName))
+				{
+				}
+				else
+				{
+					strncpy(pNameProp->m_String, testName, MAX_STRINGPROP_LEN);
+					break;
+				}
+			}
+		}
+	}
+
+	return TRUE;
+}
+
+
+BOOL SetupWorldNode(const char *pClassName, CWorldNode *pNode, CEditRegion *pRegion)
+{
+	return TRUE;
+}
+#endif // TOOLS_2000
 
 
 // LoadNodeProperties (0x40ecd0): Build 69's, but the class name goes
@@ -284,7 +493,9 @@ void CBaseEditObj::DoCopy(CWorldNode *pOther)
 // talon: 0x4180c0, the processor's: `return TRUE` (node_ops'
 // SetupBrushProperties calls it, 0x431c20). Build 69's sets the node up from
 // its class; the 2001 processor has no class information to do it with.
+#ifndef TOOLS_2000
 BOOL SetupWorldNode(const char *pClassName, CWorldNode *pNode, CEditRegion *pRegion)
 {
 	return TRUE;
 }
+#endif

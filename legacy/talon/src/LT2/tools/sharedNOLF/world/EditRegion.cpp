@@ -491,3 +491,41 @@ void CEditRegion::ClearSelections()
 
 	m_Selections.SetSize(0);
 }
+
+
+#ifdef TOOLS_2000
+// talon: the 2000 file (both LandExport images: AvP2 0x10005890 and
+// 0x100058b0, NOLF 0x10005860 and 0x10005880; SetupWorldNodeFromClass
+// calls it): Build 69's, as DEdit's.
+static CWorldNode* RecurseAndFindNodeByName(CWorldNode *pRoot, char *pName);
+
+CWorldNode* CEditRegion::FindNodeByName(char *pName)
+{
+	return RecurseAndFindNodeByName(GetRootNode(), pName);
+}
+
+
+
+static CWorldNode* RecurseAndFindNodeByName(CWorldNode *pRoot, char *pName)
+{
+	CWorldNode *pRet;
+	GPOS pos;
+	CStringProp *pNameProp;
+
+	if(pNameProp = (CStringProp*)pRoot->m_PropList.GetMatchingProp(g_NameName, PT_STRING))
+	{
+		if(strcmp(pNameProp->m_String, pName) == 0)
+		{
+			return pRoot;
+		}
+	}
+
+	for(pos=pRoot->m_Children; pos; )
+	{
+		if(pRet = RecurseAndFindNodeByName(pRoot->m_Children.GetNext(pos), pName))
+			return pRet;
+	}
+
+	return NULL;
+}
+#endif // TOOLS_2000
