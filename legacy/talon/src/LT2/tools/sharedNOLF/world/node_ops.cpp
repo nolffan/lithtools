@@ -124,7 +124,14 @@ void no_InitializeNewNode(CEditRegion *pRegion, CWorldNode *pNode, CWorldNode *p
 	no_AttachNode(pRegion, pNode, pParent);
 
 	// Select it if it was selected.
+#ifdef TOOLS_2000
+	// talon: the flag read straight from the node in 2000 (both LandExport
+	// images, NOLF 0x1000fd4e): with IsFlagSet, VC6's inline budget leaves
+	// out the array free that the shipped code inlines (0x1000fcdb).
+	if(pNode->m_Flags & NODEFLAG_SELECTED)
+#else
 	if(pNode->IsFlagSet(NODEFLAG_SELECTED))
+#endif
 		pRegion->SelectNode(pNode);
 }
 
