@@ -69,7 +69,7 @@ BOOL CAnimationBuilder::Build(CExpScene *pScene, const char *pAnimName, BOOL bEx
 		MTime time(m_KeyTimes[i], MTime::kMilliseconds);
 
 		MGlobal::viewFrame(time);
-		pScene->m_Anims[pScene->m_Anims.GetSize() - 1]->m_RootNode.ClearDone();
+		pScene->m_Anims[pScene->m_Anims.GetSize() - 1]->m_RootNode.ResetNextChild();
 		AddKeyFrame(pScene, bExportSelected);
 	}
 
@@ -214,7 +214,7 @@ void CAnimationBuilder::AddNodeKeyFrame(CExpNode *pNode, CExpNode *pRoot,
 				}
 				else
 				{
-					iChild = pAnimNode->m_bDone++;
+					iChild = pAnimNode->m_iNextChild++;
 					pNode = pNode->m_Children[iChild];
 					pAnimNode = pAnimNode->m_Children[iChild];
 				}

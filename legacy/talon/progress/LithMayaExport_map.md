@@ -274,7 +274,7 @@ from the first selected node when the export is of the selection
   quaternion (`quat_ConvertFromMatrix`, object 4); for a transform whose
   name starts with "d_", the world-space points of its mesh child.
 - `CExpAnimNode`'s field at 0x2c is the index of the next child that a key
-  reads (0x10008573); `ClearDone` sets it to zero before each key.
+  reads (0x10008573); `ResetNextChild` (0x10001340) sets it to zero before each key.
 - The template code at the end of object 10 (0x10009740..0x100099d0) also
   holds a small matrix class's `SetupRot` (0x10009750) and `Apply`
   (0x10009840): thiscall, the vector by value. The first rotation of
