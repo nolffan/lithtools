@@ -12,10 +12,46 @@
 # release's files as its installer lays them out. This script checks them
 # against progress/reference.sha256, writes SHA256SUMS over all of them,
 # and writes each target's function table.
+#
+#   build/reference.sh os_ltdev   (on the host: make reference runs it
+#                                  before this script's container step)
+#
+# puts the sample worlds of the 1998 developer setup (os_ltdev.zip of the
+# LithTech FTP dump) in out/reference/os_ltdev/: demo and sample1, each its
+# world (.ed, version 1245) and its Textures folder, the inputs of
+# tests/tprocessor.sh. They are hard links to an installed copy of the dump
+# (LITHTOOLS_FTPDUMP, or else ~/src/rez/installed/devtools/lithtech-ftp-dump),
+# or copies where a hard link is not possible, and build/os_ltdev.sha256
+# pins them. Without the dump, this step tells you and does nothing else.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export TOOLS_PROJECT="$PWD"
 OUT=out/reference
+
+if [ "${1:-}" = os_ltdev ]; then
+    src=${LITHTOOLS_FTPDUMP:-$HOME/src/rez/installed/devtools/lithtech-ftp-dump}/os_ltdev/image
+    dst=$OUT/os_ltdev
+    if (cd "$dst" 2>/dev/null && sha256sum --status -c ../../../build/os_ltdev.sha256); then
+        exit 0
+    fi
+    if [ ! -d "$src" ]; then
+        echo "note: no $src (the LithTech FTP dump's os_ltdev.zip, installed):" \
+             "out/reference/os_ltdev/ is not made, and tests/tprocessor.sh cannot run" >&2
+        exit 0
+    fi
+    rm -rf "$dst"
+    mkdir -p "$dst"
+    sed 's/^[0-9a-f]*  \.\///' build/os_ltdev.sha256 | while IFS= read -r f; do
+        mkdir -p "$dst/$(dirname "$f")"
+        ln "$src/$f" "$dst/$f" 2>/dev/null || cp "$src/$f" "$dst/$f"
+    done
+    if ! (cd "$dst" && sha256sum --status -c ../../../build/os_ltdev.sha256); then
+        echo "error: $dst is not the files build/os_ltdev.sha256 names" >&2
+        exit 1
+    fi
+    echo "out/reference/os_ltdev: $(wc -l <build/os_ltdev.sha256) files, as build/os_ltdev.sha256 pins them"
+    exit 0
+fi
 RELEASES="avp2tools avp2tools_update avp2tools_update2 nolftools001"
 
 for n in $RELEASES; do

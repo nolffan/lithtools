@@ -60,9 +60,11 @@ check-toolchain:
 	  echo "  bash ext/toolchains/fetch.sh msvc-6.00-8966 msvc-6.00-9044 msvc-6.00-8447 msvc-6.00-8168 icl-4.0, in the build container)"; exit 1; }; done
 
 # build/discs.py exits 3, with a message that says what to supply, if the
-# disc images are not there
+# disc images are not there; build/reference.sh os_ltdev (on the host too)
+# links the 1998 sample worlds from an installed LithTech FTP dump, if any
 reference:
 	python3 -I build/discs.py install out/reference
+	bash build/reference.sh os_ltdev
 	$(DOCKER_RUN) bash build/reference.sh
 
 # make reference, unless out/reference/ is already the pinned release files
