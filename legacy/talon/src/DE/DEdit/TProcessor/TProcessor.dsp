@@ -161,6 +161,10 @@ SOURCE=..\PreProcessor\RaySelecter.cpp
 # End Source File
 # Begin Source File
 
+SOURCE=..\Shared\streamsim.cpp
+# End Source File
+# Begin Source File
+
 SOURCE=.\TProcessor.cpp
 # End Source File
 # Begin Source File
