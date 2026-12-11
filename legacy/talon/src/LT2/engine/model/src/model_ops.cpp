@@ -5,9 +5,6 @@
 #include "bdefs.h"
 #include "model.h"
 
-// talon: the module opens with std::ctype<unsigned short>::id's 21-byte
-// initializer (0x431e78), which only <xlocale> (via <string>) gives it.
-#include <string>
 #include "model_ops.h"
 #include "conparse.h"
 #include "geomroutines.h"
@@ -32,13 +29,40 @@ extern void* dalloc_z(unsigned long size);
 extern void dfree(void *ptr);
 
 
-#include <vector> // stl.
-#include <set>
+// talon: the model_ops of 2000 (LithExport AvP2 0x10022ce0..0x10023100,
+// NOLF 0x1004c580..): Build 69's functions without its OBB generator and
+// no STL (no std::ctype initializer).
 
-// talon: 2001's model_ops has two functions, model_RotateAnim (0x431f2c) and
-// model_SetAnimFramerate (0x431ff4); Build 69's model_SetAnimTrans,
-// model_OffsetAnimTrans, model_GetDimsFromBounding and the OBB generator
-// (ExtentUtil, GenerateOBBFromGeom, model_CreateDefaultOBB) are later.
+void model_SetAnimTrans(Model *pModel, uint32 iAnim, LTVector *pNewTrans)
+{
+	uint32 i;
+	ModelAnim *pAnim = pModel->GetAnimCheck(iAnim);
+	if(!pAnim)
+		return;
+
+	// Translate it.
+	for(i=0; i < pAnim->m_KeyFrames.GetSize(); i++)
+	{
+		pAnim->GetRootNode()->m_KeyFrames[i].m_Translation = *pNewTrans;
+	}
+}
+
+
+void model_OffsetAnimTrans(Model *pModel, uint32 iAnim, LTVector *pOffset)
+{
+	uint32 i;
+
+	ModelAnim *pAnim = pModel->GetAnimCheck(iAnim);
+	if(!pAnim)
+		return;
+
+	// Translate it.
+	for(i=0; i < pAnim->m_KeyFrames.GetSize(); i++)
+	{
+		pAnim->GetRootNode()->m_KeyFrames[i].m_Translation += *pOffset;
+	}
+}
+
 
 void model_RotateAnim(Model *pModel, uint32 iAnim, LTVector *pRot)
 {
@@ -64,9 +88,6 @@ void model_RotateAnim(Model *pModel, uint32 iAnim, LTVector *pRot)
 }
 
 
-// talon: 2001's takes no tagged-key list (cdecl, three arguments: the
-// framerate is 0x10(%ebp), 0x431ff8) and keeps a keyframe only for its
-// string.
 void model_SetAnimFramerate(Model *pModel, unsigned long iAnim, float framerate)
 {
 	unsigned long i, curMarkerTime, deltaTime;
@@ -82,18 +103,16 @@ void model_SetAnimFramerate(Model *pModel, unsigned long iAnim, float framerate)
 	if(!pAnim)
 		return;
 
-	if(pAnim->m_KeyFrames > 0)
+	if(pAnim->m_KeyFrames.GetSize() > 0)
 	{
 		curMarkerTime = pAnim->m_KeyFrames[0].m_Time;
 
 		// Remove all keyframes until we encounter one with delta time > deltaTime.
-		for(i=1; i < (pAnim->m_KeyFrames-1); i++)
+		for(i=1; i < (pAnim->m_KeyFrames.GetSize()-1); i++)
 		{
 			pKeyFrame = &pAnim->m_KeyFrames[i];
 
-			// Get rid of this keyframe if it's too close and doesn't have a keystring.
-			if(pKeyFrame->m_Time < (curMarkerTime + deltaTime) &&
-				(!pKeyFrame->m_pString || pKeyFrame->m_pString[0] == 0))
+			if(pKeyFrame->m_Time < (curMarkerTime + deltaTime))
 			{
 				pAnim->RemoveKeyFrame(i);
 				--i;
@@ -106,11 +125,6 @@ void model_SetAnimFramerate(Model *pModel, unsigned long iAnim, float framerate)
 	}
 }
 
-
-#ifdef DIRECTEDITOR_BUILD
-// talon: DEdit's model_ops has Build 69's model_GetDimsFromBounding too
-// (0x43a144, after model_load's code): the old model dims reader
-// (DEdit/LoadModelDims.cpp, 0x42da61) calls it.  ModelEdit's has not.
 
 // {BP 1/20/98}
 // Moved this code to this function because it was used in a couple places...
@@ -134,4 +148,3 @@ void model_GetDimsFromBounding( LTVector *pvBoundMax, LTVector *pvBoundMin, LTVe
 	if( pvDims->z < vDimsMax.z )
 		pvDims->z = vDimsMax.z;
 }
-#endif
