@@ -174,8 +174,8 @@ TARGETS = [
     # F:\Proj\DE\DEdit\TProcessor: the LithTech 1.0-era processor that
     # NOLF Tools 001 still ships (progress/TProcessor_map.md). Linker 5.10, no
     # Rich header. Its own code (0x00401000..0x004377e0, to the import
-    # thunks) is an Intel C/C++ compiler's older than 4.0, which we don't
-    # have (icl 4.0 stands in); the rest is VC5 SP3's (msvc-5.00-7303):
+    # thunks) is Intel C/C++ 2.4's (icl-2.4, /O2 /Zi); the rest is VC5
+    # SP3's (msvc-5.00-7303):
     # libcimt's iostreams (0x00437830..), StdLith (0x00438fa0..0x0043ad40,
     # Monolith's 1998 copy), Intel's libm (..0x0043b2f0), libcmt
     # (0x0043b2f0..0x0044b9a0, libscan.py: exsup.obj's __global_unwind2 to

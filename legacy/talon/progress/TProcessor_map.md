@@ -11,8 +11,9 @@ its function table, and 0x51082 bytes of `.text`.
 There is no Rich header. The linker is 5.10 (Visual C++ 5.0). The image has
 code of two compilers:
 
-- **Its own code is Intel C/C++, a version older than 4.0.** We do not
-  have this compiler. These are the signs:
+- **Its own code is Intel C/C++ 2.4** (`toolchains/icl-2.4`, build
+  P98012, January 1998: the plug-in for Visual C++ 5.0), with `/O2 /Zi`.
+  These are the signs of the compiler:
   - every function starts on a 16-byte boundary, with `lea 0x0(%esi),%esi`
     and `mov %esi,%esi` as padding (0x401056);
   - the literals and the floating-point constants are in a `.data1`
@@ -28,15 +29,26 @@ code of two compilers:
     (0x455496: `floor.c 1.3.6.1 08/01/96`) are older than icl 4.0's
     (`1.6.7.1 08/28/98`) and icl 4.5's (1999).
 
+  icl 2.4's `libmmt.lib` has the same SCCS strings (`floor.c`, `fmod.c`,
+  `modf.c`, `support.c`, all `08/01/96`, to the second), and 11 of its
+  functions are identical in the image. `TProcessor.cpp`'s 7 functions are
+  identical when they are compiled with icl 2.4 `/O2 /Zi`. Without `/Zi`,
+  the compiler writes no `fwait`, and 3 functions only are identical. The
+  PDB path agrees: the release build had debug information. `/Op`,
+  `/Qprec`, `/QIfdiv`, `/G3`..`/G6` and `/Qpc*` do not give the `fwait`.
+  The beta of January 1997 (B97013) makes the same code for these 7
+  functions. Thus the build within 2.4 is not certain. P98012 is the
+  release of the time.
+
   icl 4.0 (`toolchains/icl-4.0`, build 99100) makes code of the same kind,
-  but not the same code: it aligns frames to 16 (`sub $0xc,%esp`), uses
-  `sahf`, and writes no `fwait`. `/G5`, `/Op`, `/QIfdiv` and
-  `/Qsfalign8`/`-` do not change this. Our icl 4.0 objects of NOLF's
-  Processor.exe (1,599 of its functions identical) match no function of
-  this image (exematch.py). The compiler is probably Intel C/C++ 2.4 or 3.0
-  (1997-1998), as a plug-in to Visual C++ 5.0. Until we have it, icl 4.0
-  stands in (build.mk's `TProcessor` variables, with VC5's headers). Thus a
-  function of the own code can be correct but not identical.
+  but not the same code. It aligns frames to 16 (`sub $0xc,%esp`), uses
+  `sahf`, and matches none of the 7 functions.
+
+  build.mk: `ENV_`/`CL_TProcessor` give icl 2.4 with VC5's headers and
+  libraries. `build/icl24.cfg` gives `-Qvc5` (through `ICLCFG`), as the
+  plug-in's setup writes it into `icl.cfg` when Visual C++ 5.0 is
+  installed. Without it, `_MSC_VER` is not 1100, `_MSC_EXTENSIONS` is not
+  defined, and `bool` is not a keyword. `/Zi` is in `TProcessor.dsp`.
 - **StdLith, zlib and the C runtime are Visual C++ 5.0 SP3's**
   (`toolchains/msvc-5.00-7303`, cl 11.00.7303), the compiler of
   lithrez.exe:
@@ -66,9 +78,12 @@ code of two compilers:
 
   The two results agree with a Visual C++ 5.0 between the CD and SP3
   (SP1 or SP2, 1997): a C++ front end that does what the CD's does, and a
-  back end that makes SP3's code with the CD's fill. This is not proved:
-  we do not have SP1 or SP2. Until we have the right compiler, `inflate`
-  and `FindString` stay near. (The test: `out/exp`-style copies of
+  back end that makes SP3's code with the CD's fill. SP2 is not it
+  (`toolchains/COMPILERS.md`): its `c2.exe` (11.00.7153) writes SP3's
+  fill, `FindString` stays near, and it loses `CustomZAlloc` and
+  `CCompressedIO::InitRead`. SP2's `c1xx.dll` (11.00.7149) with SP3's back
+  end makes SP3's code. SP1 is not found. Until we have the right
+  compiler, `inflate` and `FindString` stay near. (The test: `out/exp`-style copies of
   `msvc-5.00-7303/BIN` with the CD's `c2.exe`, or its `c1xx.dll`, put in;
   the CD's `BIN` is `DEVSTUDIO/VC/BIN` in `vc50-cd1.iso`.)
 
@@ -184,12 +199,12 @@ The static initializers (`.CRT$XCU`, 0x455020..0x455080, one in each
 - `TProcessor.dsw`: TProcessor (the program), DE_StdLith
   (`src/StdLith/StdLith.dsp`) and DE_ZLib
   (`src/LT2/lithshared/zlib/Lib_ZLib_DE.dsp`). build.mk: `WORKSPACES +=`,
-  and `ENV_`/`CL_`/`LINK_TProcessor` (icl 4.0 with VC5's headers and
+  and `ENV_`/`CL_`/`LINK_TProcessor` (icl 2.4 with VC5's headers and
   libraries; VC5's link), VC5 for the two libraries. The outputs are in
   `src/DE/built/Release`.
-- `TProcessor.dsp`: a Win32 console program, `/MT /GX /O2`, with
-  `kernel32.lib winmm.lib`. The icl flags are not known (the compiler is
-  not ours); `/O2` is icl's default. The sources are to be listed in the
+- `TProcessor.dsp`: a Win32 console program, `/MT /GX /Zi /O2`, with
+  `kernel32.lib winmm.lib`. `/O2` is icl's default; `/Zi` gives the
+  `fwait` before each return. The sources are to be listed in the
   image's module order (the table above), with the shared ones as
   `..\PreProcessor\*.cpp` and `..\Shared\*.cpp`.
 - `TProcessor.cpp` is the console front end, written from the image.
@@ -244,11 +259,11 @@ the modules not yet written) are to be recorded when the branch is merged.
 
 ## For the rounds
 
-- The own code cannot become identical with icl 4.0. Write each module so
-  that it is correct, and compare its structure with fndiff.py (the
-  mnemonic diff, the frame size); the score of the own code stays near
-  zero until the right compiler is found. StdLith (VC5) can become
-  identical now.
+- The own code can become identical: it is icl 2.4's (`/O2 /Zi`), and
+  `TProcessor.cpp`'s 7 functions are identical. A near is a source-shape
+  question first (two of the 7 were a store order and `argc <= 1`), as for
+  Visual C++. StdLith (VC5) can become identical too, but for `FindString`
+  (above).
 - The 1998 Processor.exe of os_ltdev.zip is the best guide that we have:
   the same sources, a month earlier, with assertions. Its asserts give the
   file and the line of each check, and its code is Visual C++'s.

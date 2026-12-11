@@ -27,7 +27,7 @@ RSC=rc.exe
 # PROP Output_Dir "..\..\built\Release\TProcessor"
 # PROP Intermediate_Dir "..\..\built\Release\TProcessor"
 # PROP Target_Dir ""
-# ADD CPP /nologo /MT /W3 /GX /O2 /I "..\PreProcessor" /I "..\Shared" /I "..\..\AppHeaders" /I "..\..\..\StdLith" /D "WIN32" /D "NDEBUG" /D "_CONSOLE" /D "_MBCS" /FD /c
+# ADD CPP /nologo /MT /W3 /GX /Zi /O2 /I "..\PreProcessor" /I "..\Shared" /I "..\..\AppHeaders" /I "..\..\..\StdLith" /D "WIN32" /D "NDEBUG" /D "_CONSOLE" /D "_MBCS" /FD /c
 LINK32=link.exe
 # ADD LINK32 kernel32.lib winmm.lib /nologo /subsystem:console /machine:I386
 

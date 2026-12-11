@@ -99,7 +99,7 @@ WORKSPACES := \
     src/LT2/tools/LithMayaExport/LithMayaExport.dsw:LithMayaExport
 #   src/DE/DEdit/TProcessor/TProcessor.dsw  TProcessor.exe (1998), the
 #                                          DirectEngine world processor: icl
-#                                          4.0 for its own code, VC5 SP3 for
+#                                          2.4 for its own code, VC5 SP3 for
 #                                          StdLith, zlib and the link
 WORKSPACES += src/DE/DEdit/TProcessor/TProcessor.dsw:TProcessor
 
@@ -166,17 +166,22 @@ CL_ProcessorNOLF   := $(ICL40)/BIN/icl.exe
 LINK_ProcessorNOLF := $(VC6SP3)/BIN/link.exe
 
 # TProcessor.exe (1998-05-31; progress/TProcessor_map.md): its own objects
-# are an Intel C/C++ compiler's older than 4.0 (its libm's sources are of
-# 1996-08-01, 4.0's of 1998-08-28; frames aligned to 8, fwait before each
-# return), which the toolchains don't hold: icl 4.0 stands in, with VC5's
-# headers and libraries. StdLith and zlib (DE_StdLith, DE_ZLib) are Visual
-# C++ 5.0 SP3's, and so are the link (5.10) and the C runtime (libcmt.lib,
-# libcimt.lib); Intel's libm is linked too (icl 4.0's libmmt.lib here).
-ENV_ICL40VC5 := WINEPREFIX=$(PFX) WINEPATH='$(call ws,$(ICL40))\BIN;$(call ws,$(VC5))\BIN' \
-    INCLUDE='$(call ws,$(ICL40))\INCLUDE;$(call ws,$(VC5))\INCLUDE' \
-    LIB='$(call ws,$(ICL40))\LIB;$(call ws,$(VC5))\LIB'
-ENV_TProcessor  := $(ENV_ICL40VC5)
-CL_TProcessor   := $(ICL40)/BIN/icl.exe
+# are Intel C/C++ 2.4's (icl-2.4, build P98012, the plug-in for Visual C++
+# 5.0), with VC5's headers and libraries: /O2 /Zi in the project (/Zi
+# writes the fwait before each return), and -Qvc5 from build/icl24.cfg, as
+# the plug-in's setup writes it into icl.cfg when Visual C++ 5.0 is
+# installed (it defines _MSC_VER 1100 and _MSC_EXTENSIONS, and makes bool a
+# keyword). Intel's libm is 2.4's libmmt.lib (the image's floor.c 1.3.6.1
+# 08/01/96 idents). StdLith and zlib (DE_StdLith, DE_ZLib) are Visual C++
+# 5.0 SP3's, and so are the link (5.10) and the C runtime (libcmt.lib,
+# libcimt.lib).
+ICL24   := $(TC)/icl-2.4
+ENV_ICL24VC5 := WINEPREFIX=$(PFX) ICLCFG='$(call wz,$(ROOT)/build/icl24.cfg)' \
+    WINEPATH='$(call ws,$(ICL24))\BIN;$(call ws,$(VC5))\BIN' \
+    INCLUDE='$(call ws,$(ICL24))\INCLUDE;$(call ws,$(VC5))\INCLUDE' \
+    LIB='$(call ws,$(ICL24))\LIB;$(call ws,$(VC5))\LIB'
+ENV_TProcessor  := $(ENV_ICL24VC5)
+CL_TProcessor   := $(ICL24)/BIN/icl.exe
 LINK_TProcessor := $(LINK_VC5)
 $(foreach p,DE_StdLith DE_ZLib,$(eval ENV_$(p) := $$(ENV_VC5))$(eval CL_$(p) := $$(CL_VC5))\
     $(eval LINK_$(p) := $$(LINK_VC5))$(eval LIBEXE_$(p) := $$(LIBEXE_VC5)))
