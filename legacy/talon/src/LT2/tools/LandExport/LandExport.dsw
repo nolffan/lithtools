@@ -1,0 +1,62 @@
+Microsoft Developer Studio Workspace File, Format Version 6.00
+# WARNING: DO NOT EDIT OR DELETE THIS WORKSPACE FILE!
+
+# talon: AvP2 v1.0's LandExport.dll (2000-08-19).
+# Written for this project (build/build.mk builds it in its "Release"
+# configuration).
+
+###############################################################################
+
+Project: "LandExport"=.\LandExport.dsp - Package Owner=<4>
+
+Package=<5>
+{{{
+}}}
+
+Package=<4>
+{{{
+    Begin Project Dependency
+    Project_Dep_Name NOLF_ZLib
+    End Project Dependency
+    Begin Project Dependency
+    Project_Dep_Name Soft_StdLith
+    End Project Dependency
+}}}
+
+###############################################################################
+
+Project: "NOLF_ZLib"=..\..\lithshared\zlib\Lib_ZLib_NOLF.dsp - Package Owner=<4>
+
+Package=<5>
+{{{
+}}}
+
+Package=<4>
+{{{
+}}}
+
+###############################################################################
+
+Project: "Soft_StdLith"=..\..\lithshared\stdlith\Lib_StdLith_Soft.dsp - Package Owner=<4>
+
+Package=<5>
+{{{
+}}}
+
+Package=<4>
+{{{
+}}}
+
+###############################################################################
+
+Global:
+
+Package=<5>
+{{{
+}}}
+
+Package=<3>
+{{{
+}}}
+
+###############################################################################

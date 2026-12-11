@@ -215,12 +215,25 @@ TARGETS = [
          partial_objs=["src/LT2/built/Debug/tools/LithExport/*.obj",
                        "src/LT2/lithshared/built/DebugSoft/Lib_StdLith/Lib_StdLith.lib"],
          app=[(0x100056a0, 0x10056ae8), (0x10056b00, 0x10057800)]),
+    # LandExport: src/LT2/tools/LandExport/LandExport.dsp, one source for
+    # both images (progress/LandExport_map.md): Release (AvP2, cl 8447) and
+    # NOLF (cl 8168), /O2. The own objects and StdLith to the runtime's
+    # trnsctrl.obj; zlib 1.0.4, Monolith's and ours to build, is linked
+    # after the runtime (to the C++ unwind funclets, the compiler's).
     dict(label="LandExport.dll (AvP2)", what="Softimage|3D terrain exporter (AvP2 v1.0)", kind="image",
-         shipped=AVP2 + "/Exporters/LandExport.dll", stem="LandExport-avp2", built=None, optional=True,
-         app=[(0x10001000, 0x10013950)]),
+         shipped=AVP2 + "/Exporters/LandExport.dll", stem="LandExport-avp2", optional=True,
+         built="src/LT2/built/Release/tools/LandExport/LandExport.dll",
+         partial_objs=["src/LT2/built/Release/tools/LandExport/*.obj",
+                       "src/LT2/lithshared/built/ReleaseSoft/Lib_StdLith/Lib_StdLith.lib",
+                       "src/LT2/lithshared/built/ReleaseNOLF/Lib_ZLib/Lib_ZLib.lib"],
+         app=[(0x10001000, 0x10013950), (0x1001d840, 0x10023250)]),
     dict(label="LandExport.dll (NOLF)", what="Softimage|3D terrain exporter (NOLF Tools 001)", kind="image",
-         shipped=NOLF + "/Exporters/LandExport.dll", stem="LandExport-nolf", built=None, optional=True,
-         app=[(0x10001000, 0x10013810)]),
+         shipped=NOLF + "/Exporters/LandExport.dll", stem="LandExport-nolf", optional=True,
+         built="src/LT2/built/ReleaseNOLF/tools/LandExport/LandExport.dll",
+         partial_objs=["src/LT2/built/ReleaseNOLF/tools/LandExport/*.obj",
+                       "src/LT2/lithshared/built/ReleaseSoft/Lib_StdLith/Lib_StdLith.lib",
+                       "src/LT2/lithshared/built/ReleaseNOLF/Lib_ZLib/Lib_ZLib.lib"],
+         app=[(0x10001000, 0x10013810), (0x1001d700, 0x10023110)]),
     # The runtime's first member is trnsctrl.obj (0x1000a949); the small
     # functions from 0x1000a930 look like its own helpers: provisional.
     dict(label="LithMayaExport.mll", what="Maya model exporter (1999, AvP2 v1.0)", kind="image",

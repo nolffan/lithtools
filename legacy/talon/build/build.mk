@@ -77,6 +77,10 @@ TALON_RCFLAGS ?=
 #                                          exporter of AvP2 v1.0, VC6 SP3
 #   src/LT2/tools/model/SoftExport/LithExportNOLF.dsw  the same exporter of
 #                                          NOLF Tools 001, a debug build, VC6 RTM
+#   src/LT2/tools/LandExport/LandExport.dsw, LandExportNOLF.dsw  the
+#                                          Softimage|3D terrain exporter of
+#                                          AvP2 v1.0 (VC6 SP3) and NOLF Tools
+#                                          001 (VC6 RTM, the NOLF configuration)
 WORKSPACES := \
     src/LT2/lithshared/lithshared.dsw:LT2_StdLith,LT2_ZLib,LT2_RegMgr \
     src/LT2/tools/PreProcessor/Processor.dsw:Processor \
@@ -87,7 +91,9 @@ WORKSPACES := \
     src/Engine/tools/Plugins/Plugins.dsw:MayaDTXLoader,MaxDTXLoader30,MaxDTXLoader40,MaxModelExport30,MaxModelExport40,MaxWorldExport30,MaxWorldExport40,MaxWorldImport30,MaxWorldImport40,MayaModelExport30,MayaModelExport40,MayaWorldExport30,MayaWorldExport40 \
     src/LT2/tools/LithRez/LithRez.dsw:LithRez \
     src/LT2/tools/model/SoftExport/LithExport.dsw:LithExport \
-    src/LT2/tools/model/SoftExport/LithExportNOLF.dsw@Debug:LithExportNOLF
+    src/LT2/tools/model/SoftExport/LithExportNOLF.dsw@Debug:LithExportNOLF \
+    src/LT2/tools/LandExport/LandExport.dsw:LandExport \
+    src/LT2/tools/LandExport/LandExportNOLF.dsw@NOLF:LandExportNOLF
 
 # ---------------------------------------------------------------------------
 # Wine and the toolchains
@@ -155,15 +161,17 @@ LINK_ProcessorNOLF := $(VC6SP3)/BIN/link.exe
 # LithExport-avp2_map.md). AvP2 v1.0's (2000-08-19) are VC6 SP3's (cl
 # 12.00.8447, link 6.00.8447), with that toolchain's libcmt.lib. NOLF Tools
 # 001's (2000-09-11) are VC6 RTM's (cl and link 12.00.8168 / 6.00.8168;
-# LithExport a debug build with its libcmtd.lib). The SAA.dll import
+# LithExport a debug build with its libcmtd.lib; LandExport.dll, which
+# links the VC6 SP3 builds of StdLith and zlib, as cl 8168 compiles them
+# the same). The SAA.dll import
 # library is made from src/LT2/tools/SDKFiles/SAA/SAA.def.
 VC6RTM  := $(TC)/msvc-6.00-8168
 ENV_RTM := WINEPREFIX=$(PFX) WINEPATH='$(call ws,$(VC6RTM))\BIN' \
     INCLUDE='$(call ws,$(VC6RTM))\INCLUDE;$(call ws,$(VC6RTM))\MFC\INCLUDE' \
     LIB='$(call ws,$(VC6RTM))\LIB;$(call ws,$(VC6RTM))\MFC\LIB'
-$(foreach p,LithExport Soft_StdLith,$(eval ENV_$(p) := $$(ENV_SP3))$(eval CL_$(p) := $$(VC6SP3)/BIN/cl.exe)\
+$(foreach p,LithExport LandExport Soft_StdLith,$(eval ENV_$(p) := $$(ENV_SP3))$(eval CL_$(p) := $$(VC6SP3)/BIN/cl.exe)\
     $(eval LINK_$(p) := $$(VC6SP3)/BIN/link.exe)$(eval LIBEXE_$(p) := $$(VC6SP3)/BIN/lib.exe))
-$(foreach p,LithExportNOLF SoftNOLF_StdLith,$(eval ENV_$(p) := $$(ENV_RTM))$(eval CL_$(p) := $$(VC6RTM)/BIN/cl.exe)\
+$(foreach p,LithExportNOLF LandExportNOLF SoftNOLF_StdLith,$(eval ENV_$(p) := $$(ENV_RTM))$(eval CL_$(p) := $$(VC6RTM)/BIN/cl.exe)\
     $(eval LINK_$(p) := $$(VC6RTM)/BIN/link.exe)$(eval LIBEXE_$(p) := $$(VC6RTM)/BIN/lib.exe))
 SAA_LIB := src/LT2/built/SAA/SAA.lib
 
@@ -307,7 +315,7 @@ $(foreach w,$(WORKSPACES),$(eval $(call workspace,$(call ws_path,$(w)),$(lastwor
 $(eval $(call tool,$(SAA_LIB),src/LT2/tools/SDKFiles/SAA/SAA.def | wine-drives,\
     cd $(ROOT)/src/LT2/tools/SDKFiles/SAA && $(ENV_RTM) $(WINE) $(VC6RTM)/BIN/lib.exe /nologo /machine:ix86 \
     /def:SAA.def '/out:$(call ws,$(ROOT)/$(SAA_LIB))' >/dev/null))
-$(foreach p,LithExport LithExportNOLF,$(if $(P_$(p)_OUT),$(eval $(P_$(p)_OUT): $(SAA_LIB))))
+$(foreach p,LithExport LithExportNOLF LandExport LandExportNOLF,$(if $(P_$(p)_OUT),$(eval $(P_$(p)_OUT): $(SAA_LIB))))
 
 .PHONY: all
 all: $(WANTED)
