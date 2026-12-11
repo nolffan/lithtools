@@ -60,6 +60,35 @@
 	typedef char TALON_SIZE_PreSurfaceUser[sizeof(PreSurfaceUser) == 0x14 ? 1 : -1];
 
 
+	// talon: what CPreWorld::MakePolyEdges (0x00429d80) fills: for each
+	// talon: poly, the index of each of its edges. 8 bytes: the count,
+	// talon: then the array (the .dat save, 0x00427da2: the constructor
+	// talon: clears only +4). The destructor is inline in the save
+	// talon: (0x0042907c) and out of line in its unwind (0x0042ea90).
+	// talon: The 2001 struct (PreWorld.h), names ours there too.
+	struct PolyEdges
+	{
+						PolyEdges()	{m_pEdges = NULL;}
+						~PolyEdges()
+						{
+							DWORD i;
+
+							if(m_pEdges)
+							{
+								for(i=0; i < m_nPolies; i++)
+									delete m_pEdges[i];
+
+								delete m_pEdges;
+							}
+						}
+
+		DWORD			m_nPolies;
+		WORD			**m_pEdges;		// Per poly, an edge index per vertex.
+	};
+
+	struct EdgeHashEntry;
+
+
 	class CPreWorld
 	{
 		public:
@@ -85,6 +114,28 @@
 			// talon: the polies' texture origins, then the light map
 			// talon: of each light mapped poly. Name ours.
 			void				LoadLightMapData(CAbstractIO &file);	// 0x00427940
+
+			// talon: the save of the main world, then of each world
+			// talon: model, each after its end position (SaveFile's call,
+			// talon: 0x00426037). Name ours.
+			BOOL				SaveWorlds(CAbstractIO &file);		// 0x00427b60
+			// talon: the .dat data of one world, as LoadWorld reads it.
+			// talon: Name ours.
+			void				SaveWorld(CAbstractIO &file);		// 0x00427cf0
+			// talon: what LoadLightMapData reads. Name ours.
+			void				SaveLightMapData(CAbstractIO &file);	// 0x004291b0
+
+			// talon: each surface's m_Unknown_90 is the mean of the colours
+			// talon: of its polies' vertices (SaveFile's first call,
+			// talon: 0x00425f3c). Name ours.
+			void				CalcSurfaceColors();	// 0x0042b6d0
+
+			// talon: the save's helpers; the 2001 names.
+			DWORD				TagUsedSurfaces();		// 0x00429af0
+			void				SetupIndexMap(CMoArray<BYTE> &pointsUsed, CMoArray<WORD> &indexMap, DWORD &nPointsUsed);	// 0x00429c30
+			DWORD				MakePolyEdges(PolyEdges &edges);	// 0x00429d80
+			WORD				FindEdge(CMoArray<EdgeHashEntry*> &edgeHash, DWORD iPt1, DWORD iPt2);	// 0x0042a020
+			void				GetSurfaceBoundingBox(PreSurfaceUser *pUser, PVector *pMin, PVector *pMax);	// 0x0042c1f0
 
 			// talon: each surface's inverse texture vectors (LoadFile's
 			// talon: last call; Processing 0x004307a0). The 2001 name.
