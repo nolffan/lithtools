@@ -17119,6 +17119,13 @@ Processor.exe (NOLF):rsrc	rsrc:5/130/1033
 Processor.exe (NOLF):rsrc	rsrc:6/7/1033
 TProcessor.exe	sub_408560
 TProcessor.exe	sub_408900
+TProcessor.exe	sub_4342e0
+TProcessor.exe	sub_4342f0
+TProcessor.exe	sub_434310
+TProcessor.exe	sub_434350
+TProcessor.exe	sub_434380
+TProcessor.exe	sub_434480
+TProcessor.exe	sub_434530
 TProcessor.exe	sub_438fa0
 TProcessor.exe	sub_438ff0
 TProcessor.exe	sub_439030

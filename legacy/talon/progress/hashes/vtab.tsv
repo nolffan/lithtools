@@ -4801,6 +4801,7 @@ W	lithrez.exe	?ViewDir@@YAXPAVCRezDir@@PAD@Z	26+0,36+0,52+0,111+0,159,179+0,184,
 W	lithrez.exe	?WriteAllDirs@CRezDir@@AAEHPAVCBaseRezFile@@PAK1@Z	15,42,53,95	51e07dba2b7361ad95540f2d1bd7851c58e7be907c0b41a51f0b68993f745f96
 W	lithrez.exe	?WriteDirBlock@CRezDir@@AAEHPAVCBaseRezFile@@KPAK@Z	34,198,228,259,612,635	233bdc6a6a4fa12951cfc9dfee28abf79aefe1021060a65eb88deda8b439763c
 W	lithrez.exe	_main	19,80,163,176,185+0	06930c0110a087336286a90fdef30ef368c346abfd6de8697fc355cffcc72117
+W	TProcessor.exe	_main	24+0,113+0,166+0,188+0,218+0	2ed046deac41fb92c9f8ba85d1768a0a7f894cb39c7c2f76272adbca4c9e686f
 T	LithExport.dll (AvP2)	??_7AnimNode@@6B@	4	99af965c497f91ffe0e11d5d7f4910438f44dcfec52ba7b8881f5821b4c11ea5
 T	LithExport.dll (AvP2)	??_7CAbstractIO@@6B@	7	57dda5457ef181b83feea43fd9857e9b8d7897ce9a390f1257aed658588a1755
 T	LithExport.dll (AvP2)	??_7CMoFileIO@@6B@	7	d0cacbc1bc2c835f5bdc815a6bae14ddc52c07fceb17e2fe509069bae5ae2584
