@@ -28,6 +28,26 @@
 # the two DWORDs of each poly that the processor never sets (RETAIL_BUGS.md,
 # "TProcessor saves two uninitialised DWORDs in each poly"). They hold heap
 # garbage, which follows the image layout and the heap.
+#
+# That exception is itself tested against the shipped exe: a control run of
+# it with a larger environment (TPROCESSOR_CONTROL_PAD, 30,000 bytes) must
+# agree with the shipped run under the same comparison. The two DWORDs
+# follow the heap, and what moves the heap moves them:
+# - the environment's size: with the pad, 42 of demo.dat's polies have
+#   other values there (45 with -optimize when CONTROL is set); and a
+#   CONTROL variable in the environment alone changes 465 of them in the
+#   shipped exe's -optimize run, but none in ours;
+# - the path, but only past some length and not in each option set: from
+#   a directory name 15 characters longer, -optimize gave other values in
+#   465 polies, and 7 characters longer gave none; with -bsp, 48 characters
+#   longer gave none.
+# With the same environment and path the shipped exe gives the same file
+# from run to run (six runs of -optimize: identical). The two DWORDs thus
+# do not vary by themselves, only with the heap's layout; the image layout
+# (the vtable addresses there) differs between the shipped exe and ours in
+# any case. The environment moves the heap in each option set, so the
+# control uses it. demo is controlled always, in each option set;
+# CONTROL=1 controls sample1 too.
 
 SHIPPED="$REFERENCE/nolftools001/Tools/TProcessor.exe"
 OURS=${TPROCESSOR_OURS:-$TALON/src/DE/built/Release/TProcessor/TProcessor.exe}
@@ -39,11 +59,12 @@ need "$OURS" "make"
 suite_tprocessor() {
     local dir="$WORK/tprocessor" w side opts case wd
     rm -rf "$dir"
-    for side in ship ours; do
+    for side in ship ours ctl; do
         mkdir -p "$dir/$side/bin"
     done
     cp "$SHIPPED" "$dir/ship/bin/TProcessor.exe"
     cp "$OURS" "$dir/ours/bin/TProcessor.exe"
+    cp "$SHIPPED" "$dir/ctl/bin/TProcessor.exe"
 
     for case in objects bsp light full; do
         case $case in
@@ -70,6 +91,23 @@ suite_tprocessor() {
                 pass "$case/$w.dat ($(stat -c %s "$dir/ours/$case/$w/$w.dat") bytes): $verdict"
             else
                 fail "$case/$w.dat differs: $verdict"
+            fi
+            if [ "$w" = demo ] || [ -n "${CONTROL:-}" ]; then
+                wd="$dir/ctl/$case/$w"
+                mkdir -p "$wd"
+                cp "$OS_LTDEV/$w/Worlds/$w.ed" "$wd/$w.ed"
+                # shellcheck disable=SC2086
+                if ! TPROCESSOR_CONTROL_PAD=$(printf '%30000s' '') run_tool_until 60 "$wd" "${w}_0.log" \
+                        '^Number of objects' "$(winpath "$dir/ctl/bin/TProcessor.exe")" "$w" -logfile $opts \
+                        -ProjectDir "$(winpath "$OS_LTDEV/$w")"; then
+                    fail "$case/$w: the control run did not finish"; wine_tail "$wd"
+                    continue
+                fi
+                if verdict=$(python3 -I "$TALON/tests/datcmp98.py" "$dir/ship/$case/$w/$w.dat" "$wd/$w.dat"); then
+                    pass "$case/$w.dat, the shipped exe against itself with a larger environment: $verdict"
+                else
+                    fail "$case/$w.dat, the shipped exe against itself with a larger environment (datcmp98.py's exception is too narrow): $verdict"
+                fi
             fi
         done
     done

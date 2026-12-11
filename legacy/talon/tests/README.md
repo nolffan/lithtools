@@ -30,7 +30,9 @@ TProcessor's two uninitialised DWORDs of each poly (`datcmp98.py`, for the
 bytes" rather than "identical". The exception is tested against the
 shipped tool itself: a control run of the shipped processor from another
 path, whose garbage differs, must pass the same comparison with the
-shipped run (Sample_DM always, every world with `CONTROL=1`). That control
+shipped run (Sample_DM always, every world with `CONTROL=1`; for
+TProcessor, a run with a larger environment, since a longer path does not
+always move its heap: demo always, sample1 too with `CONTROL=1`). That control
 is also why the exception is no narrower: garbage can be 255, so a poly
 can be all 255 in one retail run and not in another.
 
