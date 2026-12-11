@@ -193,6 +193,10 @@ SOURCE=..\..\shared\engine\streamsim.cpp
 
 SOURCE=..\..\..\engine\model\src\transformmaker.cpp
 # End Source File
+# Begin Source File
+
+SOURCE=.\LithExport.rc
+# End Source File
 # End Group
 # Begin Group "Header Files"
 

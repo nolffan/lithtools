@@ -8,6 +8,7 @@
 #define IDC_FILENAME                    1000
 #define IDC_ANIMNAME                    1001
 #define IDC_BROWSE                      1002
+#define IDC_ANIMNAME_LABEL              1003
 #define IDC_DEBUGMODE                   1004
 #define IDC_FORCEOVERWRITE              1005
 
