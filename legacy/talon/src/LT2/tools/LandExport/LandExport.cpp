@@ -250,6 +250,7 @@ BOOL ExportModel(CEditRegion *pRegion, SAA_Scene *pScene, SAA_Elem *pElem,
 	CBaseEditObj *pTerrain;
 	SAA_DVector *pPos;
 	LTVector pos, normal, tri[3];
+	LTVector corner1, corner2, corner3, v1, v2, v3;
 	float dist;
 	BOOL bPlanar;
 
@@ -329,15 +330,21 @@ BOOL ExportModel(CEditRegion *pRegion, SAA_Scene *pScene, SAA_Elem *pElem,
 			mTex = mTransform;
 			SAA_modelGetBoundingBox(pScene, pElem, &bbMin.x, &bbMin.y, &bbMin.z, &bbMax.x, &bbMax.y, &bbMax.z);
 
-			pTex->m_O = mTex * LTVector(bbMin.x, bbMax.y, bbMax.z);
-			pTex->m_P = (mTex * LTVector(bbMax.x, bbMax.y, bbMax.z)) - pTex->m_O;
-			pTex->m_Q = pTex->m_O - (mTex * LTVector(bbMin.x, bbMax.y, bbMin.z));
+			corner1.Init(bbMin.x, bbMax.y, bbMax.z);
+			corner2.Init(bbMax.x, bbMax.y, bbMax.z);
+			corner3.Init(bbMin.x, bbMax.y, bbMin.z);
+			MatVMul_H(&v1, &mTex, &corner1);
+			MatVMul_H(&v2, &mTex, &corner2);
+			MatVMul_H(&v3, &mTex, &corner3);
+			pTex->m_O = v1;
+			pTex->m_P = v2 - v1;
+			pTex->m_Q = v1 - v3;
 
 			zeroRot.Init();
 			GetRotationMatrix(&mRot, &zeroRot, NULL);
-			pTex->m_O = mRot * pTex->m_O;
-			pTex->m_P = mRot * pTex->m_P;
-			pTex->m_Q = mRot * pTex->m_Q;
+			MatVMul_InPlace_H(&mRot, &pTex->m_O);
+			MatVMul_InPlace_H(&mRot, &pTex->m_P);
+			MatVMul_InPlace_H(&mRot, &pTex->m_Q);
 
 			pTex->m_O += pTex->m_P * uOffset;
 			pTex->m_O += pTex->m_Q * vOffset;
