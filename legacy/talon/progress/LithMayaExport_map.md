@@ -123,7 +123,9 @@ objects, and 12 of them have a copy of `g_QNext`.
 
 | # | Range | Rows | `.data` | What it is | Our source |
 |---|---|--:|---|---|---|
-| 1-3 | 0x10001000..0x100027c0 | 33 | 0x10019050, 0x1001905c, 0x10019068 (and 0x10019074: {short 1, short 2, 0}, no reference) | the exporter's scene: a string class, the scene (0x48 bytes), its nodes (0x38 bytes, vtable 0x10016294) and animations (0x48 bytes, vtable 0x10016290), and the conversion of a scene to a model (0x10001930) and of its animations (0x10001d00). One to three objects: the boundaries inside are not known | `ExpScene.cpp`: stand-ins |
+| 1 | 0x10001000..0x100010d0 | 3 | 0x10019050 | the string class (`Clear`, `operator=`, `Dup`; the 2000 Softimage\|3D exporter has the same class, in an object of its own) | `exportutils.cpp`: all match |
+| 2 | 0x100010d0..0x10001930 | 17 | 0x1001905c | the scene (0x48 bytes), its nodes (0x38, vtable 0x10016294), its animations (0x48, vtable 0x10016290) and their nodes (0x30); then `ExportString`'s destructor (0x10001430) and the deleting destructors, after the functions that need them first, and the `CMoArray` `SetSize` code (0x10001860, 0x100018d0) | `ExpScene.cpp`: all match but `CExpAnimNode::Term` |
+| 3 | 0x10001930..0x100027c0 | 14 (0x100026a0 and 0x100026bf are one function) | 0x10019068, then 0x10019074 (8 bytes, {short 1, short 2, 0}, no reference) | the conversion of a scene to a model (0x10001930) and of its animations (0x10001d00); then its `CMoArray` code (`Insert` 0x100026a0, `_AllocateTArray` 0x10002730) | `ExpConvert.cpp`: near: `ConvertGeometry`, `BuildVertexAnim`, `CopyTransforms` |
 | 4 | 0x100027c0..? | 100 rows for objects 4 to 6 | 0x1001907c, and the float 500.0 at 0x10019088 that the model constructor reads | the LithTech 1.x model: five global arrays with their initializers (0x100027c0..0x100029b0), the model's constructor (0x10002be0, 0x100 bytes) and destructor (0x10002d90), the animation (0x10002aa0, 0x78 bytes), `quat_ConvertToMatrix` (0x10003070), `MatMul` (0x10003370), `quat_ConvertFromMatrix` (0x10003590), the transforms (0x10003860) | none |
 | 5 | ?..? | -- | 0x1001908c | in 0x10003860..0x100068a0: compressed normals (0x100041d0: 127.0, 1/127), the model allocations (0x10005290: `new Model`, 0x100052f0: DestroyModel, and the create and free pairs to 0x100057f0), the triangle strips (0x100057f0..0x10006150, 0x100058d0 2,128 bytes) | none |
 | 6 | ?..0x10007380 | -- | 0x10019098, then "TransformInfo" .. "Header" | the model save: 0x100068a0 writes the "Header", "Geometry", "Nodes", "Animation", "AnimDims", "TriStrips" and "TransformInfo" sections through a `CAbstractIO` | none |
@@ -136,6 +138,14 @@ objects, and 12 of them have a copy of `g_QNext`.
 | -- | 0x1000a670 | 1 | -- | the linker's thunk for the imported `MPxFileTranslator::reader` (the translator's vtable has it): out of the scored ranges | -- |
 | -- | 0x1000a680..0x1000a930 | 15 | -- | StdLith: abstractio.obj, fileio.obj (`CMoFileIO`, which the save uses) | `lithshared/stdlith` (Soft_StdLith): all match |
 | -- | 0x1000a930.. | -- | -- | the C runtime | libcmt.lib |
+
+The boundaries of objects 1 to 3: each object's template code (COMDATs)
+follows its own functions, so the `SetSize` code at 0x10001860 ends the
+object of the scene's classes and `Insert` (0x100026a0) and
+`_AllocateTArray` (0x10002730) end the conversion's. The string class is
+the first object: the 2000 descendant has it in a module of its own
+("S"), and its functions are first in it in the same order. There are
+three `g_QNext` copies for the three objects.
 
 Objects 1 to 8 are the LithTech 1.x model library and the exporter's own
 scene, with no Maya calls. No source of that time is known. LT2's model
