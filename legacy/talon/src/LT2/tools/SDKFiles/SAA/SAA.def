@@ -1,0 +1,72 @@
+; SAA.def -- the SAA.dll functions the LithTech Softimage|3D exporters of
+; 2000 import (LithExport.dll 47, LandExport.dll 27; 60 in all), for an
+; import library: lib /def:SAA.def (build/build.mk).
+;
+; RECONSTRUCTED (SAA.h says from what). SOFTIMAGE|3D 3.7's SAA.dll exports
+; each of these names. The shipped images record the 3.7 export table's
+; hints in their import tables; an import library made from this list
+; gives other hints (.idata only). Monolith's SAA.lib was an import
+; library of the old (long) format: one object without @comp.id for each
+; function, and three more, in each image's Rich header.
+LIBRARY SAA.dll
+EXPORTS
+	SAA_ctrlVertexGetEnvelopeWeights
+	SAA_ctrlVertexGetIndices
+	SAA_cusvalGetStringLength
+	SAA_cusvalGetStringValue
+	SAA_elementGetHierarchyLevel
+	SAA_elementGetName
+	SAA_elementGetWireType
+	SAA_elementIsValid
+	SAA_envelopeGetCtrlVertices
+	SAA_envelopeGetNbCtrlVertices
+	SAA_envelopeGetType
+	SAA_fcurveGetKeys
+	SAA_fcurveGetNbKeys
+	SAA_fcurveKeyGetTime
+	SAA_frame2Seconds
+	SAA_materialRelationGetT2DLocElements
+	SAA_matrixCreateXYZRotation
+	SAA_meshGetNbPolygons
+	SAA_meshGetPolygons
+	SAA_modelFcurveGetRotation
+	SAA_modelFcurveGetShapeInterpolation
+	SAA_modelFcurveGetTranslation
+	SAA_modelGetBoundingBox
+	SAA_modelGetChildren
+	SAA_modelGetCtrlVertices
+	SAA_modelGetNbChildren
+	SAA_modelGetNbTriangles
+	SAA_modelGetNbTriVertices
+	SAA_modelGetNbVertices
+	SAA_modelGetRotation
+	SAA_modelGetScaling
+	SAA_modelGetTranslation
+	SAA_modelGetTriangles
+	SAA_modelGetTriVertices
+	SAA_modelGetType
+	SAA_modelGetVertices
+	SAA_modelRelationGetT2DGlbElements
+	SAA_polygonGetCtrlVertices
+	SAA_polygonGetNbCtrlVertices
+	SAA_sceneGetCurrent
+	SAA_sceneGetModels
+	SAA_sceneGetName
+	SAA_sceneGetNbModels
+	SAA_sceneGetPlayCtrlEndFrame
+	SAA_sceneGetPlayCtrlStartFrame
+	SAA_sceneInitInternal
+	SAA_sceneSetPlayCtrlCurrentFrame
+	SAA_seconds2Frame
+	SAA_statusBarSet
+	SAA_texture2DGetCropMax
+	SAA_texture2DGetCropMin
+	SAA_texture2DGetPicName
+	SAA_texture2DGetUOffset
+	SAA_texture2DGetUScale
+	SAA_texture2DGetVOffset
+	SAA_texture2DGetVScale
+	SAA_texture2DSetCropMax
+	SAA_triangleGetCtrlVertices
+	SAA_triangleGetMaterials
+	SAA_triCtrlVertexGetGlobalUVTxtCoords
