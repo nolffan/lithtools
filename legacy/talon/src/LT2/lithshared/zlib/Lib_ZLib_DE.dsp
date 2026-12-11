@@ -11,6 +11,9 @@ CFG=DE_ZLib - Win32 Release
 # talon: functions to the image's bytes (VC6 only 16; progress/TProcessor_map.md).
 # talon: Monolith's library was \Proj\Libs\Release\zlib.lib (the
 # talon: /nodefaultlib of NOLF's Processor.exe); its source is this one.
+# talon: inflate (0x44ce80) is near: the fill before its jump table is the
+# talon: back end of the VC5 CD's (c2.exe 11.00), not SP3's; that back end
+# talon: loses three other functions (progress/TProcessor_map.md).
 
 # Begin Project
 # PROP AllowPerConfigDependencies 0

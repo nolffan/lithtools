@@ -15,6 +15,8 @@ CFG=DE_StdLith - Win32 Release
 # talon: The 2001 copy's dynarray.cpp, goodlinklist.cpp, l_allocator.cpp,
 # talon: linklist.cpp and memory.cpp are not in it: their functions serve the
 # talon: 2001 GenList and LAlloc, which the 1998 headers do not have.
+# talon: CStringHolder::FindString (0x4395d0) is near: the C++ front end of
+# talon: the VC5 CD (c1xx.dll 11.00) makes it identical (progress/TProcessor_map.md).
 
 # Begin Project
 # PROP AllowPerConfigDependencies 0
