@@ -844,3 +844,241 @@ LandExport.dll (NOLF)	retail	tex\\land\\%s.dtx
 LandExport.dll (NOLF)	retail	too many length or distance symbols
 LandExport.dll (NOLF)	retail	unknown compression method
 LandExport.dll (NOLF)	retail	vertIndices.SetSize(nPolyVerts)
+
+# UNREVIEWED, recorded at the first link of TProcessor.exe (2026-12-11): strings of modules not written yet; drop each entry as its code goes in
+TProcessor.exe	ours	WINMM.dll
+TProcessor.exe	retail	 deflate 1.0.4 Copyright 1995-1996 Jean-loup Gailly 
+TProcessor.exe	retail	 inflate 1.0.4 Copyright 1995-1996 Mark Adler 
+TProcessor.exe	retail	"classname" "info_player_start"\n
+TProcessor.exe	retail	"classname" "light"\n
+TProcessor.exe	retail	"classname" "worldspawn"\n
+TProcessor.exe	retail	"light" "%d"\n
+TProcessor.exe	retail	"origin" "%d %d %d"\n
+TProcessor.exe	retail	"style" "0"\n
+TProcessor.exe	retail	"wad" "medieval.wad"\n
+TProcessor.exe	retail	%d BTW poly splits.
+TProcessor.exe	retail	%d polies added for lightmapping.
+TProcessor.exe	retail	%d polies left.
+TProcessor.exe	retail	%d polies removed.
+TProcessor.exe	retail	%f %f %f %f %f %f\n
+TProcessor.exe	retail	%s (Yes/No) 
+TProcessor.exe	retail	%s (Yes/No/Cancel) 
+TProcessor.exe	retail	%s_%d.log
+TProcessor.exe	retail	** (Is project path set?)
+TProcessor.exe	retail	** (Or the world is sealed correctly).
+TProcessor.exe	retail	** Couldn't find a path from inside to outside.
+TProcessor.exe	retail	** Couldn't find an inside leaf for leak file.
+TProcessor.exe	retail	** Couldn't find an outside leaf.
+TProcessor.exe	retail	** Couldn't find any textures.
+TProcessor.exe	retail	** INTERNAL ERROR: LEFTOVER HULL MAKERS
+TProcessor.exe	retail	** Removing hull makers
+TProcessor.exe	retail	** Turning all polies to gouraud
+TProcessor.exe	retail	** Turning all polies to lightmapped
+TProcessor.exe	retail	** Unable to generate a plane (%d)
+TProcessor.exe	retail	** Unable to get texture lights.
+TProcessor.exe	retail	** Unable to open leak file %s.
+TProcessor.exe	retail	*** Bad poly found! > 2 edge splits!
+TProcessor.exe	retail	----- Adding WorldModel: %s ------
+TProcessor.exe	retail	----- Adding WorldModel: (noname) ------
+TProcessor.exe	retail	.?AVCLithException@@
+TProcessor.exe	retail	.?AVCLithIOException@@
+TProcessor.exe	retail	.?AVCLithMemException@@
+TProcessor.exe	retail	.?AVfilebuf@@
+TProcessor.exe	retail	.?AVios@@
+TProcessor.exe	retail	.?AVostream@@
+TProcessor.exe	retail	.?AVostream_withassign@@
+TProcessor.exe	retail	.?AVstreambuf@@
+TProcessor.exe	retail	.?AVtype_info@@
+TProcessor.exe	retail	AllGouraud
+TProcessor.exe	retail	AllLightmap
+TProcessor.exe	retail	AlwaysLightMap
+TProcessor.exe	retail	Ambient light level: (%.1f, %.1f, %.1f).
+TProcessor.exe	retail	BrightScale
+TProcessor.exe	retail	CONOUT$
+TProcessor.exe	retail	CWorld
+TProcessor.exe	retail	Can't open ED file %s for writing.
+TProcessor.exe	retail	Can't open ED file: %s.
+TProcessor.exe	retail	Changed %d polies to gouraud
+TProcessor.exe	retail	ClipLight
+TProcessor.exe	retail	Created %d texture lights.
+TProcessor.exe	retail	Creating BSP.
+TProcessor.exe	retail	Creating leak file %s
+TProcessor.exe	retail	Creating temp brushes
+TProcessor.exe	retail	DAT file %s is an invalid version.
+TProcessor.exe	retail	DAT file %s is corrupt.
+TProcessor.exe	retail	DE ERROR: %s returned %s (%s)
+TProcessor.exe	retail	DE_ERROR
+TProcessor.exe	retail	DE_INVALIDDATA
+TProcessor.exe	retail	DE_INVALIDVERSION
+TProcessor.exe	retail	DE_MISSINGPALETTE
+TProcessor.exe	retail	DE_OUTOFMEMORY
+TProcessor.exe	retail	Date: %s, Time: %s
+TProcessor.exe	retail	Default
+TProcessor.exe	retail	DetailLevel
+TProcessor.exe	retail	DirLight
+TProcessor.exe	retail	DirectionalLight
+TProcessor.exe	retail	Done in %.2f minutes
+TProcessor.exe	retail	ERROR: world object counts don't match!
+TProcessor.exe	retail	Effect
+TProcessor.exe	retail	EffectParam
+TProcessor.exe	retail	Error loading %s.
+TProcessor.exe	retail	Error making PVS.
+TProcessor.exe	retail	Error making hulls.
+TProcessor.exe	retail	Error opening output file.  Try again?
+TProcessor.exe	retail	Finding intersecters
+TProcessor.exe	retail	Finding leaves.
+TProcessor.exe	retail	FlatShade
+TProcessor.exe	retail	Found %d problem brushes
+TProcessor.exe	retail	Found an invalid (unprocessable) brush!
+TProcessor.exe	retail	Found leak at (%.2f, %.2f, %.2f)
+TProcessor.exe	retail	FullyBright
+TProcessor.exe	retail	GameStartPoint
+TProcessor.exe	retail	Getting objects from ED file.
+TProcessor.exe	retail	Getting objects from the DAT file.
+TProcessor.exe	retail	GlobalDirLight
+TProcessor.exe	retail	GouraudShade
+TProcessor.exe	retail	HullMaker
+TProcessor.exe	retail	Imported %d texture flags
+TProcessor.exe	retail	InnerColor
+TProcessor.exe	retail	Internal error!  (Old file format?)
+TProcessor.exe	retail	Invalid ED file version (%d).
+TProcessor.exe	retail	Invisible
+TProcessor.exe	retail	LIGHTDEFS
+TProcessor.exe	retail	LeakFile
+TProcessor.exe	retail	Light
+TProcessor.exe	retail	LightColor
+TProcessor.exe	retail	LightMap
+TProcessor.exe	retail	LightRadius
+TProcessor.exe	retail	Lighting the world.
+TProcessor.exe	retail	Lightmap to gouraud: loading DAT file.
+TProcessor.exe	retail	LightmaptoGouraud
+TProcessor.exe	retail	Loading DAT file for PVS generator.
+TProcessor.exe	retail	Loading DAT file for lighting.
+TProcessor.exe	retail	Loading ED file for BSP.
+TProcessor.exe	retail	Making PVS.
+TProcessor.exe	retail	Max detail level: %d.
+TProcessor.exe	retail	Max vis detail level: %d.
+TProcessor.exe	retail	Memory for vis lists: %d
+TProcessor.exe	retail	Merging %d brushes.
+TProcessor.exe	retail	Merging intersecters
+TProcessor.exe	retail	Must have at least one brush!
+TProcessor.exe	retail	NewLightTest
+TProcessor.exe	retail	NoPortals
+TProcessor.exe	retail	NoSnap
+TProcessor.exe	retail	Nonexistant
+TProcessor.exe	retail	Num Polies: %d.  Joining polies...
+TProcessor.exe	retail	Num detail nodes: %d
+TProcessor.exe	retail	Number of (unseen) polies removed: %d
+TProcessor.exe	retail	Number of input polies: %d
+TProcessor.exe	retail	Number of input vertices: %d
+TProcessor.exe	retail	Number of leaves: %d
+TProcessor.exe	retail	Number of light map nodes: %d
+TProcessor.exe	retail	Number of objects: %d
+TProcessor.exe	retail	Number of output polies: %d
+TProcessor.exe	retail	Number of output vertices: %d
+TProcessor.exe	retail	Number of visible leaves: %d
+TProcessor.exe	retail	OuterColor
+TProcessor.exe	retail	OutsideDef
+TProcessor.exe	retail	Portal
+TProcessor.exe	retail	ProjectDir
+TProcessor.exe	retail	Ran out of memory!
+TProcessor.exe	retail	Recreating BSP.
+TProcessor.exe	retail	Removing unseen geometry.
+TProcessor.exe	retail	Replaced %d textures
+TProcessor.exe	retail	Replacing textures...
+TProcessor.exe	retail	Rotation
+TProcessor.exe	retail	SelectProblemBrushes
+TProcessor.exe	retail	Selecting problem brushes
+TProcessor.exe	retail	SkyPan
+TProcessor.exe	retail	SkyPortal
+TProcessor.exe	retail	Solid
+TProcessor.exe	retail	Sorting intersecters
+TProcessor.exe	retail	StartPoint
+TProcessor.exe	retail	Subdivide
+TProcessor.exe	retail	TextureFlags
+TProcessor.exe	retail	The ED file is corrupt (error code %d).
+TProcessor.exe	retail	This machine has %d processor%s.
+TProcessor.exe	retail	Transferring inside fragments
+TProcessor.exe	retail	Translucent
+TProcessor.exe	retail	Tree depth: %d
+TProcessor.exe	retail	Using %d threads.
+TProcessor.exe	retail	am/pm
+TProcessor.exe	retail	ambientlight
+TProcessor.exe	retail	buffer error
+TProcessor.exe	retail	center
+TProcessor.exe	retail	data error
+TProcessor.exe	retail	dirlight
+TProcessor.exe	retail	dtx_Create
+TProcessor.exe	retail	dtx_Save
+TProcessor.exe	retail	file error
+TProcessor.exe	retail	import KERNEL32.dll CompareStringA
+TProcessor.exe	retail	import KERNEL32.dll CompareStringW
+TProcessor.exe	retail	import KERNEL32.dll CreateThread
+TProcessor.exe	retail	import KERNEL32.dll EnumSystemLocalesA
+TProcessor.exe	retail	import KERNEL32.dll ExitThread
+TProcessor.exe	retail	import KERNEL32.dll FatalAppExitA
+TProcessor.exe	retail	import KERNEL32.dll GetConsoleMode
+TProcessor.exe	retail	import KERNEL32.dll GetCurrentThread
+TProcessor.exe	retail	import KERNEL32.dll GetFullPathNameA
+TProcessor.exe	retail	import KERNEL32.dll GetLocalTime
+TProcessor.exe	retail	import KERNEL32.dll GetSystemInfo
+TProcessor.exe	retail	import KERNEL32.dll GetTimeZoneInformation
+TProcessor.exe	retail	import KERNEL32.dll GetUserDefaultLCID
+TProcessor.exe	retail	import KERNEL32.dll GetVersionExA
+TProcessor.exe	retail	import KERNEL32.dll HeapReAlloc
+TProcessor.exe	retail	import KERNEL32.dll HeapSize
+TProcessor.exe	retail	import KERNEL32.dll IsBadCodePtr
+TProcessor.exe	retail	import KERNEL32.dll IsBadReadPtr
+TProcessor.exe	retail	import KERNEL32.dll IsBadWritePtr
+TProcessor.exe	retail	import KERNEL32.dll IsValidCodePage
+TProcessor.exe	retail	import KERNEL32.dll IsValidLocale
+TProcessor.exe	retail	import KERNEL32.dll RaiseException
+TProcessor.exe	retail	import KERNEL32.dll ReadConsoleInputA
+TProcessor.exe	retail	import KERNEL32.dll ReadFile
+TProcessor.exe	retail	import KERNEL32.dll SetConsoleCtrlHandler
+TProcessor.exe	retail	import KERNEL32.dll SetConsoleMode
+TProcessor.exe	retail	import KERNEL32.dll SetEndOfFile
+TProcessor.exe	retail	import KERNEL32.dll SetEnvironmentVariableA
+TProcessor.exe	retail	import KERNEL32.dll SetUnhandledExceptionFilter
+TProcessor.exe	retail	import KERNEL32.dll Sleep
+TProcessor.exe	retail	import KERNEL32.dll TlsFree
+TProcessor.exe	retail	import KERNEL32.dll WaitForMultipleObjects
+TProcessor.exe	retail	import KERNEL32.dll WaitForSingleObject
+TProcessor.exe	retail	import KERNEL32.dll WriteConsoleA
+TProcessor.exe	retail	import WINMM.dll timeGetTime
+TProcessor.exe	retail	incompatible version
+TProcessor.exe	retail	incomplete dynamic bit lengths tree
+TProcessor.exe	retail	incomplete literal/length tree
+TProcessor.exe	retail	incorrect data check
+TProcessor.exe	retail	incorrect header check
+TProcessor.exe	retail	insufficient memory
+TProcessor.exe	retail	invalid bit length repeat
+TProcessor.exe	retail	invalid block type
+TProcessor.exe	retail	invalid distance code
+TProcessor.exe	retail	invalid literal/length code
+TProcessor.exe	retail	invalid stored block lengths
+TProcessor.exe	retail	invalid window size
+TProcessor.exe	retail	light
+TProcessor.exe	retail	logfile
+TProcessor.exe	retail	m_Radius
+TProcessor.exe	retail	maxdetail
+TProcessor.exe	retail	maxvisdetail
+TProcessor.exe	retail	need dictionary
+TProcessor.exe	retail	nocliplight
+TProcessor.exe	retail	nohullmakers
+TProcessor.exe	retail	numthreads
+TProcessor.exe	retail	onlylightverts
+TProcessor.exe	retail	optimize
+TProcessor.exe	retail	out of memory
+TProcessor.exe	retail	oversubscribed dynamic bit lengths tree
+TProcessor.exe	retail	oversubscribed literal/length tree
+TProcessor.exe	retail	replacetextures
+TProcessor.exe	retail	skipdialog
+TProcessor.exe	retail	splitweight
+TProcessor.exe	retail	stream end
+TProcessor.exe	retail	stream error
+TProcessor.exe	retail	too many length or distance symbols
+TProcessor.exe	retail	undersample
+TProcessor.exe	retail	unknown compression method
+TProcessor.exe	retail	unseen
+TProcessor.exe	retail	worstweight
