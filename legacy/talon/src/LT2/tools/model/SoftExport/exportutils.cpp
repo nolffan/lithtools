@@ -95,9 +95,9 @@ char* ExportString::Dup()
 // The registry
 // ------------------------------------------------------------------------
 
-// AvP2 0x1003a508 and 0x1003a510 (their initializer 0x1000cae0).
-static ExportString g_RegApp;
-static ExportString g_RegVersion;
+// AvP2 0x1003a508 and 0x1003a510 (their initializer 0x1000cae0
+// constructs both: one declaration).
+static ExportString g_RegApp, g_RegVersion;
 
 
 // AvP2 0x1000cb33, NOLF 0x10020020.
