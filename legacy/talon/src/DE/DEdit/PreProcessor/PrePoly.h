@@ -28,6 +28,7 @@
 
 	class CPreSurface;
 	class CPrePlane;
+	class CPrePortal;
 
 
 	// talon: the 20-byte element at +0x3c (ctor 0x00423e60, dtor 0x00423dd0;
@@ -37,7 +38,7 @@
 	{
 		public:
 
-			CPrePolyIndexList()		{ m_Unknown_00 = 0; m_Unknown_04 = 0; }
+			CPrePolyIndexList()		{ m_Unknown_04 = 0; m_Unknown_00 = 0; }	// talon: this order stores +0 first (0x00423eae)
 
 			DWORD			m_Unknown_00;	// talon: +0x00, not known yet
 			DWORD			m_Unknown_04;	// talon: +0x04, not known yet
@@ -63,23 +64,43 @@
 
 			// talon: 0x004227f0 (ret 8; dbg 0x004242d0). Callers: BspGen
 			// talon: (0x00407430, 0x00408570), LightMapMaker (0x0041a190).
-			// talon: It is probably FindTextureOrigin (2001 name); the
-			// talon: arguments are not known yet.
-			void			FindTextureOrigin( DWORD unknown1, DWORD unknown2 );
+			// talon: FindTextureOrigin (2001 name): no grid size argument;
+			// talon: 1998 aligns to 20 (AdjustForVec, 0x00422550).
+			void			FindTextureOrigin( PVector *pPolyO, BOOL bAdjust );
 
 			// talon: 0x00422ce0 (ret 4; dbg 0x00424820). Callers: BspGen
 			// talon: (0x00407430, 0x00408570). It sets m_PolyO and the
 			// talon: lightmap size (+0x50, +0x52; ceil, 0x0043ae60). The
 			// talon: argument is not known yet.
-			void			CalculateTextureSize( DWORD unknown );
+			void			CalculateTextureSize( BOOL bCapSizes );
+
+			// talon: 0x00422fc0 (dbg 0x00424ad0). The 2001 name.
+			void			RemoveCollinearVertices();
 
 			// talon: 0x004231a0 (dbg 0x00424db0); the caller is 0x0042b910.
-			// talon: It calls 0x00422290 and 0x00422fc0 (dbg 0x00424ad0 and
-			// talon: 0x00423cb0). Names and arguments not known yet.
+			// talon: RemoveCollinearVertices, then IsConvex (0x00422290,
+			// talon: dbg 0x00423cb0). The 2001 name; 1998 has no threshold.
+			BOOL			PostJoinFixup();
 
-			// talon: dbg 0x00425b60 only (inline in the shipped image): the
-			// talon: index of the WORD in m_pIndices, with asserts at
-			// talon: PrePoly.h lines 124, 125.
+			// talon: 0x004231e0 (dbg 0x00424df0). A portal of the given size
+			// talon: on this poly's plane, for the hull maker (BspGen,
+			// talon: 0x004089d6). The 2001 name (provisional there too).
+			CPrePortal*		MakePortal( PReal fSize );
+
+			// talon: 0x00423ad0 (dbg 0x00425800; ASSERT(NumVerts() >= 3) at
+			// talon: PrePoly.cpp line 282). The sum of the poly's fan
+			// talon: triangles' cross products along the plane normal
+			// talon: (twice the area). Nothing in the image calls it. The
+			// talon: name is ours.
+			PReal			CalcArea();
+
+			// talon: 0x00423d70 (dbg 0x00425b60). The vertex whose index in
+			// talon: m_pIndices is the one given, or -1. Nothing in the image
+			// talon: calls it. The name is ours.
+			DWORD			FindIndex( WORD index );
+
+			// talon: inline (dbg: PrePoly.h lines 124, 125, in FindIndex).
+			WORD&			Index( DWORD i )	{ ASSERT(m_pIndices); ASSERT(i < NumVerts()); return m_pIndices[i]; }
 
 			CPreSurface*	GetSurface()		{ return m_pSurface; }
 
