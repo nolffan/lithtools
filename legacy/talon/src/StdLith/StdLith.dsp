@@ -9,8 +9,12 @@ CFG=DE_StdLith - Win32 Release
 # talon: StdLith as TProcessor.exe (1998-05-31) links it (0x438fa0..0x43ad40,
 # talon: progress/TProcessor_map.md): Visual C++ 5.0 SP3 (cl 11.00.7303: build.mk's
 # talon: VC5), /O2. Monolith's library was \Proj\Libs\Release\StdLith.lib, built
-# talon: from F:\Proj\StdLith (this tree). The sources are the 2001 ones, to bring
-# talon: back to 1998.
+# talon: from F:\Proj\StdLith (this tree). The objects are the image's:
+# talon: struct_bank, abstractio, stringholder, compressedio,
+# talon: memoryio, helpers, fileio, and lithexception (g_LithExceptionType).
+# talon: The 2001 copy's dynarray.cpp, goodlinklist.cpp, l_allocator.cpp,
+# talon: linklist.cpp and memory.cpp are not in it: their functions serve the
+# talon: 2001 GenList and LAlloc, which the 1998 headers do not have.
 
 # Begin Project
 # PROP AllowPerConfigDependencies 0
@@ -46,15 +50,7 @@ SOURCE=.\sys\win\compressedio.cpp
 # End Source File
 # Begin Source File
 
-SOURCE=.\dynarray.cpp
-# End Source File
-# Begin Source File
-
 SOURCE=.\fileio.cpp
-# End Source File
-# Begin Source File
-
-SOURCE=.\goodlinklist.cpp
 # End Source File
 # Begin Source File
 
@@ -62,19 +58,7 @@ SOURCE=.\helpers.cpp
 # End Source File
 # Begin Source File
 
-SOURCE=.\l_allocator.cpp
-# End Source File
-# Begin Source File
-
-SOURCE=.\linklist.cpp
-# End Source File
-# Begin Source File
-
 SOURCE=.\lithexception.cpp
-# End Source File
-# Begin Source File
-
-SOURCE=.\memory.cpp
 # End Source File
 # Begin Source File
 
