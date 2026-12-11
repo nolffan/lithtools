@@ -38,6 +38,10 @@ CFG=LithExport - Win32 Debug
 # (Lib_StdLith_Soft.dsp). Provisional: the defines and include paths are
 # ModelEdit's (the model library's Talon copy builds with them); /YX and
 # /Gm are left out.
+# The SDK headers are the NOLF SDK's (sdkNOLF/inc), the ones of 2000: both
+# images use its 0x1c-byte AnimTimeRef, with one m_iWeightSet at +0x18
+# (TransformMaker::SetupFromGVPStruct, AvP2 0x10027d50: 7 dwords a record,
+# m_nAnims at 0xe0).
 
 # Begin Project
 # PROP AllowPerConfigDependencies 0
@@ -61,7 +65,7 @@ RSC=rc.exe
 # PROP Ignore_Export_Lib 0
 # PROP Target_Dir ""
 # ADD BASE CPP /nologo /MT /W3 /GX /O2 /D "WIN32" /D "NDEBUG" /D "_WINDOWS" /D "_MBCS" /D "_USRDLL" /YX /FD /c
-# ADD CPP /nologo /MT /W3 /GX /Od /I "." /I "..\..\SDKFiles\SAA" /I "..\..\..\engine\model\src" /I ".." /I "..\..\shared\engine" /I "..\..\..\sdk\inc" /I "..\..\..\lithshared\stdlith" /I "..\..\..\lithshared\lith" /I "..\..\..\lithshared\incs" /D "WIN32" /D "NDEBUG" /D "_WINDOWS" /D "_MBCS" /D "_USRDLL" /D "MODEL_STANDALONE" /D "BDEFS_SIM" /D "LT15_COMPAT" /D "NO_PRAGMA_LIBS" /D "BDEFS_WINDOWS_H" /FD /c
+# ADD CPP /nologo /MT /W3 /GX /Od /I "." /I "..\..\SDKFiles\SAA" /I "..\..\..\engine\model\src" /I ".." /I "..\..\shared\engine" /I "..\..\..\sdkNOLF\inc" /I "..\..\..\lithshared\stdlith" /I "..\..\..\lithshared\lith" /I "..\..\..\lithshared\incs" /D "WIN32" /D "NDEBUG" /D "_WINDOWS" /D "_MBCS" /D "_USRDLL" /D "MODEL_STANDALONE" /D "BDEFS_SIM" /D "LT15_COMPAT" /D "NO_PRAGMA_LIBS" /D "BDEFS_WINDOWS_H" /FD /c
 # ADD BASE MTL /nologo /D "NDEBUG" /mktyplib203 /win32
 # ADD MTL /nologo /D "NDEBUG" /mktyplib203 /win32
 # ADD BASE RSC /l 0x409 /d "NDEBUG"
@@ -87,7 +91,7 @@ LINK32=link.exe
 # PROP Ignore_Export_Lib 0
 # PROP Target_Dir ""
 # ADD BASE CPP /nologo /MTd /W3 /Gm /GX /ZI /Od /D "WIN32" /D "_DEBUG" /D "_WINDOWS" /D "_MBCS" /D "_USRDLL" /YX /FD /GZ /c
-# ADD CPP /nologo /MTd /W3 /GX /ZI /Od /I "." /I "..\..\SDKFiles\SAA" /I "..\..\..\engine\model\src" /I ".." /I "..\..\shared\engine" /I "..\..\..\sdk\inc" /I "..\..\..\lithshared\stdlith" /I "..\..\..\lithshared\lith" /I "..\..\..\lithshared\incs" /D "WIN32" /D "_DEBUG" /D "_WINDOWS" /D "_MBCS" /D "_USRDLL" /D "MODEL_STANDALONE" /D "BDEFS_SIM" /D "LT15_COMPAT" /D "NO_PRAGMA_LIBS" /D "BDEFS_WINDOWS_H" /FD /GZ /c
+# ADD CPP /nologo /MTd /W3 /GX /ZI /Od /I "." /I "..\..\SDKFiles\SAA" /I "..\..\..\engine\model\src" /I ".." /I "..\..\shared\engine" /I "..\..\..\sdkNOLF\inc" /I "..\..\..\lithshared\stdlith" /I "..\..\..\lithshared\lith" /I "..\..\..\lithshared\incs" /D "WIN32" /D "_DEBUG" /D "_WINDOWS" /D "_MBCS" /D "_USRDLL" /D "MODEL_STANDALONE" /D "BDEFS_SIM" /D "LT15_COMPAT" /D "NO_PRAGMA_LIBS" /D "BDEFS_WINDOWS_H" /FD /GZ /c
 # ADD BASE MTL /nologo /D "_DEBUG" /mktyplib203 /win32
 # ADD MTL /nologo /D "_DEBUG" /mktyplib203 /win32
 # ADD BASE RSC /l 0x409 /d "_DEBUG"

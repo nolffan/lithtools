@@ -47,7 +47,7 @@ LTBOOL TransformMaker::IsValid()
 		// Make sure the weight set is valid.
 		if(i != 0)
 		{
-			if(pAnim->m_Cur.m_iWeightSet >= pModel->NumWeightSets())
+			if(pAnim->m_iWeightSet >= pModel->NumWeightSets())
 				return LTFALSE;
 		}
 	}
@@ -85,10 +85,10 @@ LTBOOL TransformMaker::SetupCall()
 
 	for(i=0; i < m_nAnims; i++)
 	{
-		m_pPrevWeightSets[i] = (m_Anims[i].m_Prev.m_iWeightSet >= m_pModel->NumWeightSets()) ?
-			LTNULL : m_pModel->GetWeightSet(m_Anims[i].m_Prev.m_iWeightSet);
-		m_pCurWeightSets[i] = (m_Anims[i].m_Cur.m_iWeightSet >= m_pModel->NumWeightSets()) ?
-			LTNULL : m_pModel->GetWeightSet(m_Anims[i].m_Cur.m_iWeightSet);
+		m_pPrevWeightSets[i] = (m_Anims[i].m_iWeightSet >= m_pModel->NumWeightSets()) ?
+			LTNULL : m_pModel->GetWeightSet(m_Anims[i].m_iWeightSet);
+		m_pCurWeightSets[i] = (m_Anims[i].m_iWeightSet >= m_pModel->NumWeightSets()) ?
+			LTNULL : m_pModel->GetWeightSet(m_Anims[i].m_iWeightSet);
 
 		m_pPrevAnims[i] = m_pModel->GetAnim(m_Anims[i].m_Prev.m_iAnim);
 		m_pCurAnims[i] = m_pModel->GetAnim(m_Anims[i].m_Cur.m_iAnim);
@@ -265,7 +265,7 @@ void TransformMaker::Recurse(uint32 iNode, LTMatrix *pParentT)
 
 		for(i=1; i < m_nAnims; i++)
 		{
-			fTotal += BlendTransform(i, iNode, fTotal, m_Anims[i].m_bNormalize);
+			fTotal += BlendTransform(i, iNode, fTotal, LTFALSE);
 		}
 
 		pNode = m_pModel->GetNode(iNode);
