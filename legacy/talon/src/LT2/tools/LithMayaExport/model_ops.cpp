@@ -134,9 +134,9 @@ void model_SetupFlatNodeList(Model *pModel)
 	curIndex = 0;
 	model_FillFlatNodeList(pModel, &pModel->m_RootNode, &curIndex);
 
-	pModel->m_nNodeDWords = pModel->m_nNodes / 4;
+	pModel->m_nDWordNodes = pModel->m_nNodes / 4;
 	if(pModel->m_nNodes % 4)
-		pModel->m_nNodeDWords++;
+		pModel->m_nDWordNodes++;
 }
 
 
@@ -209,14 +209,14 @@ void model_SetupAnimNodeList(Model *pModel, ModelAnim *pAnim)
 {
 	DWORD size, curIndex;
 
-	if(pAnim->m_FlatNodeList)
+	if(pAnim->m_AnimNodes)
 	{
-		dfree(pAnim->m_FlatNodeList);
-		pAnim->m_FlatNodeList = NULL;
+		dfree(pAnim->m_AnimNodes);
+		pAnim->m_AnimNodes = NULL;
 	}
 
 	size = pModel->m_nNodes * sizeof(AnimNode*);
-	pAnim->m_FlatNodeList = (AnimNode**)dalloc(size);
+	pAnim->m_AnimNodes = (AnimNode**)dalloc(size);
 	pModel->m_DataMemory += size;
 
 	curIndex = 0;
@@ -228,7 +228,7 @@ static void model_FillAnimNodeList(ModelAnim *pAnim, AnimNode *pNode, DWORD *pCu
 {
 	DWORD i;
 
-	pAnim->m_FlatNodeList[*pCurIndex] = pNode;
+	pAnim->m_AnimNodes[*pCurIndex] = pNode;
 	++(*pCurIndex);
 
 	for(i=0; i < pNode->m_pNode->m_nChildren; i++)
@@ -240,14 +240,14 @@ void model_Unknown_100056e0(Model *pModel, ModelAnim *pAnim)
 {
 	DWORD size, curIndex;
 
-	if(pAnim->m_DefNodes)
+	if(pAnim->m_DefAnimNodes)
 	{
-		dfree(pAnim->m_DefNodes);
-		pAnim->m_DefNodes = NULL;
+		dfree(pAnim->m_DefAnimNodes);
+		pAnim->m_DefAnimNodes = NULL;
 	}
 
 	size = pModel->m_nDefNodes * sizeof(AnimNode*);
-	pAnim->m_DefNodes = (AnimNode**)dalloc(size);
+	pAnim->m_DefAnimNodes = (AnimNode**)dalloc(size);
 	pModel->m_DataMemory += size;
 
 	curIndex = 0;
@@ -261,7 +261,7 @@ static void model_FillAnimDefNodeList(ModelAnim *pAnim, AnimNode *pNode, DWORD *
 
 	if(pNode->m_pNode->m_Flags & MNODE_DEFORMATION)
 	{
-		pAnim->m_DefNodes[*pCurIndex] = pNode;
+		pAnim->m_DefAnimNodes[*pCurIndex] = pNode;
 		++(*pCurIndex);
 	}
 
@@ -421,8 +421,8 @@ void model_SetupDefVertices(Model *pModel, ModelAnim *pAnim1, ModelAnim *pAnim2,
 	{
 		fixedT = (int)(t * 16384.0f);
 
-		pNode1 = pAnim1->m_DefNodes[i];
-		pNode2 = pAnim2->m_DefNodes[i];
+		pNode1 = pAnim1->m_DefAnimNodes[i];
+		pNode2 = pAnim2->m_DefAnimNodes[i];
 		pModelNode = pNode1->m_pNode;
 
 		nVerts = pModelNode->m_nDefVertices;

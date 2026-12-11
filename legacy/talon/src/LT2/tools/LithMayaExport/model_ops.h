@@ -2,7 +2,7 @@
 // 5 and 6 (LithMayaExport.mll, 1999: model_cleanup.cpp, model_ops.cpp)
 // that model.h does not declare. model.h's model_Unknown_10005550 (the
 // MNODE_DEFORMATION node list, Model::m_DefNodes), model_Unknown_100056e0
-// (its tracks, ModelAnim::m_DefNodes), model_Unknown_100057a0 (the
+// (its tracks, ModelAnim::m_DefAnimNodes), model_Unknown_100057a0 (the
 // transforms, Model::m_Transforms) and model_Unknown_100045e0 (the
 // geometry's cleanup) are theirs too.
 //

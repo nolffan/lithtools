@@ -310,7 +310,7 @@ static void gn_RemoveDefVertexData(Model *pModel, ModelNode *pNode, DWORD iVert)
 
 		for(i=0; i < pModel->m_nDefNodes; i++)
 		{
-			pAnimNode = pAnim->m_DefNodes[i];
+			pAnimNode = pAnim->m_DefAnimNodes[i];
 			if(pAnimNode->m_pNode == pNode)
 			{
 				pNewData = (unsigned char*)dalloc((pNode->m_nDefVertices - 1) * pAnim->m_KeyFrames.GetSize() * 3);
