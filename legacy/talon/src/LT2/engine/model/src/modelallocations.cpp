@@ -2,6 +2,7 @@
 
 #include "bdefs.h"
 #include "modelallocations.h"
+#include "model_cleanup.h"
 
 // talon: 2000's has no std::ctype<unsigned short>::id initializer (it
 // opens with the constructor, LithExport AvP2 0x10024410): no <string>.
@@ -205,4 +206,144 @@ LTBOOL ModelAllocations::CalcAllocationSize(uint32 &size)
 static uint32 WordAlign(uint32 total)
 {
 	return (total + 3) & ~3;
+}
+
+
+//-----------------------------------------------------------------------------
+// talon: five functions of 2000 that follow in the same object (LithExport
+// AvP2 0x10024d00..0x1002516b, NOLF 0x1004fca0..0x100502f0).  Nothing in
+// the images calls the two that are not static; they merge the animations
+// of one model into another.  All the names are ours.
+//-----------------------------------------------------------------------------
+static BOOL model_SameNodeTree(ModelNode *pNode1, ModelNode *pNode2);
+
+
+// Removes the nodes of pModel that pOther does not have.
+static void model_RemoveNodesNotIn(Model *pModel, Model *pOther)
+{
+	uint32 i;
+	ModelNode *pNode;
+
+	for(i=0; i < pModel->m_FlatNodeList.GetSize(); i++)
+	{
+		pNode = pModel->m_FlatNodeList[i];
+
+		if(!pOther->FindNode(pNode->GetName()))
+		{
+			if(pModel->RemoveNode(pNode))
+				--i;
+		}
+	}
+}
+
+
+// Moves each animation's keyframes to start at time 0, and sets up the
+// model's relation to itself.
+static BOOL model_ZeroAnimTimes(Model *pModel, uint32 iAnim)
+{
+	uint32 i, baseTime;
+	ModelAnim *pAnim;
+	AnimInfo *pInfo;
+	AnimKeyFrame *pKey;
+
+	pAnim = pModel->GetAnim(iAnim);
+	pInfo = pModel->GetAnimInfo(iAnim);
+
+	if(pAnim->m_KeyFrames.GetSize() > 0)
+	{
+		baseTime = pAnim->m_KeyFrames[0].m_Time;
+		for(i=0; i < pAnim->m_KeyFrames.GetSize(); i++)
+		{
+			pKey = &pAnim->m_KeyFrames[i];
+			pKey->m_Time -= baseTime;
+		}
+	}
+
+	if(!pModel->SetupChildModelRelation(pModel->GetSelfChildModel(), pModel, LTFALSE))
+		return LTFALSE;
+
+	pAnim->PrecalcNodeLists(LTTRUE);
+	return LTTRUE;
+}
+
+
+BOOL model_PrepareModel(Model *pModel, BOOL bRemoveRemovable)
+{
+	uint32 i;
+
+	pModel->PrecalcNodeLists(LTTRUE);
+
+	for(i=0; i < pModel->NumAnims(); i++)
+	{
+		if(!model_ZeroAnimTimes(pModel, i))
+			return LTFALSE;
+	}
+
+	if(bRemoveRemovable)
+		pModel->RemoveRemovableNodes();
+
+	pModel->PrecalcNodeLists(LTTRUE);
+	gn_CleanupGeometry(pModel);
+	gn_BuildModelVertexNormals(pModel);
+	return LTTRUE;
+}
+
+
+// Adds a copy of each animation of pSrc to pDest.  If the node trees are
+// not the same, the animations come from a copy of pSrc with only pDest's
+// nodes.  Returns 0, 1 if the trees can not be made the same, or 2 for an
+// error.
+DWORD model_MergeAnims(Model *pSrc, Model *pDest)
+{
+	uint32 i;
+	ModelAnim *pAnim;
+	ModelAnim *pSrcAnim;
+	Model srcCopy;
+	char newName[2048];
+
+	if(!model_SameNodeTree(pSrc->GetRootNode(), pDest->GetRootNode()))
+	{
+		srcCopy.CopyModel(pSrc);
+		model_RemoveNodesNotIn(&srcCopy, pDest);
+
+		if(model_SameNodeTree(srcCopy.GetRootNode(), pDest->GetRootNode()))
+			pSrc = &srcCopy;
+		else
+			return 1;
+	}
+
+	for(i=0; i < pSrc->NumAnims(); i++)
+	{
+		pSrcAnim = pSrc->GetAnim(i);
+
+		if(!pDest->MakeUniqueAnimName(pSrcAnim->GetName(), newName))
+			return 2;
+
+		pAnim = new ModelAnim(pDest);
+		if(!pAnim->CopyAnim(pSrcAnim))
+			return 2;
+
+		pAnim->SetName(newName);
+		pDest->AddAnimToSelf(pAnim);
+	}
+
+	return 0;
+}
+
+
+// TRUE if the two node trees have the same shape.
+static BOOL model_SameNodeTree(ModelNode *pNode1, ModelNode *pNode2)
+{
+	uint32 i;
+
+	if(pNode1->NumChildren() != pNode2->NumChildren())
+		return FALSE;
+
+	for(i=0; i < pNode1->NumChildren(); i++)
+	{
+		if(!model_SameNodeTree(pNode1->m_Children[i], pNode2->m_Children[i]))
+			return FALSE;
+	}
+
+	return TRUE;
 }
