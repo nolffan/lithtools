@@ -1173,4 +1173,53 @@ is possibly a left-over debug break point. BrushToWorld prints the count
 in "%d BTW poly splits." (0x405091), so for a large world the count in the
 log is wrong. Only the log is wrong.
 
+### TProcessor counts the colour of some light-mapped polies two times
+
+TProcessor.exe 0x41bb8f..0x41bcd7 (CLightMapMaker::LightPoly, 0x41b5f0,
+src/DE/DEdit/PreProcessor/LightMapMaker.cpp; near). When a surface has an
+ambient colour or the DirectionalLight flag (0x800), LightPoly adds the
+poly's colour times its sample count to m_PolyColor before ColorFill, and
+then again after it. The debug Processor.exe of os_ltdev has the same two
+adds (dbg 0x41eb1d..0x41ebc5). Process (0x419b05) adds m_PolyColor into the
+world's total, so these polies count two times in that total. It should
+add the colour one time.
+
+Not fixed yet.
+
+### TProcessor's NewLightTest averages 2x2 samples, not the 3x3 neighbours
+
+TProcessor.exe 0x41e2bb..0x41e52c (CLightMapMaker::ApplyLightToPoly,
+0x41c990, src/DE/DEdit/PreProcessor/LightMapMaker.cpp; identical). With
+"NewLightTest", a sample that had to move out of a wall gets the mean of
+its neighbours that did not move. The end bounds are min(x+1, width) and
+min(y+1, height), and the loops stop before them, so only the samples at
+x-1..x and y-1..y are used. The right and the lower neighbours never
+contribute. The bounds should be x+2 and y+2.
+
+Not fixed yet.
+
+### TProcessor's texture lights do not tile from the poly's texture grid
+
+TProcessor.exe 0x41a3ff (CLightMapMaker::GetTextureLights, 0x41a190,
+src/DE/DEdit/PreProcessor/LightMapMaker.cpp; near). For a texture light
+that is not centred, the start of the tiling is computed as
+fU + (m_UOffset - fU), and the same for V, which is only m_UOffset: the
+projection of the poly's texture origin has no effect. The debug
+Processor.exe has the same code (dbg 0x41dfaa). The 2001 processor snaps
+fU to the texture's grid and then adds the offset
+(src/LT2/tools/PreProcessor/LightMapMaker.cpp). So the lights are placed
+from the texture origin, not from the first texture tile on the poly, and
+on a poly far from the origin they can start outside it.
+
+Not fixed yet.
+
+### TProcessor's light map maker frees only one of its two work maps in Term
+
+TProcessor.exe 0x419970 (CLightMapMaker::Term,
+src/DE/DEdit/PreProcessor/LightMapMaker.cpp; identical). Term frees the
+samples of m_LightMaps[0] only; the debug Processor.exe has a loop of one
+pass there (dbg 0x41d801). The samples of m_LightMaps[1] stay allocated
+until the object's destructor. It shows as no more than memory that is
+kept for longer.
+
 Not fixed yet.
