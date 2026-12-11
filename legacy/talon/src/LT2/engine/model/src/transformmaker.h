@@ -12,11 +12,11 @@
     #endif
 
 
-	// talon: the NOLF image's (Debug, 2000-09) TransformMaker is a month
+	// talon: the NOLF image's (LITHEXPORT_NOLF, 2000-09) TransformMaker is a month
 	// newer than the AvP2 image's (Release, 2000-08): it caches the weight
 	// sets and the animations in SetupCall, it has no CopyTimes, and its
 	// Recurse is a loop. AvP2's looks them up for each node.
-	#ifdef _DEBUG
+	#ifdef LITHEXPORT_NOLF
 		#define TM_CACHED_ANIMS
 	#endif
 
