@@ -876,6 +876,211 @@ BOOL ConvModel_Soft::ReadAnimation(char *pAnimName)
 	return TRUE;
 }
 
+
+// talon: AvP2 pushes __LINE__ as a constant: the next function starts on
+// the line the image gives.
+#line 889
+// ------------------------------------------------------------------------
+// GetEnvelopes (NOLF 0x1000fb90, AvP2 0x10006907)
+// For each skeleton node that envelopes pNode's mesh, reads the weights
+// of the mesh's vertices into a new Envelope of the skeleton node. Then
+// does the same for pNode's children.
+// ------------------------------------------------------------------------
+BOOL ConvModel_Soft::GetEnvelopes(SoftNode *pNode)
+{
+	CMoArray<SoftNode*> skelNodes;
+	CMoArray<SAA_SubElem> skelVerts;
+	CMoArray<SAA_SubElem> verts;
+	DWORD i, j;
+	SI_Error err;
+	SoftNode *pSkel;
+	CMoArray<float> weights;
+	int nVertices;
+	CMoArray<SoftNode*> nodes;
+	Envelope *pEnv;
+	EnvVert weight;
+	float fMinWeight = 0.05f;
+
+
+	// Only a mesh with a global flexible envelope has weights (the other
+	// envelope types are not exported).
+	if(pNode->m_iPiece != (DWORD)-1 && pNode->m_EnvType == SAA_ENVTYPE_FLXGLB)
+	{
+		// Try each node of the tree as a skeleton: the call fails, or
+		// gives no vertices, for a node that does not envelope this
+		// mesh.
+		nodes.Term();
+		GetRootSoftNode()->AddToList(nodes);
+
+		for(i=0; i < nodes; i++)
+		{
+			pSkel = nodes[i];
+
+			// Get the vertices and their weights.
+			if(SAA_envelopeGetNbCtrlVertices(m_pScene, &pSkel->m_Elem, 1, &pNode->m_Elem, &nVertices) != SI_SUCCESS ||
+				nVertices == 0 ||
+				!BOOL_CHECK(verts.SetSize(nVertices)) ||
+				!BOOL_CHECK(weights.SetSize(nVertices)) ||
+				SAA_CHECK(SAA_envelopeGetCtrlVertices(m_pScene, &pSkel->m_Elem, 1, &pNode->m_Elem, &nVertices, verts.GetArray())))
+			{
+				continue;
+			}
+
+			// The weights are for the skeleton's anim nodes.
+			assert(pNode->m_AnimNodes.GetSize() == pSkel->m_AnimNodes.GetSize());
+
+			err = SAA_ctrlVertexGetEnvelopeWeights(m_pScene, &pSkel->m_Elem, &pNode->m_Elem, nVertices, verts.GetArray(), weights.GetArray());
+			if(err == SI_SUCCESS)
+			{
+				pEnv = new Envelope;
+				if(!pEnv)
+				{
+					SE_OutOfMemory();
+					return FALSE;
+				}
+
+				pEnv->m_iPiece = pNode->m_iPiece;
+
+				// Keep the vertices it weights more than a little.
+				for(j=0; j < weights.GetSize(); j++)
+				{
+					if(pNode->FindCtrlVertex(&verts[j], &weight.m_iVert))
+					{
+						weight.m_Weight = weights[j] / 100.0f;
+						if(weight.m_Weight > fMinWeight)
+						{
+							if(!pEnv->m_Weights.Append(weight))
+							{
+								SE_OutOfMemory();
+								return FALSE;
+							}
+						}
+					}
+					else
+					{
+						SE_MessageBox(0, "Unable to match envelope vertex on node %s.", pNode->GetName());
+					}
+				}
+
+				if(pEnv->m_Weights.GetSize() > 0)
+				{
+					if(!pSkel->m_Envelopes.Append(pEnv))
+					{
+						SE_OutOfMemory();
+						return FALSE;
+					}
+
+					SE_DebugPrint("Envelope %s bound to %s.\n", pNode->GetName(), pSkel->GetName());
+				}
+				else
+				{
+					delete pEnv;
+				}
+			}
+		}
+	}
+
+	for(i=0; i < pNode->m_Children.GetSize(); i++)
+	{
+		if(!GetEnvelopes(pNode->GetChild(i)))
+			return FALSE;
+	}
+
+	return TRUE;
+}
+
+
+// ------------------------------------------------------------------------
+// IsPieceEnveloped (NOLF 0x10010510, AvP2 0x10006f81)
+// ------------------------------------------------------------------------
+BOOL ConvModel_Soft::IsPieceEnveloped(DWORD iPiece)
+{
+	DWORD i, j;
+	SoftNode *pNode;
+	Envelope *pEnv;
+
+
+	for(i=0; i < NumNodes(); i++)
+	{
+		pNode = GetSoftNode(i);
+		for(j=0; j < pNode->NumEnvelopes(); j++)
+		{
+			pEnv = pNode->GetEnvelope(j);
+			if(pEnv->m_iPiece == iPiece)
+				return TRUE;
+		}
+	}
+
+	return FALSE;
+}
+
+// ------------------------------------------------------------------------
+// SetDefaultEnvelopes (NOLF 0x100105e0, AvP2 0x10006f81)
+// Weights each piece that no envelope covers 100% to its own node.
+// ------------------------------------------------------------------------
+BOOL ConvModel_Soft::SetDefaultEnvelopes()
+{
+	DWORD i, j;
+	ModelPiece *pPiece;
+	SoftNode *pNode;
+	Envelope *pEnv;
+
+
+	for(i=0; i < NumPieces(); i++)
+	{
+		pPiece = GetPiece(i);
+		if(!IsPieceEnveloped(i))
+		{
+			pNode = (SoftNode*)FindPieceNode(i);
+			if(pNode)
+			{
+				SE_DebugPrint("Piece %s not enveloped, weighting 100%% to its node.\n", pPiece->GetName());
+
+				pEnv = new Envelope;
+				if(!pEnv)
+					return FALSE;
+
+				// One weight of 1 for each vertex of the piece.
+				pEnv->m_iPiece = i;
+
+				if(!BOOL_CHECK(pNode->m_Envelopes.Append(pEnv)) ||
+					!BOOL_CHECK(pEnv->m_Weights.SetSize(pPiece->m_Verts.GetSize())))
+				{
+					delete pEnv;
+					return FALSE;
+				}
+
+				for(j=0; j < pEnv->m_Weights.GetSize(); j++)
+				{
+					pEnv->m_Weights[j].m_iVert = j;
+					pEnv->m_Weights[j].m_Weight = 1.0f;
+				}
+			}
+			else
+			{
+				SE_DebugPrint("WARNING: Piece %s not enveloped and has no node.  It won't have animation.\n", pPiece->GetName());
+			}
+		}
+	}
+
+	return TRUE;
+}
+
+
+// ------------------------------------------------------------------------
+// GetVertexWeights (NOLF 0x10010890, AvP2 0x10007146)
+// ------------------------------------------------------------------------
+BOOL ConvModel_Soft::GetVertexWeights()
+{
+	PrecalcNodeLists(TRUE);
+
+	GetEnvelopes(GetRootSoftNode());
+	if(!SetDefaultEnvelopes())
+		return FALSE;
+
+	return TRUE;
+}
+
 // ------------------------------------------------------------------------
 // talon: stand-ins for other parts' functions, so that this half links
 // alone. They are not the image's code: the merge deletes this block.
@@ -888,6 +1093,8 @@ void SE_OutOfMemory() {}
 void SE_DebugPrint(const char *pFormat, ...) {}
 BOOL ConvModel_Soft::LoadGeometry(SoftNode *pNode) {return FALSE;}
 BOOL ConvModel_Soft::AllocateNodes(CMoArray<ModelNode*, NoCache> &nodes, DWORD nNodes) {return FALSE;}
+void SoftNode::AddToList(CMoArray<SoftNode*> &list) {}
+BOOL SoftNode::FindCtrlVertex(SAA_SubElem *pVert, DWORD *pIndex) {return FALSE;}
 
 
 // ------------------------------------------------------------------------
