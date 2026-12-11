@@ -25,6 +25,7 @@
 	#include "PreprocessorBase.h"
 	#include <new.h>			// talon: placement new
 	#include <malloc.h>
+	#include <string.h>			// talon: memmove (RemoveVert)
 
 
 	// talon: 40 bytes (the splitters copy a vertex with ten DWORDs,
@@ -74,6 +75,7 @@
 			// talon: CPreWorld::TermGeometry (0x00425200) calls the
 			// talon: destructor through the vtable (slot 0, with 0: not
 			// talon: deleting), then free (0x0043b800), as 2001 does.
+			// talon: The unseen-poly removal (0x00434c1f) does the same.
 			static void FreePoly(T *pPoly)
 			{
 				pPoly->~T();
@@ -88,6 +90,13 @@
 
 			CPreBasePoly() {}
 
+			// talon: inline and not virtual. The owners' constructors have
+			// talon: an EH state for m_BasePoly whose funclet writes the
+			// talon: vtable 0x00455100 back (CPrePoly 0x00422790, TempPoly
+			// talon: 0x00405bf2), and CPrePoly's destructor writes it after
+			// talon: Term (0x00422752): the destructor of a class with a vtable.
+			~CPreBasePoly() {}
+
 		public:
 
 			// Accessors
@@ -101,18 +110,17 @@
 			// talon: of the position, with no assert.
 			void					AddVert(PVector &vec)	{m_Verts[m_nVerts++].m_Vec = vec;}
 
-			// talon: the debug image asserts (i < m_nVerts) and
-			// talon: (m_nVerts > 0) here (lines 116, 117; dbg 0x00424c4e).
+			// talon: the debug image asserts (m_nVerts > 0) at line 116,
+			// talon: then (i < m_nVerts) at line 117 (dbg 0x00424ca2), and
+			// talon: both images move the vertices with memmove
+			// talon: (CPrePoly::RemoveCollinearVertices: 0x00423174,
+			// talon: dbg 0x00424cd8).
 			void					RemoveVert(DWORD i)
 			{
-				DWORD j;
-
-				ASSERT(i < m_nVerts);
 				ASSERT(m_nVerts > 0);
+				ASSERT(i < m_nVerts);
 
-				for(j=i; j < (DWORD)(m_nVerts-1); j++)
-					m_Verts[j] = m_Verts[j+1];
-
+				memmove(&m_Verts[i], &m_Verts[i+1], sizeof(CPolyVert)*(m_nVerts-i-1));
 				--m_nVerts;
 			}
 
