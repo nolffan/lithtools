@@ -106,7 +106,7 @@
 			char				*m_pTextureName;	// +0x78: "Default" in the ctors (0x0045ebe0)
 			void				*m_pUser1;			// +0x7c: talon: 2001 name; PreBrush (0x00420fe9) copies it into its poly's +0x10
 			WORD				m_Unknown_80;		// talon: +0x80, not set by the ctors; not known yet
-			WORD				m_Unknown_82;		// talon: +0x82, a WORD loaded after the texture name; 0 in the ctors
+			WORD				m_SurfaceFlags;		// +0x82: the SURF_ flags (2001 name), a WORD loaded after the texture name; 0 in the ctors. ReplaceTextures (0x004338af) compares it with CPreSurface::m_Flags and stores GetBrushType() | it there
 	};
 
 	typedef char TALON_SIZE_CEditPoly[sizeof(CEditPoly) == 0x84 ? 1 : -1];
