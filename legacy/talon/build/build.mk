@@ -203,10 +203,15 @@ ehsplit = $(if $(call ehsplit_obj,$(1)), && mkdir -p $(ROOT)/$(EHSPLIT_DIR)/ob0 
     && python3 $(ROOT)/build/ehsplit.py $(ROOT)/$(1) $(ROOT)/$(EHSPLIT_DIR)/ob0/$(notdir $(1)) \
        --list $(ROOT)/$(EHSPLIT_DIR)/ob0/$(basename $(notdir $(1))).ehsplit.txt)
 
+# A debug compile (/ZI or /Zi) writes the project's program database; a
+# parallel build gives each object one of its own, <object>.pdb, as
+# Developer Studio's one-at-a-time builds need not (the code is the same).
+pdbflag = $(if $(filter /ZI /Zi,$(2)),/Fd$(call ws,$(ROOT)/$(basename $(1))).pdb)
+
 # $(call compile,<object>,<working dir>,<source as spelled>,<env>,<exe>,<flags>,<prefix>)
 define compile
 OBJECTS += $(1)
-cmd_$(1) := cd $(2) && $(4) $(WINE) $(5) $(call q,$(6) $(3) $(TALON_CFLAGS))$(call ehsplit,$(1),cd $(2) && $(4) $(WINE) $(5) $(call q,$(6) $(3) $(TALON_CFLAGS)))
+cmd_$(1) := cd $(2) && $(4) $(WINE) $(5) $(call q,$(6) $(call pdbflag,$(1),$(6)) $(3) $(TALON_CFLAGS))$(call ehsplit,$(1),cd $(2) && $(4) $(WINE) $(5) $(call q,$(6) $(3) $(TALON_CFLAGS)))
 DEPSPEC += $(subst $(space),|,$(1)$(tab)$(2)$(tab)$(3)$(tab)$(strip $(6)))
 $(1): $$(call cmd_changed,$(1)) | $(7)
 endef
@@ -262,7 +267,7 @@ PROJECTS :=
 WANTED :=
 define workspace
 ifneq ($(wildcard $(ROOT)/$(1)),)
-DSP_OK := $$(shell python3 $(RTOOLS)/dsp2mk.py --have "$$(PROJECTS)" $(1) Release $(DEPDIR)/$(basename $(notdir $(1))).mk $(subst $(comma), ,$(2)) 2>$(DEPDIR)/dsp2mk-$(basename $(notdir $(1))).log && echo ok)
+DSP_OK := $$(shell python3 $(RTOOLS)/dsp2mk.py --have "$$(PROJECTS)" $(1) $(3) $(DEPDIR)/$(basename $(notdir $(1))).mk $(subst $(comma), ,$(2)) 2>$(DEPDIR)/dsp2mk-$(basename $(notdir $(1))).log && echo ok)
 ifneq ($$(DSP_OK),ok)
 $$(error tools/dsp2mk.py failed on $(1): $$(file <$(DEPDIR)/dsp2mk-$(basename $(notdir $(1))).log))
 endif
@@ -270,7 +275,11 @@ include $(DEPDIR)/$(basename $(notdir $(1))).mk
 WANTED += $$(filter $$(PROJECTS),$(subst $(comma), ,$(2)))
 endif
 endef
-$(foreach w,$(WORKSPACES),$(eval $(call workspace,$(firstword $(subst :, ,$(w))),$(lastword $(subst :, ,$(w))))))
+# A workspace is built in its projects' "Release" configuration, or in the
+# one its entry names after an @ (path@Debug:projects).
+ws_path = $(firstword $(subst @, ,$(firstword $(subst :, ,$(1)))))
+ws_config = $(or $(word 2,$(subst @, ,$(firstword $(subst :, ,$(1))))),Release)
+$(foreach w,$(WORKSPACES),$(eval $(call workspace,$(call ws_path,$(w)),$(lastword $(subst :, ,$(w))),$(call ws_config,$(w)))))
 
 .PHONY: all
 all: $(WANTED)
