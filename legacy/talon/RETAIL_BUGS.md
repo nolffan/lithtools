@@ -286,6 +286,72 @@ processor has the same code.
 
 Not fixed yet.
 
+### The model exporter goes on after running out of memory for the envelopes
+
+LithExport.dll (NOLF) 0x10010890 (ConvModel_Soft::GetVertexWeights, src/LT2/tools/model/SoftExport/convmodel_soft.cpp; identical, and AvP2's the same code). GetEnvelopes' FALSE (out of memory) is not checked, and the export goes on with the envelopes it has.
+
+Not fixed yet.
+
+### The model exporter ignores a failed keyframe search
+
+LithExport.dll (NOLF) 0x1000f660 (ConvModel_Soft::ReadAnimation, convmodel_soft.cpp; identical, and AvP2's the same code). FindKeyFrames' result is not checked. When m_KeyFrames.SetSize then fails, the new animation is already in the model and stays there, without its keyframes.
+
+Not fixed yet.
+
+### One out-of-memory failure in the model exporter has no message
+
+LithExport.dll (NOLF) 0x100105e0 (ConvModel_Soft::SetDefaultEnvelopes, convmodel_soft.cpp; identical, and AvP2's the same code). When `new Envelope` fails it returns FALSE without SE_OutOfMemory, as every other allocation failure in the exporter calls.
+
+Not fixed yet.
+
+### Loading a model can report success after it fails
+
+LithExport.dll (AvP2) 0x10021b5e (Model::Load, src/LT2/engine/model/src/model_load.cpp; identical). When m_LODs.SetSize2 fails, it returns 0 (LT_OK) and does not call Term(). 0x100223cd (Model::SetupBlockAllocator; identical) also returns LT_OK when CalcAllocationSize fails.
+
+Not fixed yet.
+
+### Removing a child model moves only a quarter of the list
+
+LithExport.dll (NOLF) 0x1002b400, (AvP2) 0x10013787 (Model::RemoveChildModel, src/LT2/engine/model/src/model.cpp; identical). The memmove count is the number of entries, not bytes, so only a quarter of the following child-model pointers move down.
+
+Not fixed yet.
+
+### Finding a triangle by position says it found one when it did not
+
+LithExport.dll (NOLF) 0x10026100, (AvP2) 0x100103e1 (ModelPiece::FindTriByPosition, model.cpp; identical). It returns TRUE also when no triangle is found.
+
+Not fixed yet.
+
+### ShadowCenterOffset is never read from a model's command string (NOLF build)
+
+LithExport.dll (NOLF) 0x1002a2b0 (Model::ParseCommandString, model.cpp; identical). Its four-argument test cannot be reached, so ShadowCenterOffset is never read. AvP2's build (a switch) does not have this.
+
+Not fixed yet.
+
+### The exporter's strings leak every copy they make
+
+LithExport.dll (AvP2) 0x1000c9fc, (NOLF) 0x1001fd20 (ExportString, src/LT2/tools/model/SoftExport/exportutils.cpp; identical). m_bAllocated is never set, so the copy each assignment makes is never freed. The unused ExportString(const char*) constructor (AvP2 0x1000c9ad) calls Clear() on members it has not set.
+
+Not fixed yet.
+
+### The exporter leaks registry key handles, under a key that needs admin rights
+
+LithExport.dll (AvP2) 0x1000cb66 (the registry settings, exportutils.cpp; identical). Every read and write opens a key and does not close it. The keys are under HKEY_LOCAL_MACHINE, which a user without admin rights cannot write.
+
+Not fixed yet.
+
+### The exporter passes a string object to "%s"
+
+LithExport.dll (AvP2) 0x10025771 and others (init, src/LT2/tools/model/SoftExport/softexport.cpp; identical). An ExportString object is passed to a varargs "%s". It works only because m_pStr is the object's first member.
+
+Not fixed yet.
+
+### Merging animations leaks each new keyframe
+
+LithExport.dll (AvP2) 0x1000208d (ConvAnim::AddKeyFrame, src/LT2/tools/model/SoftExport/convmodel.cpp; identical). The keyframe it appends or inserts is copied in and the new one is not freed.
+
+Not fixed yet.
+
 ### NOLF's unseen-poly removal tests an unsigned root for "< 0"
 
 NOLF's Processor.exe 0x45ad80 (CUnseenPolyRemover::RemoveUnseenPolies,
