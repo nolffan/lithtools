@@ -1342,9 +1342,10 @@
 		LTBOOL			BuildFlatNodeList(LTBOOL bRebuild=TRUE);
 
 
-	// talon: the 2001 layout, 0x2c8 bytes (the constructor 0x42a9fd, which
-	// adds 0x2c8 to g_ModelMemory; ParseCommandString 0x42bceb for the
-	// command-string fields; model_load for m_FileVersion 0x208).  The
+	// talon: the 2000 layout, 0x2c4 bytes (LithExport NOLF's constructor
+	// 0x100268f0 adds 0x2c4 to g_ModelMemory and puts m_ChildModels at
+	// 0x190). The 2001 ModelEdit has one more member at 0x190 (zeroed by
+	// its constructor, set by model_load); the 2000 Model has not.  The
 	// flags are LTBOOLs.
 	private:
 
@@ -1479,10 +1480,6 @@
 
 		// At runtime, models are loaded using this.
 		LAllocSimpleBlock				m_BlockAlloc;
-
-		// talon: 0x190, zeroed last by the constructor (0x42ac79) and set to
-		// 1 by model_load (0x430daf).
-		uint32							m_Unknown190;
 
 		// What version of the file did we come from?
 		inline uint32	GetFileVersion()	{return m_FileVersion;}

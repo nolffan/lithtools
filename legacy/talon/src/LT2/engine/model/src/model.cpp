@@ -1447,8 +1447,6 @@ Model::Model(LAlloc *pAlloc, LAlloc *pDefAlloc) :
 
 	SetSaveIndex((uint32)rand());
 
-	m_Unknown190 = 0;
-
 	// Memory tracking
 	g_ModelMemory += sizeof(Model);
 }
