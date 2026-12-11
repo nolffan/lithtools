@@ -42,21 +42,30 @@ class SoftNode;
 
 
 // ------------------------------------------------------------------------
-// ConvNode: the node of module "X" (convmodel.cpp, sx-export's), 0x118
+// ConvNode: the node of module "X" (convmodel.cpp), 0x118
 // bytes. talon: its constructor NOLF 0x100091c0 (ModelNode(pModel), then
 // m_iPiece = -1, m_Scale (1,1,1), m_AnimNodes.Init(0, 0)); its vtable
-// 0x100c00a4: the destructor (0x10009b90), ChangeVertexReferences
-// (0x10009840), ModelNode's AllocateSameKind and SetModel. Created by
+// 0x100c00a4: the destructor (0x10009b90), ModelNode's
+// ChangeVertexReferences, AllocateSameKind and SetModel. Created by
 // ConvModel::AllocateNodes (0x118 new at 0x10007015).
 // ------------------------------------------------------------------------
 class ConvNode : public ModelNode
 {
 public:
 
-					ConvNode(Model *pModel);
-	virtual			~ConvNode();
+					// AvP2 0x10003390 (inline).
+					ConvNode(Model *pModel) : ModelNode(pModel)
+					{
+						m_iPiece = (DWORD)-1;
+						m_Scale.Init(1.0f, 1.0f, 1.0f);
+						m_AnimNodes.Init(0, 0);
+					}
 
-	virtual void	ChangeVertexReferences(PieceLOD *pPiece, uint32 iFrom, uint32 iTo);
+					// AvP2 0x10003770 (inline), its deleting form 0x10003740.
+	virtual			~ConvNode()
+					{
+						SetName(NULL);
+					}
 
 public:
 
@@ -70,7 +79,39 @@ public:
 
 
 // ------------------------------------------------------------------------
-// ConvModel: the model of module "X" (convmodel.cpp, sx-export's), 0x2c4
+// ConvAnimNode: the animation node of module "X", 0x30 bytes: AnimNode
+// and a vtable of its own (AvP2 0x1003421c). talon: the name is ours.
+// ------------------------------------------------------------------------
+class ConvAnimNode : public AnimNode
+{
+public:
+
+						// AvP2 0x10003270 (inline).
+						ConvAnimNode(ModelAnim *pAnim, AnimNode *pParent) : AnimNode(pAnim, pParent) {}
+
+	// AvP2 0x100032c0 (inline).
+	virtual AnimNode*	AllocateSameKind(ModelAnim *pAnim, AnimNode *pParent)
+	{
+		return new ConvAnimNode(pAnim, pParent);
+	}
+};
+
+
+// ------------------------------------------------------------------------
+// ConvAnim: a ModelAnim with one more function (AvP2 0x1000208d), which
+// nothing calls. talon: the name is ours.
+// ------------------------------------------------------------------------
+class ConvAnim : public ModelAnim
+{
+public:
+
+	// Adds a keyframe at time, in time order, unless there is one.
+	void				AddKeyFrame(DWORD time);
+};
+
+
+// ------------------------------------------------------------------------
+// ConvModel: the model of module "X" (convmodel.cpp), 0x2c4
 // bytes: Model and a vtable of its own. talon: its constructor NOLF
 // 0x10006bc0 (Model(&g_DefAlloc, &g_DefAlloc)), its vtable 0x100c001c
 // (AvP2 0x10034200), 7 slots. The virtual functions' names are ours.
@@ -79,8 +120,10 @@ class ConvModel : public Model
 {
 public:
 
-						ConvModel();
-	virtual				~ConvModel();					// NOLF 0x10009d00
+						// AvP2 0x10002410 (inline: a COMDAT after convmodel.cpp's code).
+						ConvModel() : Model(&g_DefAlloc, &g_DefAlloc) {}
+						// AvP2 0x100037e0 (inline), its deleting form 0x10003800.
+	virtual				~ConvModel() {}					// NOLF 0x10009d00
 
 	// Slot 1 (NOLF 0x10006d40): PrecalcNodeLists, slot 4 for each
 	// animation, then the normals.
@@ -104,6 +147,17 @@ public:
 
 	// NOLF 0x10005c40: negates the nodes' z axis.
 	void				FlipAxisZ();
+	// AvP2 0x100017d0 and 0x100019e8 (nothing calls them).
+	void				FlipAxisY();
+	void				FlipAxisX();
+
+	// AvP2 0x10001c77, NOLF 0x10006820: adds pSrc's animations to this
+	// model. Returns 0, 1 (the geometry is different) or 2 (bad animation
+	// data).
+	int					AddAnims(Model *pSrc);
+
+	// AvP2 0x10001c00: removes the nodes that pOther does not have.
+	void				RemoveNodesNotIn(Model *pOther);
 };
 
 
@@ -210,7 +264,7 @@ public:
 	// mesh node into its piece.
 	BOOL				LoadGeometry(SoftNode *pNode);
 
-	// sx-conv2's (NOLF 0x1000e0d0..0x10011910).
+	// The second half of convmodel_soft.cpp (NOLF 0x1000e0d0..0x10011910).
 	BOOL				LoadNode(SAA_Elem *pElem, SoftNode *pNode, DWORD level);
 	BOOL				LoadNodes(CMoArray<SAA_Elem> &elements);
 	BOOL				ReadAnimation(char *pAnimName);
@@ -220,22 +274,19 @@ public:
 	void				MarkRemoveableNodes(SoftNode *pNode);
 	void				ApplyNodeScales();
 	void				ResetNodeScales();
-	BOOL				BuildVertexWeights();	// 0x100115d0 (init calls it)
 
-private:
-
-	// sx-conv2's (its names and arguments; the return types are its to
-	// settle at the merge).
-	BOOL				FindKeyFrames(SoftNode *pNode, CMoArray<BOOL> &keyFrames, int startFrame, int endFrame);
-	void				SetupAnimNodes(AnimNode *pAnimNode, SoftNode *pNode, DWORD iKeyFrame);
-	void				ReadTransforms(AnimNode *pAnimNode, SoftNode *pNode, DWORD iKeyFrame);
-	BOOL				GetEnvelopes(SoftNode *pNode);
-	BOOL				IsPieceEnveloped(DWORD iPiece);
-	BOOL				SetDefaultEnvelopes();
-	void				SetupNodeTransforms(AnimNode *pAnimNode, DWORD iKeyFrame, LTMatrix mParent, BOOL bFlipZ);
-	void				TransformPieceVerts(SoftNode *pNode);
-	void				SetupEnvelopeVerts_R(SoftNode *pNode);
-	void				ApplyNodeScale(AnimNode *pAnimNode, LTMatrix mParent, DWORD iKeyFrame);
+	// The other functions of that range (the names are ours).
+	BOOL				FindKeyFrames(SoftNode *pNode, CMoArray<BOOL> &keyFrames, int startFrame, int endFrame);	// 0x1000ebd0
+	BOOL				SetupAnimNodes(AnimNode *pAnimNode, SoftNode *pNode, DWORD nKeyframes);	// 0x1000f140
+	BOOL				ReadTransforms(AnimNode *pAnimNode, SoftNode *pNode, DWORD iKeyframe);		// 0x1000f350
+	BOOL				GetEnvelopes(SoftNode *pNode);												// 0x1000fb90
+	BOOL				IsPieceEnveloped(DWORD iPiece);												// 0x10010510
+	BOOL				SetDefaultEnvelopes();														// 0x100105e0
+	void				SetupNodeTransforms(AnimNode *pAnimNode, DWORD iKeyframe, LTMatrix mParent, BOOL bNoNormalize);	// 0x10010910
+	void				TransformPieceVerts(SoftNode *pNode);										// 0x10010ab0
+	void				SetupEnvelopeVerts_R(SoftNode *pNode);										// 0x10010df0
+	void				ApplyNodeScale(AnimNode *pAnimNode, LTMatrix mParent, DWORD iKeyframe);		// 0x10011280
+	BOOL				BuildVertexWeights();														// 0x100115d0 (init calls it)
 
 public:
 
