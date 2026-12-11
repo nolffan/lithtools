@@ -192,4 +192,72 @@
 		return nEdgeSplits <= 2;
 	}
 
+
+	// ----------------------------------------------------------------------- //
+	// Splits the poly on the given plane, keeping the frontside.
+	// You MUST have enough space in pPoly's verts array!!!
+	// ----------------------------------------------------------------------- //
+	// talon: SplitPolySide<CPrePortal, CPrePlane> is 0x004171a0 (cdecl; the
+	// talon: copy of LeafPortals' object, called by ClipPortalToPlane). The
+	// talon: debug Processor.exe has it at dbg 0x0041a7f0, with the assert
+	// talon: of t at SplitPoly.h line 195. The 1998 code has no vertex
+	// talon: normals: AddVert copies the position only.
+	template<class T, class P>
+	void SplitPolySide(PolySide sideToKeep, P *pPlane, T *pToSplit, T *pPoly, SplitStruct *pStruct)
+	{
+		DWORD			k, iCur, iNext;
+		PolySide		curSide, nextSide;
+		PVector			newPt;
+		PReal			t;
+
+
+		pPoly->m_BasePoly.m_nVerts = 0;
+
+		nextSide = pStruct->m_PointSides[0];
+		for(iCur=0; iCur < pToSplit->NumVerts(); iCur++)
+		{
+			iNext = iCur+1;
+			if( iNext >= pToSplit->NumVerts() )
+				iNext = 0;
+
+			curSide = nextSide;
+			nextSide = pStruct->m_PointSides[iNext];
+
+
+			if(curSide == Intersect)
+			{
+				pPoly->AddVert(pToSplit->Pt(iCur));
+				continue;
+			}
+
+			if(curSide == sideToKeep)
+				pPoly->AddVert(pToSplit->Pt(iCur));
+
+			if(nextSide == Intersect || nextSide == curSide)
+				continue;
+
+			// Do an intersection.
+			PVector &A = pToSplit->Pt(iCur);
+			PVector &B = pToSplit->Pt(iNext);
+
+			t = -pStruct->m_PointDots[iCur] / (pStruct->m_PointDots[iNext] - pStruct->m_PointDots[iCur]);
+			ASSERT( t >= 0 && t <= 1 );
+
+	//		newPt = A + ( (B - A) * t );
+			for( k=0; k < 3; k++ )
+			{
+				if(pPlane->m_Normal[k] == 1)
+					newPt[k] = pPlane->m_Dist;
+				else if(pPlane->m_Normal[k] == -1)
+					newPt[k] = -pPlane->m_Dist;
+				else
+					newPt[k] = A[k] + ((B[k] - A[k]) * t);
+			}
+
+			pPoly->AddVert(newPt);
+		}
+
+		pPoly->CopySplitAttributes(pToSplit);
+	}
+
 #endif  // __SPLITPOLY_H__
