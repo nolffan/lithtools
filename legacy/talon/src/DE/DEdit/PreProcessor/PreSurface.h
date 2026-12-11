@@ -53,8 +53,16 @@
 			PVector			m_TextureO;		// +0x10 (load: three floats, 0x00426af3..)
 			PVector			P, Q;			// +0x28, +0x40 (load: 0x00426b43.., 0x00426b93..)
 
-			DWORD			m_Unknown_58;	// talon: +0x58, not known yet; the constructor clears it
-			DWORD			m_Unknown_5c[13];	// talon: +0x5c..+0x8f, not known yet
+			// talon: +0x58, the surface's user (a named portal; the .dat
+			// talon: load sets it, 0x0042728b). The constructor clears it.
+			// talon: Name ours.
+			struct PreSurfaceUser	*m_pUser;
+			DWORD			m_Unknown_5c;		// talon: +0x5c, not known yet
+
+			// talon: +0x60, +0x78: CPrePoly::FindTextureOrigin (0x00422c97)
+			// talon: gives P and +0x60, then Q and +0x78, to AdjustForVec
+			// talon: (0x00422550), as 2001 gives P, InverseP, Q, InverseQ.
+			PVector			InverseP, InverseQ;
 
 			// talon: +0x90. Three floats, read after Q (0x00426be3..0x00426c32,
 			// talon: stored as DWORDs). Name ours.
