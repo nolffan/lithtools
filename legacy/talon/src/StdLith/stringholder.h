@@ -21,15 +21,11 @@
 	#include "memory.h"
 
 
-	class SBank
-	{
-	public:
-		char	*m_pString;
-		WORD	m_AllocSize;
-		WORD	m_StringSize; // Current length of the string.
-	};
-
-
+	// talon: the 1998 class (TProcessor.exe 0x439260..0x439850; the debug
+	// talon: Processor.exe of 1998-05-01, 0x467313..0x467827): the strings
+	// talon: are pages of m_AllocSize bytes in m_Strings, and m_Sizes has
+	// talon: the used bytes of each page (0xc). m_AllocSize is at 0x18. The
+	// talon: 2001 copy keeps the two in one array of SBank.
 	class CStringHolder
 	{
 		public:
@@ -69,7 +65,10 @@
 			// Member variables
 			
 			// Pointers to strings.
-			CMoArray<SBank>		m_Strings;
+			CMoPtrArray			m_Strings;
+
+			// How much of each string is used.
+			CMoArray<WORD>		m_Sizes;
 			
 			// When it has to allocate a string,
 			// this is how big the string is (at a minimum).

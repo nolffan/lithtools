@@ -50,13 +50,16 @@ char *CStringHolder::AddString( const char *pString, BOOL bFindFirst )
 }
 
 
+// talon: 0x4393d0. The debug Processor.exe (0x46748a) asserts
+// talon: "len <= m_AllocSize" (line 60) and "m_Sizes[i] < m_AllocSize"
+// talon: (line 110). A new string page is always m_AllocSize bytes. When
+// talon: m_Sizes cannot grow, the page is taken out of m_Strings again and
+// talon: freed.
 char *CStringHolder::AddString( const char *pString, BOOL bFindFirst, DWORD len )
 {
-	DWORD i;
-	WORD allocSize;
+	WORD i;
 	BOOL bFoundOne;
-	char *pRetVal;
-	SBank *pBank, theString;
+	char *pRetVal, *pNewString;
 
 
 	ASSERT( len <= m_AllocSize );
@@ -73,9 +76,7 @@ char *CStringHolder::AddString( const char *pString, BOOL bFindFirst, DWORD len 
 	bFoundOne = FALSE;
 	for( i=0; i < m_Strings; i++ )
 	{
-		pBank = &m_Strings[i];
-
-		if((len+pBank->m_StringSize+1) < pBank->m_AllocSize)
+		if( (len + m_Sizes[i] + 1) < m_AllocSize )
 		{
 			bFoundOne = TRUE;
 			break;
@@ -84,51 +85,51 @@ char *CStringHolder::AddString( const char *pString, BOOL bFindFirst, DWORD len 
 
 	if( !bFoundOne )
 	{
-		allocSize = (WORD)(len+1);
-		if(m_AllocSize > allocSize)
-			allocSize = m_AllocSize;
-		
-		theString.m_pString = new char[allocSize];
-		if( !theString.m_pString )
+		pNewString = new char[m_AllocSize];
+		if( !pNewString )
 			return NULL;
-		
-		theString.m_AllocSize = allocSize;
-		theString.m_StringSize = 0;
-		if( !m_Strings.Append(theString) )
+
+		if( !m_Strings.Append(pNewString) )
 		{
-			theString.m_pString;
+			delete pNewString;
+			return NULL;
+		}
+
+		if( !m_Sizes.Append(0) )
+		{
+			m_Strings.Remove( m_Strings.GetSize() - 1 );
+			delete pNewString;
 			return NULL;
 		}
 		
-		i = (WORD)(m_Strings - 1);
+		i = (WORD)(m_Strings.GetSize() - 1);
 	}
 
-	pBank = &m_Strings[i];
-	pRetVal = pBank->m_pString + pBank->m_StringSize;
+	pRetVal = (char*)m_Strings[i];
+	pRetVal += m_Sizes[i];
 
 	memcpy( pRetVal, pString, len );
 	pRetVal[len] = 0;
 
-	pBank->m_StringSize += (WORD)(len+1);
-	ASSERT( pBank->m_StringSize <= pBank->m_AllocSize );
+	m_Sizes[i] += (WORD)(len + 1);
+	ASSERT( m_Sizes[i] < m_AllocSize );
 
 	return pRetVal;
 }
 
 
+// talon: 0x4395d0 (the debug Processor.exe: 0x4676c5).
 char *CStringHolder::FindString( const char *pString )
 {
 	WORD a, i, len;
 	char *pBaseString;
-	SBank *pBank;
 
 	for( a=0; a < m_Strings; a++ )
 	{
-		pBank = &m_Strings[a];
-		pBaseString = pBank->m_pString;
+		pBaseString = (char*)m_Strings[a];
 		
 		i=0;
-		while( i < pBank->m_StringSize )
+		while( i < m_Sizes[a] )
 		{
 			len = strlen( &pBaseString[i] );
 			if( strcmp(pString, &pBaseString[i]) == 0 )
@@ -143,16 +144,16 @@ char *CStringHolder::FindString( const char *pString )
 
 
 
+// talon: 0x4396b0 (the debug Processor.exe: 0x4677b3).
 void CStringHolder::ClearStrings()
 {
-	DWORD i;
+	WORD i;
 
 	for( i=0; i < m_Strings; i++ )
 	{
-		delete m_Strings[i].m_pString;
+		delete m_Strings[i];
 	}
 
 	m_Strings.SetSize(0);
+	m_Sizes.SetSize(0);
 }
-
-
