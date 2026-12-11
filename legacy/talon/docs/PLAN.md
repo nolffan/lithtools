@@ -422,7 +422,15 @@ version 85). `progress/Processor_avp2_map.md` is the map.
   write: `LandExport.cpp` (21.5 KB); AvP2's build used AvP2's SDK headers
   (`PropDef` 0x2c bytes) and an older `ltengineobjects.cpp`, both still
   NOLF's here.
-- [ ] **LithMayaExport.mll** (Maya, 1999): needs Maya's SDK of the time.
+- [~] **LithMayaExport.mll** (Maya model exporter of AvP2 v1.0,
+  1999-02): one project, `src/LT2/tools/LithMayaExport` (2026-12-11), VC6
+  RTM (cl 8168), `/O2 /GX /MT`, against the Maya 1.0 developer kit
+  (`toolchains/maya-1.0-devkit`: it has all 95 Maya imports; the 3.0 kit
+  lacks 6), with StdLith. The map: `progress/LithMayaExport_map.md`.
+  Written: the translator and the plug-in's entry points (41 of 203 rows,
+  7.5%). To write: the LithTech 1.x model library and the exporter's
+  scene (0x10001000..0x100074a0, about 25 KB, no source of that time:
+  the 1999 `CMoArray` first), then the two builders (about 10 KB).
 
 ## 3. The editors (cl 12.00.9044, static MFC)
 
