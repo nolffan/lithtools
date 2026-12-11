@@ -1,0 +1,46 @@
+Microsoft Developer Studio Workspace File, Format Version 6.00
+# WARNING: DO NOT EDIT OR DELETE THIS WORKSPACE FILE!
+
+###############################################################################
+
+Project: "TProcessor"=.\TProcessor.dsp - Package Owner=<4>
+
+Package=<5>
+{{{
+}}}
+
+Package=<4>
+{{{
+    Begin Project Dependency
+    Project_Dep_Name DE_StdLith
+    End Project Dependency
+    Begin Project Dependency
+    Project_Dep_Name DE_ZLib
+    End Project Dependency
+}}}
+
+###############################################################################
+
+Project: "DE_StdLith"=..\..\..\StdLith\StdLith.dsp - Package Owner=<4>
+
+Package=<5>
+{{{
+}}}
+
+Package=<4>
+{{{
+}}}
+
+###############################################################################
+
+Project: "DE_ZLib"=..\..\..\LT2\lithshared\zlib\Lib_ZLib_DE.dsp - Package Owner=<4>
+
+Package=<5>
+{{{
+}}}
+
+Package=<4>
+{{{
+}}}
+
+###############################################################################

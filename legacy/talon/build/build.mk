@@ -94,6 +94,11 @@ WORKSPACES := \
     src/LT2/tools/model/SoftExport/LithExportNOLF.dsw@Debug:LithExportNOLF \
     src/LT2/tools/LandExport/LandExport.dsw:LandExport \
     src/LT2/tools/LandExport/LandExportNOLF.dsw@NOLF:LandExportNOLF
+#   src/DE/DEdit/TProcessor/TProcessor.dsw  TProcessor.exe (1998), the
+#                                          DirectEngine world processor: icl
+#                                          4.0 for its own code, VC5 SP3 for
+#                                          StdLith, zlib and the link
+WORKSPACES += src/DE/DEdit/TProcessor/TProcessor.dsw:TProcessor
 
 # ---------------------------------------------------------------------------
 # Wine and the toolchains
@@ -156,6 +161,22 @@ $(foreach p,NOLF_StdLith NOLF_ZLib NOLF_RegMgr ProcessorNOLF__PreWorld,$(eval EN
 ENV_ProcessorNOLF  := $(ENV_ICL40)
 CL_ProcessorNOLF   := $(ICL40)/BIN/icl.exe
 LINK_ProcessorNOLF := $(VC6SP3)/BIN/link.exe
+
+# TProcessor.exe (1998-05-31; progress/TProcessor_map.md): its own objects
+# are an Intel C/C++ compiler's older than 4.0 (its libm's sources are of
+# 1996-08-01, 4.0's of 1998-08-28; frames aligned to 8, fwait before each
+# return), which the toolchains don't hold: icl 4.0 stands in, with VC5's
+# headers and libraries. StdLith and zlib (DE_StdLith, DE_ZLib) are Visual
+# C++ 5.0 SP3's, and so are the link (5.10) and the C runtime (libcmt.lib,
+# libcimt.lib); Intel's libm is linked too (icl 4.0's libmmt.lib here).
+ENV_ICL40VC5 := WINEPREFIX=$(PFX) WINEPATH='$(call ws,$(ICL40))\BIN;$(call ws,$(VC5))\BIN' \
+    INCLUDE='$(call ws,$(ICL40))\INCLUDE;$(call ws,$(VC5))\INCLUDE' \
+    LIB='$(call ws,$(ICL40))\LIB;$(call ws,$(VC5))\LIB'
+ENV_TProcessor  := $(ENV_ICL40VC5)
+CL_TProcessor   := $(ICL40)/BIN/icl.exe
+LINK_TProcessor := $(LINK_VC5)
+$(foreach p,DE_StdLith DE_ZLib,$(eval ENV_$(p) := $$(ENV_VC5))$(eval CL_$(p) := $$(CL_VC5))\
+    $(eval LINK_$(p) := $$(LINK_VC5))$(eval LIBEXE_$(p) := $$(LIBEXE_VC5)))
 
 # The Softimage|3D exporters of 2000 (progress/LithExport-nolf_map.md,
 # LithExport-avp2_map.md). AvP2 v1.0's (2000-08-19) are VC6 SP3's (cl

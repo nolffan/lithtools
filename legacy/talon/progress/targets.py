@@ -172,14 +172,24 @@ TARGETS = [
     # ---- DirectEngine's world processor (NOLF Tools 001) -----------------
     # "--- DirectEngine World Processor ---", built 1998-05-31 from
     # F:\Proj\DE\DEdit\TProcessor: the LithTech 1.0-era processor that
-    # NOLF Tools 001 still ships. Linker 5.10, no Rich header: Visual C++ 5.0
-    # (msvc-5.00-7303), with the multithreaded C runtime (libcmt: TlsAlloc
-    # imported) linked statically. libscan.py with that libcmt.lib puts the
-    # runtime from 0x0043b2f0 (exsup.obj's __global_unwind2) to 0x0044b9a0,
-    # and getch/putch at 0x00451910; zlib 1.0.4 is below it, ours to build.
+    # NOLF Tools 001 still ships (progress/TProcessor_map.md). Linker 5.10, no
+    # Rich header. Its own code (0x00401000..0x004377e0, to the import
+    # thunks) is an Intel C/C++ compiler's older than 4.0, which we don't
+    # have (icl 4.0 stands in); the rest is VC5 SP3's (msvc-5.00-7303):
+    # libcimt's iostreams (0x00437830..), StdLith (0x00438fa0..0x0043ad40,
+    # Monolith's 1998 copy), Intel's libm (..0x0043b2f0), libcmt
+    # (0x0043b2f0..0x0044b9a0, libscan.py: exsup.obj's __global_unwind2 to
+    # strdup), zlib 1.0.4 (0x0044b9a0..0x00451710, to the second thunk run),
+    # libcmt again (getch, putch, 0x004518d0..). Ours:
+    # src/DE/DEdit/TProcessor/TProcessor.dsw (build.mk's TProcessor, DE_StdLith,
+    # DE_ZLib).
     dict(label="TProcessor.exe", what="DirectEngine world processor (1998, NOLF Tools 001)", kind="image",
-         shipped=NOLF + "/TProcessor.exe", stem="TProcessor", built=None, optional=True,
-         app=[(0x00401000, 0x0043b2f0)]),
+         shipped=NOLF + "/TProcessor.exe", stem="TProcessor", optional=True,
+         built="src/DE/built/Release/TProcessor/TProcessor.exe",
+         partial_objs=["src/DE/built/Release/TProcessor/*.obj",
+                       "src/DE/built/Release/StdLith/StdLith.lib",
+                       "src/DE/built/Release/zlib/zlib.lib"],
+         app=[(0x00401000, 0x004377e0), (0x00438fa0, 0x0043ad40), (0x0044b9a0, 0x00451710)]),
     # ---- the Softimage|3D and Maya exporters of AvP2 v1.0 and NOLF ------
     # LithExport.dll (models) and LandExport.dll (terrain) are Softimage|3D
     # plug-ins (they import SAA.dll), link 6.00, 2000-08 (AvP2 v1.0) and
