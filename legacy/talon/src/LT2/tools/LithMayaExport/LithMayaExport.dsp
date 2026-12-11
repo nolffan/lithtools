@@ -84,6 +84,10 @@ SOURCE=.\ExpConvert.cpp
 # End Source File
 # Begin Source File
 
+SOURCE=.\model.cpp
+# End Source File
+# Begin Source File
+
 SOURCE=.\ModelStandIn.cpp
 # End Source File
 # Begin Source File

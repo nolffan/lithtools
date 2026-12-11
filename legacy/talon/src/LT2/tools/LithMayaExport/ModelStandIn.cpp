@@ -3,32 +3,12 @@
 //
 // talon: none of this is the shipped code. The image's objects 4 to 6
 // (0x100027c0..0x10007380: progress/LithMayaExport_map.md) are still to
-// write, and they replace this file, in its place in the project. model.h
-// declares what the scene's conversion calls.
+// write, and they replace this file, in its place in the project. Object 4
+// is written (model.cpp): what is here is objects 5 and 6. model.h
+// declares what the other objects call.
 
 #include "model.h"
 
-
-Model::Model()
-{
-}
-
-Model::~Model()
-{
-}
-
-BOOL Model::RemoveRemovableNodes()
-{
-	return TRUE;
-}
-
-ModelAnim::ModelAnim()
-{
-}
-
-AnimKeyFrame::AnimKeyFrame()
-{
-}
 
 Model* CreateModel()
 {
@@ -41,6 +21,14 @@ void DestroyModel(Model *pModel)
 }
 
 void SaveModelFile(Model *pModel, CAbstractIO &file)
+{
+}
+
+void model_TermNode(ModelNode *pNode)
+{
+}
+
+void model_TermAnimNode(AnimNode *pNode)
 {
 }
 
@@ -90,6 +78,7 @@ void model_GetAnimBounds(Model *pModel, ModelAnim *pAnim, DVector *pMin, DVector
 {
 }
 
-void model_CopyAnim(Model *pModel, ModelAnim *pDest, ModelAnim *pSrc)
+BOOL model_CopyAnim(Model *pModel, ModelAnim *pDest, ModelAnim *pSrc)
 {
+	return TRUE;
 }
