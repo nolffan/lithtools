@@ -47,6 +47,10 @@
 			// talon: 0x00410720 (ret 0x10). EditBrush.cpp calls it (0x0040d3ad).
 			void			SplitPoly( CBasePoly *pToSplit, CBasePoly *sides[2], CEditVertArray &verts1, CEditVertArray &verts2 );
 
+			// talon: by value: the copy goes through a 16-byte temporary on the
+			// talon: stack (CEditPoly::CopyAttributes, 0x00411368..0x004113aa).
+			void			operator = ( CEditPlane other )	{ m_Normal = other.m_Normal; m_Dist = other.m_Dist; }
+
 		public:
 
 			CVector			m_Normal;	// +0x00
