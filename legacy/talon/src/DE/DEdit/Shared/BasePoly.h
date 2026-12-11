@@ -72,6 +72,10 @@
 			// talon: is `ret 4`).
 			virtual void		CopyAttributes( CBasePoly *pOther )	{}
 
+			// talon: 0x00401c70 (no caller): TRUE if each index is in the
+			// talon: brush's point list (2001 has it).
+			BOOL				IsValid();
+
 			void				DecrementPoints( WORD index );				// 0x00401cb0
 			BOOL				PointInPlane( CVector &point );				// 0x00401d30 (no caller)
 			BOOL				PointInPoly( CVector &point );				// 0x00401d90
@@ -113,17 +117,18 @@
 			WORD&				Index( DWORD i )		{ return m_Indices[i]; }
 			WORD				NumVerts()				{ return (WORD)m_Indices.GetSize(); }
 
-			// talon: Pt and NextPt are out of line in BasePoly.cpp (after
-			// talon: ValidTriangle), as in 2001. PrevPt and LastPt are inline;
-			// talon: their out-of-line copies are COMDATs. The 1998 CMoArray
-			// talon: has no Prev, Last or Next, so the index expressions are
-			// talon: written out (the bodies are byte-identical to the image's
-			// talon: copies with Intel C/C++ 2.4).
+			// talon: Pt, NextPt, PrevPt and LastPt are out of line in
+			// talon: BasePoly.cpp, in this order, after ValidTriangle
+			// talon: (0x00403790..0x0040386f). Only BasePoly.cpp calls PrevPt
+			// talon: (0x00401f93) and LastPt (0x00402458); the calls are not
+			// talon: inlined, and the two functions are between NextPt and the
+			// talon: object's COMDATs. The 1998 CMoArray has no Prev, Last or
+			// talon: Next, so the index expressions are written out.
 			CEditVert&			Pt( DWORD i );								// 0x00403790
 			CEditVert&			Pt( CEditVertArray &points, DWORD i );		// 0x004037c0 (no caller; talon: name ours)
 			CEditVert&			NextPt( DWORD i );							// 0x004037e0
-			CEditVert&			PrevPt( DWORD i )	{ return m_pBrush->m_Points[m_Indices[(i == 0) ? (m_Indices.GetSize()-1) : (i-1)]]; }	// 0x00403820
-			CEditVert&			LastPt()			{ return m_pBrush->m_Points[m_Indices[m_Indices.GetSize()-1]]; }	// 0x00403850
+			CEditVert&			PrevPt( DWORD i );							// 0x00403820
+			CEditVert&			LastPt();									// 0x00403850
 
 
 		public:
