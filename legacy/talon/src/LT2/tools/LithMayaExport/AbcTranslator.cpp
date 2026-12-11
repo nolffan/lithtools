@@ -65,7 +65,7 @@ MStatus CAbcTranslator::writer(const MFileObject &file, const MString &optionsSt
 
 	if (m_GeometryBuilder.Build(scene, bExportSelected))
 	{
-		if (scene.m_pRoot->m_nUnknown_20 <= 0)
+		if (scene.m_pRoot->m_Tris.GetSize() <= 0)
 		{
 			stat.perror("Error: no valid geometry was found");
 		}

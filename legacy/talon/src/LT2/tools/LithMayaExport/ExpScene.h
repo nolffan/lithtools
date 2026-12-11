@@ -1,52 +1,126 @@
 // ExpScene.h -- the exporter's scene: what the builders read out of Maya,
 // before it is converted to a LithTech model (LithMayaExport.mll, 1999).
 //
-// talon: a stand-in. The layouts are the image's (the constructor at
-// 0x100016f0, the destructor at 0x10001780, the node's at 0x10001460 and
-// 0x10001590), but the code at 0x10001000..0x10002730 that defines these
-// classes is not written yet, and every name here is ours. Only what the
-// written code uses is declared.
+// talon: written from the image (progress/LithMayaExport_map.md, objects
+// 2 and 3). ExpScene.cpp has the classes' functions (0x100010d0..
+// 0x10001930), ExpConvert.cpp the conversion to a model (0x10001930..
+// 0x100027c0). No image gives a name of a class, a field or a file: they
+// are ours. CExpString is exportutils.h's ExportString.
 
 #ifndef __EXPSCENE_H__
 #define __EXPSCENE_H__
 
-#include <maya/MTypes.h>
+#include "bdefs.h"
+#include "exportutils.h"
+#include "model.h"
 
-// The LithTech 1.x model (the code at 0x10002be0.., not written yet).
-class Model
+
+class CExpNode;
+class CExpAnimNode;
+
+
+// A triangle of a mesh: 0x24 bytes. The geometry builder news them.
+class CExpTri
 {
 public:
-	unsigned char	m_Unknown_00[0xd4];
-	DWORD			m_Unknown_d4;		// the writer sets it to 1 before the save
+	DWORD			m_Indices[3];		// 0x00: into its node's m_Verts
+	ModelTriUVs		m_UVs;				// 0x0c
 };
 
-// A node of the scene: 0x38 bytes, with a vtable (0x10016294).
+
+// A node's transform at one key: 0x1c bytes. The animation builder news
+// them.
+class CExpTransform
+{
+public:
+	DVector			m_Pos;				// 0x00
+	DRotation		m_Rot;				// 0x0c
+};
+
+
+// A node of the scene: 0x38 bytes, a vtable (0x10016294) with the virtual
+// destructor only. The scene has one, the root; the geometry builder news
+// the others (0x10009c8b).
 class CExpNode
 {
 public:
-	virtual			~CExpNode();
+								CExpNode();				// 0x10001460
+	virtual						~CExpNode();			// 0x10001590, its deleting form 0x10001570
 
-	unsigned char	m_Unknown_04[0x1c];
-	DWORD			m_nUnknown_20;		// the element count of an array at 0x1c
-	unsigned char	m_Unknown_24[0x14];
+	void						Term();					// 0x10001640
+
+	ExportString				m_Name;					// 0x04
+	DWORD						m_Flags;				// 0x0c: MNODE_ (model.h)
+	CMoArray<CExpNode*>			m_Children;				// 0x10
+	CMoArray<CExpTri*>			m_Tris;					// 0x1c
+	CMoArray<DVector>			m_Verts;				// 0x28
+	DWORD						m_iFirstVert;			// 0x34: the index of m_Verts[0] in the model (ConvertGeometry)
 };
 
-// The scene: 0x48 bytes.
+
+// A node's track in an animation: 0x30 bytes, no vtable. The animation
+// has one, the root; the animation builder news the others (0x100081a1).
+class CExpAnimNode
+{
+public:
+								CExpAnimNode();			// 0x100010d0
+								~CExpAnimNode();		// 0x100011c0
+
+	void						Term();					// 0x10001260
+
+	// Clears m_bDone in this node and the nodes under it (0x10001340).
+	// The animation builder calls it for each key.
+	void						ClearDone();
+
+	CMoArray<CExpTransform*>	m_Transforms;			// 0x00: one for each key
+	CMoArray<CMoArray<DVector>*>	m_VertFrames;		// 0x0c: the vertices at each key (MNODE_DEFORMATION)
+	CExpAnimNode				*m_pParent;				// 0x18
+	CExpNode					*m_pNode;				// 0x1c
+	CMoArray<CExpAnimNode*>		m_Children;				// 0x20
+	DWORD						m_bDone;				// 0x2c
+};
+
+
+// An animation: 0x48 bytes, a vtable (0x10016290) with the virtual
+// destructor only. The animation builder news it (0x10007dcd: its
+// constructor is inline there).
+class CExpAnim
+{
+public:
+								CExpAnim() {}
+	virtual						~CExpAnim();			// 0x10001370, its deleting form 0x10001440
+
+	ExportString				m_Name;					// 0x04
+	CMoArray<DWORD*>			m_Keys;					// 0x0c: the keys' times (ms)
+	CExpAnimNode				m_RootNode;				// 0x18
+};
+
+
+// The scene: 0x48 bytes. The translator has it on the stack.
 class CExpScene
 {
 public:
-					CExpScene();
-					~CExpScene();
+								CExpScene();			// 0x100016f0
+								~CExpScene();			// 0x10001780
 
-	unsigned char	m_Unknown_00[0x0c];	// an array of the animations
-	unsigned char	m_RootNode[0x38];	// a CExpNode
-	CExpNode		*m_pRoot;			// 0x44: &m_RootNode
+	void						Term();					// 0x100017f0
+
+	// 0x10008080 (the animation builder's copy).
+	CExpNode*					GetRoot()	{return m_pRoot;}
+
+	CMoArray<CExpAnim*>			m_Anims;				// 0x00
+	CExpNode					m_RootNode;				// 0x0c
+	CExpNode					*m_pRoot;				// 0x44: &m_RootNode
 };
 
-// The conversion of a scene to a LithTech model (the names ours).
-Model*	ConvertScene(CExpScene *pScene, BOOL bUnknown);				// 0x10001930
-int		AddSceneAnimations(CExpScene *pScene, Model *pModel, BOOL bUnknown);	// 0x10001d00
-void	SaveModelFile(Model *pModel, class CAbstractIO &file);		// 0x100068a0
-void	DestroyModel(Model *pModel);								// 0x100052f0
+
+// The conversion of a scene to a LithTech model (ExpConvert.cpp).
+
+// Makes a model of the scene's geometry (and of no animation).
+Model*	ConvertScene(CExpScene *pScene, BOOL bRemoveNodes);					// 0x10001930
+
+// Adds the scene's animations to pModel. Returns 0, 1 (the scene's
+// geometry is not pModel's) or 2 (an animation is not valid).
+int		AddSceneAnimations(CExpScene *pScene, Model *pModel, BOOL bRemoveNodes);	// 0x10001d00
 
 #endif  // __EXPSCENE_H__

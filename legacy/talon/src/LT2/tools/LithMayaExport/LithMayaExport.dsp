@@ -80,6 +80,14 @@ SOURCE=.\ExpScene.cpp
 # End Source File
 # Begin Source File
 
+SOURCE=.\ExpConvert.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=.\ModelStandIn.cpp
+# End Source File
+# Begin Source File
+
 SOURCE=.\modelcallbacks.cpp
 # End Source File
 # Begin Source File

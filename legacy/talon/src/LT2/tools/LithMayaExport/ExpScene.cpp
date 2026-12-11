@@ -1,41 +1,177 @@
-// ExpScene.cpp -- the exporter's scene and its conversion to a LithTech
-// model (LithMayaExport.mll, 1999).
+// ExpScene.cpp -- the exporter's scene: its nodes, its animations and
+// their nodes (LithMayaExport.mll, 1999).
 //
-// talon: STAND-INS, so that the plug-in links. None of this is the
-// shipped code: the image's 0x10001000..0x100074a0 (the scene classes, the
-// conversion, and the LithTech 1.x model library: progress/
-// LithMayaExport_map.md) is still to write, and it replaces this file.
+// talon: written from the image: the second object, 0x100010d0..
+// 0x10001930 (its g_QNext copy is 0x1001905c; progress/
+// LithMayaExport_map.md). Its own functions, then the COMDATs that it
+// brings in first: ExportString's destructor (0x10001430) and the
+// deleting destructors after the function that needs them first, the
+// CMoArray template code (SetSize, 0x10001860 and 0x100018d0) at the end.
+// The names are ours.
 
 #include "ExpScene.h"
-#include "stdlith.h"
 
+
+// ------------------------------------------------------------------------
+// CExpAnimNode
+// ------------------------------------------------------------------------
+
+// 0x100010d0
+CExpAnimNode::CExpAnimNode()
+{
+	m_pNode = NULL;
+	m_pParent = NULL;
+	m_bDone = FALSE;
+}
+
+
+// 0x100011c0
+CExpAnimNode::~CExpAnimNode()
+{
+	Term();
+}
+
+
+// 0x10001260
+void CExpAnimNode::Term()
+{
+	DWORD i;
+
+	for(i=0; i < m_Transforms.GetSize(); i++)
+	{
+		if(m_Transforms[i])
+			delete m_Transforms[i];
+	}
+	m_Transforms.SetSize(0);
+
+	for(i=0; i < m_VertFrames.GetSize(); i++)
+	{
+		if(m_VertFrames[i])
+			delete m_VertFrames[i];
+	}
+	m_VertFrames.SetSize(0);
+
+	for(i=0; i < m_Children.GetSize(); i++)
+	{
+		if(m_Children[i])
+			delete m_Children[i];
+	}
+	m_Children.SetSize(0);
+
+	m_pNode = NULL;
+	m_pParent = NULL;
+	m_bDone = FALSE;
+}
+
+
+// 0x10001340
+void CExpAnimNode::ClearDone()
+{
+	DWORD i;
+
+	m_bDone = FALSE;
+
+	for(i=0; i < m_Children.GetSize(); i++)
+		m_Children[i]->ClearDone();
+}
+
+
+// ------------------------------------------------------------------------
+// CExpAnim
+// ------------------------------------------------------------------------
+
+// 0x10001370
+CExpAnim::~CExpAnim()
+{
+	DWORD i;
+
+	for(i=0; i < m_Keys.GetSize(); i++)
+	{
+		if(m_Keys[i])
+			delete m_Keys[i];
+	}
+	m_Keys.SetSize(0);
+}
+
+
+// ------------------------------------------------------------------------
+// CExpNode
+// ------------------------------------------------------------------------
+
+// 0x10001460
+CExpNode::CExpNode()
+{
+	Term();
+}
+
+
+// 0x10001590
 CExpNode::~CExpNode()
 {
+	Term();
 }
 
+
+// 0x10001640
+void CExpNode::Term()
+{
+	DWORD i;
+
+	m_Name.Clear();
+
+	for(i=0; i < m_Children.GetSize(); i++)
+	{
+		if(m_Children[i])
+			delete m_Children[i];
+	}
+	m_Children.SetSize(0);
+
+	for(i=0; i < m_Tris.GetSize(); i++)
+	{
+		if(m_Tris[i])
+			delete m_Tris[i];
+	}
+	m_Tris.SetSize(0);
+
+	m_Verts.SetSize(0);
+}
+
+
+// ------------------------------------------------------------------------
+// CExpScene
+// ------------------------------------------------------------------------
+
+// 0x100016f0
 CExpScene::CExpScene()
 {
-	m_pRoot = (CExpNode*)m_RootNode;
+	m_pRoot = &m_RootNode;
 }
 
+
+// 0x10001780
 CExpScene::~CExpScene()
 {
+	Term();
 }
 
-Model* ConvertScene(CExpScene *pScene, BOOL bUnknown)
-{
-	return NULL;
-}
 
-int AddSceneAnimations(CExpScene *pScene, Model *pModel, BOOL bUnknown)
+// 0x100017f0
+void CExpScene::Term()
 {
-	return 2;
-}
+	DWORD i;
 
-void SaveModelFile(Model *pModel, CAbstractIO &file)
-{
-}
+	for(i=0; i < m_Anims.GetSize(); i++)
+	{
+		if(m_Anims[i])
+			delete m_Anims[i];
+	}
+	m_Anims.SetSize(0);
 
-void DestroyModel(Model *pModel)
-{
+	m_RootNode.Term();
+
+	if(m_pRoot && m_pRoot != &m_RootNode)
+	{
+		delete m_pRoot;
+		m_pRoot = NULL;
+	}
 }
