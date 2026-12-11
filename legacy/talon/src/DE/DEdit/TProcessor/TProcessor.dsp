@@ -93,6 +93,10 @@ SOURCE=..\..\common\GameMath.cpp
 # End Source File
 # Begin Source File
 
+SOURCE=..\..\common\GeomRoutines.cpp
+# End Source File
+# Begin Source File
+
 SOURCE=..\PreProcessor\gettextureflags.cpp
 # End Source File
 # Begin Source File
