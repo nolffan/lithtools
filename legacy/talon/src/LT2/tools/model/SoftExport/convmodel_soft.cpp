@@ -1081,6 +1081,316 @@ BOOL ConvModel_Soft::GetVertexWeights()
 	return TRUE;
 }
 
+
+
+// ------------------------------------------------------------------------
+// SetupNodeTransforms (NOLF 0x10010910, AvP2 0x10007181)
+// Sets the global transform of each node from keyframe iKeyframe of the
+// anim node tree: the parent's transform, the keyframe, then the node's
+// scale. Unless bNoNormalize, the scale is taken out again.
+// ------------------------------------------------------------------------
+void ConvModel_Soft::SetupNodeTransforms(AnimNode *pAnimNode, DWORD iKeyframe, LTMatrix mParent, BOOL bNoNormalize)
+{
+	NodeKeyFrame *pFrame;
+	DWORD i;
+	LTMatrix mScale, mGlobal;
+	ConvNode *pNode;
+
+
+	pNode = (ConvNode*)pAnimNode->m_pNode;
+
+	pFrame = &pAnimNode->m_KeyFrames[iKeyframe];
+	pFrame->ConvertToMatrix(pNode->m_Matrix);
+
+	mScale.SetupScalingMatrix(pNode->m_Scale);
+	mGlobal = mParent * pNode->m_Matrix * mScale;
+	if(!bNoNormalize)
+		mGlobal.Normalize();
+
+	pNode->SetGlobalTransform(mGlobal);
+
+	for(i=0; i < pNode->m_Children.GetSize(); i++)
+	{
+		SetupNodeTransforms(pAnimNode->GetChild(i), iKeyframe, mGlobal, bNoNormalize);
+	}
+}
+
+
+// ------------------------------------------------------------------------
+// TransformPieceVerts (NOLF 0x10010ab0, AvP2 0x100072a8)
+// Moves each node's piece from the node's space into the model's.
+// ------------------------------------------------------------------------
+void ConvModel_Soft::TransformPieceVerts(SoftNode *pNode)
+{
+	DWORD i;
+	ModelPiece *pPiece;
+
+
+	if(pNode->m_iPiece != (DWORD)-1)
+	{
+		pPiece = GetPiece(pNode->m_iPiece);
+		for(i=0; i < pPiece->m_Verts; i++)
+		{
+			MatVMul_InPlace_H(&pNode->GetGlobalTransform(), &pPiece->m_Verts[i].m_Vec);
+		}
+	}
+
+	for(i=0; i < pNode->m_Children.GetSize(); i++)
+	{
+		TransformPieceVerts(pNode->GetChild(i));
+	}
+}
+
+
+// ------------------------------------------------------------------------
+// SetupGlobalTransforms (NOLF 0x10010d20, AvP2 0x10007355)
+// Sets the nodes' global transforms from the first frame of the first
+// animation (mirrored in Z if bFlipZ) and moves the pieces with them.
+// ------------------------------------------------------------------------
+void ConvModel_Soft::SetupGlobalTransforms(BOOL bFlipZ)
+{
+	LTMatrix matrix;
+	ModelAnim *pAnim;
+
+
+	if(!NumAnims())
+		return;
+
+	matrix.Identity();
+	if(bFlipZ)
+		matrix.m[2][2] = -1.0f;
+
+	pAnim = GetAnim(0);
+	SetupNodeTransforms(pAnim->GetRootNode(), 0, matrix, TRUE);
+	TransformPieceVerts(GetRootSoftNode());
+}
+
+
+// ------------------------------------------------------------------------
+// SetupEnvelopeVerts_R (NOLF 0x10010df0, AvP2 0x100073cd)
+// Stores each envelope vertex in the model's space and in its skeleton
+// node's space.
+// ------------------------------------------------------------------------
+void ConvModel_Soft::SetupEnvelopeVerts_R(SoftNode *pNode)
+{
+	DWORD i, j;
+	ModelPiece *pEnvPiece;
+	Envelope *pEnv;
+	EnvVert *pVert;
+
+
+	for(i=0; i < pNode->m_Envelopes; i++)
+	{
+		pEnv = pNode->m_Envelopes[i];
+		pEnvPiece = GetPiece(pEnv->m_iPiece);
+
+		for(j=0; j < pEnv->m_Weights; j++)
+		{
+			pVert = &pEnv->m_Weights[j];
+			pVert->m_vModel = pEnvPiece->m_Verts[pVert->m_iVert].m_Vec;
+			MatVMul_H(&pVert->m_vLocal, &pNode->GetInvGlobalTransform(), &pVert->m_vModel);
+		}
+	}
+
+	for(i=0; i < pNode->m_Children.GetSize(); i++)
+	{
+		SetupEnvelopeVerts_R(pNode->GetChild(i));
+	}
+}
+
+
+// ------------------------------------------------------------------------
+// SetupEnvelopeVerts (NOLF 0x100110c0, AvP2 0x100074e9)
+// ------------------------------------------------------------------------
+BOOL ConvModel_Soft::SetupEnvelopeVerts()
+{
+	LTMatrix matrix;
+	ModelAnim *pAnim;
+
+
+	if(m_Anims.GetSize() > 0)
+	{
+		pAnim = GetAnim(0);
+		matrix.Identity();
+		SetupNodeTransforms(pAnim->GetRootNode(), 0, matrix, FALSE);
+		SetupEnvelopeVerts_R(GetRootSoftNode());
+	}
+
+	return TRUE;
+}
+
+
+// ------------------------------------------------------------------------
+// MarkRemoveableNodes (NOLF 0x10011180, AvP2 0x1000755b)
+// A node without envelopes can be removed, unless its name has the _zN
+// token.
+// ------------------------------------------------------------------------
+void ConvModel_Soft::MarkRemoveableNodes(SoftNode *pNode)
+{
+	DWORD i;
+	char *pName;
+
+
+	if(pNode->m_Envelopes.GetSize() == 0)
+	{
+		pName = pNode->GetName();
+		if(model_FindExporterToken(pNode->GetName(), "N"))
+			SE_DebugPrint("Node %s marked with token 'N', not removing.\n", pNode->GetName());
+		else
+			pNode->m_Flags |= MNODE_REMOVABLE;
+	}
+
+	for(i=0; i < pNode->m_Children.GetSize(); i++)
+	{
+		MarkRemoveableNodes(pNode->GetChild(i));
+	}
+}
+
+
+// ------------------------------------------------------------------------
+// ApplyNodeScale (NOLF 0x10011280, AvP2 0x10007601)
+// Puts the node scales into keyframe iKeyframe of the anim node tree.
+// ------------------------------------------------------------------------
+void ConvModel_Soft::ApplyNodeScale(AnimNode *pAnimNode, LTMatrix mParent, DWORD iKeyframe)
+{
+	LTMatrix mKeyframe, mScale, mNoScale;
+	ConvNode *pNode;
+	DWORD i;
+
+
+	pNode = (ConvNode*)pAnimNode->m_pNode;
+	mScale.SetupScalingMatrix(pNode->m_Scale);
+
+	pAnimNode->m_KeyFrames[iKeyframe].ConvertToMatrix(mKeyframe);
+	mKeyframe = mParent * mKeyframe * mScale;
+
+	mNoScale = mKeyframe;
+	mNoScale.Normalize();
+	pAnimNode->m_KeyFrames[iKeyframe].ConvertFromMatrix(mNoScale);
+
+	for(i=0; i < pAnimNode->NumChildren(); i++)
+	{
+		ApplyNodeScale(pAnimNode->GetChild(i), mKeyframe, iKeyframe);
+	}
+}
+
+
+// ------------------------------------------------------------------------
+// ApplyNodeScales (NOLF 0x10011410, AvP2 0x10007719)
+// ------------------------------------------------------------------------
+void ConvModel_Soft::ApplyNodeScales()
+{
+	DWORD i, j;
+	ModelAnim *pAnim;
+	LTMatrix matrix;
+
+
+	for(i=0; i < NumAnims(); i++)
+	{
+		pAnim = GetAnim(i);
+		matrix.Identity();
+
+		for(j=0; j < pAnim->NumKeyFrames(); j++)
+		{
+			ApplyNodeScale(pAnim->GetRootNode(), matrix, j);
+			GetRootSoftNode()->SetupKeyframe(pAnim->GetRootNode(), matrix, j);
+		}
+	}
+}
+
+
+// ------------------------------------------------------------------------
+// ResetNodeScales (NOLF 0x10011530, AvP2 0x100077d9)
+// ------------------------------------------------------------------------
+void ConvModel_Soft::ResetNodeScales()
+{
+	DWORD i;
+
+
+	for(i=0; i < NumNodes(); i++)
+	{
+		GetSoftNode(i)->m_Scale.Init(1.0f, 1.0f, 1.0f);
+	}
+}
+
+
+// ------------------------------------------------------------------------
+// BuildVertexWeights (NOLF 0x100115d0, AvP2 0x10007846; init calls it)
+// Fills the model's vertex weights from the envelopes: for each vertex of
+// each piece, one weight for each envelope vertex that names it.
+// ------------------------------------------------------------------------
+BOOL ConvModel_Soft::BuildVertexWeights()
+{
+	DWORD iEnvelope, iWeight;
+	DWORD iPiece, iNode, iVert;
+	DWORD iCurWeight;
+	DWORD nWeights;
+	ModelPiece *pPiece;
+	SoftNode *pNode;
+	Envelope *pEnvelope;
+	EnvVert *pSrc;
+	NewVertexWeight *pWeight;
+	ModelVert *pVert;
+
+
+	nWeights = 0;
+	for(iNode=0; iNode < NumNodes(); iNode++)
+	{
+		pNode = GetSoftNode(iNode);
+		for(iEnvelope=0; iEnvelope < pNode->NumEnvelopes(); iEnvelope++)
+		{
+			pEnvelope = pNode->GetEnvelope(iEnvelope);
+			nWeights += pEnvelope->m_Weights.GetSize();
+		}
+	}
+
+	if(!m_VertexWeights.SetSize(nWeights))
+		return FALSE;
+
+	iCurWeight = 0;
+	for(iPiece=0; iPiece < NumPieces(); iPiece++)
+	{
+		pPiece = GetPiece(iPiece);
+		for(iVert=0; iVert < pPiece->NumVerts(); iVert++)
+		{
+			pVert = &pPiece->m_Verts[iVert];
+			pVert->m_Weights = &m_VertexWeights[iCurWeight];
+			pVert->m_nWeights = 0;
+
+			for(iNode=0; iNode < NumNodes(); iNode++)
+			{
+				pNode = GetSoftNode(iNode);
+				for(iEnvelope=0; iEnvelope < pNode->NumEnvelopes(); iEnvelope++)
+				{
+					pEnvelope = pNode->GetEnvelope(iEnvelope);
+					if(pEnvelope->m_iPiece != iPiece)
+						continue;
+
+					for(iWeight=0; iWeight < pEnvelope->m_Weights; iWeight++)
+					{
+						pSrc = &pEnvelope->m_Weights[iWeight];
+						if(pSrc->m_iVert != iVert)
+							continue;
+
+						pWeight = &m_VertexWeights[iCurWeight];
+						pWeight->m_Vec[0] = pSrc->m_vLocal.x * pSrc->m_Weight;
+						pWeight->m_Vec[1] = pSrc->m_vLocal.y * pSrc->m_Weight;
+						pWeight->m_Vec[2] = pSrc->m_vLocal.z * pSrc->m_Weight;
+						pWeight->m_Vec[3] = pSrc->m_Weight;
+						pWeight->m_iNode = iNode;
+
+						iCurWeight++;
+						pVert->m_nWeights++;
+					}
+				}
+			}
+		}
+	}
+
+	return TRUE;
+}
+
+
 // ------------------------------------------------------------------------
 // talon: stand-ins for other parts' functions, so that this half links
 // alone. They are not the image's code: the merge deletes this block.
@@ -1095,6 +1405,7 @@ BOOL ConvModel_Soft::LoadGeometry(SoftNode *pNode) {return FALSE;}
 BOOL ConvModel_Soft::AllocateNodes(CMoArray<ModelNode*, NoCache> &nodes, DWORD nNodes) {return FALSE;}
 void SoftNode::AddToList(CMoArray<SoftNode*> &list) {}
 BOOL SoftNode::FindCtrlVertex(SAA_SubElem *pVert, DWORD *pIndex) {return FALSE;}
+void SoftNode::SetupKeyframe(AnimNode *pAnimNode, LTMatrix mParent, DWORD iKeyframe) {}
 
 
 // ------------------------------------------------------------------------
