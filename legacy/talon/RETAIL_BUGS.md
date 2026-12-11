@@ -1239,3 +1239,31 @@ Not fixed yet.
 TProcessor.exe 0x434912 (CUnseenPolyRemover::RemoveUnseenPolies, VisListBuilder.cpp; identical): the test of the root node is an unsigned "< 0", so it is never true (as in the 2001 code). 0x436230 (VisFloodPortal_R; near): it calculates a distance and gives it to the next call, but nothing uses it. 0x4363c0 (VisFloodPortals; identical): it shows the progress only in the fast mode. None of these changes the output.
 
 Not fixed yet.
+
+### TProcessor saves two uninitialised DWORDs in each poly
+
+TProcessor.exe 0x00427cf0 (CPreWorld::SaveWorld,
+src/DE/DEdit/PreProcessor/PreWorld.cpp; near). Each poly record of the
+.dat has two DWORDs after the light map size: CPrePoly +0x54 and +0x58.
+Only the .dat load (0x004262a0) sets them. The constructor (0x00422650)
+does not, and CreatePoly gets the memory from malloc. So a poly that the
+processor makes (BrushToWorld, the BSP splits, JoinPolies) saves what the
+heap held at these two places: 0 in new memory, otherwise heap pointers
+or the vtable address of a freed poly (0x00455100). The .dat thus changes
+with the image layout and the heap, not only with the world. The
+constructor should set the two to 0.
+
+Not fixed yet.
+
+### TProcessor's vertex sort steps back from an erased list iterator
+
+TProcessor.exe 0x0042573b (CPreWorld::InitPolyVertexIndices, 0x00425350,
+src/DE/DEdit/PreProcessor/PreWorld.cpp). The same bug as in NOLF's
+processor ("Ordering a poly's vertices steps back from an erased list
+iterator"): the stack walk erases an element, deletes it, then does
+`--iStack` on the erased iterator (SGI STL 2.03's list::erase returns
+nothing). It reads the prev link of a freed list
+node. It works only because the SGI STL's node allocator writes only the
+first word (the next link) of a freed node.
+
+Not fixed yet.
