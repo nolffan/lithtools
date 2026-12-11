@@ -1721,10 +1721,11 @@ void Model::UnrotateAnimNode(ModelAnim *pAnim, AnimNode *pAnimNode)
 void Model::UnrotateNode(ModelNode *pNode)
 {
 	uint32 i;
+	ModelAnim *pAnim;
 
 	for(i=0; i < m_Anims; i++)
 	{
-		ModelAnim *pAnim = GetAnimIfOwner(i);
+		pAnim = GetAnimIfOwner(i);
 		if(pAnim)
 		{
 			UnrotateAnimNode(pAnim, pAnim->m_AnimNodes[pNode->GetNodeIndex()]);
