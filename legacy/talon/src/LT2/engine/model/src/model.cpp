@@ -407,7 +407,7 @@ LTBOOL ModelStringList::SetAlloc(LAlloc *pAlloc)
 {
 	if(m_StringList)
 	{
-		ASSERT(false);
+		ASSERT(LTFALSE);
 		return false;
 	}
 
@@ -592,7 +592,7 @@ LTBOOL AnimNode::FillAnimNodeList(uint32 &curNodeIndex)
 
 	if(!m_pAnim->m_AnimNodes || curNodeIndex >= GetModel()->NumNodes())
 	{
-		ASSERT(false);
+		ASSERT(LTFALSE);
 		return false;
 	}
 
@@ -617,7 +617,7 @@ LTBOOL AnimNode::SetNodePointers(ModelNode *pNode)
 
 	if(m_Children.GetSize() != pNode->m_Children.GetSize())
 	{
-		ASSERT(false);
+		ASSERT(LTFALSE);
 		return false;
 	}
 
@@ -670,7 +670,7 @@ LTBOOL AnimNode::CopyKeyFrame(uint32 iKeyFrame, AnimNode *pDest)
 
 	if(iKeyFrame >= NumKeyFrames())
 	{
-		ASSERT(false);
+		ASSERT(LTFALSE);
 		return false;
 	}
 
@@ -836,7 +836,7 @@ ModelAnim* ModelAnim::CopyKeyFrame(uint32 iKeyFrame)
 
 	if(iKeyFrame >= NumKeyFrames())
 	{
-		ASSERT(false);
+		ASSERT(LTFALSE);
 		goto Error;
 	}
 
@@ -969,7 +969,7 @@ Model* AnimInfo::GetAnimOwner()
 	}
 	else
 	{
-		ASSERT(false);
+		ASSERT(LTFALSE);
 		return LTNULL;
 	}
 }
@@ -1472,7 +1472,7 @@ void Model::RemoveWeightSet(uint32 index)
 {
 	if(index >= NumWeightSets())
 	{
-		ASSERT(false);
+		ASSERT(LTFALSE);
 		return;
 	}
 
@@ -1860,7 +1860,7 @@ LTBOOL Model::RemoveNode(ModelNode *pNode)
 		else
 		{
 			// Since we just removed a node, it should always find the nodes.
-			ASSERT(false);
+			ASSERT(LTFALSE);
 		}
 	}
 
@@ -2222,7 +2222,7 @@ uint32 Model::CalcNumTris(uint32 iLOD)
 		}
 		else
 		{
-			ASSERT(false);
+			ASSERT(LTFALSE);
 		}
 	}
 
@@ -2664,7 +2664,7 @@ ChildInfo* Model::AddChildModel(
 	if(FindChildModel(pChild))
 	{
 		// ooooo you dirty rat %#$@#!
-		ASSERT(false);
+		ASSERT(LTFALSE);
 		sprintf(pErrStr, "Model already exists.");
 		return LTNULL;
 	}
