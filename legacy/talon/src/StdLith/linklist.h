@@ -111,15 +111,17 @@
 		LPOS			GetHeadPosition()	const	{ return m_pHead; }
 		LPOS			GetTailPosition()	const	{ return (m_pHead ? m_pHead->m_pPrev : NULL); }
 
+		// talon: the address of the data first, the data last, and pos
+		// talon: read again in the else (EditRegion 0x00413f50, 0x0041404e;
+		// talon: RaySelecter's ReplaceTextures 0x00433a0c..0x00433a27).
 		inline T		GetNext( LPOS &pos ) const
 		{
-			CLLNode<T> *pLink = ((CLLNode<T>*)pos);
-			T ret = pLink->m_pData;
+			T &ret = ((CLLNode<T>*)pos)->m_pData;
 
-			if( pLink->m_pNext == m_pHead )
+			if( ((CLLNode<T>*)pos)->m_pNext == m_pHead )
 				pos = NULL;
 			else
-				pos = pLink->m_pNext;
+				pos = ((CLLNode<T>*)pos)->m_pNext;
 
 			return ret;
 		}
