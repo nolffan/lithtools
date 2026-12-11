@@ -815,7 +815,7 @@ BOOL ConvModel_Soft::ReadAnimation(char *pAnimName)
 	}
 
 	pAnim->SetName(pAnimName);
-	pAnim->SetRootNode(new AnimNode(pAnim, NULL));
+	pAnim->SetRootNode(new ConvAnimNode(pAnim, NULL));
 
 	// The frames to look at.
 	nStartFrame = nEndFrame = 0;
