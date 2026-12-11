@@ -352,6 +352,18 @@ LithExport.dll (AvP2) 0x1000208d (ConvAnim::AddKeyFrame, src/LT2/tools/model/Sof
 
 Not fixed yet.
 
+### A long string overruns TProcessor's string holder
+
+TProcessor.exe 0x4393d0 (CStringHolder::AddString, src/StdLith/stringholder.cpp; identical). A new page is always m_AllocSize bytes, and the length limit is only a debug-build assert: in the release build a string of m_AllocSize characters or more overruns the heap block in the memcpy and the terminating zero. The 2001 StdLith allocates the larger of len+1 and m_AllocSize.
+
+Not fixed yet.
+
+### TProcessor takes no path from a name written with "/"
+
+TProcessor.exe 0x43a860 (CHelpers::ExtractPathAndFileName, src/StdLith/helpers.cpp; identical). Only \ separates the path, so a path written with / gives no path part and the whole string as the file name. The 2001 StdLith accepts both.
+
+Not fixed yet.
+
 ### NOLF's unseen-poly removal tests an unsigned root for "< 0"
 
 NOLF's Processor.exe 0x45ad80 (CUnseenPolyRemover::RemoveUnseenPolies,
