@@ -85,10 +85,17 @@
 			// talon: LightMapMaker tests 0x10, 0x00419ac0; BspGen tests SURF_SKY,
 			// talon: 0x00407fad, and SURF_HULLMAKER, 0x00407333).
 			WORD			m_Flags;
-			DWORD			m_Unknown_a8;		// talon: +0xa8, not known yet
+			// talon: +0xa8, the index of the surface among the used ones
+			// talon: (TagUsedSurfaces, 0x00429c15; the .dat save writes it
+			// talon: for each poly, 0x00428688). The 2001 name.
+			DWORD			m_UseIndex;
 			BYTE			m_bDetail;			// +0xac (0x00426cdd; the 2001 order: m_bDetail, then m_Ambient)
 			BYTE			m_Ambient[3];		// +0xad..+0xaf (the constructor clears them, 0x00423f79..)
-			BYTE			m_Unknown_b0;		// talon: +0xb0, a byte (the copy in BspGen, 0x00406921); not known yet
+			// talon: +0xb0, TRUE if a poly or a surface user uses the
+			// talon: surface (TagUsedSurfaces, 0x00429b22..0x00429bc5; the
+			// talon: .dat save skips the others, 0x00428428). The copy in
+			// talon: BspGen copies it (0x00406921). The 2001 name.
+			BYTE			m_bUsed;
 			const char		*m_Unknown_b4;		// talon: +0xb4, a string of CPreWorld::m_StringHolder (0x00426d78); name not known yet
 			const char		*m_Unknown_b8;		// talon: +0xb8, a string of CPreWorld::m_StringHolder (0x00426da8); name not known yet
 			// talon: +0xbc is padding: the copy in BspGen ends at +0xb8.
