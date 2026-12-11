@@ -76,6 +76,8 @@
 			// talon: destructor through the vtable (slot 0, with 0: not
 			// talon: deleting), then free (0x0043b800), as 2001 does.
 			// talon: The unseen-poly removal (0x00434c1f) does the same.
+			// talon: BrushToWorld deletes a TempPoly the same way: a call to
+			// talon: ~TempPoly (0x00405b30), then free (0x00403f14, 0x00404848).
 			static void FreePoly(T *pPoly)
 			{
 				pPoly->~T();
@@ -105,6 +107,24 @@
 			PVector&				PrevPt(DWORD i)			{return Pt((i==0) ? (m_nVerts-1) : (i-1));}
 
 			DWORD					NumVerts()				{return m_nVerts;}
+
+			// talon: the center of the vertices. The leak search inlines it
+			// talon: (0x004187cf; dbg 0x0041ca60, with the Pt assert in the
+			// talon: loop). The name is the 2001 one; 1998 computes it, it
+			// talon: does not keep it. A copy of this loop that is not a
+			// talon: member adds z before y (0x00418809).
+			PVector					GetCenter()
+			{
+				PVector vCenter;
+				DWORD i;
+
+				vCenter.x = vCenter.y = vCenter.z = 0.0f;
+				for(i=0; i < NumVerts(); i++)
+					vCenter += Pt(i);
+
+				vCenter *= (PReal)1.0 / NumVerts();
+				return vCenter;
+			}
 
 			// talon: SplitPoly (dbg 0x00404a30) copies only the 24 bytes
 			// talon: of the position, with no assert.

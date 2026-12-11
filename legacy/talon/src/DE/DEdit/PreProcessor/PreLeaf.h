@@ -97,7 +97,9 @@
 			// talon: the bank's free list (0x00459ed8), then clears both fields.
 			// talon: The data are nodes, not polies: the unseen-poly removal
 			// talon: reads the poly at +0x30 of each (CNode::m_pPoly,
-			// talon: 0x00434b32). The 2001 name is kept.
+			// talon: 0x00434b32), and so does MakeHulls_R (0x0040954b; dbg
+			// talon: 0x0040b1ab asserts it), which adds the node itself
+			// talon: (0x00409873). The 2001 name is kept.
 			CLinkedList<CNode*>		m_Polies;
 
 			CLeafListArray			m_LeafLists;	// +0x20; talon: the 2001 name
