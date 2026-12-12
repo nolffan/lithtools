@@ -303,14 +303,20 @@ What the table says, where Build 69 doesn't:
   "modelcallbacks".
 - **flattoolbar.obj** matches nafxcw.lib's CToolBar code (0x4b6784..): it
   is MFC's bartool.cpp borrowed; 2001's position for it is unknown.
-- Two 2001-only modules are not written: the 16-bit (565) software
-  renderer at 0x429b55..0x42b077, after EditRegion (a DrawBase-derived
-  class of 0x3c0 bytes, constructor 0x42a9d0; dm_CreateNormalDrawMgr
-  0x42b02b is a stand-in, draw/EditSoftRender.cpp), and the self-closing
-  dialog after ColumnCtrl (0x414546..0x4145a8: its two message handlers
-  are in ColumnCtrl.cpp as a stand-in). The Quick Help dialog
-  is a stand-in in DEdit.cpp (its constructor 0x44eeca, between
-  PropPageOptionsRun and Refs).
+- **The 16-bit software renderer** (draw/EditSoftRender.cpp, the file
+  name is ours) is at 0x429b55..0x42b077, after EditRegion. It is
+  CEditRender (the name that DrawBase.h gives), a DrawBase of 0x3c0
+  bytes (constructor 0x42a9d0, vtable 0x4d7a08). It draws into a 16-bit
+  (555) DIB and uses a span buffer, a float 1/z buffer and shade tables
+  for 8 light levels (0x53c3e0). A parallel view has no buffers and draws
+  only lines. dm_CreateNormalDrawMgr (0x42b02b) makes it.
+- **The PreProcessor Parameters dialog** (Dlgs/PreParamsDlg.cpp, after
+  PreLightMap) makes the "Processor" command line from its check boxes.
+  **The Quick Help dialog** (Dlgs/QuickHelpDlg.cpp, after
+  PropPageOptionsRun) shows the strings 245, 246 and 247.
+- One 2001-only module is not written: the self-closing dialog after
+  ColumnCtrl (0x414546..0x4145a8: its two message handlers are in
+  ColumnCtrl.cpp as a stand-in).
 
 ## Strings, by function (build/strmap.py)
 
@@ -605,8 +611,8 @@ CBaseEditObj, an empty CWorldNode::OnPropertyChanged, the tracker
 manager's FlushTrackers and CRegionViewTracker::FlushTracker, ViewDef's
 camera settings and viewrender's clip mask and lighting for DrawBase,
 DrawBase's CPrePoly reading, EditRegion's empty
-property-list writers, the quick help dialog, the self-closing dialog,
-dm_CreateNormalDrawMgr, and ltaBuildTree.cpp (ModelEdit's). prefabmgr.h
+property-list writers, the self-closing dialog, and ltaBuildTree.cpp
+(ModelEdit's). prefabmgr.h
 and prefabref.h stay for EditRegion's Build 69 prefab-node code.
 
 The view's message map (0x4dbb40) names the 2001 handlers. Use it to

@@ -557,6 +557,10 @@ SOURCE=..\PreProcessor\PreLightMap.cpp
 # End Source File
 # Begin Source File
 
+SOURCE=.\Dlgs\PreParamsDlg.cpp
+# End Source File
+# Begin Source File
+
 SOURCE=..\PreProcessor\PrePoly.cpp
 # End Source File
 # Begin Source File
@@ -606,6 +610,10 @@ SOURCE=.\dlgs\PropPageOptionsD3D.cpp
 # Begin Source File
 
 SOURCE=.\dlgs\PropPageOptionsRun.cpp
+# End Source File
+# Begin Source File
+
+SOURCE=.\Dlgs\QuickHelpDlg.cpp
 # End Source File
 # Begin Source File
 
