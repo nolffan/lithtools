@@ -287,7 +287,7 @@ lists what each object took (134 functions in 53 objects at the start).
 ## What the coverage round learned (2026-12-12)
 
 The counts went from 1,681 identical, 60 unplaced to 1,712 identical,
-19 unplaced. Unwritten went from 43 to 50. Our image now has 48 fewer
+17 unplaced. Unwritten went from 43 to 55. Our image now has 48 fewer
 functions that the scorer counts: /Ob0 copies that the image does not
 have, and an invented class. Before, many of those were paired as nears
 with rows that they do not match. Those rows are now unwritten. Thus
@@ -300,20 +300,26 @@ Changes:
   inline functions (COMDAT ANY) that have an EH frame are now taken too,
   for example ObjectBank's destructor (0x410450) and PVSInfo's
   constructor (0x451f50).
-- **A deleting destructor is taken from the /Ob0 compile if it calls an
-  EH-framed destructor out of line in the normal compile.** The image's
-  calls the destructor and CObject::operator delete out of line:
-  CPreProcessorThread's, 0x442ba0. Its vtable 0x48a140 holds it, and the
-  CRuntimeClass that the vtable's GetRuntimeClass (0x442ab0) returns
-  (0x499c60) names "CPreProcessorThread". Do not take a deleting
-  destructor that is EH-framed only in the normal compile (there the
-  destructor is inlined). CProcessingOptionsDlg's (0x453f10, vtable
-  0x48a350) calls the destructor (0x441dd0) but has operator delete
-  inlined. Neither compile gives that form, and its /Ob0 form has the
-  same bytes as 0x442ba0: the scorer then put it there, and vtabcheck
-  found the wrong call. Do not apply the rule to functions that are not
-  destructors: the realign stubs 0x408c60, 0x40b330, 0x40d4e0 and
-  0x410600 are lost when you do.
+- **Two kinds of deleting destructor are taken from the /Ob0 compile.**
+  The image's call the destructor out of line.
+  - One that calls an EH-framed destructor out of line in the normal
+    compile. The image's calls CObject::operator delete out of line too:
+    CPreProcessorThread's, 0x442ba0. Its vtable 0x48a140 holds it, and
+    the CRuntimeClass that the vtable's GetRuntimeClass (0x442ab0)
+    returns (0x499c60) names "CPreProcessorThread".
+  - One that is EH-framed only in the normal compile (there the
+    destructor is inlined), if its /Ob0 form calls the global operator
+    delete: SSFile's and the other streamsim classes' (0x456ad0..).
+  - Not one whose /Ob0 form calls a class's operator delete.
+    CProcessingOptionsDlg's (0x453f10, vtable 0x48a350) calls the
+    destructor (0x441dd0) but has CObject::operator delete inlined.
+    Neither compile gives that form. Its /Ob0 form has the same bytes as
+    0x442ba0: the scorer put it there, and vtabcheck found the wrong
+    call.
+
+  Do not apply these rules to functions that are not destructors: the
+  realign stubs 0x408c60, 0x40b330, 0x40d4e0 and 0x410600 are lost when
+  you do.
 - **create_world_tree.cpp is not compiled /Ob0.** The image inlines in
   this file.
 - **PreWorld.cpp uses SSAbstractIOWrapper (streamsim.h).** The image's
