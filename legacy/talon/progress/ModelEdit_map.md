@@ -86,12 +86,26 @@ The link keeps the project's order, and it is the 2001 project's: **the
 project's own folder in name order** (case-insensitive), with some shared
 files listed in it (animtracker, the LTA importer, ltquatbase,
 smmempnproc), then **the shared engine and model code in name order**,
-then the LT2 libraries. Most objects start with the same guarded
-initializer, 21 bytes (`testb $1,0x49746e; ...; push $0x4117e2; call
-atexit`: a header static every TU that includes the model headers has),
-which marks 54 module starts; the rest are placed by Build 69's objects'
-matches and the strings. Counts are `make progress`'s, with Build 69's
-code as it stands.
+then the LT2 libraries. Most objects END with the same guarded
+initializer, 21 bytes (`testb $1,0x49746e; ...; jmp`, then its atexit
+registration, `push $0x4117e2; call atexit`, 12 bytes): the dynamic
+initializer of `<xlocale>`'s ctype<unsigned short>::id, which every
+object that includes `<string>` (or anything else that brings in
+`<xlocale>`) has. The compiler puts it after the object's code: the
+initializer at 0x433084 is followed by modelcallbacks' constructor
+(0x4330a5), and our objects put it last too. A three-guard form (also
+num_put's and numpunct's ids: 0x40b173, 0x4272bc) ends the objects that
+insert a number into a stream, and a two-guard form (also codecvt's id:
+0x41215b, 0x421612) the objects that use a file stream.
+
+CORRECTION (2026-12): the table below was made on the reverse reading
+(each initializer the START of the next module), so near each module
+boundary its ranges are one initializer off: an initializer listed as a
+module's first row is the end of the module before it. The module
+order, and so the sources, are not changed by this.
+
+The rest are placed by Build 69's objects' matches and the strings.
+Counts are `make progress`'s, with Build 69's code as it stands.
 
 | Range | Module | Source (under src/LT2) | Rows | Ident. | Near | Small | Todo |
 |---|---|---|--:|--:|--:|--:|--:|
@@ -167,8 +181,8 @@ code as it stands.
 
 What the modules are, where Build 69 doesn't say:
 
-- **AboutDlg** has no initializer (it includes no model header); the
-  About box says "About ModelEdit for Talon".
+- **AboutDlg** ends with the initializer (0x401041: it includes
+  precompile.h); the About box says "About ModelEdit for Talon".
 - **AddChildModelDlg** is 2001's: a modal "Select child model(s)" dialog
   (dialog 181, constructed at 0x401062) with its own file filter ("ABC
   Files (*.abc)|..."), not Build 69's CFileDialog template.
@@ -207,13 +221,13 @@ What the modules are, where Build 69 doesn't say:
   dialog.
 - **smmempnproc** (0x4260a7) is in, with the `std::map<string,
   CLTACommand*>` code of its command table, built on the 2001 reader.
-- **StdAfx** (0x427ad8) is its initializer alone.
+- **StdAfx** is its initializer alone (0x427af9).
 - **(0x428b4c, 0x429636, 0x436849)**: 0x428b4c is the final-build LT
   counter (counter.cpp, between conparse and dtxmgr); 0x429636 is
   model.cpp's start (_TransformsLtoG, _TransformsGtoL,
-  DefaultLoadChildFn); 0x436849 is unnamed. 0x428866, before conparse, is
-  bdefs.cpp's module, `<xlocale>`'s initializer alone (ModelEdit has its
-  own bdefs.cpp, including `<string>`).
+  DefaultLoadChildFn); 0x436849 is transformmaker's initializer. 0x428866,
+  before conparse, is win_idle's initializer: ModelEdit's own bdefs.cpp
+  has no code and no initializer in the image.
 - **LVEditList (0x415ee9..0x415fc9)**: a CListCtrl that starts label
   editing on F2, between ltquatbase and ModelEdit by name (ours); CDragList
   and the main dialog's piece and node lists derive from it.
