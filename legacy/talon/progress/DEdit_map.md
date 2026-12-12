@@ -604,8 +604,7 @@ DIRECTEDITOR_BUILD), the class icon, model and visible radius of
 CBaseEditObj, an empty CWorldNode::OnPropertyChanged, the tracker
 manager's FlushTrackers and CRegionViewTracker::FlushTracker, ViewDef's
 camera settings and viewrender's clip mask and lighting for DrawBase,
-DrawBase's CPrePoly reading, three light-texel functions of
-ViewFunctions (0x46c536, 0x46c783, 0x46ca7c), EditRegion's empty
+DrawBase's CPrePoly reading, EditRegion's empty
 property-list writers, the quick help dialog, the self-closing dialog,
 dm_CreateNormalDrawMgr, and ltaBuildTree.cpp (ModelEdit's). prefabmgr.h
 and prefabref.h stay for EditRegion's Build 69 prefab-node code.
@@ -620,8 +619,25 @@ polygon normal commands (0x4580b7..0x45853c), OnEditSurfaceFlags and
 OnEditSurfaceColor (0x45a221, 0x45a30c), OnWorldDebugLoadLeakFile
 (0x45c28a) and OnUpdateZoneProperties (command ID 0, 0x45cc13).
 2001 rotates nodes with CRegionView::RotateNode (0x458774), not
-CWorldNode::Rotate. Open: the carve operation (0x468a81, with
-CEditRegion 0x428c06 and CEditBrush 0x421d2b, 0x421e09, 0x421ec9, which
-the scorer pairs with other names), CEditBrush 0x42142f and 0x4214d7
-(split and cap helpers), the code after the return of GetModelDims
-(0x404972).
+CWorldNode::Rotate.
+
+The carve operation is written: CRegionView::DoCarveOperation (0x468a81,
+from OnBrushCarve 0x45b5a4), CEditRegion::GetBoxIntersectBrushes
+(0x428c06, the 1998 form), and CEditBrush::CarveBrush, MakeBspBrush,
+BuildBsp and ChooseRoot (0x421d2b, 0x421e09, 0x421ec9, 0x421c98) with
+the 2001 brush splitter (AddVertOrGetClosest 0x42142f, MakeCap 0x4214d7,
+SimpleSplitBrush 0x4219ba). The 2001 brush has the root of its BSP at
++0xa8 (CEditBrush::m_pBspTree), not a region pointer, and CEditPoly's
+two pointers at +0x2c are the sides of a BSP node (m_Side0, m_Side1).
+The light-texel functions are written too: PickLightPoly (0x46c536),
+SelectLightTexel (0x46c783) and TagLightTexelsInRect (0x46ca7c); the
+names are ours.
+
+2001's CEditRegion has none of Build 69's list helpers (AddBrush,
+AddObject, RemoveBrush, RemoveObject, AddNodeToPath, RemoveNodeFromPath)
+and no UpdateBrushGeometry or UpdateBrush. The callers change the lists
+themselves or update the planes and triangles themselves. Our copies
+stay in EditRegion.cpp, but nothing in DEdit calls them, so the link
+drops them. The rows of `DEdit-screen-exclude.csv` that start NOT A
+FUNCTION remove three false starts: 0x00425e04 (inside LoadBinaries) and
+the two catch blocks of GetModelDims (0x00404972, 0x00404998).
