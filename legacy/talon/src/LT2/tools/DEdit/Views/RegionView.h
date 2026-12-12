@@ -401,7 +401,6 @@
 
 		//handles replacing the texture specified by the immediate poly with the currently
 		//active texture
-		void						ReplaceTextures(bool bSelectionOnly);
 
 	// Overrides
 	

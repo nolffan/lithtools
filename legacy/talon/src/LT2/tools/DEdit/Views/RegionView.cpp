@@ -2759,8 +2759,9 @@ void CRegionView::OnApplyTexture()
 			
 					for( k=0; k < pBrush->m_Polies; k++ )
 					{
-						pBrush->m_Polies[k]->GetTexture(GetCurrTexture()).m_pTextureName = pCurTexName;
-						pBrush->m_Polies[k]->GetTexture(GetCurrTexture()).UpdateTextureID();
+						// talon: 2001's poly has one texture (0x459a66).
+						pBrush->m_Polies[k]->m_pTextureName = pCurTexName;
+						pBrush->m_Polies[k]->UpdateTextureID();
 					}
 				}
 			}
@@ -2774,8 +2775,8 @@ void CRegionView::OnApplyTexture()
 			actionList.AddTail(new CPreAction(ACTION_MODIFYNODE, IPoly().m_pBrush));
 			GetRegionDoc()->Modify(&actionList, TRUE);
 			
-			IPoly()()->GetTexture(GetCurrTexture()).m_pTextureName = pCurTexName;
-			IPoly()()->GetTexture(GetCurrTexture()).UpdateTextureID();
+			IPoly()()->m_pTextureName = pCurTexName;
+			IPoly()()->UpdateTextureID();
 		}
 	}
 
@@ -2995,13 +2996,14 @@ void CRegionView::OnUseDirect3D()
 
 
 
-void CRegionView::ReplaceTextures(bool bSelectedOnly)
+// 0x45a00d: 2001's; Build 69 moved the body into ReplaceTextures(bool),
+// for its replace-in-selection command.
+void CRegionView::OnReplaceTextures()
 {
 	LPOS lPos;
 	DWORD i;
 	CEditBrush *pBrush;
 	CEditPoly *pPoly;
-	int nOccurences;
 	char szTextName[MAX_PATH], *pSrcTextureName;
 	PreActionList actionList;
 	CEditRegion *pRegion;
@@ -3011,33 +3013,25 @@ void CRegionView::ReplaceTextures(bool bSelectedOnly)
 		return;
 
 	GetProjectBar()->GetCurrentTextureName(szTextName);
-	pSrcTextureName = IPoly()()->GetTexture(GetCurrTexture()).m_pTextureName;
+	pSrcTextureName = IPoly()()->m_pTextureName;
 	pRegion = GetRegion();
 	
-	nOccurences = 0;	
 	for(lPos=pRegion->m_Brushes; lPos; )
 	{
 		pBrush = pRegion->m_Brushes.GetNext(lPos);
-	
-		//see if we want to skip this one because it isn't selected
-		if(bSelectedOnly && !pBrush->IsFlagSet(NODEFLAG_SELECTED))
-			continue;
 	
 		for(i=0; i < pBrush->m_Polies; i++)
 		{
 			pPoly = pBrush->m_Polies[i];
 
-			const char* pszTextureName = pPoly->GetTexture(GetCurrTexture()).m_pTextureName;
-
-			if(pszTextureName)
+			if(pPoly->m_pTextureName)
 			{
-				if(CHelpers::UpperStrcmp(pszTextureName, pSrcTextureName))
+				if(CHelpers::UpperStrcmp(pPoly->m_pTextureName, pSrcTextureName))
 				{
-					++nOccurences;
 					// Add an undo.
 					AddToActionListIfNew(&actionList, new CPreAction(ACTION_MODIFYNODE, pBrush), TRUE);
 					// Add it to the modify list
-					cPolyList.Add(pPoly);
+					cPolyList.Append(pPoly);
 				}
 			}
 		}
@@ -3050,24 +3044,11 @@ void CRegionView::ReplaceTextures(bool bSelectedOnly)
 	for(i = 0; i < cPolyList.GetSize(); i++)
 	{
 		pPoly = cPolyList[i];
-		const char* pszTextureName = pPoly->GetTexture(GetCurrTexture()).m_pTextureName;
-
-		if(pszTextureName)
-		{
-			if(CHelpers::UpperStrcmp(pszTextureName, pSrcTextureName))
-			{
-				pPoly->GetTexture(GetCurrTexture()).m_pTextureName = pRegion->m_pStringHolder->AddString(szTextName);
-				pPoly->GetTexture(GetCurrTexture()).UpdateTextureID();
-			}
-		}
+		pPoly->m_pTextureName = pRegion->m_pStringHolder->AddString(szTextName);
+		pPoly->UpdateTextureID();
 	}
 
 	GetRegionDoc()->RedrawAllViews();
-}
-
-void CRegionView::OnReplaceTextures()
-{
-	ReplaceTextures(false);
 }
 
 

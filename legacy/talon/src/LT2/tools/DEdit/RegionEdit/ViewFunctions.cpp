@@ -2127,13 +2127,11 @@ void CRegionView::FinishDrawingPoly()
 
 				for( i=0; i < pNewBrush->m_Polies; i++ )
 				{
+					// talon: 2001's (0x469d2e): the plane, the triangles,
+					// then the one texture's space.
 					pNewBrush->m_Polies[i]->UpdatePlane();
-
-					for(uint32 nCurrTex = 0; nCurrTex < CEditPoly::NUM_TEXTURES; nCurrTex++)
-					{
-						pNewBrush->m_Polies[i]->SetupBaseTextureSpace(nCurrTex);
-						pNewBrush->m_Polies[i]->GetTexture(nCurrTex).UpdateTextureID();
-					}
+					pNewBrush->m_Polies[i]->UpdateTriangles();
+					pNewBrush->m_Polies[i]->SetupBaseTextureSpace();
 				}
 			}
 			else
@@ -2215,14 +2213,15 @@ void CRegionView::SetupDrawingBrush( CEditBrush* pNewBrush )
 	if( (pNew->Normal().Dot(Nav().Pos()) - pNew->Dist()) < 0 )
 		pNew->Flip();
 
-	for(uint32 nCurrTex = 0; nCurrTex < CEditPoly::NUM_TEXTURES; nCurrTex++)
-		pNew->SetupBaseTextureSpace(nCurrTex);
+	pNew->SetupBaseTextureSpace();
 	
 	// if a texture is selected, assign it
 	if( GetCurrentTextureName(pTexName) )
-		pNew->GetTexture(GetCurrTexture()).m_pTextureName = pTexName;
+		pNew->m_pTextureName = pTexName;
 
-	pNew->GetTexture(GetCurrTexture()).UpdateTextureID();
+	// talon: 2001's (0x469f45): one texture, then the triangles.
+	pNew->UpdateTextureID();
+	pNew->UpdateTriangles();
 }
 
 #pragma optimize ("", on)

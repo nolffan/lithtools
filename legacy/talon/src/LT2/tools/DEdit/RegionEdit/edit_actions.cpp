@@ -211,12 +211,12 @@ void ReplaceNode_Execute(CUndoMgr *pMgr, CEditAction *pInputAction)
 		// Special stuff if we're a brush.
 		if(pNode->GetType() == Node_Brush)
 		{
+			// talon: 2001's (0x4200a6): each poly's triangles and its one
+			// texture.
 			for(i=0; i < pNode->AsBrush()->m_Polies; i++)
 			{
-				for(uint32 nCurrTex = 0; nCurrTex < CEditPoly::NUM_TEXTURES; nCurrTex++)
-				{
-					pNode->AsBrush()->m_Polies[i]->GetTexture(nCurrTex).UpdateTextureID();
-				}
+				pNode->AsBrush()->m_Polies[i]->UpdateTriangles();
+				pNode->AsBrush()->m_Polies[i]->UpdateTextureID();
 			}
 		}
 
