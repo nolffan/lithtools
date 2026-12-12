@@ -211,7 +211,7 @@ BEGIN_MESSAGE_MAP(CRegionView, CView)
 	ON_UPDATE_COMMAND_UI(ID_FILE_SAVE_AS, OnUpdateFileSaveAs)
 	ON_COMMAND(ID_POPUP_FUNCTIONS_CLEANUPGEOMETRY, OnCleanupGeometry)
 	ON_COMMAND(ID_POPUP_FUNCTIONS_UPDATEPLANES, OnUpdatePlanes)
-	// talon: TODO (not written yet): ON_COMMAND(ID_POPUP_FUNCTIONS_FINDCONCAVEBRUSHES, OnFindConcaveBrushes)
+	ON_COMMAND(ID_POPUP_FUNCTIONS_FINDCONCAVEBRUSHES, OnFindConcaveBrushes)
 	ON_COMMAND(ID_POPUP_OPTIONS_SHOWEDITGRID, OnShowEditGrid)
 	ON_COMMAND(ID_POPUP_OPTIONS_SHOWMARKER, OnShowMarker)
 	// talon: TODO (not written yet): ON_COMMAND(ID_POPUP_EXPORTQUAKEMAP, OnExportQuakeMap)
@@ -2527,6 +2527,69 @@ void CRegionView::OnUpdatePlanes()
 		for(i=0; i < pBrush->m_Polies; i++)
 			pBrush->m_Polies[i]->UpdatePlane();
 	}
+}
+
+
+// 0x458c9e: 2001's; the name is ours (Build 69 has the command, not the
+// handler). It selects the brushes that have fewer than three points or
+// that are concave (CEditBrush::IsConcave). When there are none, it
+// selects the brushes that have a vertex more than 0.1 off the plane of
+// its poly: such a brush goes in the list once for each of these
+// vertices.
+void CRegionView::OnFindConcaveBrushes()
+{
+	CMoArray<CEditBrush*> brushes;
+	CEditRegion *pRegion = m_pRegion;
+	LPOS pos;
+	CEditBrush *pBrush;
+	CEditPoly *pPoly;
+	uint32 i, j;
+
+	BeginWaitCursor();
+
+	for(pos=pRegion->m_Brushes; pos; )
+	{
+		pBrush = pRegion->m_Brushes.GetNext(pos);
+
+		if((pBrush->m_Points < 3) || pBrush->IsConcave())
+			brushes.Append(pBrush);
+	}
+
+	if(brushes.GetSize() == 0)
+	{
+		for(pos=pRegion->m_Brushes; pos; )
+		{
+			pBrush = pRegion->m_Brushes.GetNext(pos);
+
+			for(i=0; i < pBrush->m_Polies; i++)
+			{
+				pPoly = pBrush->m_Polies[i];
+
+				for(j=0; j < pPoly->NumVerts(); j++)
+				{
+					CVector vPt = pPoly->Pt(j);
+					CReal fDist = pPoly->m_Plane.DistTo(vPt);
+
+					if((fDist < -0.1) || (fDist > 0.1))
+						brushes.Append(pBrush);
+				}
+			}
+		}
+	}
+
+	m_pRegion->ClearSelections();
+
+	if(brushes.GetSize() != 0)
+	{
+		for(i=0; i < brushes; i++)
+			m_pRegion->SelectNode(brushes[i], TRUE);
+
+		GetRegionDoc()->NotifySelectionChange();
+		GetRegionDoc()->RedrawAllViews();
+		MessageBeep(0);
+	}
+
+	EndWaitCursor();
 }
 
 void CRegionView::OnCleanupGeometry() 
@@ -4968,44 +5031,13 @@ void CRegionView::OnWorldScaleGeometry()
 }
 
 
-//given a list of polygons, it will back up all the nodes associated with them
-//and set up the undo
-void CRegionView::MakeUndoForPolygons(CMoArray<CEditPoly*>* pPolyList)
-{
-	ASSERT(pPolyList);
-
-	// Setup the undo information 
-	PreActionList actionList;	
-
-	for(uint32 i=0; i < pPolyList->GetSize(); i++)
-	{
-		bool bMakeUndo = true;
-
-		//make sure another poly doesn't already have this brush
-		for(uint32 j = 0; j < i; j++)
-		{
-			if((*pPolyList)[j]->m_pBrush == (*pPolyList)[i]->m_pBrush)
-			{
-				bMakeUndo = false;
-				break;
-			}
-		}
-
-		if(bMakeUndo)
-			actionList.AddTail(new CPreAction(ACTION_MODIFYNODE, (*pPolyList)[i]->m_pBrush));
-
-	}
-
-	//register the undo
-	GetRegionDoc()->Modify(&actionList, TRUE);
-}
-
-
+// 0x45c78f: 2001's. There is no undo (Build 69 makes one for the brushes
+// of the polies, MakeUndoForPolygons).
 void CRegionView::OnMapTextureToView()
 {
+	CMoArray<CEditPoly*> polies;
 	DVector O, P, Q;
 	DWORD i;
-	CMoArray<CEditPoly*> polies;
 
 	O.Init();
 	P = ViewDef()->m_Nav.Right();
@@ -5014,26 +5046,24 @@ void CRegionView::OnMapTextureToView()
 	polies.SetCacheSize(256);
 	GetSelectedPolies(polies);
 
-	MakeUndoForPolygons(&polies);
-
-
-	//now that the undo is done, actually do the operation
 	for(i = 0; i < polies.GetSize(); i++)
 	{
-		polies[i]->SetTextureSpace(GetCurrTexture(), O, P, Q);
+		polies[i]->SetTextureSpace(O, P, Q);
 	}
 
+	GetRegionDoc()->Modify();
 	GetRegionDoc()->RedrawAllViews();
 }
 
 
 
 
+// 0x45c88b: 2001's. There is no undo. In geometry mode with more than one
+// poly it sets up the base texture space of each poly, as brush mode does.
+// NEAR (445/440): 2001's calls the _CVector(x, y, z) constructor out of
+// line for Pt(1) - Pt(0) (0x45cb3c); ours expands it.
 void CRegionView::OnResetTextureCoords()
 {
-	// Setup the undo information 
-	PreActionList actionList;	
-
 	if((GetEditMode() == BRUSH_EDITMODE) || (GetEditMode() == GEOMETRY_EDITMODE))
 	{
 		DWORD i;
@@ -5044,16 +5074,14 @@ void CRegionView::OnResetTextureCoords()
 
 		CEditPoly *pPoly;
 
-		MakeUndoForPolygons(&polies);
-
 		// If using brush mode
 		if (GetEditMode() == BRUSH_EDITMODE)
 		{
 			// Use cubic mapping
 			for(i=0; i < polies; i++)
 			{
-				polies[i]->SetupBaseTextureSpace(GetCurrTexture());
-				polies[i]->GetTexture(GetCurrTexture()).SetO(LTVector(0.0f, 0.0f, 0.0f));
+				polies[i]->SetupBaseTextureSpace();
+				polies[i]->O.Init();
 			}
 		}
 		else if (GetEditMode() == GEOMETRY_EDITMODE)
@@ -5063,39 +5091,89 @@ void CRegionView::OnResetTextureCoords()
 			{
 				// Use the polygon orientations as the texture space
 				pPoly = polies[0];
-				CTexturedPlane& PolyTex = pPoly->GetTexture(GetCurrTexture());
 
-				LTVector vP = pPoly->Pt(0) - pPoly->Pt(1);
-				vP.Norm();
+				pPoly->O = pPoly->Pt(0);
+				pPoly->P = pPoly->Pt(1) - pPoly->Pt(0);
+				pPoly->P.Norm();
+				pPoly->Q = pPoly->Normal().Cross(pPoly->P);
+				pPoly->Q.Norm();
+			}
+			else
+			{
+				for(i=0; i < polies; i++)
+				{
+					polies[i]->SetupBaseTextureSpace();
+					polies[i]->O.Init();
+				}
+			}
+		}
+	}
 
-				LTVector vQ = vP.Cross(pPoly->Normal());
-				vQ.Norm();
+	GetRegionDoc()->Modify();
+	GetRegionDoc()->RedrawAllViews();
+}
 
-				PolyTex.SetO(pPoly->Pt(0));
-				PolyTex.SetP(vP);
-				PolyTex.SetQ(vQ);
+
+// 0x45ca43: 2001's (ID_SELECTION_SCALE). As OnResetTextureCoords, but in
+// geometry mode with more than one poly the others take the texture space
+// of the first poly. There is no undo.
+void CRegionView::OnMatchTextureCoords()
+{
+	if((GetEditMode() == BRUSH_EDITMODE) || (GetEditMode() == GEOMETRY_EDITMODE))
+	{
+		DWORD i;
+		CMoArray<CEditPoly*> polies;
+
+		polies.SetCacheSize(256);
+		GetSelectedPolies(polies);
+
+		CEditPoly *pPoly;
+
+		// If using brush mode
+		if (GetEditMode() == BRUSH_EDITMODE)
+		{
+			// Use cubic mapping
+			for(i=0; i < polies; i++)
+			{
+				polies[i]->SetupBaseTextureSpace();
+				polies[i]->O.Init();
+			}
+		}
+		else if (GetEditMode() == GEOMETRY_EDITMODE)
+		{
+			// If only one polygon is selected..
+			if (polies.GetSize() < 2)
+			{
+				// Use the polygon orientations as the texture space
+				pPoly = polies[0];
+
+				pPoly->O = pPoly->Pt(0);
+				pPoly->P = pPoly->Pt(1) - pPoly->Pt(0);
+				pPoly->P.Norm();
+				pPoly->Q = pPoly->Normal().Cross(pPoly->P);
+				pPoly->Q.Norm();
 			}
 			else
 			{
 				// Otherwise use the texture space from the first polygon
 				CVector cVectorO, cVectorP, cVectorQ;
 				pPoly = polies[0];
-				CTexturedPlane& PolyTex = pPoly->GetTexture(GetCurrTexture());
 
-				cVectorO = PolyTex.GetO();
-				cVectorP = PolyTex.GetP();
-				cVectorQ = PolyTex.GetQ();
+				cVectorO = pPoly->O;
+				cVectorP = pPoly->P;
+				cVectorQ = pPoly->Q;
 				for (i = 1; i < polies.GetSize(); i++)
 				{
 					pPoly = polies[i];
-					pPoly->GetTexture(GetCurrTexture()).SetO(cVectorO);
-					pPoly->GetTexture(GetCurrTexture()).SetP(cVectorP);
-					pPoly->GetTexture(GetCurrTexture()).SetQ(cVectorQ);
+					pPoly->O = cVectorO;
+					pPoly->P = cVectorP;
+					pPoly->Q = cVectorQ;
 				}
 			}
 		}
 	}
 
+	GetRegionDoc()->Modify();
 	GetRegionDoc()->RedrawAllViews();
 }
 
@@ -5725,58 +5803,6 @@ BOOL CRegionView::OnEditLightNode(CUITracker *pTracker)
 
 
 
-
-
-
-
-void CRegionView::OnMatchTextureCoords()
-{
-	//only allow this if we are in geometry mode and have more than one polygon
-	//selected
-	if((GetEditMode() == GEOMETRY_EDITMODE) && (TaggedPolies().GetSize() < 2))
-	{
-		return;
-	}
-
-	//we need to build up a list of polygons that we will be adjusting
-	CMoArray<CEditPoly*> PolyList;
-
-	PolyList.SetCacheSize(256);
-	GetSelectedPolies(PolyList);
-
-	//first setup an undo
-	MakeUndoForPolygons(&PolyList);
-
-	//we will be taking the settings from the first polygon
-	CEditPoly* pSource = PolyList[0];
-
-	//get the texture coordinates and size of this polygon
-	LTVector vSrcO, vSrcP, vSrcQ;
-	pSource->GetTexture(GetCurrTexture()).GetTextureSpace(vSrcO, vSrcP, vSrcQ);
-
-	uint32 nSrcWid = pSource->GetTexture(GetCurrTexture()).GetBaseTextureWidth();
-	uint32 nSrcHgt = pSource->GetTexture(GetCurrTexture()).GetBaseTextureHeight();
-
-	//now for all the other polygons we want to set the texture space to match
-	for(uint32 nCurrPoly = 1; nCurrPoly < PolyList.GetSize(); nCurrPoly++)
-	{
-		CEditPoly* pCurr = PolyList[nCurrPoly];
-
-		//get the size of this texture
-		uint32 nCurrWid = pCurr->GetTexture(GetCurrTexture()).GetBaseTextureWidth();
-		uint32 nCurrHgt = pCurr->GetTexture(GetCurrTexture()).GetBaseTextureHeight();
-
-		//find out what scale factor we are going to want to apply
-		CReal fXScale = (CReal)nCurrWid / (CReal)nSrcWid;
-		CReal fYScale = (CReal)nCurrHgt / (CReal)nSrcHgt;
-
-		//setup the new texture space
-		pCurr->SetTextureSpace(GetCurrTexture(), vSrcO, vSrcP * fXScale, vSrcQ * fYScale);
-	}
-
-	//redraw the textured views
-	GetRegionDoc()->RedrawPerspectiveViews();
-}
 
 
 

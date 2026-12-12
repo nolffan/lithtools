@@ -163,9 +163,6 @@
 		BOOL						GetInFocus() const { return m_bInFocus; };
 		void						SetInFocus(BOOL bInFocus) { m_bInFocus = bInFocus; };
 
-		//given a list of polygons, it will back up all the nodes associated with them
-		//and set up the undo
-		void						MakeUndoForPolygons(CMoArray<CEditPoly*>* pPolyList);
 	
 
 	// Trackers and tracker functions.
@@ -552,6 +549,7 @@
 		afx_msg void OnSelectionSavePrefab();
 		afx_msg void OnUpdateSelectionSavePrefab(CCmdUI* pCmdUI);
 		afx_msg void OnMatchTextureCoords();
+		afx_msg void OnFindConcaveBrushes();
 		afx_msg void OnHollowBrush();
 		// talon: 2001's (the message map 0x4dbb40).
 		afx_msg void OnUpdateShrinkPixelScale(CCmdUI* pCmdUI);
