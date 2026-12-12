@@ -10,7 +10,8 @@
 
 // Includes....
 
-#include <string>		// talon: ModelEdit's module (0x428866) is <xlocale>'s initializer alone
+// talon: no <string>: the image has no initializer of this module (the
+// one at 0x428866 is win_idle's, at the end of its code).
 #include "bdefs.h"
 
 // talon: Processor's dsi_PrintToConsole and dsi_OnReturnError are these

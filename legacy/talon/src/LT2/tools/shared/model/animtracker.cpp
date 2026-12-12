@@ -2,6 +2,7 @@
 #include "bdefs.h"
 #include "animtracker.h"
 #include "model_ops.h"
+#include <string>		// talon: the image's module ends with <xlocale>'s initializer (0x401bfd)
 
 
 extern int32 g_CV_ModelTransitionMS;

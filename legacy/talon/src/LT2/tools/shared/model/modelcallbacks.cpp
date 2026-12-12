@@ -12,11 +12,12 @@
 #include "bdefs.h"
 #include "model.h"
 
-// talon: the module opens with std::ctype<unsigned short>::id's 21-byte
-// initializer (0x433084), which only <xlocale> (via <string>) gives it.
-// LithExport's 2000 copy has none (it starts with the constructor, AvP2
-// 0x10025170).
-#ifndef LITHEXPORT
+// talon: no <string> for ModelEdit or LithExport: ModelEdit's module
+// (0x4330a5..0x43311c) has no initializer (the one at 0x433084 is
+// modelallocations', at the end of its code), and LithExport's 2000 copy
+// has none (it starts with the constructor, AvP2 0x10025170). DEdit's
+// build keeps the include it had.
+#if !defined(LITHEXPORT) && !defined(MODEL_STANDALONE)
 #include <string>
 #endif
 

@@ -2,6 +2,11 @@
 // model.cpp
 // implementation details of models
 // ------------------------------------------------------------------------
+#ifdef MODEL_STANDALONE
+// talon: ModelEdit's module ends with <xlocale>'s initializer (0x42f746).
+// DEdit (no MODEL_STANDALONE) compiles this file too, with STLport.
+#include <string>
+#endif
 #include "bdefs.h"
 #include "model.h"
 #include "model_ops.h"
