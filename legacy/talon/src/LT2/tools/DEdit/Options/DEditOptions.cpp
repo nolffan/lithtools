@@ -9,6 +9,10 @@
 
 #include "bdefs.h"
 #include "deditoptions.h"
+// talon: the shipped object's CArray<T*, T*> destructor has no EH frame
+// (0x0041851b, 21 bytes), which cl 9044 emits only when operator delete is
+// declared throw(): STL's <new>, from a header of 2001 that is not known.
+#include <new>
 #include "optionsbase.h"
 #include "optionsdisplay.h"
 #include "optionsadvancedselect.h"
