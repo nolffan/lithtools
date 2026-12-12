@@ -31,6 +31,10 @@ add)
     t="$wt/legacy/talon"
     # sources older than the build outputs copied next
     git -C "$wt" ls-files -z legacy/talon | (cd "$wt" && xargs -0 touch -h -d '2000-01-01')
+    # except the files that differ from this checkout's HEAD, whose
+    # outputs these are: a start other than HEAD rebuilds what it changes
+    git -C "$wt" diff -z --name-only --diff-filter=d "$(git -C "$REPO" rev-parse HEAD)" HEAD -- legacy/talon |
+        (cd "$wt" && xargs -0 -r touch -h)
     mkdir -p "$t/out"
     cp -al "$TALON/out/reference" "$t/out/reference"
     [ -d "$TALON/.build" ] && cp -a "$TALON/.build" "$t/.build"
