@@ -631,16 +631,22 @@ void CRegionView::InitTracker()
 
 
 
-inline void CRegionView::CheckAMenuItem( CMenu *pMenu, UINT nItem, int testVal1, int testVal2 )
+// talon: 2001's is out of line (0x4554fd).
+void CRegionView::CheckAMenuItem( CMenu *pMenu, UINT nItem, int testVal1, int testVal2 )
 {
 	pMenu->CheckMenuItem( nItem, (testVal1==testVal2) ? (MF_CHECKED|MF_BYCOMMAND) : (MF_UNCHECKED|MF_BYCOMMAND) );
 }
 
 
 
-inline void CRegionView::EnableAMenuItem( CMenu *pMenu, UINT nItem, int testVal1, int testVal2 )
+// talon: 2001 (0x455523): the flags are 0 (MF_ENABLED) whatever the test
+// (`push $0`).
+// talon: retail bug (RETAIL_BUGS.md): the item is never grayed. The other
+// flags are MF_UNCHECKED (0), CheckAMenuItem's, not MF_GRAYED; the image
+// gives only the value, the form is ours.
+void CRegionView::EnableAMenuItem( CMenu *pMenu, UINT nItem, int testVal1, int testVal2 )
 {
-	pMenu->EnableMenuItem( nItem, (testVal1 == testVal2) ? (MF_ENABLED | MF_BYCOMMAND) : (MF_GRAYED | MF_BYCOMMAND));
+	pMenu->EnableMenuItem( nItem, (testVal1 == testVal2) ? (MF_ENABLED | MF_BYCOMMAND) : (MF_UNCHECKED | MF_BYCOMMAND));
 }
 
 
@@ -1929,12 +1935,13 @@ void CRegionView::OnWorldInfo()
 	}
 }
 
+// talon: 2001 (0x4575fb): no focus test; the Direct3D options are the
+// popup's first submenu, with "Use Direct3D" before the devices (the device
+// names from position 2); the walk-through and orbit movement items; the
+// surface flags item enabled for an immediate poly (EnableAMenuItem); the
+// bind-to-object item removed when nothing is selected.
 void CRegionView::OnContextMenu(CWnd* pWnd, CPoint point)
 {
-	//don't bring up the context menu if this view does not have focus currently
-	if(GetFocus() != pWnd)
-		return;
-
 	char *deviceNames[50];
 	int nDeviceNames, i;
 	UINT itemID;
@@ -1955,16 +1962,11 @@ void CRegionView::OnContextMenu(CWnd* pWnd, CPoint point)
 
 		
 		// Fill in the Direct3D options.
-
-		//First get the D3D popup menu
-		CMenu *pDirect3dOptions = pPopup->GetSubMenu(9);
-		ASSERT( pDirect3dOptions );		// someone changed the menu layout, fix the index
-
-		pDirect3dOptions = pDirect3dOptions->GetSubMenu(7);
-		ASSERT( pDirect3dOptions );		// someone changed the menu layout, fix the index
-
+		CMenu *pDirect3dOptions = pPopup->GetSubMenu(0);
 		if(pDirect3dOptions)
 		{
+			CheckAMenuItem(pDirect3dOptions, ID_USEDIRECT3D, m_DrawType, 1);
+
 			CheckAMenuItem(pDirect3dOptions, ID_USEDEVICE1, m_DeviceNum, 0);
 			CheckAMenuItem(pDirect3dOptions, ID_USEDEVICE2, m_DeviceNum, 1);
 			CheckAMenuItem(pDirect3dOptions, ID_USEDEVICE3, m_DeviceNum, 2);
@@ -1980,14 +1982,14 @@ void CRegionView::OnContextMenu(CWnd* pWnd, CPoint point)
 
 			for(i=0; i < nDeviceNames; i++)
 			{
-				itemID = pDirect3dOptions->GetMenuItemID(i);
-				pDirect3dOptions->ModifyMenu(i, MF_BYPOSITION | MF_STRING, itemID, deviceNames[i]);
+				itemID = pDirect3dOptions->GetMenuItemID(i+2);
+				pDirect3dOptions->ModifyMenu(i+2, MF_BYPOSITION | MF_STRING, itemID, deviceNames[i]);
 				free(deviceNames[i]);
 			}
 
 			// Disable ones they can't choose.
 			for( ; i < 4; i++)
-				pDirect3dOptions->RemoveMenu(nDeviceNames, MF_BYPOSITION);
+				pDirect3dOptions->RemoveMenu(nDeviceNames+2, MF_BYPOSITION);
 		}		
 
 
@@ -2005,12 +2007,20 @@ void CRegionView::OnContextMenu(CWnd* pWnd, CPoint point)
 		CheckAMenuItem( pPopup, ID_POPUP_VIEWMODE_LEFTVIEW, GetViewMode(), VM_LEFT );
 		CheckAMenuItem( pPopup, ID_POPUP_VIEWMODE_RIGHTVIEW, GetViewMode(), VM_RIGHT );
 
+		CheckAMenuItem( pPopup, ID_POPUP_MOVEMODE_WALKTHRUMOVEMENT, IsWalkThroughMovement(), TRUE );
+		CheckAMenuItem( pPopup, ID_POPUP_MOVEMODE_ORBITMOVEMENT, IsWalkThroughMovement(), FALSE );
+
 		CheckAMenuItem( pPopup, ID_POPUP_OPTIONS_BACKFACINGPOLIES, IsSelectBackfaces(), TRUE );
-		CheckAMenuItem( pPopup, ID_POPUP_OPTIONS_SHOWWIREFRAME, IsShowWireframe(), TRUE );
+		CheckAMenuItem( pPopup, ID_POPUP_OPTIONS_SHOWWIREFRAME, m_bShowWireframe, TRUE );
 		CheckAMenuItem( pPopup, ID_POPUP_OPTIONS_SHOWNORMALS, IsShowNormals(), TRUE );
-		CheckAMenuItem( pPopup, ID_POPUP_OPTIONS_SHOWOBJECTS, IsShowObjects(), TRUE );
-		CheckAMenuItem( pPopup, ID_POPUP_OPTIONS_SHOWEDITGRID, IsShowGrid(), TRUE );
- 		CheckAMenuItem( pPopup, ID_POPUP_OPTIONS_SHOWMARKER, IsShowMarker(), TRUE );
+		CheckAMenuItem( pPopup, ID_POPUP_OPTIONS_SHOWOBJECTS, m_bShowObjects, TRUE );
+		CheckAMenuItem( pPopup, ID_POPUP_OPTIONS_SHOWEDITGRID, m_bShowGrid, TRUE );
+ 		CheckAMenuItem( pPopup, ID_POPUP_OPTIONS_SHOWMARKER, m_bShowMarker, TRUE );
+
+		EnableAMenuItem( pPopup, ID_EDIT_SURFACE_FLAGS, IPoly().IsValid(), TRUE );
+
+		if( GetRegion()->GetNumSelections() == 0 )
+			pPopup->RemoveMenu( ID_POPUP_BINDTOOBJECT, MF_BYCOMMAND );
 
 		
 		pPopup->TrackPopupMenu(TPM_LEFTALIGN | TPM_RIGHTBUTTON, point.x, point.y,

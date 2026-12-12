@@ -114,7 +114,8 @@
 	public:
 	
 		void						CheckAMenuItem( CMenu *pMenu, UINT nItem, int testVal1, int testVal2 );
-		void						EnableAMenuItem( CMenu *pMenu, UINT nItem, int testVal1, int testVal2 );
+		// talon: 2001's is static (0x455523, called cdecl at 0x4579e0)
+		static void					EnableAMenuItem( CMenu *pMenu, UINT nItem, int testVal1, int testVal2 );
 
 		BOOL						OnIdle( LONG lCount );
 		CPoint						GetCurMousePos();
