@@ -31,15 +31,10 @@ MaxWorldImport30.dli	retail	..\\sdkfiles\\max30sdk\\include\\tab.h
 MaxWorldImport40.dli	ours	t:\\maxsdk-4.0\\include\\tab.h
 MaxWorldImport40.dli	retail	..\\sdkfiles\\max40sdk\\include\\tab.h
 
-# UNREVIEWED: strings retail's code has and ours does not yet (the vertex-merge and LOD results, 'Select a piece first', 'Warning!': functions still to be written or matched), and the import name SHELL32.dll read off a run our layout cuts differently
+# UNREVIEWED: the import name SHELL32.dll read off a run our layout cuts differently, and the retail side of the 0.001 and CLTAAnimSetCmd::Exec's address (see ours, 'MbP?vcB')
 ModelEdit.exe	ours	ELL32.dll
-ModelEdit.exe	retail	Finished.\nRemoved %d vertices\nMerged %d vertices
 ModelEdit.exe	retail	MbP?2cB
-ModelEdit.exe	retail	Results
 ModelEdit.exe	retail	SHELL32.dll
-ModelEdit.exe	retail	Select a piece first
-ModelEdit.exe	retail	The LOD's didn't regenerate correctly, by the way..
-ModelEdit.exe	retail	Warning!
 
 # UNREVIEWED: retail-only strings of code still to be written (the Quake .map export: classname, worldspawn, wad; the processor command line), and ours-only strings of the later source (DETAILTEX, Gouraud, frozen, ...)
 DEdit.exe	ours	 Failed to load:\n %s\n System Error Code: %d\n Description: %s\n
@@ -314,5 +309,8 @@ LithExport.dll (NOLF)	ours	s:\\lt2\\lithshared\\stdlith\\fileio.cpp
 LithExport.dll (NOLF)	ours	s:\\lt2\\tools\\model\\model_save.cpp
 LithExport.dll (NOLF)	ours	s:\\lt2\\tools\\model\\softexport\\convmodel_soft.cpp
 
-# Not text: the float 0x3F50624D ("MbP?") and then CLTAAnimSetCmd::Exec's address in its vtable (retail 0x00426332, "2cB"; ours 0x00425422, '"TB'). The address moves with the code layout
-ModelEdit.exe	ours	MbP?"TB
+# Not text: the high half of the double 0.001 (0x3F50624D, "MbP?") and then CLTAAnimSetCmd::Exec's address in its vtable (retail 0x00426332, "2cB"; ours 0x00426376, "vcB"). The address moves with the code layout
+ModelEdit.exe	ours	MbP?vcB
+
+# Not text: the high half of the double of 0.001f (0x3F50624D, "MbP?") and then the first slot of the CMoArray vtable after it, GenBegin's address (retail 0x004208a6, which is not text; ours 0x0042327a, "z2B"). The address moves with the code layout
+ModelEdit.exe	ours	MbP?z2B
