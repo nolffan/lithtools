@@ -17204,6 +17204,7 @@ TProcessor.exe	sub_4056f0
 TProcessor.exe	sub_405710
 TProcessor.exe	sub_405730
 TProcessor.exe	sub_405750
+TProcessor.exe	sub_405780
 TProcessor.exe	sub_4059b0
 TProcessor.exe	sub_405a20
 TProcessor.exe	sub_405a40
@@ -17294,6 +17295,8 @@ TProcessor.exe	sub_40a680
 TProcessor.exe	sub_40a6a0
 TProcessor.exe	sub_40a760
 TProcessor.exe	sub_40a830
+TProcessor.exe	sub_40a860
+TProcessor.exe	sub_40a870
 TProcessor.exe	sub_40a880
 TProcessor.exe	sub_40a9b0
 TProcessor.exe	sub_40aa40
@@ -17544,6 +17547,7 @@ TProcessor.exe	sub_4189d0
 TProcessor.exe	sub_418d70
 TProcessor.exe	sub_418d80
 TProcessor.exe	sub_418db0
+TProcessor.exe	sub_418ed0
 TProcessor.exe	sub_419100
 TProcessor.exe	sub_419170
 TProcessor.exe	sub_419190
@@ -17658,7 +17662,10 @@ TProcessor.exe	sub_4243a0
 TProcessor.exe	sub_424400
 TProcessor.exe	sub_424470
 TProcessor.exe	sub_424550
+TProcessor.exe	sub_424670
 TProcessor.exe	sub_4246c0
+TProcessor.exe	sub_4248d0
+TProcessor.exe	sub_424910
 TProcessor.exe	sub_4249b0
 TProcessor.exe	sub_424ab0
 TProcessor.exe	sub_424ac0
@@ -17668,6 +17675,7 @@ TProcessor.exe	sub_424ef0
 TProcessor.exe	sub_424f00
 TProcessor.exe	sub_4251b0
 TProcessor.exe	sub_4251c0
+TProcessor.exe	sub_425320
 TProcessor.exe	sub_425350
 TProcessor.exe	sub_4259e0
 TProcessor.exe	sub_4259f0
@@ -17676,11 +17684,15 @@ TProcessor.exe	sub_426290
 TProcessor.exe	sub_427920
 TProcessor.exe	sub_427b60
 TProcessor.exe	sub_4291b0
+TProcessor.exe	sub_429440
+TProcessor.exe	sub_429700
+TProcessor.exe	sub_4298b0
 TProcessor.exe	sub_429af0
 TProcessor.exe	sub_429c30
 TProcessor.exe	sub_429d80
 TProcessor.exe	sub_42a010
 TProcessor.exe	sub_42a020
+TProcessor.exe	sub_42a070
 TProcessor.exe	sub_42a0f0
 TProcessor.exe	sub_42a2d0
 TProcessor.exe	sub_42a310
@@ -18037,6 +18049,7 @@ TProcessor.exe	sub_439120
 TProcessor.exe	sub_439190
 TProcessor.exe	sub_439210
 TProcessor.exe	sub_439240
+TProcessor.exe	sub_439250
 TProcessor.exe	sub_439260
 TProcessor.exe	sub_4392b0
 TProcessor.exe	sub_439310
@@ -18072,6 +18085,7 @@ TProcessor.exe	sub_43a6f0
 TProcessor.exe	sub_43a700
 TProcessor.exe	sub_43a730
 TProcessor.exe	sub_43a760
+TProcessor.exe	sub_43a770
 TProcessor.exe	sub_43a7a0
 TProcessor.exe	sub_43a7d0
 TProcessor.exe	sub_43a810
@@ -18113,6 +18127,7 @@ TProcessor.exe	sub_44cd50
 TProcessor.exe	sub_44ce60
 TProcessor.exe	sub_44d2b0
 TProcessor.exe	sub_44d340
+TProcessor.exe	sub_44d420
 TProcessor.exe	sub_44d430
 TProcessor.exe	sub_44d450
 TProcessor.exe	sub_44d460
