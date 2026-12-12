@@ -36,6 +36,8 @@
 #include "sysstreamsim.h"
 #include "de_world.h"
 #include "pregeometry.h"
+#include "preworld.h"		// talon: for 2001's light texel code (0x46c536, 0x46c783)
+#include "prelightmap.h"
 #include "geomroutines.h"
 #include "converge.h"
 
@@ -3406,23 +3408,196 @@ void CRegionView::OnAlignPolyTextures()
 
 
 
-// talon: stand-in: 2001's light-texel selection (0x46c783, 761 bytes, in
-// LIGHT_EDITMODE from OnSelectLightNode 0x45db67) isn't written yet: it
-// needs RegionDoc's 2001 light members (doc+0x184, +0x320, +0x324, +0x328).
+// talon: 2001 (0x46c783; the name ours), in LIGHT_EDITMODE from
+// OnSelectLightNode 0x45db67: the lightmap texel of the light poly that is
+// nearest to the ray under the cursor is selected (or unselected if it was
+// selected). The color select dialog gets the color of the last selected
+// texel.
 void CRegionView::SelectLightTexel()
 {
+	CRegionDoc		*pDoc;
+	CPreMainWorld	*pWorld;
+	CPrePoly		*pPoly;
+	CEditRay		ray;
+	CVector			rowPos, pos, vClosest;
+	CTexelRef		best, last;
+	float			fBestDist, t, fDist;
+	uint32			x, y, color, index;
+	uint32			data[1024];
+
+	pDoc = GetRegionDoc();
+	pWorld = pDoc->m_pLightWorld;
+	if(!pWorld)
+		return;
+
+	pPoly = pWorld->FindPoly(pDoc->m_LightPolyWorld, pDoc->m_LightPolyName);
+	if(!pPoly)
+		return;
+
+	ray = ViewDef()->MakeRayFromScreenPoint( GetCurMousePos() );
+
+	fBestDist = 1000000.0f;
+	best.m_X = best.m_Y = 0;
+
+	rowPos = pPoly->m_PolyO;
+	for(y=0; y < pPoly->m_LMHeight; y++)
+	{
+		pos = rowPos;
+		for(x=0; x < pPoly->m_LMWidth; x++)
+		{
+			// talon: near: the operands of some commutative fmul/fadd are in a
+			// different order (0x46c83a, 0x46c865, 0x46c958).
+			t = -(ray.m_Dir.z*ray.m_Pos.z - pos.z*ray.m_Dir.z - ray.m_Dir.y*pos.y - ray.m_Dir.x*pos.x + ray.m_Pos.x*ray.m_Dir.x + ray.m_Pos.y*ray.m_Dir.y) / VEC_DOT(ray.m_Dir, ray.m_Dir);
+			vClosest = ray.m_Pos + ray.m_Dir * t;
+
+			fDist = (pos - vClosest).Mag();
+			if(fDist < fBestDist)
+			{
+				best.m_X = x;
+				best.m_Y = y;
+				fBestDist = fDist;
+			}
+
+			pos += pPoly->m_pSurface->InverseP * pWorld->m_LMGridSize;
+		}
+
+		rowPos += pPoly->m_pSurface->InverseQ * pWorld->m_LMGridSize;
+	}
+
+	index = pDoc->m_SelTexels.FindElement(best);
+	if(index == BAD_INDEX)
+		pDoc->m_SelTexels.Append(best);
+	else
+		pDoc->m_SelTexels.Remove(index);
+
+	if(pDoc->m_SelTexels.GetSize() > 0)
+	{
+		last = pDoc->m_SelTexels.Last();
+		if(last.m_X < pPoly->m_LMWidth && last.m_Y < pPoly->m_LMHeight &&
+			pPoly->m_Unknown_24 && pPoly->m_Unknown_24->DecompressShadowMap((uint8*)data))
+		{
+			// talon: retail bug: the column is x, which the loop above left
+			// at m_LMWidth, not last.m_X (0x46ca44).
+			color = data[last.m_Y * pPoly->m_LMWidth + x];
+			GetColorSelectDlg()->SetCurColor(RGB((color >> 16) & 0xFF, (color >> 8) & 0xFF, color & 0xFF), FALSE);
+		}
+	}
+
+	pDoc->RedrawAllViews(0x67);
 }
 
 
-// talon: stand-in: 2001's light poly pick (0x46c536, 589 bytes, in
-// LIGHT_EDITMODE from 0x45cfd0) isn't written yet.
+// talon: 2001 (0x46c536; the name ours), in LIGHT_EDITMODE from 0x45cfd0:
+// the lightmap poly of the loaded world (m_pLightWorld) that the ray under
+// the cursor meets first becomes the doc's light poly; its texels are
+// unselected.
 void CRegionView::PickLightPoly()
 {
+	CRegionDoc		*pDoc;
+	CPreMainWorld	*pWorld;
+	CPreWorld		*pModel;
+	CPrePoly		*pPoly;
+	CEditRay		ray;
+	CVector			vEnd, vIntersect;
+	float			fBestT, t, d1, d2;
+	uint32			i, iPoly;
+	GPOS			pos;
+
+	pDoc = GetRegionDoc();
+	pWorld = pDoc->m_pLightWorld;
+	if(!pWorld)
+		return;
+
+	fBestT = 1000000.0f;
+	pDoc->m_LightPolyName = (uint32)-1;
+	pDoc->m_LightPolyWorld = (uint32)-1;
+	pDoc->m_SelTexels.Term();
+
+	ray = ViewDef()->MakeRayFromScreenPoint( GetCurMousePos() );
+	vEnd = ray.m_Pos + ray.m_Dir * 100000.0f;
+
+	for(i=0; i < pWorld->m_WorldModels; i++)
+	{
+		pModel = pWorld->m_WorldModels[i];
+
+		iPoly = 0;
+		for(pos=pModel->m_Polies; pos; iPoly++)
+		{
+			pPoly = pModel->m_Polies.GetNext(pos);
+
+			// talon: near: 4 fmul operands of d1 are in a different order.
+			d1 = VEC_DOT(pPoly->Normal(), ray.m_Pos) - pPoly->Dist();
+			d2 = DIST_TO_PLANE(vEnd, *pPoly->GetPlane());
+
+			if(d1 > 0.0f && d2 < 0.0f)
+			{
+				t = -(d1 / (d2 - d1));
+				if(t < fBestT)
+				{
+					vIntersect = ray.m_Pos + (vEnd - ray.m_Pos) * t;
+					if(InsideConvex(pPoly, vIntersect))
+					{
+						pDoc->m_LightPolyWorld = i;
+						pDoc->m_LightPolyName = iPoly;
+						fBestT = t;
+					}
+				}
+			}
+		}
+	}
+
+	pDoc->RedrawAllViews(0x67);
 }
 
 
-// talon: stand-in: 2001's texel tagging in a rectangle (0x46ca7c, 437 bytes,
-// from the Tag tracker 0x4790c8) isn't written yet.
+// talon: 2001 (0x46ca7c; the name ours), from the Tag tracker 0x4790c8:
+// each lightmap texel of the light poly that projects into rect is selected
+// (or unselected if it was selected). The ray under the cursor is made but
+// not used.
 void CRegionView::TagLightTexelsInRect( CRect rect )
 {
+	CRegionDoc		*pDoc;
+	CPreMainWorld	*pWorld;
+	CPrePoly		*pPoly;
+	CVector			rowPos, pos;
+	CPoint			testPt;
+	CTexelRef		texel;
+	uint32			x, y, index;
+
+	pDoc = GetRegionDoc();
+	pWorld = pDoc->m_pLightWorld;
+	if(!pWorld)
+		return;
+
+	pPoly = pWorld->FindPoly(pDoc->m_LightPolyWorld, pDoc->m_LightPolyName);
+	if(!pPoly)
+		return;
+
+	ViewDef()->MakeRayFromScreenPoint( GetCurMousePos() );
+
+	rowPos = pPoly->m_PolyO;
+	for(y=0; y < pPoly->m_LMHeight; y++)
+	{
+		pos = rowPos;
+		for(x=0; x < pPoly->m_LMWidth; x++)
+		{
+			if(TransformAndProjectInFrustum(pos, testPt) && rect.PtInRect(testPt))
+			{
+				texel.m_X = x;
+				texel.m_Y = y;
+
+				index = pDoc->m_SelTexels.FindElement(texel);
+				if(index == BAD_INDEX)
+					pDoc->m_SelTexels.Append(texel);
+				else
+					pDoc->m_SelTexels.Remove(index);
+			}
+
+			pos += pPoly->m_pSurface->InverseP * pWorld->m_LMGridSize;
+		}
+
+		rowPos += pPoly->m_pSurface->InverseQ * pWorld->m_LMGridSize;
+	}
+
+	pDoc->RedrawAllViews(0x67);
 }
