@@ -93,6 +93,16 @@ DEdit.exe	EditPoly.obj	?SetupBaseTextureSpace@CEditPoly@@QAEXXZ	8	4	4fe543245856
 DEdit.exe	EditPoly.obj	?Norm@?$_CVector@M@@QAEXM@Z	20	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
 DEdit.exe	EditRegion.obj	?CleanupGeometry@CEditRegion@@QAEXPAV?$CLinkedList@PAVCEditBrush@@@@@Z	40	4	0d66bd808e9247acb560fe33efaa62ad6f11ee6f85cc4f61bd17673263de04ee
 DEdit.exe	EditRegion.obj	?MatVMul_H@@YAMPAV?$_CVector@M@@PAVLTMatrix@@0@Z	38	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+DEdit.exe	EditSoftRender.obj	?SetupZGradients@CEditRender@@AAEXPAV?$_CVector@M@@0PAUSoftGradients@@@Z	147	4	140efb356462f70dd1c7f1dfb10bcc07d0f14d439043fb9e9d50f4d7be71ea96
+DEdit.exe	EditSoftRender.obj	?ScanEditPoly@CEditRender@@AAEHPAVCEditPoly@@PAK@Z	57	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	EditSoftRender.obj	?DrawFlatPoly2@CEditRender@@UAEXPAVTLVertex@@KPAV?$_CVector@M@@K@Z	214	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	EditSoftRender.obj	?InitShadeTables@CEditRender@@AAEXXZ	32	4	86c22b21a68bd2c4421819ede11714b199f5b48fcb4811dd47d53853d3afef62
+DEdit.exe	EditSoftRender.obj	?InitShadeTables@CEditRender@@AAEXXZ	38	4	ad286c64373644140ff927b256b8415467b5d27645ff997010b15519d022631b
+DEdit.exe	EditSoftRender.obj	?InitShadeTables@CEditRender@@AAEXXZ	44	4	270696d298cc689d8e5bd75897918aa617a25a5030ccae98017053dddd974995
+DEdit.exe	EditSoftRender.obj	?SetupBuffers@CEditRender@@AAEXKK@Z	79	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+DEdit.exe	EditSoftRender.obj	?SetupBuffers@CEditRender@@AAEXKK@Z	88	4	fb360f7241a770dc32cade9a1d1273c92b13bd4959b1c130931312b7fe95e63f
+DEdit.exe	EditSoftRender.obj	?SetupBuffers@CEditRender@@AAEXKK@Z	111	4	fb360f7241a770dc32cade9a1d1273c92b13bd4959b1c130931312b7fe95e63f
+DEdit.exe	EditSoftRender.obj	?Draw@CEditRender@@UAEXXZ	141	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
 DEdit.exe	FrameList.obj	?MeasureItem@CFrameList@@UAEXPAUtagMEASUREITEMSTRUCT@@@Z	5	4	8568e5a1fe347c4aa003af9f44d1f42d104b5e40ea0502e869357877af7fb537
 DEdit.exe	FrameList.obj	?DrawItem@CFrameList@@UAEXPAUtagDRAWITEMSTRUCT@@@Z	268	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
 DEdit.exe	FrameList.obj	?DrawItem@CFrameList@@UAEXPAUtagDRAWITEMSTRUCT@@@Z	333	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
