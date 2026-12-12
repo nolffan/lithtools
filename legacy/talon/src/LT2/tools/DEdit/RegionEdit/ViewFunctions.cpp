@@ -1353,28 +1353,37 @@ void CRegionView::DeleteSelectedNodes()
 		if( pNode->GetParent( ))
 			pNode->RemoveFromTree( );
 
-		// Delete the brush...
-		if(pNode->GetType() == Node_Brush)
+		// talon: 2001 has no CEditRegion::RemoveNodeFromPath, RemoveBrush or
+		// RemoveObject (Build 69's); their work is done here (0x468408).
+
+		// Remove the node from the list of path nodes
+		if( pNode->IsFlagSet(NODEFLAG_PATH) )
 		{
-			GetRegion()->RemoveBrush(pNode->AsBrush());
+			index = GetRegion()->m_PathNodes.FindElement(pNode);
+			if( index != BAD_INDEX )
+				GetRegion()->m_PathNodes.Remove(index);
+
+			pNode->ClearFlag(NODEFLAG_PATH);
+		}
+
+		// Delete the brush...
+		if( pNode->m_Type == Node_Brush )
+		{
+			GetRegion()->m_Brushes.RemoveAt(GetRegion()->m_Brushes.Find(pNode->AsBrush()));
 		}
 		// Delete the object...
 		else if( pNode->m_Type == Node_Object )
 		{
+			index = GetRegion()->m_Objects.FindElement(pNode->AsObject());
 			GetPropertiesDlg()->TermIf( &pNode->m_PropList );
-			GetRegion()->RemoveObject(pNode->AsObject());
+			GetRegion()->m_Objects.Remove(index);
 		}
-
-		// Remove the object from the list of path nodes
-		GetRegion()->RemoveNodeFromPath(pNode);
 	}
 
 	for( i=0; i < GetRegion()->m_Selections; i++ )
 	{
 		// Get the node...
 		pNode = GetRegion()->m_Selections[i];
-		pNode->ClearFlag(NODEFLAG_SELECTED);
-
 		delete pNode;
 	}
 		
@@ -2601,7 +2610,8 @@ void CRegionView::DoImportTerrainMap( CEditBrush *pBrush, CString &pathName )
 				GetNodeView( )->AddNode(pNewBrush->AsNode());
 
 				// Add on the new brush.
-				GetRegion()->AddBrush(pNewBrush);
+				// talon: 2001 adds it to the list here (0x46aa36).
+				GetRegion()->m_Brushes.AddTail(pNewBrush);
 			}
 		}
 	}	

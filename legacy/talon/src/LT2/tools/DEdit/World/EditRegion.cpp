@@ -703,7 +703,11 @@ BOOL LoadNodePropertiesLTA(CLTANode* pParseNode,		CWorldNode *pNode,
 
 BOOL CEditRegion::RecurseAndLoadNodeLTA( CLTANode* pParseNode, CWorldNode *pNode, CEditProjectMgr* pProject )
 {
+	// talon: the 2001 form (0x427b92): an object goes in m_Objects when it
+	// is made, the parse nodes are freed, there are five flags (the flags
+	// are cleared first), and a path node is appended to m_PathNodes here.
 	CWorldNode *pChild;
+	CBaseEditObj *pObject;
 	CLTANode* pChildListNode = PairCdrNode(CLTAUtil::ShallowFindList(pParseNode, "childlist") );
 	uint32 nChildren = pChildListNode ? pChildListNode->GetNumElements() : 0;
 
@@ -712,7 +716,7 @@ BOOL CEditRegion::RecurseAndLoadNodeLTA( CLTANode* pParseNode, CWorldNode *pNode
 		//the current child
 		CLTANode* pCurrChild = pChildListNode->GetElement(i);
 
-		const char* pNodeType = PairCdr(pCurrChild->GetElement(1));//PairCdr(CLTAUtil::ShallowFindList(pChildListNode->GetElement(i), "type" ) );
+		const char* pNodeType = PairCdr(pCurrChild->GetElement(1));
 	
 		if( strcmp(pNodeType, "null" ) == 0 )
 		{
@@ -720,8 +724,7 @@ BOOL CEditRegion::RecurseAndLoadNodeLTA( CLTANode* pParseNode, CWorldNode *pNode
 		}
 		else if( strcmp(pNodeType, "brush" ) == 0 )
 		{
-			uint32 index = GetUint32(PairCdrNode(pCurrChild->GetElement(2)));//GetUint32(PairCdrNode(CLTAUtil::ShallowFindList(pChildListNode->GetElement(i), "brushindex" ) ));
-			ASSERT( index != BAD_INDEX );
+			uint32 index = GetUint32(PairCdrNode(pCurrChild->GetElement(2)));
 			if(index >= m_Brushes.GetSize())
 			{
 				m_LoadErrorCode = 3;
@@ -732,10 +735,8 @@ BOOL CEditRegion::RecurseAndLoadNodeLTA( CLTANode* pParseNode, CWorldNode *pNode
 		else if( strcmp(pNodeType, "object" ) == 0 )
 		{
 			pChild = new CBaseEditObj;
-		}
-		else if (strcmp(pNodeType, "patch") == 0)
-		{
-			//This is to support the old patches. We won't do anything, just ignore it
+			pObject = pChild->AsObject();
+			m_Objects.Append(pObject);
 		}
 		else
 		{
@@ -743,20 +744,14 @@ BOOL CEditRegion::RecurseAndLoadNodeLTA( CLTANode* pParseNode, CWorldNode *pNode
 			return FALSE;
 		}
 
-		// Note : PrefabRef objects are created pre-attached
-		if( pChild->GetType() != Node_PrefabRef)
-		{
-			pNode->m_Children.Append( pChild );
-			pChild->SetParent( pNode );
-		}
+		pNode->m_Children.Append( pChild );
+		pChild->SetParent( pNode );
 
 		RecurseAndLoadNodeLTA( pCurrChild, pChild, pProject);
-		//! new
-		// delete pChildListNode->GetElement(i);
-		// pChildListNode->GetElement(i) = 0;
-		// pChildListNode->GetElement(i)->deleteChildren();
 	}
 
+	if(pChildListNode)
+		pChildListNode->Free();
 	
 	if(!LoadNodePropertiesLTA(CLTAUtil::ShallowFindList(pParseNode, "properties" ), pNode, 
 								g_loadPropListContainer, pProject ))
@@ -765,28 +760,19 @@ BOOL CEditRegion::RecurseAndLoadNodeLTA( CLTANode* pParseNode, CWorldNode *pNode
 		return FALSE;
 	}
 
-	//now if this is an object, we need to add this object (it needs to wait until down
-	//here because it uses the class name)
-	if(pNode->GetType() == Node_Object)
-	{
-		AddObject(pNode->AsObject());
-	}
-	
 	CLTANode* pFlagNode = PairCdrNode(CLTAUtil::ShallowFindList(pParseNode, "flags"));
 	if( pFlagNode )
 	{
+		pNode->m_Flags = 0;
+
 		uint32 listSize = pFlagNode->GetNumElements();
 		for( uint32 flagIndex = 0; flagIndex < listSize; flagIndex++ )
 		{
 			const char* pFlagString = pFlagNode->GetElement(flagIndex)->GetValue();
 			if( strcmp(pFlagString,"selected") == 0 )
 				pNode->m_Flags |= NODEFLAG_SELECTED;
-			else if( strcmp(pFlagString,"showmodel") == 0 )
-				pNode->m_Flags |= NODEFLAG_SHOWMODEL;
 			else if( strcmp(pFlagString,"hidden") == 0 )
 				pNode->m_Flags |= NODEFLAG_HIDDEN;
-			else if( strcmp(pFlagString,"frozen") == 0 )
-				pNode->m_Flags |= NODEFLAG_FROZEN;
 			else if( strcmp(pFlagString,"path") == 0 )
 				pNode->m_Flags |= NODEFLAG_PATH;
 			else if( strcmp(pFlagString,"worldroot") == 0 )
@@ -801,7 +787,6 @@ BOOL CEditRegion::RecurseAndLoadNodeLTA( CLTANode* pParseNode, CWorldNode *pNode
 		CLTANode* pLabelName = PairCdrNode(CLTAUtil::ShallowFindList(pParseNode, "label"));
 		if(pLabelName)
 		{
-
 			pNode->SetNodeLabel(GetString(pLabelName));
 		}
 	}
@@ -810,7 +795,9 @@ BOOL CEditRegion::RecurseAndLoadNodeLTA( CLTANode* pParseNode, CWorldNode *pNode
 		SelectNode( pNode );
      
 	if(pNode->IsFlagSet(NODEFLAG_PATH))
-		AddNodeToPath(pNode);
+		m_PathNodes.Append(pNode);
+
+	pParseNode->Free();
 
 	return TRUE;		
 }
