@@ -557,6 +557,10 @@ SOURCE=..\PreProcessor\PreLightMap.cpp
 # End Source File
 # Begin Source File
 
+SOURCE=.\Dlgs\PreParamsDlg.cpp
+# End Source File
+# Begin Source File
+
 SOURCE=..\PreProcessor\PrePoly.cpp
 # End Source File
 # Begin Source File
