@@ -317,7 +317,7 @@ BOOL CRVTrackerDrawPoly::OnRotate()
 		// Otherwise, rotate all the selected nodes
 		for (uint32 nNodeLoop = 0; nNodeLoop < pRegion->m_Selections.GetSize( ); ++nNodeLoop)
 		{
-			pRegion->m_Selections[nNodeLoop]->Rotate(mRotation, vOrigin);
+			m_pView->RotateNode(pRegion->m_Selections[nNodeLoop], mRotation, vOrigin);	// talon: 2001's (0x476152)
 		}
 
 		// Update the selection box since stuff rotated...

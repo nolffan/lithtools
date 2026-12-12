@@ -90,7 +90,7 @@ BOOL CRVTrackerNodeRotate::OnUpdate(const CUIEvent &cEvent)
 
 	// Loop over all selected nodes...
 	for( i = 0; i < pRegion->m_Selections.GetSize( ); i++ )
-		pRegion->m_Selections[i]->Rotate( matRot, m_vTrackRotationCenter );
+		m_pView->RotateNode( pRegion->m_Selections[i], matRot, m_vTrackRotationCenter );	// talon: 2001's (0x478827)
 
 	m_pView->GetRegionDoc()->UpdateSelectionBox();
 

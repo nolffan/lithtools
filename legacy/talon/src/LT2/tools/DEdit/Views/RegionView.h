@@ -554,6 +554,12 @@
 		afx_msg void OnFindConcaveBrushes();
 		afx_msg void OnExportQuakeMap();
 		afx_msg void OnUpdateZoneProperties();
+		afx_msg void OnNormalToForward();
+		afx_msg void OnNormalToUp();
+		afx_msg void OnNormalToRight();
+		afx_msg void OnUpdateNormalToVector(CCmdUI* pCmdUI);
+		CEditPoly*	GetFirstSelectedPoly();
+		void		RotateNode( CWorldNode *pNode, LTMatrix &mRot, LTVector &vCenter );
 		afx_msg void OnHollowBrush();
 		// talon: 2001's (the message map 0x4dbb40).
 		afx_msg void OnUpdateShrinkPixelScale(CCmdUI* pCmdUI);

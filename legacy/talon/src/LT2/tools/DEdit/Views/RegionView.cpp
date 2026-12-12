@@ -171,12 +171,12 @@ BEGIN_MESSAGE_MAP(CRegionView, CView)
 	ON_WM_SETFOCUS()
 	ON_COMMAND(ID_POPUP_FUNCTIONS_REMOVEEXTRAEDGES, OnRemoveExtraEdges)
 	ON_COMMAND(ID_POPUP_FUNCTIONS_MAPTEXTURECOORDS, OnMapTextureCoords)
-	// talon: TODO (not written yet): ON_COMMAND(ID_RV2001_NORMAL_TO_FORWARD, OnNormalToForward)
-	// talon: TODO (not written yet): ON_COMMAND(ID_RV2001_NORMAL_TO_UP, OnNormalToUp)
-	// talon: TODO (not written yet): ON_COMMAND(ID_RV2001_NORMAL_TO_RIGHT, OnNormalToRight)
-	// talon: TODO (not written yet): ON_UPDATE_COMMAND_UI(ID_RV2001_NORMAL_TO_FORWARD, OnUpdateNormalToVector)
-	// talon: TODO (not written yet): ON_UPDATE_COMMAND_UI(ID_RV2001_NORMAL_TO_UP, OnUpdateNormalToVector)
-	// talon: TODO (not written yet): ON_UPDATE_COMMAND_UI(ID_RV2001_NORMAL_TO_RIGHT, OnUpdateNormalToVector)
+	ON_COMMAND(ID_RV2001_NORMAL_TO_FORWARD, OnNormalToForward)
+	ON_COMMAND(ID_RV2001_NORMAL_TO_UP, OnNormalToUp)
+	ON_COMMAND(ID_RV2001_NORMAL_TO_RIGHT, OnNormalToRight)
+	ON_UPDATE_COMMAND_UI(ID_RV2001_NORMAL_TO_FORWARD, OnUpdateNormalToVector)
+	ON_UPDATE_COMMAND_UI(ID_RV2001_NORMAL_TO_UP, OnUpdateNormalToVector)
+	ON_UPDATE_COMMAND_UI(ID_RV2001_NORMAL_TO_RIGHT, OnUpdateNormalToVector)
 	ON_COMMAND(ID_POPUP_FUNCTIONS_ROTATESELECTION, OnRotateSelection)
 	ON_COMMAND(ID_POPUP_FUNCTIONS_RESETALLTEXTURECOORDINATES, OnResetAllTextureCoords)
 	ON_COMMAND(ID_EDIT_UNDO, OnEditUndo)
@@ -2320,6 +2320,155 @@ void CRegionView::OnMapTextureCoords()
 
 
 
+// 0x4580b7: 2001's; the name is ours. The first selected poly, or NULL.
+CEditPoly* CRegionView::GetFirstSelectedPoly()
+{
+	CMoArray<CEditPoly*>	polies;
+
+	polies.SetCacheSize(1);
+	GetSelectedPolies(polies);
+
+	return (polies.GetSize() == 0) ? NULL : polies[0];
+}
+
+
+// 0x45811d: 2001's; the name is ours. Puts the three values on the
+// clipboard as text, through a hidden edit control.
+static void CopyVectorToClipboard( float fX, float fY, float fZ )
+{
+	CEdit	edit;
+	CRect	rect;
+
+	edit.Create( 0, rect, AfxGetMainWnd(), 0 );
+
+	CString str;
+	str.Format( "%.4f %.4f %.4f", fX, fY, fZ );
+	edit.SetWindowText( str );
+	edit.SetSel( 0, -1 );
+	edit.Copy();
+}
+
+
+// 0x4581e3: 2001's; the names are ours. The angles (in degrees, 0 to 360)
+// that turn the forward vector to vNormal: fYaw about the up axis, then
+// fPitch about the right axis. fRoll is 0. The rotation for fPitch is made
+// and not used.
+static void NormalToAngles( const LTVector &vNormal, float &fYaw, float &fPitch, float &fRoll )
+{
+	LTVector	vDir = vNormal;
+	LTVector	vUp(0.0f, 1.0f, 0.0f);
+	LTVector	vRight;
+	LTMatrix	mRot;
+	float		fLen;
+
+	vRight = vDir.Cross(vUp);
+	fRoll = 0.0f;
+
+	fLen = fabs(vDir.z);
+	if( fLen > 0.0001f )
+		fYaw = atan2(vDir.x, vDir.z);
+	else
+		fYaw = 0.0f;
+
+	vUp.Init(0.0f, 1.0f, 0.0f);
+	gr_SetupRotationAroundVector( &mRot, vUp, -fYaw );
+	mRot.Apply( vDir );
+	vDir.Norm();
+
+	fLen = fabs(vDir.z);
+	if( fLen > 0.0001f )
+		fPitch = -atan2(vDir.y, vDir.z);
+	else
+		fPitch = 0.0f;
+
+	vRight.Init(1.0f, 0.0f, 0.0f);
+	gr_SetupRotationAroundVector( &mRot, vRight, -fPitch );
+
+	fYaw *= 57.29578f;
+	fPitch *= 57.29578f;
+	fRoll *= 57.29578f;
+
+	if( fYaw < 0.0f )
+		fYaw += 360.0f;
+	if( fPitch < 0.0f )
+		fPitch += 360.0f;
+	if( fRoll < 0.0f )
+		fRoll += 360.0f;
+}
+
+
+// 0x458394: 2001's; the name is ours.
+void CRegionView::OnNormalToForward()
+{
+	CEditPoly *pPoly = GetFirstSelectedPoly();
+
+	if( pPoly )
+	{
+		LTVector	vNormal = pPoly->Normal();
+		float		fYaw, fPitch, fRoll;
+
+		NormalToAngles( vNormal, fYaw, fPitch, fRoll );
+		CopyVectorToClipboard( fYaw, fPitch, fRoll );
+	}
+}
+
+
+// 0x4583e6: 2001's; the name is ours.
+void CRegionView::OnNormalToUp()
+{
+	CEditPoly *pPoly = GetFirstSelectedPoly();
+
+	if( pPoly )
+	{
+		LTVector	vNormal = pPoly->Normal();
+		float		fYaw, fPitch, fRoll;
+
+		NormalToAngles( vNormal, fYaw, fRoll, fPitch );
+
+		fRoll += 90.0f;
+		if( fRoll >= 360.0f )
+			fRoll -= 360.0f;
+
+		CopyVectorToClipboard( fYaw, fRoll, fPitch );
+	}
+}
+
+
+// 0x458463: 2001's; the name is ours.
+void CRegionView::OnNormalToRight()
+{
+	CEditPoly *pPoly = GetFirstSelectedPoly();
+
+	if( pPoly )
+	{
+		LTVector	vNormal = pPoly->Normal();
+		float		fYaw, fPitch, fRoll;
+
+		NormalToAngles( vNormal, fRoll, fYaw, fPitch );
+
+		fRoll -= 90.0f;
+		if( fRoll < 0.0f )
+			fRoll += 360.0f;
+
+		if( fYaw > 180.0f )
+			fYaw -= 360.0f;
+
+		fPitch = -fYaw;
+		if( fPitch < 0.0f )
+			fPitch += 360.0f;
+
+		CopyVectorToClipboard( fRoll, 0.0f, fPitch );
+	}
+}
+
+
+// 0x45851f: 2001's; the name is ours.
+void CRegionView::OnUpdateNormalToVector(CCmdUI* pCmdUI)
+{
+	pCmdUI->Enable( GetEditMode() == GEOMETRY_EDITMODE );
+}
+
+
 void CRegionView::OnRotateSelection() 
 {
 	CRotateSelection dlg;
@@ -2355,9 +2504,9 @@ void CRegionView::OnRotateSelection()
 		vRotationVector.Norm( );
 		vRotationCenter = GetRegion()->m_vMarker;
 
-		//now setup the rotation matrix. Note the use of the negative angle, this is
-		//to cause the rotation to be clockwise which the artists requested.
-		gr_SetupRotationAroundVector(&matRot, vRotationVector, -rRotation);
+		// talon: 2001's (0x458674) uses the angle as it is; Build 69 negates
+		// it, for a clockwise rotation.
+		gr_SetupRotationAroundVector(&matRot, vRotationVector, rRotation);
 
 		// Setup undos...
 		for(i=0; i < pRegion->m_Selections; i++)
@@ -2368,7 +2517,7 @@ void CRegionView::OnRotateSelection()
 		// Loop over all selected nodes...
 		for( i = 0; i < pRegion->m_Selections.GetSize( ); i++ )
 		{
-			pRegion->m_Selections[i]->Rotate( matRot, vRotationCenter );
+			RotateNode( pRegion->m_Selections[i], matRot, vRotationCenter );
 			
 			if(pRegion->m_Selections[i]->GetType() == Node_Brush)
 			{
@@ -2382,6 +2531,54 @@ void CRegionView::OnRotateSelection()
 		GetRegionDoc()->UpdateSelectionBox();
 
 		EndWaitCursor( );
+	}
+}
+
+
+// 0x458774: 2001's; the name is ours (Build 69 has CWorldNode::Rotate).
+// A brush turns its points and the texture space of its polies; an object
+// turns its position only (its rotation does not change).
+void CRegionView::RotateNode( CWorldNode *pNode, LTMatrix &mRot, LTVector &vCenter )
+{
+	uint32		i;
+
+	if( pNode->GetType() == Node_Brush )
+	{
+		CEditBrush *pBrush = pNode->AsBrush();
+
+		for( i=0; i < pBrush->m_Points; i++ )
+		{
+			CEditVert &vert = pBrush->m_Points[i];
+
+			vert -= vCenter;
+			mRot.Apply( vert );
+			vert += vCenter;
+		}
+
+		for( i=0; i < pBrush->m_Polies; i++ )
+		{
+			CEditPoly *pPoly = pBrush->m_Polies[i];
+
+			if( pPoly->m_Unknown_70 )
+			{
+				LTVector vO, vP, vQ;
+
+				pPoly->UpdatePlane();
+				mRot.Apply( pPoly->P, vP );
+				mRot.Apply( pPoly->Q, vQ );
+				vO = pPoly->O - vCenter;
+				mRot.Apply( vO );
+				pPoly->SetTextureSpace( vO + vCenter, vP, vQ );
+			}
+		}
+	}
+	else if( pNode->GetType() == Node_Object )
+	{
+		LTVector &vPos = pNode->GetPos();
+
+		vPos -= vCenter;
+		mRot.Apply( vPos );
+		vPos += vCenter;
 	}
 }
 
