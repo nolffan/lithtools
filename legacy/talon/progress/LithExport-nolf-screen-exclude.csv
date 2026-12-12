@@ -1,0 +1,2 @@
+addr,reason
+0x1005697a,"NOT GAME CODE: the linker's import thunks, 61 of them (6 bytes each, `jmp [__imp_]`, ff 25) from 0x1005697a to 0x10056ae8: 47 for SAA.dll (the first, jmp [0x100cc5c8], is SAA_cusvalGetStringValue), 7 for KERNEL32.dll and 7 for USER32.dll (the last, jmp [0x100cc6d8], is DialogBoxParamA). They follow transformmaker.obj's last function (0x10056940, ret 4 at 0x1005696c, then int3 padding). progress.py makes this start from the remainder of the 0x10056940 row; the enumerator has no row here"
