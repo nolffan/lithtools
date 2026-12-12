@@ -613,6 +613,10 @@ SOURCE=.\dlgs\PropPageOptionsRun.cpp
 # End Source File
 # Begin Source File
 
+SOURCE=.\Dlgs\QuickHelpDlg.cpp
+# End Source File
+# Begin Source File
+
 SOURCE=.\RegionEdit\Refs.cpp
 # End Source File
 # Begin Source File
