@@ -22,10 +22,10 @@
 // counts 0x48d6c0..0x48d6c8 (g_nEditFront first). The
 // 2001 CEditVert has no colour, and the two-array SplitPoly interpolates
 // none (0x418e10).
-// talon: not in Processor.dsp yet. Linked where the file order puts it,
-// GetPolySide matches, but the link then keeps PrePoly.obj's copy of the
-// folded CMoArray<CEditVert>/<CPolyVert>::_AllocateTArray instead of
-// BasePoly.obj's, which make progress counts as one more unplaced function.
+// talon: only the brush splitter and BSP code of EditBrush.cpp calls
+// these three, and nothing calls that code. The link keeps it because the
+// exception tables of its functions with an EH frame are in .data1, which
+// is not a COMDAT (EditBrush.cpp).
 
 // Includes....
 #include "bdefs.h"

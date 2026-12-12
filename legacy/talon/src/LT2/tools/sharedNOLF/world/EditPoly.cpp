@@ -55,13 +55,44 @@ CVector g_RightVectors[] =
 #define NUM_TEXTURE_PLANES	(sizeof(g_TexturePlanes) / sizeof(CVector))
 
 
+#ifndef TOOLS_2000
+// talon: NOLF's (0x41aaa0, out of line: the constructors have EH frames).
+// The vectors are set member by member: it calls no inline (Init would be
+// called out of line beside the constructors' /Ob0 code). The statements
+// are in the order that gives the image's stores.
+inline void CEditPoly::CommonConstructor( )
+{
+	m_pTextureName			= "Default";
+	m_Unknown_70			= 1;
+	m_pUser1				= NULL;
+	m_Unknown_78			= 0;
+	m_pBrush				= NULL;
+	m_Side1				= NULL;
+	m_Side0				= NULL;
+	m_SurfaceFlags			= 0;
+
+	m_Ambient[2]			= 0;
+	m_Ambient[1]			= 0;
+	m_Ambient[0]			= 0;
+
+	P.y = 0.0f;
+	P.z = 0.0f;
+	Q.x = 0.0f;
+	Q.y = 0.0f;
+	O.x = 0.0f;
+	O.y = 0.0f;
+	O.z = 0.0f;
+	P.x = 1.0f;
+	Q.z = 1.0f;
+}
+#else
 inline void CEditPoly::CommonConstructor( )
 {
 	m_pUser1				= NULL;
 	m_Unknown_78			= 0;
 	m_pBrush				= NULL;
-	m_Unknown_30			= 0;
-	m_Unknown_2c			= 0;
+	m_Side1				= NULL;
+	m_Side0				= NULL;
 
 	m_pTextureName			= "Default";
 	m_SurfaceFlags			= 0;
@@ -75,12 +106,22 @@ inline void CEditPoly::CommonConstructor( )
 	m_Ambient[1]			= 0;
 	m_Ambient[0]			= 0;
 }
+#endif
 
 
 // CEditPoly::CEditPoly (0x40f7c0).
 CEditPoly::CEditPoly()
 {
 	CommonConstructor( );
+}
+
+
+// talon: NOLF's (0x419b40; SimpleSplitBrush calls it, 0x412fce): Build
+// 69's.
+CEditPoly::CEditPoly( CEditPoly *pCopyFrom )
+{
+	CommonConstructor( );
+	CopyEditPoly( pCopyFrom );
 }
 
 
@@ -109,8 +150,8 @@ void CEditPoly::Term()
 {
 	DeleteAndClearArray(m_Triangles);
 	m_Indices.SetSize(0);
-	m_Unknown_30 = 0;
-	m_Unknown_2c = 0;
+	m_Side1 = NULL;
+	m_Side0 = NULL;
 }
 
 
@@ -313,4 +354,27 @@ void CEditPoly::Flip()
 
 	Normal() = -Normal();
 	Dist() = -Dist();
+}
+
+
+// talon: NOLF's (0x41a610). Not Build 69's (CTexturedPlane's): it keeps the
+// lengths of P and Q and makes Q perpendicular to P.
+// talon: retail bug (RETAIL_BUGS.md): it subtracts the dot product from each
+// component of Q (0x41a74a), not P times the dot product.
+void CEditPoly::SetTextureSpace( LTVector newO, LTVector newP, LTVector newQ )
+{
+	O = newO;
+	P = newP;
+	Q = newQ;
+
+	double pMag = P.Mag();
+	double qMag = Q.Mag();
+
+	P.Norm();
+	Q.Norm();
+	Q -= P.Dot(Q);
+	Q.Norm();
+
+	P *= pMag;
+	Q *= qMag;
 }

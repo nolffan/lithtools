@@ -34,14 +34,14 @@
 #include "presurface.h"
 #include "de_mainworld.h"
 
-// talon: STLport's, for the icl objects. PreWorld.cpp, built with the SGI
-// STL (lithshared/stl_sgi, which has neither), uses neither, and Visual
-// C++'s own would add their locale initializers to its object (std::ctype's
-// id: the image has none).
-#ifndef __STL_SGI_3_2
-#include <string>
-#include <vector>
-#endif
+// talon: no <string> or <vector> (Build 69's header has both). No source
+// of the processor uses them, and the image has no STL string code: with
+// STLport's <string>, every icl object emits __stl_throw_length_error,
+// basic_string's constructor, length_error and the node allocator out of
+// line, and its .data1 exception tables keep them in the link (they were
+// 32 functions of ours that no shipped function is placed for). Visual
+// C++'s own would add their locale initializers (std::ctype's id: the
+// image has none). PreWorld.cpp has the SGI STL (lithshared/stl_sgi).
 
 #define MAINWORLD_MODEL_NAME		"MAIN_WORLD"
 #define DEFAULT_CONVEX_THRESHOLD	0.0001f

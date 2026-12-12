@@ -93,6 +93,7 @@
 			
 			void					RemovePolyVerts( CMoDWordArray &indices, CMoArray<CEditPoly*> &exclude, CMoArray<CEditPoly*> &changedPolies );
 			void					RemoveVertex( WORD iVert );	// talon: a WORD (0x41407a)
+			void					RemoveUnusedVerts();	// talon: NOLF's (0x414200)
 			void					RemoveExtraEdges( CReal normalThresh, CReal distThresh );
 			void					RemoveDuplicatePoints( CReal distThresh );
 			void					ChangeVertexReferences( uint32 from, uint32 to );
@@ -100,7 +101,21 @@
 
 		public:
 			
-			CEditPoly*				JoinPolygons( CEditPoly *pPoly1, CEditPoly *pPoly2, uint32 v1, uint32 v2 );
+			// talon: NOLF's (0x414670): WORD indices, as the 1998 one's.
+			CEditPoly*				JoinPolygons( CEditPoly *pPoly1, CEditPoly *pPoly2, WORD v1, WORD v2 );
+
+#ifndef TOOLS_2000
+			// talon: NOLF's BSP code (0x414a40..0x4157c0), the 1998 one's
+			// (TProcessor's EditBrush.h) with the region for the brushes it
+			// makes and destroys. Nothing calls it; the names are ours. Not
+			// in the 2000 tools (LandExport).
+			BOOL					CarveBrush( CEditRegion *pRegion, CEditBrush *pToSplit, CEditBrush *pCutter, CMoArray<CEditBrush*> &outside );
+			CEditBrush*				SplitBrushPolies( CEditBrush *pSrc, CEditBrush *pCutter, BOOL bKeep[2], uint32 startIndex[2] );
+			void					SplitPolyList( CEditPoly *pRoot, CEditBrush *pBrush, CMoArray<CEditPoly*> &polies, CMoArray<CEditPoly*> outSides[2] );
+			CEditBrush*				MakeBspBrush();
+			CEditPoly*				BuildBsp( CEditBrush *pBrush, CMoArray<CEditPoly*> &polies, CMoArray<CEditPoly*> &nodes );
+			CEditPoly*				ChooseRoot( CEditBrush *pBrush, CMoArray<CEditPoly*> &polies, CMoArray<CEditPoly*> sides[2] );
+#endif
 
 			//called to update all bounding volume information
 			void					UpdateBoundingInfo()		{ UpdateBSphere(); }
@@ -132,7 +147,7 @@
 			// talon: the 2001 layout, from CEditBrush() (0x40d6f0; sizeof 0xb0 by
 			// the operator new of 0x40d826 and 0x4107b2): the polies at +0x60,
 			// the points at +0x74, a bounding box at +0x88 (its constructor zeroes
-			// six floats), the region index, the colour at +0xa4, the region at
+			// six floats), the region index, the colour at +0xa4, the BSP root at
 			// +0xa8 (set NULL), and a dword at +0xac that the constructor sets to 1
 			CMoArray<CEditPoly*>	m_Polies;
 			CEditVertArray			m_Points;
@@ -146,14 +161,16 @@
 			// The brush display color.
 			uint8					r, g, b;
 
-			//the region that holds this brush
-			CEditRegion*			m_pRegion;
+			// talon: 0xa8: the root of the brush's BSP of polies (the
+			// 1998 one's name), not Build 69's region: MakeBspBrush sets it
+			// (0x4151eb) and CarveBrush walks it (0x414a85).
+			CEditPoly*				m_pBspTree;
 
 			uint32					m_Unknown_ac;
 		
 		protected:
-			//don't allow the copy constructor
-			CEditBrush( CEditBrush& pCopyFrom )	{}
+			// talon: NOLF's is out of line (0x413610): CopyEditBrush.
+			CEditBrush( CEditBrush& copyFrom );
 
 #ifdef DIRECTEDITOR_BUILD
 		// Notification that a property of this object has changed

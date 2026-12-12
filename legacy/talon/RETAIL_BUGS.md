@@ -385,6 +385,28 @@ processor closes it.
 
 Not fixed yet.
 
+### NOLF's texture space setup does not make Q perpendicular to P
+
+NOLF's Processor.exe 0x41a74a (CEditPoly::SetTextureSpace,
+src/LT2/tools/sharedNOLF/world/EditPoly.cpp; identical). To make Q
+perpendicular to P, it subtracts the dot product of P and Q from each
+component of Q. It must subtract P times the dot product. Only MakeCap
+calls it, and nothing calls MakeCap, so it does not show.
+
+Not fixed yet.
+
+### NOLF's brush split leaks memory
+
+NOLF's Processor.exe 0x412dbb (MakeCap,
+src/LT2/tools/sharedNOLF/world/EditBrush.cpp; near): it deletes the front
+piece of a split cap through the non-virtual deleting destructor of
+CBasePoly, so the m_Triangles of the poly leak. 0x414c1b
+(CEditBrush::SplitBrushPolies, the name ours; near): the first
+`new CEditBrush` is never used or freed. TProcessor has the same two bugs.
+Nothing in the processor calls this code, so it does not show.
+
+Not fixed yet.
+
 ### SaveDATFile's rename error messages are garbled
 
 AvP2's Processor.exe 0x4415a0 and 0x4417c5 (SaveDATFile, Processing.cpp;
