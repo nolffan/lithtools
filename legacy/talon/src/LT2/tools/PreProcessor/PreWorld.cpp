@@ -1552,6 +1552,14 @@ bool AreSurfacesEqual(CPreSurface *pSurface1, CPreSurface *pSurface2)
 // and root (worse: 191). Also left: the texture-name loop spills
 // textureName-1 (shipped rematerialises it; three spellings tried), and the
 // frame is 0x3a0 against 0x3a4 (one 4-byte local short).
+// Measured (round 3, dead inline calls as probes): the third destructor
+// is the first to lose budget (3 probes: Term called), the m_Unknown_04
+// InsertAfter only flips to a call with 6 probes placed after its loop
+// (none flips it before the loop or inside it, and its list type does not
+// matter). So the shipped function had more budget left for the
+// destructor and less for that InsertAfter: the two cannot be reached by
+// spending budget, only by a source difference we have not found. AddTail
+// there expands the destructor but calls SetCacheSize (callseq 197).
 // ----------------------------------------------------------------------- //
 
 
