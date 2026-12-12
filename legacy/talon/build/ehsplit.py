@@ -183,19 +183,32 @@ def split(normal, ob0, emits=()):
             raise SystemExit("ehsplit: %s differs between the compiles" % name.decode())
     nf, bf = functions(n), functions(b)
     skip = initializers(n) | initializers(b)
-    # EH-framed in the /Ob0 compile; and a deleting destructor that calls
-    # an EH-framed destructor out of line in the normal compile. The image's
-    # calls the destructor and CObject::operator delete out of line
-    # (CPreProcessorThread's, 0x442ba0, which its vtable 0x48a140 holds).
-    # Not one that is EH-framed only in the normal compile, where the
-    # destructor is inlined: CProcessingOptionsDlg's (0x453f10, vtable
-    # 0x48a350) calls the destructor but has operator delete inlined,
-    # which neither compile gives, and its /Ob0 form looks like 0x442ba0.
+    # EH-framed in the /Ob0 compile; and two kinds of deleting destructor,
+    # whose image's call the destructor out of line:
+    # - one that calls an EH-framed destructor out of line in the normal
+    #   compile. The image's calls CObject::operator delete out of line
+    #   too (CPreProcessorThread's, 0x442ba0, which its vtable 0x48a140
+    #   holds), as the /Ob0 compile does.
+    # - one that is EH-framed only in the normal compile, where the frame is
+    #   the inlined destructor's, if its /Ob0 form calls the global operator
+    #   delete (SSFile's, 0x456ad0..). Not if it calls a class's operator
+    #   delete: CProcessingOptionsDlg's (0x453f10, vtable 0x48a350) has
+    #   CObject's inlined, which neither compile gives, and its /Ob0 form
+    #   has the same bytes as 0x442ba0.
     framed = eh_framed(n, skip)
     classes = {f[3:f.rindex(b"@@") + 2] for f in framed | eh_framed(b, skip)
                if f.startswith(b"??1") and b"@@" in f}
-    dtors = {f for f in nf if f.startswith((b"??_G", b"??_E")) and
+    deleting = (b"??_G", b"??_E")
+    dtors = {f for f in nf if f.startswith(deleting) and
              f not in framed and f[4:].startswith(tuple(classes))}
+
+    def member_delete(name):
+        num = b.syms[bf[name]][2]
+        return any(b.syms[r[1]] is not None and b.syms[r[1]][0].startswith(b"??3") and
+                   not b.syms[r[1]][0].startswith(b"??3@")
+                   for r in b.secs[num - 1]["relocs"])
+    dtors |= {f for f in framed if f.startswith(deleting) and f in bf
+              and not member_delete(f)}
     take = sorted((eh_framed(b, skip) | dtors) & set(nf) & set(bf))
 
     # named symbols of n, a definition preferred
