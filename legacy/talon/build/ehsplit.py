@@ -15,8 +15,12 @@ compile's code, and everything else the normal compile's:
 
   - a function is EH-framed when its section has a relocation to
     __except_list (icl's frame links itself into fs:0's chain through
-    it); only ordinary functions (COMDAT NODUPLICATES) are taken, and
-    never a static initializer (one .CRT$XCU names);
+    it); ordinary functions (COMDAT NODUPLICATES) and the out-of-line
+    copies of inlines (COMDAT ANY: a template's constructor or
+    destructor, PVSInfo's) that this object has are taken, and never a
+    static initializer (one .CRT$XCU names). The image's EH-framed
+    copies have nothing inlined into them either (ObjectBank's
+    destructor 0x410450, PVSInfo's constructor 0x451f50);
   - each one's section is replaced in place by the /Ob0 one, which brings
     the symbols the /Ob0 compile defines in it (its $Bn$EH handler thunk,
     a $$1 body), its relocations remapped into this object;
@@ -45,7 +49,7 @@ import struct
 import sys
 
 COMDAT = 0x1000
-SEL_NODUP, SEL_ASSOC = 1, 5
+SEL_NODUP, SEL_ANY, SEL_ASSOC = 1, 2, 5
 
 
 class Obj:
@@ -155,7 +159,7 @@ def eh_framed(o, skip):
     out = set()
     for name, k in functions(o).items():
         num = o.syms[k][2]
-        if name in skip or o.syms[k][1] != 0 or o.selection(num) != SEL_NODUP:
+        if name in skip or o.syms[k][1] != 0 or o.selection(num) not in (SEL_NODUP, SEL_ANY):
             continue
         if any(r[1] in exc for r in o.secs[num - 1]["relocs"]):
             out.add(name)
