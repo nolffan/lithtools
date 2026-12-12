@@ -1,0 +1,3 @@
+addr,reason
+0x1000ec32,"NOT A FUNCTION: interior block of 0x1000ec20: 0x1000ec30 `sub eax,ebx` (2b c3) falls through into 0x1000ec32; nothing calls or jumps to 0x1000ec32 from outside it and no copy of the address is in the file. 0x1000ec20 is SkyPointer::EngineMessageFn"
+0x100116b0,"NOT GAME CODE: the linker's import thunk for GetSaveFileNameA (comdlg32.dll), jmp [0x10024170] (ff 25 70 41 02 10), the import address of GetSaveFileNameA. init calls it at 0x10008c11"

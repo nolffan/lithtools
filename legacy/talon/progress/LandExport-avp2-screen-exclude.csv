@@ -1,0 +1,5 @@
+addr,reason
+0x1000eadf,"NOT A FUNCTION: interior block of 0x1000e950: 0x1000eadb `lea edx,[esp+0x3c]` (8d 54 24 3c) falls through into 0x1000eadf; nothing calls or jumps to 0x1000eadf from outside it and no copy of the address is in the file. The enumerator took it as a call target from the byte e8 at 0x100011f2, which is the operand of `mov ebp,eax` (8b e8) at 0x100011f1. 0x1000e950 is DemoSkyWorldModel::EngineMessageFn"
+0x1000efa2,"NOT A FUNCTION: interior block of 0x1000ef90: 0x1000efa0 `sub eax,ebx` (2b c3) falls through into 0x1000efa2; nothing calls or jumps to 0x1000efa2 from outside it and no copy of the address is in the file. 0x1000ef90 is SkyPointer::EngineMessageFn"
+0x1000f7a8,"NOT A FUNCTION: interior block of 0x1000f790: 0x1000f7a6 `mov eax,ebx` (8b c3) falls through into 0x1000f7a8; nothing calls or jumps to 0x1000f7a8 from outside it and no copy of the address is in the file. 0x1000f790 is GenericObject::EngineMessageFn"
+0x100117e0,"NOT GAME CODE: the linker's import thunk for GetSaveFileNameA (comdlg32.dll), jmp [0x10024170] (ff 25 70 41 02 10), the import address of GetSaveFileNameA. init calls it at 0x10008ea1"
