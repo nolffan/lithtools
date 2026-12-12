@@ -1303,6 +1303,8 @@ void CEditRegion::UpdatePolyTriangles()
 }
 
 
+// talon: 2001 (0x428c06): the 1998 one's, with each brush's own box (no
+// CalcBoundingBox in 2001). DoCarveOperation calls it.
 void CEditRegion::GetBoxIntersectBrushes( CEditBrush *pTestBrush, CMoArray<CEditBrush*> &intersects )
 {
 	LPOS pos;
@@ -1311,16 +1313,13 @@ void CEditRegion::GetBoxIntersectBrushes( CEditBrush *pTestBrush, CMoArray<CEdit
 	intersects.Term();
 	intersects.SetCacheSize( 100 );
 
-	//get the source object's bounding box
-	CBoundingBox SrcBox = pTestBrush->CalcBoundingBox();
-
-	for(pos=m_Brushes; pos; )
+	for( pos=m_Brushes; pos; )
 	{
 		pBrush = m_Brushes.GetNext(pos);
 
-		if(pBrush != pTestBrush)
+		if( pBrush != pTestBrush )
 		{
-			if( SrcBox.Intersects(pBrush->CalcBoundingBox()) )
+			if( pBrush->m_BoundingBox.Intersects(pTestBrush->m_BoundingBox) )
 				intersects.Append(pBrush);
 		}
 	}
@@ -3044,8 +3043,8 @@ void CEditRegion::AddBrush(CEditBrush* pBrush)
 	//add it to our list
 	m_Brushes.AddTail(pBrush);
 
-	//have the brush refer to us
-	pBrush->m_pRegion = this;
+	// talon: no region pointer in the 2001 brush (its +0xac is the root
+	// of its BSP, CEditBrush::m_pBspTree)
 }
 
 
@@ -3057,9 +3056,6 @@ void CEditRegion::RemoveBrush(CEditBrush* pBrush)
 
 	ASSERT(lFound);
 	m_Brushes.RemoveAt(lFound);
-
-	//clear the brush's reference to us
-	pBrush->m_pRegion = NULL;
 }
 
 

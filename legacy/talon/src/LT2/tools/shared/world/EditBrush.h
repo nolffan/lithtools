@@ -78,7 +78,6 @@
 			void					RemoveUnusedVerts();
 			void					FlipNormals();			// Flips all of the polygons
 			void					UpdatePlanes();		
-			CBoundingBox			CalcBoundingBox();
 
 			// talon: 2001's (0x4210f5; the name is ours): every poly's
 			// triangles (CEditPoly::UpdateTriangles).
@@ -87,6 +86,14 @@
 			// talon: 2001's (0x4206ef; the name is ours): TRUE when a vertex
 			// is more than 0.1 in front of the plane of a poly.
 			BOOL					IsConcave();
+
+			// talon: 2001's BSP code (0x421d2b..0x422166), NOLF's processor's
+			// (sharedNOLF/world/EditBrush.cpp): the names are ours (the 1998
+			// one's). CarveBrush reads nothing of this.
+			BOOL					CarveBrush( CEditRegion *pRegion, CEditBrush *pToSplit, CEditBrush *pCutter, CMoArray<CEditBrush*> &outside );
+			CEditBrush*				MakeBspBrush();
+			CEditPoly*				BuildBsp( CEditBrush *pBrush, CMoArray<CEditPoly*> &polies, CMoArray<CEditPoly*> &nodes );
+			CEditPoly*				ChooseRoot( CEditBrush *pBrush, CMoArray<CEditPoly*> &polies, CMoArray<CEditPoly*> sides[2] );
 #endif
 
 
@@ -109,7 +116,9 @@
 			//this will add a vertex to the list, unless it can find one that is within
 			//fThreshold distance of the one trying to be added, in which case it will use that
 			//point
-			uint32					AddVertOrGetClosest(const LTVector& vPos, CReal fThreshold);
+			// talon: 2001 (0x42142f): the position by value, and a WORD
+			// index (`ret $0x10`, `mov %di,%ax`).
+			WORD					AddVertOrGetClosest(CVector vPos, CReal fThreshold);
 			
 			void					RemovePolyVerts( CMoDWordArray &indices, CMoArray<CEditPoly*> &exclude, CMoArray<CEditPoly*> &changedPolies );
 			void					RemoveVertex( uint32 iVert );
@@ -152,7 +161,7 @@
 			// talon: the 2001 layout, from CEditBrush() (0x40d6f0; sizeof 0xb0 by
 			// the operator new of 0x40d826 and 0x4107b2): the polies at +0x60,
 			// the points at +0x74, a bounding box at +0x88 (its constructor zeroes
-			// six floats), the region index, the colour at +0xa4, the region at
+			// six floats), the region index, the colour at +0xa4, the BSP root at
 			// +0xa8 (set NULL), and a dword at +0xac that the constructor sets to 1
 			CMoArray<CEditPoly*>	m_Polies;
 			CEditVertArray			m_Points;
@@ -166,8 +175,10 @@
 			// The brush display color.
 			uint8					r, g, b;
 
-			//the region that holds this brush
-			CEditRegion*			m_pRegion;
+			// talon: the root of the brush's BSP of polies (the 1998 one's
+			// name), not Build 69's region: MakeBspBrush sets it (0x421e75)
+			// and CarveBrush walks it (0x421d5e).
+			CEditPoly*				m_pBspTree;
 
 			uint32					m_Unknown_ac;
 		

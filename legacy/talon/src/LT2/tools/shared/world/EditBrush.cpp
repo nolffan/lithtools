@@ -34,7 +34,7 @@ CEditBrush::CEditBrush()
 	m_Type			= Node_Brush;
 
 	m_Unknown_ac	= 1;		// talon: 0x40d7cf
-	m_pRegion		= NULL;
+	m_pBspTree		= NULL;
 
 	m_Polies.SetCacheSize( 15 );
 	m_Points.SetCacheSize( 15 );

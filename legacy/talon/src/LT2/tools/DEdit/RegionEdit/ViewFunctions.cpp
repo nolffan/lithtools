@@ -2399,7 +2399,10 @@ void CRegionView::DoImportTerrainMap( CEditBrush *pBrush, CString &pathName )
 	ASSERT( pParent );
 
 	// Get x, y, z extents of brush...
-	CBoundingBox BBox = pBrush->CalcBoundingBox();
+	// talon: 2001 (0x46a407): no CalcBoundingBox; the brush's own box, after
+	// UpdateBoundingInfo
+	pBrush->UpdateBoundingInfo();
+	CBoundingBox &BBox = pBrush->m_BoundingBox;
 
 	x_min = BBox.m_Min.x;
 	y_min = BBox.m_Min.y;
