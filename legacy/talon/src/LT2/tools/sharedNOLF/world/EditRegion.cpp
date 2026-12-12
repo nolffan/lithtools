@@ -557,10 +557,11 @@ void CEditRegion::ClearSelections()
 }
 
 
-#ifdef TOOLS_2000
 // talon: the 2000 file (both LandExport images: AvP2 0x10005890 and
 // 0x100058b0, NOLF 0x10005860 and 0x10005880; SetupWorldNodeFromClass
-// calls it): Build 69's, as DEdit's.
+// calls it): Build 69's, as DEdit's. NOLF's processor has them too
+// (FindNodeByName 0x41c440, RecurseAndFindNodeByName 0x41ab90), for its
+// SetupWorldNodeFromClass (EditObjects.cpp).
 static CWorldNode* RecurseAndFindNodeByName(CWorldNode *pRoot, char *pName);
 
 CWorldNode* CEditRegion::FindNodeByName(char *pName)
@@ -592,4 +593,3 @@ static CWorldNode* RecurseAndFindNodeByName(CWorldNode *pRoot, char *pName)
 
 	return NULL;
 }
-#endif // TOOLS_2000

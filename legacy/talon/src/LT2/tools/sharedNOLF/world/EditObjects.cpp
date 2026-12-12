@@ -29,9 +29,7 @@
 #include "editobjects.h"
 #include "editplane.h"
 #include "stringholder.h"
-#ifdef TOOLS_2000
 #include "editregion.h"
-#endif
 
 
 // The basic properties (0x47e488, 0x47e48c, 0x47e490), and the dummies, whose
@@ -74,12 +72,15 @@ CBaseProp* CreatePropFromCode( int code, char *pName )
 }
 
 
-#ifdef TOOLS_2000
 // talon: the 2000 file has the class setup functions here (both LandExport
 // images: AvP2 0x100034a0..0x10003a50, NOLF 0x100034f0..0x10003aa0; called
 // by LandExport.cpp), Build 69's without the DirectEditor parts; the 2001
 // processor has none of them but SetupWorldNode (below). SetupNewProp
 // copies the default vectors with VEC_COPY (field by field, 0x1000354f).
+// talon: NOLF's processor has them too (SetupNewProp 0x416fc0,
+// FindPropInList 0x4170b0, GetClassDefProps 0x417110,
+// SetupWorldNodeFromClass 0x417450). Nothing calls them there: the link
+// keeps them through the exception tables of the two with an EH frame.
 
 void SetupNewProp(CBaseProp *pProp, PropDef *pVar)
 {
@@ -273,6 +274,7 @@ BOOL SetupWorldNodeFromClass(
 }
 
 
+#ifdef TOOLS_2000
 BOOL SetupWorldNode(const char *pClassName, CWorldNode *pNode, CEditRegion *pRegion)
 {
 	return TRUE;
