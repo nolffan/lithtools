@@ -195,7 +195,7 @@ their object.
 | 0x00401000..0x004039b0 | 49 | 10,672 | Shared\BasePoly.cpp | g_GenerateNormal<CBasePoly> first (0x4010c0; 0x401000 and 0x401060 are not in the table: the STL lexicographical_compare for bool and lexicographical_compare_3way for char*), CBasePoly's normal and center (0x4010c0), the poly vertex accessors (0x403790); CMoArray<WORD> (0x401260..), the CMoArray<BYTE> copies that memoryio.h gives (0x401500..0x4015a0), CVector::Norm (0x4015d0); it also has the bdefs globals g_DebugLevel and g_ReturnErrString. Row 0x401f60 has five functions (RemoveCollinearVertices .. Flip) |
 | 0x004039b0..0x00405cd0 | 63 | 8,992 | PreProcessor\BrushToWorld.cpp | DeleteAndClearArray over CPreLeafList's array first (0x4039b0; its ??_G 0x405c20 and element destructor 0x405c50 are at the end); "Creating temp brushes" .. "%d polies left." (0x404f20); "Bad poly found" (SplitPoly.h, 0x404490); GetPolySide (0x403ff0) is 4 rows and SplitPoly (0x404160) is 3 rows; its globals 0x4597b0..0x4597d0; its static initializer 0x405a90; row 0x405cc0 has BrushToWorld's last EH stub and then BspGen's first function |
 | 0x00405cd0..0x00408900 | 54 | 11,312 | PreProcessor\BspGen.cpp | SplitThreadFn first (0x405cd0, inside row 0x405cc0; ThreadedRecurseOnList pushes its address at 0x407f06); "%d polies added for lightmapping." (0x408570) |
-| 0x00408900..0x0040a880 | 43 | 8,064 | PreProcessor\BspHullMaker.cpp | "Found leak at (%.2f, %.2f, %.2f)" (0x4099d0); globals 0x459800; CPrePortal's destructor (0x40a6a0) and constructor (0x40a760), CPreLeaf's ??_G (0x40a830); 0x40a490 (a CMoArray of a 12-byte element), 0x40a860 and 0x40a870 have no caller. conparse follows at 0x40a880 |
+| 0x00408900..0x0040a880 | 43 | 8,064 | PreProcessor\BspHullMaker.cpp | "Found leak at (%.2f, %.2f, %.2f)" (0x4099d0); globals 0x459800; CPrePortal's destructor (0x40a6a0) and constructor (0x40a760), CPreLeaf's ??_G (0x40a830); 0x40a490 (a CMoArray of a 12-byte element), 0x40a860 and 0x40a870 have no caller (written: `BHM_GetDWord`, `BHM_GetWord`, names ours). conparse follows at 0x40a880 |
 | 0x0040a880..0x0040aa40 | 2 | 448 | conparse (*2001*) | cp_GetNewToken (0x40a880, static: only cp_Parse calls it) and cp_Parse (0x40a9b0, called by gettextureinfo 0x4168af); the 1998 tokenizer (quotes, no '%' and no parentheses); **written** |
 | 0x0040aa40..0x0040b3a0 | 4 | 2,400 | dtxmgr (*2001*) | dtx_Alloc (0x40aa40), dtx_Create with the DE_* codes (0x40abf0), dtx_Destroy and dtx_Save (0x40b040, 0x40b100: one row), dtx_FindSection and dtx_RemoveSection (0x40b300, 0x40b360: one row); the 1998 texture has a palette (0x408 bytes) and 4-bit alpha masks; **written** |
 | 0x0040b3a0..0x0040f3a0 | 82 | 16,384 | Shared\EditBrush.cpp | its template copies first (DeleteAndClearArray, 0x40b3a0, 0x40b3f0), CEditBrush (0xd4 bytes, constructor 0x40b580, vtable 0x455110); the debug image's EditBrush.cpp asserts |
@@ -308,7 +308,50 @@ bytes, 9.5%): zlib 63 (all but `inflate`, near), StdLith 29 (10 near: the
 targets do not change. The new target's text differences (the strings of
 the modules not yet written) are to be recorded when the branch is merged.
 
-## For the rounds
+## Coverage (2026-12-12)
+
+The unwritten and unplaced counts of TProcessor.exe are 0. These are the
+causes that we found:
+
+- **The link keeps unreferenced COMDATs.** The image has a debug
+  directory (0x453180) and a PDB path, thus the link had `/debug`, which
+  does not remove an unreferenced COMDAT. The image has functions that
+  nothing calls: 0x401000 and 0x401060 (two SGI STL functions),
+  `CBasePoly::IsConvex` (0x402100) and `GetCenterPoint` (0x4024f0),
+  `ExportMapFile` (0x413210), `ClipPortalToPortal` (0x4175a0),
+  `GetInterpolatedColor` (0x421c40), `CPrePoly::CalcArea` (0x423ad0),
+  `zlibVersion` (0x44d420) and `CAbstractIO::IsExceptionsEnabled`
+  (0x4390c0). `dsp2mk.py` removes `/debug` from the link line, thus
+  `TProcessor.dsp` also gives `/opt:noref`.
+- **Intel C/C++ 2.4 does not keep a static function that nothing calls**,
+  but it keeps an extern one, and it makes each template that a static
+  function uses. Thus the functions of the image that nothing calls are
+  extern (PreWorld's `FindSurfacePoly` 0x4248d0 and `GetVertDists`
+  0x424910; BspHullMaker's 0x40a860 and 0x40a870). BrushToWorld's
+  `CMoArray<PVector>::Insert` (0x405780), which nothing calls, comes from
+  a static function that nothing calls (`AddPoint`, name ours).
+- **PreWorld has a group of functions that nothing calls** (names ours):
+  `PolyPt` (0x425320), `RemoveUnusedSurfaces` (0x429440, the 2001 name),
+  `FloodPolies` (0x4294f0, near), `GetSurfacePolies` (0x429700),
+  `MakeEdges` (0x4298c0, near), `FindSurfaceUser` (0x42a070), and the
+  static `FindPolyEdge` (0x424670) that two of them call. `PolyEdge` is
+  16 bytes: the two point indices, then the two polies.
+- **LeakFile's path is not of PVertex.** Its `CMoArray<T>::Insert`
+  (0x418ed0) copies each element straight; PVertex's `operator=` copies
+  through a temporary (PreWorld's copy, 0x42c5d0). The leak file uses
+  `LeakVertex` (name ours), a class derived from PVector.
+- **The function table has rows that are not functions.**
+  `TProcessor-screen-exclude.csv` names, for each, the function that
+  holds it: the unwind actions and catch handlers of the EH frames
+  (each found through its FuncInfo, which the function's EH stub names),
+  rows from e8 bytes and from dwords of strings that are not code
+  pointers, and return points. `extent-splits.csv` has the starts of the
+  functions that nothing calls, which the rows before them ran over.
+
+Near, but placed: `FloodPolies` (the test of which poly of the edge is
+the other one has another branch order), `MakeEdges` (the shipped code
+compares the two point indices as `int`, ours as `WORD`).
+
 
 - The own code can become identical: it is icl 2.4's (`/O2 /Zi`), and
   `TProcessor.cpp`'s 7 functions are identical. A near is a source-shape
