@@ -609,3 +609,19 @@ ViewFunctions (0x46c536, 0x46c783, 0x46ca7c), EditRegion's empty
 property-list writers, the quick help dialog, the self-closing dialog,
 dm_CreateNormalDrawMgr, and ltaBuildTree.cpp (ModelEdit's). prefabmgr.h
 and prefabref.h stay for EditRegion's Build 69 prefab-node code.
+
+The view's message map (0x4dbb40) names the 2001 handlers. Use it to
+pair a RegionView function with its address: where our Build 69 names
+and the 2001 functions are not the same set, the scorer pairs them one
+function off (for example MakeUndoForPolygons with 0x45c78f). Handlers
+that Build 69 does not have are written with names of ours:
+OnFindConcaveBrushes (0x458c9e), OnExportQuakeMap (0x458eb5), the copy
+polygon normal commands (0x4580b7..0x45853c), OnEditSurfaceFlags and
+OnEditSurfaceColor (0x45a221, 0x45a30c), OnWorldDebugLoadLeakFile
+(0x45c28a) and OnUpdateZoneProperties (command ID 0, 0x45cc13).
+2001 rotates nodes with CRegionView::RotateNode (0x458774), not
+CWorldNode::Rotate. Open: the carve operation (0x468a81, with
+CEditRegion 0x428c06 and CEditBrush 0x421d2b, 0x421e09, 0x421ec9, which
+the scorer pairs with other names), CEditBrush 0x42142f and 0x4214d7
+(split and cap helpers), the code after the return of GetModelDims
+(0x404972).
