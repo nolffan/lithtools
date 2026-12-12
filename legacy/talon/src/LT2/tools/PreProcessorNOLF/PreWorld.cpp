@@ -2923,77 +2923,6 @@ void CPreWorld::SetPolyWorldIndices()
 
 
 // ----------------------------------------------------------------------- //
-// An ILTStream on a CAbstractIO, so the physics data can be read and
-// written with ILTStream's operators (the name is ours).
-// ----------------------------------------------------------------------- //
-
-class CAbstractIOLTStream : public CGenLTStream
-{
-public:
-
-						CAbstractIOLTStream(CAbstractIO *pFile)
-						{
-							m_pFile = pFile;
-							m_bError = FALSE;
-						}
-
-	virtual void		Release()
-	{
-		delete this;
-	}
-
-	virtual LTRESULT	Read(void *pData, uint32 size)
-	{
-		if(m_pFile->Read(pData, size))
-			return LT_OK;
-
-		m_bError = TRUE;
-		return LT_ERROR;
-	}
-
-	virtual LTRESULT	ErrorStatus()
-	{
-		return m_bError ? LT_ERROR : LT_OK;
-	}
-
-	virtual LTRESULT	SeekTo(uint32 offset)
-	{
-		if(m_pFile->SeekTo(offset))
-			return LT_OK;
-
-		m_bError = TRUE;
-		return LT_ERROR;
-	}
-
-	virtual LTRESULT	GetPos(uint32 *offset)
-	{
-		*offset = m_pFile->GetCurPos();
-		return LT_OK;
-	}
-
-	virtual LTRESULT	GetLen(uint32 *len)
-	{
-		*len = m_pFile->GetLen();
-		return LT_OK;
-	}
-
-	virtual LTRESULT	Write(const void *pData, uint32 size)
-	{
-		if(m_pFile->Write((void*)pData, size))
-			return LT_OK;
-
-		m_bError = TRUE;
-		return LT_ERROR;
-	}
-
-public:
-
-	CAbstractIO		*m_pFile;
-	BOOL			m_bError;
-};
-
-
-// ----------------------------------------------------------------------- //
 // The physics blocks.
 // ----------------------------------------------------------------------- //
 
@@ -3140,8 +3069,8 @@ BOOL CPreWorld::LoadSubBsp(CAbstractIO &file, CMoArray<CPrePoly*> &polies, CPreS
 
 	// talon: CPreSubBsp's first 8 bytes are a NodePath (world_tree.h), read
 	// by its LTStream_Read (0x446e61, out of line).
-	CAbstractIOLTStream(&file) >> *(NodePath*)pBsp->m_Unknown_00;
-	CAbstractIOLTStream(&file) >> pBsp->m_Unknown_30;
+	SSAbstractIOWrapper(&file) >> *(NodePath*)pBsp->m_Unknown_00;
+	SSAbstractIOWrapper(&file) >> pBsp->m_Unknown_30;
 
 	return TRUE;
 }
@@ -3174,8 +3103,8 @@ void CPreWorld::SaveSubBsp(CAbstractIO &file, CPreSubBsp *pBsp)
 	SavePBlockTable(file, &pBsp->m_PBlocks);
 
 	// talon: the NodePath's LTStream_Write (0x4470e7, out of line).
-	CAbstractIOLTStream(&file) << *(NodePath*)pBsp->m_Unknown_00;
-	CAbstractIOLTStream(&file) << pBsp->m_Unknown_30;
+	SSAbstractIOWrapper(&file) << *(NodePath*)pBsp->m_Unknown_00;
+	SSAbstractIOWrapper(&file) << pBsp->m_Unknown_30;
 }
 
 
