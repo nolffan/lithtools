@@ -195,6 +195,15 @@ reason:
   FindNamedObjects 0x13c); nothing in the image says which one.
 - `init` and the rest of LandExport.cpp are the same code at other
   addresses.
+- The enumeration (2026-12-12): the gap rows 0x1000efa2, 0x1000f7a8
+  (AvP2) and 0x1000ec32 (NOLF), and the false call target 0x1000eadf
+  (AvP2), are the interior of an EngineMessageFn
+  (`LandExport-*-screen-exclude.csv`). 0x1000dd90 (AvP2, 219 bytes) is
+  the AvP2 build's StaticSunLight::EngineMessageFn: it reads "InnerColor"
+  two times and calls the ILTServer function at +0x78 on
+  MID_INITIALUPDATE. The import thunk of GetSaveFileNameA (AvP2
+  0x100117e0, NOLF 0x100116b0) is in the first `app` range; it is not
+  game code.
 
 The simplest layout is one source tree with the two builds: the same
 .cpp files, the SDK include path of each game (sdk/inc for AvP2,
