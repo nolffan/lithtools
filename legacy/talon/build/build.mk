@@ -263,12 +263,21 @@ TOOLS :=
 # which ours does only one way or the other for a whole file
 # (progress/Processor_nolf_map.md). PreWorld.cpp is VC6's and isn't
 # split. ehsplit lists the functions it took in ob0/<stem>.ehsplit.txt.
+# The out-of-line inlines that the /Ob0 code calls come from build/ehemit.py
+# (emit/<stem>.<height>.obj): a compile of the source with inlining, which
+# takes the address of each one, so that they have their own callees
+# inlined, as the image's do.
 EHSPLIT_DIR := src/LT2/built/Release/tools/ProcessorNOLF
 ehsplit_obj = $(filter-out $(EHSPLIT_DIR)/PreWorld.obj,$(filter $(EHSPLIT_DIR)/%.obj,$(1)))
 ehsplit_fo = $(subst ProcessorNOLF\' '/c',ProcessorNOLF\ob0\' '/c' '/Ob0',$(1))
 ehsplit = $(if $(call ehsplit_obj,$(1)), && mkdir -p $(ROOT)/$(EHSPLIT_DIR)/ob0 \
     && ( cd $(ROOT) && $(call ehsplit_fo,$(2)) ) \
     && python3 $(ROOT)/build/ehsplit.py $(ROOT)/$(1) $(ROOT)/$(EHSPLIT_DIR)/ob0/$(notdir $(1)) \
+       --need $(ROOT)/$(EHSPLIT_DIR)/ob0/$(basename $(notdir $(1))).need.txt \
+    && ( cd $(ROOT) && EHEMIT_CMD='$(subst ','\'',$(2))' python3 build/ehemit.py \
+       $(EHSPLIT_DIR)/ob0/$(basename $(notdir $(1))).need.txt '$(3)' $(EHSPLIT_DIR)/emit ) \
+    && python3 $(ROOT)/build/ehsplit.py $(ROOT)/$(1) $(ROOT)/$(EHSPLIT_DIR)/ob0/$(notdir $(1)) \
+       --emit $(ROOT)/$(EHSPLIT_DIR)/emit/$(basename $(notdir $(1))).txt \
        --list $(ROOT)/$(EHSPLIT_DIR)/ob0/$(basename $(notdir $(1))).ehsplit.txt)
 
 # A debug compile (/ZI or /Zi) writes the project's program database; a
@@ -279,7 +288,7 @@ pdbflag = $(if $(filter /ZI /Zi,$(2)),/Fd$(call ws,$(ROOT)/$(basename $(1))).pdb
 # $(call compile,<object>,<working dir>,<source as spelled>,<env>,<exe>,<flags>,<prefix>)
 define compile
 OBJECTS += $(1)
-cmd_$(1) := cd $(2) && $(4) $(WINE) $(5) $(call q,$(6) $(call pdbflag,$(1),$(6)) $(3) $(TALON_CFLAGS))$(call ehsplit,$(1),cd $(2) && $(4) $(WINE) $(5) $(call q,$(6) $(3) $(TALON_CFLAGS)))
+cmd_$(1) := cd $(2) && $(4) $(WINE) $(5) $(call q,$(6) $(call pdbflag,$(1),$(6)) $(3) $(TALON_CFLAGS))$(call ehsplit,$(1),cd $(2) && $(4) $(WINE) $(5) $(call q,$(6) $(3) $(TALON_CFLAGS)),$(3))
 DEPSPEC += $(subst $(space),|,$(1)$(tab)$(2)$(tab)$(3)$(tab)$(strip $(6)))
 $(1): $$(call cmd_changed,$(1)) | $(7)
 endef
