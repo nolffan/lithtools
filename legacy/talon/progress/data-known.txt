@@ -272,33 +272,6 @@ LithExport.dll (NOLF)	retail	united-states
 LithExport.dll (NOLF)	retail	winsig.c
 LithExport.dll (NOLF)	retail	wtombenv.c
 
-# UNREVIEWED, recorded at the first link of TProcessor.exe (2026-12-11): strings of modules not written yet; drop each entry as its code goes in
-TProcessor.exe	retail	"classname" "info_player_start"\n
-TProcessor.exe	retail	"classname" "light"\n
-TProcessor.exe	retail	"classname" "worldspawn"\n
-TProcessor.exe	retail	"light" "%d"\n
-TProcessor.exe	retail	"origin" "%d %d %d"\n
-TProcessor.exe	retail	"style" "0"\n
-TProcessor.exe	retail	"wad" "medieval.wad"\n
-TProcessor.exe	retail	CONOUT$
-TProcessor.exe	retail	DE_ERROR
-TProcessor.exe	retail	Found leak at (%.2f, %.2f, %.2f)
-TProcessor.exe	retail	am/pm
-TProcessor.exe	retail	dtx_Save
-TProcessor.exe	retail	import KERNEL32.dll EnumSystemLocalesA
-TProcessor.exe	retail	import KERNEL32.dll FatalAppExitA
-TProcessor.exe	retail	import KERNEL32.dll GetCurrentThread
-TProcessor.exe	retail	import KERNEL32.dll GetFullPathNameA
-TProcessor.exe	retail	import KERNEL32.dll GetUserDefaultLCID
-TProcessor.exe	retail	import KERNEL32.dll GetVersionExA
-TProcessor.exe	retail	import KERNEL32.dll IsValidCodePage
-TProcessor.exe	retail	import KERNEL32.dll IsValidLocale
-TProcessor.exe	retail	import KERNEL32.dll SetConsoleCtrlHandler
-TProcessor.exe	retail	import KERNEL32.dll TlsFree
-TProcessor.exe	retail	import KERNEL32.dll WaitForMultipleObjects
-TProcessor.exe	retail	import KERNEL32.dll WriteConsoleA
-TProcessor.exe	retail	m_Radius
-
 # UNREVIEWED, recorded at the first link of LithMayaExport.mll (2026-12-11): strings of code not written yet; drop each entry as its code goes in
 LithMayaExport.mll	retail	__GLOBAL_HEAP_SELECTED
 LithMayaExport.mll	retail	__MSVCRT_HEAP_SELECT
