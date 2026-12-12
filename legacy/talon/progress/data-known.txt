@@ -65,10 +65,6 @@ DEdit.exe	retail	group6
 Processor.exe (AvP2)	retail	PreProcessor
 
 # UNREVIEWED: ours links STLport where retail's RTTI names Microsoft's std::bad_alloc (an STL choice still to settle), and builds a _Vis.lek leak file name that retail's 'Making VisBSP leak file.' does not (code still to match)
-Processor.exe (NOLF)	ours	.?AV__Named_exception@_STL@@
-Processor.exe (NOLF)	ours	.?AVlength_error@_STL@@
-Processor.exe (NOLF)	ours	.?AVlogic_error@_STL@@
-Processor.exe (NOLF)	ours	basic_string
 Processor.exe (NOLF)	retail	PreProcessor
 
 # UNREVIEWED, recorded at the first link of the Softimage|3D exporters (2026-12-11): mostly strings of code not written yet; drop each entry as its code goes in

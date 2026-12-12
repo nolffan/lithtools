@@ -400,6 +400,12 @@ ModelEdit.exe	ModelEditDlg.obj	?OnRotationButton@CModelEditDlg@@QAEXXZ	176	4	f9a
 ModelEdit.exe	ModelEditDlg.obj	?OnRotationButton@CModelEditDlg@@QAEXXZ	193	4	f9a3caf896d870d48527cae33ef20457ed504c174374500772bb36edf4e502a5
 ModelEdit.exe	ModelEditDlg.obj	?OnRotationButton@CModelEditDlg@@QAEXXZ	218	4	f9a3caf896d870d48527cae33ef20457ed504c174374500772bb36edf4e502a5
 ModelEdit.exe	ModelEditDlg.obj	?OnCalcInternalRadius@CModelEditDlg@@QAEXXZ	389	4	936d9b2b79be533be11269a05a5bdbed7c89683d241dff467de67af35b9afce4
+ModelEdit.exe	ModelEditDlg.obj	?OnPieceMerge@CModelEditDlg@@QAEXXZ	906	4	0835a5c87ba00a93f8d84fb3bdf20866024a13fc710fc1225e3d67073543bba0
+ModelEdit.exe	ModelEditDlg.obj	?OnPieceMerge@CModelEditDlg@@QAEXXZ	943	4	0835a5c87ba00a93f8d84fb3bdf20866024a13fc710fc1225e3d67073543bba0
+ModelEdit.exe	ModelEditDlg.obj	?OnPieceMerge@CModelEditDlg@@QAEXXZ	1064	4	0835a5c87ba00a93f8d84fb3bdf20866024a13fc710fc1225e3d67073543bba0
+ModelEdit.exe	ModelEditDlg.obj	?OnPieceMerge@CModelEditDlg@@QAEXXZ	1111	4	0835a5c87ba00a93f8d84fb3bdf20866024a13fc710fc1225e3d67073543bba0
+ModelEdit.exe	ModelEditDlg.obj	?OnPieceMerge@CModelEditDlg@@QAEXXZ	1154	4	0835a5c87ba00a93f8d84fb3bdf20866024a13fc710fc1225e3d67073543bba0
+ModelEdit.exe	ModelEditDlg.obj	?OnPieceMerge@CModelEditDlg@@QAEXXZ	1197	4	0835a5c87ba00a93f8d84fb3bdf20866024a13fc710fc1225e3d67073543bba0
 ModelEdit.exe	ModelEditDlg.obj	?OnDblClkSocketList@CModelEditDlg@@QAEXXZ	279	4	7b7fb542bc7a640001d150facc7e8affb20ed83acd8232693299cbdbe53f1d28
 ModelEdit.exe	ModelEditDlg.obj	?OnDblClkSocketList@CModelEditDlg@@QAEXXZ	369	4	f9a3caf896d870d48527cae33ef20457ed504c174374500772bb36edf4e502a5
 ModelEdit.exe	ModelEditDlg.obj	?CalcFOV@CModelEditDlg@@SAMXZ	156	4	80c8a717ccd70c8809eb78e6a9591c003e11c721fe0ccaf62fd592abda1a5593

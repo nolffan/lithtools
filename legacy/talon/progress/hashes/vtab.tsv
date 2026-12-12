@@ -2377,6 +2377,7 @@ T	ModelEdit.exe	??_7?$CMoArray@PAVAnimNode@@VNoCache@@@@6B@	12	d4896652be37b66b2
 T	ModelEdit.exe	??_7?$CMoArray@PAVGLPiece@@VDefaultCache@@@@6B@	12	2c913b28915cd672950d1dacf7cd6e64fa4889594678bd553c823ccf278a1425
 T	ModelEdit.exe	??_7?$CMoArray@PAVGLPieceLOD@@VDefaultCache@@@@6B@	12	2c913b28915cd672950d1dacf7cd6e64fa4889594678bd553c823ccf278a1425
 T	ModelEdit.exe	??_7?$CMoArray@PAVModelNode@@VNoCache@@@@6B@	12	d4896652be37b66b27e9a0b24533b7d2fb81f55fef5ca3a4c417a3f04426fe2a
+T	ModelEdit.exe	??_7?$CMoArray@PAVModelPiece@@VDefaultCache@@@@6B@	12	2c913b28915cd672950d1dacf7cd6e64fa4889594678bd553c823ccf278a1425
 T	ModelEdit.exe	??_7?$CMoArray@PAVModelPiece@@VNoCache@@@@6B@	12	d4896652be37b66b27e9a0b24533b7d2fb81f55fef5ca3a4c417a3f04426fe2a
 T	ModelEdit.exe	??_7?$CMoArray@PAVModelSocket@@VNoCache@@@@6B@	12	d4896652be37b66b27e9a0b24533b7d2fb81f55fef5ca3a4c417a3f04426fe2a
 T	ModelEdit.exe	??_7?$CMoArray@PAVModelTri@@VDefaultCache@@@@6B@	12	2c913b28915cd672950d1dacf7cd6e64fa4889594678bd553c823ccf278a1425
@@ -2663,6 +2664,7 @@ W	ModelEdit.exe	?CPV_BFto8@@YAXPAVFormatMgr@@PAVPFormat@@PAE2@Z	16,27	29bdbb89e1
 W	ModelEdit.exe	?CalcFOV@CModelEditDlg@@SAMXZ	26+0,43+0,48+0,53+0,58+0,73,82+0,119+0,130,156+0,183+0,221	efd9153033ea52d96041589af31c5b00c2ae1aaef0c3d205e3d661e7d0c38653
 W	ModelEdit.exe	?CalcImageSize@@YAKW4BPPIdent@@KK@Z	40+0	135571235dd33f44af05400efc7b6e3802d46615a13f99196f67981ac9f2e1af
 W	ModelEdit.exe	?CalcNumNodes@ModelNode@@QAEKXZ	21	d457de482c3b2fbd0819f6dee6fb96f639c3e13fb581ed3990d2d261b3b9eb72
+W	ModelEdit.exe	?CalcRemovalError@@YAMHKMPAVAnimNode@@PAVLTMatrix@@1@Z	36,58,101,143,188,228,270,286,317,339,376,416,424,470+0,485+0	a72f0e485cb630b73f29034b74060ff3bda2338e91aaf87f83ea776641a86ab4
 W	ModelEdit.exe	?CheckChildModels@CModelEditDlg@@QAEXPAVModelLoadRequest@@@Z	13+0,74,134,203	95585c63d86c24ef1499f59f63038069107021dcc309baa79097f7d305e33248
 W	ModelEdit.exe	?CheckModifyAnims@CModelEditDlg@@QAEHPAHHHH@Z	13+0,101,193,231	81904642711693eb449b369534af034371f6ec3d63ffe36a8e21e6670e743739
 W	ModelEdit.exe	?ChildModelFromPN@@YAXAAUChildModel@@PAVCParseNode@@@Z	15+0,23,45,50+0,67,72+0,92+0,110,144+0,154,191+0,199	0e3890a2831d0ebeefee9368159ceab4024179180c34abb8e17a892daeafcd0a
@@ -2762,6 +2764,7 @@ W	ModelEdit.exe	?FindAnimByTargetName@CAnimSet@@QAEPAVCAnim@@ABV?$basic_string@D
 W	ModelEdit.exe	?FindList@@YAPAVCParseNode@@PAV1@PBD@Z	109	08eb5de7011d8a2d85e506ae536a629f87d4d90b4294a1d637e4f46fbdfddb5b
 W	ModelEdit.exe	?FindName@Node@@QAEPAV1@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	10,53	80c47713be286e36c1df6858f74b32206abd34f68be87d4d71870b771dd7f6d1
 W	ModelEdit.exe	?FindParent@Model@@QAEPAVModelNode@@PAV2@0PAK@Z	43	f54adb522566bce63b0b3e96ac4abd00dffb453a9963f98b8538a2de74d518ce
+W	ModelEdit.exe	?FindRemovableKeyframe@@YAHPAVModelAnim@@MHPAKPAM@Z	58	6a0faeca4f192cdddb1b590d9ac0acdc8309ab62dc47bb221a7f602e2662a092
 W	ModelEdit.exe	?FindShape@MetaModel@@QAEPAVShape@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	35	d472332d1cf5f7be044bcc2277ee48e03d05bc19fa72007b9e9a595589dd729a
 W	ModelEdit.exe	?FindShortestEdge@@YAHPAVGLModel@@PAVEColInfo@@H@Z	50,185,226+0,251	7f3cc349e1ccf738b0d629085256f6ab58b2e030742e3947c0007867b551bc0b
 W	ModelEdit.exe	?ForceAnimOrder@Model@@QAEIXZ	22,35+0,47,225+0,237,248+0,259+0,264	5a1a572407aa52a86889409bf2ee9c44a22183f1e0dc2d4b568ae2974c831a3c
@@ -3004,6 +3007,7 @@ W	ModelEdit.exe	?OnOptionsShoworiginalmodel@CModelEditDlg@@QAEXXZ	16	f7f0e0ddeb9
 W	ModelEdit.exe	?OnPaint@CKeyframeWnd@@IAEXXZ	27+0,76+0	f991a172444a987e843748f8190686280e66c73c34e483f78422eaa347c154d0
 W	ModelEdit.exe	?OnPaint@CModelEditDlg@@QAEXXZ	25+0,50+0,70+0,76+0,101+0,148+0,184+0	ac894fc6689e70a3cdb55e8c271d0ee3032c0a4a3ae5966771a384c77a1960cd
 W	ModelEdit.exe	?OnPaint@SolidRectWnd@@IAEXXZ	23+0,49+0,94+0,115+0,152+0	0a45af99ce6d776c259e9641943f441d3b452d93a71c952d2b3c5a32ace0cd61
+W	ModelEdit.exe	?OnPieceMerge@CModelEditDlg@@QAEXXZ	110,128+0,218,233,249,282,331,361,379+0,518,530,657+0,669,677+0,689,726+0,741+0,746,751+0,767+0,772,906+0,933,943+0,962,1064+0,1111+0,1154+0,1197+0,1495+0,1506,1531+0,1541,1596+0,1605,1642+0,1679,1712,1740+0,1763+0,1768,1785+0,1790,1796+0,1840,1854,1957,2036,2048+0,2053+0,2087+0,2092+0,2118+0,2123+0,2152+0,2176+0,2207,2225+0,2230+0	0103ffe40207d00eee49586fff560dc2b3c493ae55e71398888cb3929523e488
 W	ModelEdit.exe	?OnPlayForward@CModelEditDlg@@QAEXXZ	17,27,42,49,62	1b7ed79a91f2a745276de3beca3b9d45c099da39ff4c083df785c795075bea4b
 W	ModelEdit.exe	?OnProfile@CModelEditDlg@@QAEXXZ	16	f7f0e0ddeb922f6b6049e793950b9bac2aeb20ff9c295a59c6e28fe16dada3ec
 W	ModelEdit.exe	?OnRButtonDown@CKeyframeWnd@@IAEXIVCPoint@@@Z	62,77+0,82+0,104,114+0	dbc33a78cd3a20368396069e9bc941e1b0de0afa3763fb0cae3d7b896f4f049e
@@ -3303,6 +3307,7 @@ W	ModelEdit.exe	?trk_UpdatePositionInterpolant@@YAXPAVLTAnimTracker@@@Z	22,34,43
 W	ModelEdit.exe	?uflow@?$basic_filebuf@DU?$char_traits@D@std@@@std@@MAEHXZ	34,101,114,130,146,251	f7404c87523c381d3255aef3e102a618897d08c8ee3aca70f69bbe71c99c74f8
 W	ModelEdit.exe	?uflow@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAEHXZ	20	07d02c6dbbbaf0e8566bd243c30194a31485bb48c5aa4244746d6bb0e31b260e
 W	ModelEdit.exe	?use_facet@std@@YAABV?$ctype@D@1@ABVlocale@1@PBV21@_N@Z	26+0,34,74+0,107,120,126+0,170+0,183+0,191+0	f91e3b262b0ba41f6ef3899ed9197dce0b277823eb69f54878e7678c1f237420
+W	ModelEdit.exe	_$E223	18	f8ecba3031d3097a1b3161bd0fa20d17f131976a759cec27e7444974abbe4b68
 T	Processor.exe (AvP2)	??_7?$CGLinkedList@PAVCNode@@@@6B@	12	0d5eb623e9aed0ab616918a00b83a2f8038f7adbd42fbcda2f8925006918cbcc
 T	Processor.exe (AvP2)	??_7?$CGLinkedList@PAVCPrePlane@@@@6B@	12	d0c9b5abd6a2622a764e3d5a6daf7be88844d5dbde89049350996dfb81d87e1b
 T	Processor.exe (AvP2)	??_7?$CGLinkedList@PAVCPrePoly@@@@6B@	12	cac66ba3e900ad6a62d4d6645da46381a27d6bed3b7ec6e8ffc9b3c3ee9cf5be
@@ -4116,15 +4121,15 @@ T	Processor.exe (NOLF)	??_7?$CGLinkedList@PAVCPreSurface@@@@6B@	12	d187a1383ec47
 T	Processor.exe (NOLF)	??_7?$CGLinkedList@PAX@@6B@	12	90de5db9e7da3c9a8ac7677f7c33461e9af451e3c6ba959332edced17b5948c7
 T	Processor.exe (NOLF)	??_7?$CMoArray@EVDefaultCache@@@@6B@	12	04369f6cf8c180209fdb55dc8fbf4e1bb4381727cab71bfac1e6159814a86d68
 T	Processor.exe (NOLF)	??_7?$CMoArray@GVDefaultCache@@@@6B@	12	67952751462169e2d8f8b429be40fad24a564300d35fb348f361abf26d48bc24
-T	Processor.exe (NOLF)	??_7?$CMoArray@KVDefaultCache@@@@6B@	12	f64eebd55eafafb8552e0d073a200286c9cd8c8e6725deb26c3ed7c62dc7c5b8
+T	Processor.exe (NOLF)	??_7?$CMoArray@KVDefaultCache@@@@6B@	12	6b2bb3f3aa7baddd83898f3be2af7305270485c65b793edab7ddf0aa53bf39da
 T	Processor.exe (NOLF)	??_7?$CMoArray@PAUEdgeHashEntry@@VDefaultCache@@@@6B@	12	906db808f0e6ddc092f16fce7c4289e7b18bcc135f3d08d0edefbbfad072566c
-T	Processor.exe (NOLF)	??_7?$CMoArray@PAVCBaseEditObj@@VDefaultCache@@@@6B@	12	f64eebd55eafafb8552e0d073a200286c9cd8c8e6725deb26c3ed7c62dc7c5b8
-T	Processor.exe (NOLF)	??_7?$CMoArray@PAVCEditBrush@@VDefaultCache@@@@6B@	12	f64eebd55eafafb8552e0d073a200286c9cd8c8e6725deb26c3ed7c62dc7c5b8
-T	Processor.exe (NOLF)	??_7?$CMoArray@PAVCNode@@VDefaultCache@@@@6B@	12	f64eebd55eafafb8552e0d073a200286c9cd8c8e6725deb26c3ed7c62dc7c5b8
+T	Processor.exe (NOLF)	??_7?$CMoArray@PAVCBaseEditObj@@VDefaultCache@@@@6B@	12	6b2bb3f3aa7baddd83898f3be2af7305270485c65b793edab7ddf0aa53bf39da
+T	Processor.exe (NOLF)	??_7?$CMoArray@PAVCEditBrush@@VDefaultCache@@@@6B@	12	6b2bb3f3aa7baddd83898f3be2af7305270485c65b793edab7ddf0aa53bf39da
+T	Processor.exe (NOLF)	??_7?$CMoArray@PAVCNode@@VDefaultCache@@@@6B@	12	6b2bb3f3aa7baddd83898f3be2af7305270485c65b793edab7ddf0aa53bf39da
 T	Processor.exe (NOLF)	??_7?$CMoArray@PAVCPreLeaf@@VDefaultCache@@@@6B@	12	9825b642448c78a69594e97a8a6459ff29f2d82d99f11e95b21c5cc9b3d54c52
 T	Processor.exe (NOLF)	??_7?$CMoArray@PAVCPreLightAnim@@VDefaultCache@@@@6B@	12	a22450cc73150b1c213ee937d64b8547071a6304230978e0419534d67de91b6a
 T	Processor.exe (NOLF)	??_7?$CMoArray@PAVCPreLightFrame@@VDefaultCache@@@@6B@	12	a22450cc73150b1c213ee937d64b8547071a6304230978e0419534d67de91b6a
-T	Processor.exe (NOLF)	??_7?$CMoArray@PAVCPreLightMap@@VDefaultCache@@@@6B@	12	f64eebd55eafafb8552e0d073a200286c9cd8c8e6725deb26c3ed7c62dc7c5b8
+T	Processor.exe (NOLF)	??_7?$CMoArray@PAVCPreLightMap@@VDefaultCache@@@@6B@	12	6b2bb3f3aa7baddd83898f3be2af7305270485c65b793edab7ddf0aa53bf39da
 T	Processor.exe (NOLF)	??_7?$CMoArray@PAVCPreSubBsp@@VDefaultCache@@@@6B@	12	906db808f0e6ddc092f16fce7c4289e7b18bcc135f3d08d0edefbbfad072566c
 T	Processor.exe (NOLF)	??_7?$CMoArray@PAVCPreWorld@@VDefaultCache@@@@6B@	12	906db808f0e6ddc092f16fce7c4289e7b18bcc135f3d08d0edefbbfad072566c
 T	Processor.exe (NOLF)	??_7?$CMoArray@PBDVDefaultCache@@@@6B@	12	906db808f0e6ddc092f16fce7c4289e7b18bcc135f3d08d0edefbbfad072566c
@@ -4153,8 +4158,8 @@ T	Processor.exe (NOLF)	??_7CNavigatorPosItem@@6B@	1	408759738999b020deef60e2f2ab
 T	Processor.exe (NOLF)	??_7CPreBasePoly@@6B@	1	34e8bdb5f4f6f508eb6d66169ebf1701305e08852895f7e201171669ff7620c6
 T	Processor.exe (NOLF)	??_7CPreMainWorld@@6B@	2	097744c112a3667b8b6b120a36c8597eee3f43faf97c901798da115d6cf940be
 T	Processor.exe (NOLF)	??_7CPrePoly@@6B@	1	3dddbf8c3f4e83a1cc2b4d17ad2794fd410f1cab4d136095a90d7df07da0cf00
-T	Processor.exe (NOLF)	??_7CPreProcessorApp@@6B@	39	21726248ef066ded32101a6632d96f285d6f320022d142b6253bd73085563b9e
-T	Processor.exe (NOLF)	??_7CPreProcessorDlg@@6B@	52	af5e9ca673763838d8f552477f977ba4e10bb8111a4da1ea6c05dfc68c46c624
+T	Processor.exe (NOLF)	??_7CPreProcessorApp@@6B@	39	9680e44a0404f55999fb632c2e92367c44f3c4a1f226d5ddbcff7292ab7a4952
+T	Processor.exe (NOLF)	??_7CPreProcessorDlg@@6B@	52	0b2978dc31533931fe60cb6be1a1844049f6c4acb4e4cf64c5b2a6ad332bcb51
 T	Processor.exe (NOLF)	??_7CPreProcessorThread@@6B@	31	5d6269e0d18edad449e84d5f61fa75defb9d211d2edd9c8861307afaa0e353ac
 T	Processor.exe (NOLF)	??_7CRealProp@@6B@	6	8c844d2bcbedc7aed6edd1798d149b3a61d1f211e1d9ef758782e7eb64c706cd
 T	Processor.exe (NOLF)	??_7CRotationProp@@6B@	6	ccfeaa10d3c06a25ab28cee711f9b46b6533062eadc6eba1a13398c0eadafd18
@@ -4171,31 +4176,33 @@ T	Processor.exe (NOLF)	??_7SSWinFileHandle@@6B@	11	160281dc045da465b60b69b2f613c
 T	Processor.exe (NOLF)	??_7TextureData@@6B@	1	8e5468cf95e3792b5b2c8e8eff4c9b1a32676644bdc97ec2cb29d09c592dc6f0
 T	Processor.exe (NOLF)	??_7WorldTree@@6B@	7	26dad98875250997e70d0ffcdaabae07a556c0241faf5e2a087e7665ba330c6c
 T	Processor.exe (NOLF)	??_7bad_alloc@std@@6B@	3	60ec580b562f08d1479a4f7245e53b1b0ff650506598fc4f928fa1614c7cf69d
-W	Processor.exe (NOLF)	$B303$EH	14	9771637df1e2f51e1c5ad3a0fffa30e2bef89f66a86753e7496e4dd9d3e83fa4
-W	Processor.exe (NOLF)	$B559$EH	17	e2a3d214192cb2517d9252c89418ce62ddad0b0e31f8c949185edbbdb70c4ec4
+W	Processor.exe (NOLF)	$B215$EH	14	9771637df1e2f51e1c5ad3a0fffa30e2bef89f66a86753e7496e4dd9d3e83fa4
+W	Processor.exe (NOLF)	$B486$EH	17	e2a3d214192cb2517d9252c89418ce62ddad0b0e31f8c949185edbbdb70c4ec4
 W	Processor.exe (NOLF)	??0?$_Deque_base@VPointElement@@V?$__default_alloc_template@$00$0A@@@$0A@@@QAE@ABV?$__default_alloc_template@$00$0A@@@I@Z	39	66388c73f54fa461369d906c1bd7b7f64818caed99dae2bf5b35d1591a12611d
 W	Processor.exe (NOLF)	??0?$_List_base@PAVPointStackEl@@V?$__default_alloc_template@$00$0A@@@@@QAE@ABV?$__default_alloc_template@$00$0A@@@@Z	6	55d42f34dfc1294d2fcda40eecb77a97abc221f23328e71f45af3af8e35a716d
 W	Processor.exe (NOLF)	??0?$deque@VPointElement@@V?$__default_alloc_template@$00$0A@@@$0A@@@QAE@ABV?$__default_alloc_template@$00$0A@@@@Z	10	a0ca352232237372613a55235fd7e2365389809848dd46fbcd37408caaa96365
 W	Processor.exe (NOLF)	??0CAboutDlg@@QAE@XZ	76+0	93c2c7616e1a07098943c45fc7472e0c74f874766bc5b6dd61abca0e61179071
 W	Processor.exe (NOLF)	??0CAbstractIO@@QAE@XZ	4+0	0182143fb5faf505b1b169b4913d98bc99e210162fbe4ed03f1b53b1a429e268
-W	Processor.exe (NOLF)	??0CBaseEditObj@@QAE@XZ	42,58+0,114	43b6b92823ce53f0f3af48aa530855711a5bc5a4ff2fade0c96bec132e932c39
-W	Processor.exe (NOLF)	??0CBasePoly@@QAE@PAVCEditBrush@@@Z	41+0,119	03dc5f4b689f103ccfdbdc321e15e2d219d50def4dabdd281ec49ca601a56493
-W	Processor.exe (NOLF)	??0CBasePoly@@QAE@PAVCEditBrush@@AAV?$CMoArray@GVDefaultCache@@@@@Z	41+0,97,137	cec9b9836911d2eb44eaef1082904c0c5fd12057d6c06986ee6157e4a49bc35f
-W	Processor.exe (NOLF)	??0CBasePoly@@QAE@PAVCEditBrush@@GGGH@Z	41+0,98,191,231	afa368de445f57d397bc6f01b6a632d41bc351360afb3973abd419d8197e032a
-W	Processor.exe (NOLF)	??0CBasePoly@@QAE@XZ	41+0,118	03dc5f4b689f103ccfdbdc321e15e2d219d50def4dabdd281ec49ca601a56493
+W	Processor.exe (NOLF)	??0CBaseEditObj@@QAE@ABV0@@Z	42,58+0,84,121	6d35325df590b26cb921a314133da663b4abdeb29fd189d579c422206e62c6a3
+W	Processor.exe (NOLF)	??0CBaseEditObj@@QAE@XZ	42,58+0,114	1e37667b7b2c7ba289f5ad625192e3acdafd9db66754da3f955f42775203c4cc
+W	Processor.exe (NOLF)	??0CBasePoly@@QAE@PAVCEditBrush@@@Z	41+0,63,119	51b17cecad213983fd5d8fff65118da997cdbca14778c186bb0c7a5584dbc449
+W	Processor.exe (NOLF)	??0CBasePoly@@QAE@PAVCEditBrush@@AAV?$CMoArray@GVDefaultCache@@@@@Z	41+0,63,97,137	26d81bc707d1470fb5cf77d4b7fd609bce8f450abf79c875f2db1d771a59672d
+W	Processor.exe (NOLF)	??0CBasePoly@@QAE@PAVCEditBrush@@GGGH@Z	41+0,63,98,121,147,173,191,231	01465b2c54421870f2cdd76856cc9d98e6ecc87f6ecfabb2c719942ed5efc6d1
+W	Processor.exe (NOLF)	??0CBasePoly@@QAE@XZ	41+0,63,118	51b17cecad213983fd5d8fff65118da997cdbca14778c186bb0c7a5584dbc449
 W	Processor.exe (NOLF)	??0CBaseProp@@QAE@PBD@Z	14+0	16b303248bd30aa1018ac97a88e21b5c0ca457cae5856c75bf24dc0c0c28c42b
 W	Processor.exe (NOLF)	??0CBoolProp@@QAE@PBD@Z	20,26+0	5113da4d8e2f9351c61cd3e1a65a2c591a14ea152343e79f28fdf78f3251c98e
 W	Processor.exe (NOLF)	??0CBspGen@@QAE@XZ	42,53,118	2cdaa10eb83635ac3913321dd73044f94c096d7444c3ac6187cf445379a3ed9e
 W	Processor.exe (NOLF)	??0CColorProp@@QAE@PBD@Z	20,26+0	38876218508b9ad6f9dd1d0a0781c4461648ed1c296bc5c0ae2fd60d5bfea275
 W	Processor.exe (NOLF)	??0CCompressedIO@@QAE@XZ	32,42+0,49+0,72,83+0,97,105+0,114+0,136,147+0,161,169+0,178+0,200,208,213+0,221,229+0,238+0,260,268,273+0,281,289+0,298+0,320,328,333+0,341,356+0,374	ab4693c4d8cf84c9040734880cd316cbca472433df43a91e3dda4a9f69a4192d
-W	Processor.exe (NOLF)	??0CEditBrush@@QAE@XZ	42,58+0,69,87,108,244,268	57da15fff224626e89ba331c4bd5441ccaf8b80e22077b48673401f292d7ff7e
+W	Processor.exe (NOLF)	??0CEditBrush@@IAE@AAV0@@Z	42,58+0,69,87,108,143,180,204	af97c2bb5cba16b84d710adeffb48957e09a72f3b367d00a3d5c2ea9ef60d0f7
+W	Processor.exe (NOLF)	??0CEditBrush@@QAE@XZ	42,58+0,69,87,108,158,177,244,268	ff1eb2d361abb765a98ca5a0defb69df410b894c17429cf585394d903a296118
 W	Processor.exe (NOLF)	??0CGPUnknown_484e04@@QAE@XZ	3+0,10+7,17+6,24+2,31+3,38+1,45+4,52+5	6c49eb97a429e81f2ecef67adee65ab458f8e8d2d11e03677abf9f05b06ab655
 W	Processor.exe (NOLF)	??0CHullInfo@@QAE@XZ	45	5b8a186a093dd8834373aa99fb4d96805908c9822722bd4b9ea9c87ca3c910ea
 W	Processor.exe (NOLF)	??0CMemoryIO@@QAE@XZ	32,42+0,49+0,72,101+0,106,134+0	0fb30b26a1743692b9a7d3412a91943c380b261855f84c9898826175a8842d1b
 W	Processor.exe (NOLF)	??0CMoFileIO@@QAE@XZ	4,10+0	688cd031f0c35c4046ba6c1faa4d56d0542c1ed0228191e4fb720853231f7dc7
 W	Processor.exe (NOLF)	??0CNavigatorPosItem@@QAE@XZ	41+0,52,77+0,85,123	fd0720632b9bb74e0d6d8a2116554329bb0937237e0142283f796e7e7210ab96
 W	Processor.exe (NOLF)	??0CPreLightAnim@@QAE@XZ	21,33	8b4e834bc6b38c4176340b4c293a9a11d22245bfcd6a411e342d9c82d21b05ae
-W	Processor.exe (NOLF)	??0CPreMainWorld@@QAE@XZ	21,33,48,63,78,94+0,104+0	f7c1977ee2cfdb41e74978c48f50e0740c2aa2c2e686118231f0584f334d5384
+W	Processor.exe (NOLF)	??0CPreMainWorld@@QAE@XZ	21,33,48,63,78,94+0,104+0	694ac5596a6a214af9f6d6495bf33be4a93d364a0c275e8095af9e1cdbe3d4e0
 W	Processor.exe (NOLF)	??0CPreProcessorApp@@QAE@XZ	66+0	503e9952720309e89888cd33e4114d530c65ec5288f706e494c51be5fe39c54d
 W	Processor.exe (NOLF)	??0CPreProcessorDlg@@QAE@PAVCWnd@@@Z	75+0,86,107,119,134,207	194d021b7533389e7c7736707a52f2514220910b4ff97c268bc1e8f841cef96e
 W	Processor.exe (NOLF)	??0CPreSubBsp@@QAE@XZ	21,40+0,52	b00f2cdc1a138ef49c2a0cfdc36c323b5ec443c7cd9fbd2cad34a36303998198
@@ -4207,13 +4214,13 @@ W	Processor.exe (NOLF)	??0CStringHolder@@QAE@XZ	8+0,42+0,47,85+0,90	726039a33b3b
 W	Processor.exe (NOLF)	??0CStringProp@@QAE@PBD@Z	20,28+0	b478398ef23e8a54000aa33bcb881f0baf7c0c3d1945bdb1149856c5ed9c67ef
 W	Processor.exe (NOLF)	??0CTJunctionFixer@@QAE@XZ	45,63,108,120	67abde117835b72e2a5b28841589c6eddc43417d85f831ba79e84e25968ce96f
 W	Processor.exe (NOLF)	??0CVectorProp@@QAE@PBD@Z	20,28+0	37106d93c949b82d2d9c9c524c2326393a365b6dce34364e5fe64df4db010535
-W	Processor.exe (NOLF)	??0CWorldModelDef@@QAE@XZ	45	2967154ea8ed38bc76fd42ead7d2d57e8b824f3b5a505259cba7ec6412c36f2a
-W	Processor.exe (NOLF)	??0CWorldNode@@QAE@XZ	41+0,52,70,85	1e3cebf7a1f55ce06dc41a8c77b9c01bebcb391cad9375e45a4b2d2cf2d6e79b
+W	Processor.exe (NOLF)	??0CWorldModelDef@@QAE@XZ	45,84	ce7ab7ca424ed5cb71665659b6f59b368129ed9a32079b73e39396b2b393c512
+W	Processor.exe (NOLF)	??0CWorldNode@@QAE@XZ	41+0,52,70,85	9f83765aca9fe3433f7c3cdf3f668d732dbc70fa94ffa803317972f160502070
 W	Processor.exe (NOLF)	??0LMMWorld@@QAE@ABV0@@Z	46,67+0,217	89f76c20f40937566230fbb396c524031a2430da1a141d12ae417f021ce99260
 W	Processor.exe (NOLF)	??0SSAbstractIOWrapper@@QAE@PAVCAbstractIO@@@Z	42,58+0	a923ddcf4ba2ac624aa69b525b2ebcba74b666d6779ee44b2a4f21a79852d0ea
 W	Processor.exe (NOLF)	??0SSBufStream@@QAE@PAEK@Z	42,60+0	0007d1ab78e64fd6d708f88eb5478fc8a17eb0f394f105733ddfe8ffc039eff5
 W	Processor.exe (NOLF)	??0SSFile@@QAE@XZ	42,60+0	5b1dd9d0c0523b9bc39bbf3ea65ba8f1d834664e520231a930e10b4bf447a19c
-W	Processor.exe (NOLF)	??0SSMemStream@@QAE@K@Z	42,58+0,69,157	456f8ed772ce06841047aae737c2a72512a0fe77ec169e26df8e4e01ea8b66ac
+W	Processor.exe (NOLF)	??0SSMemStream@@QAE@K@Z	42,58+0,69,94,157	145306c29d44659999f1e3e52492c8581fc9a1ff6d349d9f06a5532b89d4e716
 W	Processor.exe (NOLF)	??0SSWinFileHandle@@QAE@XZ	42,58+0	11de15284de199da4844f7e8c0b226d26f97b7802235438574feaa3309b6b03d
 W	Processor.exe (NOLF)	??0TInfo@@QAE@XZ	45,62+0,100	1333d339ea4a7407795c23ed8aa8e30b7900d8d615016510211b0627fde15613
 W	Processor.exe (NOLF)	??0TempPoly@@QAE@XZ	45,100	d9126ef00d24d5892d0125c284ea459646306eb0b075336d6a560895cdcda82d
@@ -4228,14 +4235,14 @@ W	Processor.exe (NOLF)	??1?$CMoArray@VSBank@@VDefaultCache@@@@QAE@XZ	12+0,38+0,4
 W	Processor.exe (NOLF)	??1?$_Deque_base@VPointElement@@V?$__default_alloc_template@$00$0A@@@$0A@@@QAE@XZ	28,53	8446bcc9248b9b4f41f9870821ac21e438e5fea73f1be9f53e5d2e93c3270ef8
 W	Processor.exe (NOLF)	??1?$_List_base@PAVPointStackEl@@V?$__default_alloc_template@$00$0A@@@@@QAE@XZ	4,13	071a806f73964512538444cdad0104703a08fa822e8a64a20041fc9fad174f35
 W	Processor.exe (NOLF)	??1?$deque@VPointElement@@V?$__default_alloc_template@$00$0A@@@$0A@@@QAE@XZ	66,71,85	09d2a5421e9e7b5c62c0dd42c7778a935470960312fcf676917d2befd76feca1
-W	Processor.exe (NOLF)	??1CBaseEditObj@@UAE@XZ	49+0,77,102	9bc9fd0bfc345e5a27b344b24017cc427d5c55fb29cec9b5fc2908f6a62254a6
+W	Processor.exe (NOLF)	??1CBaseEditObj@@UAE@XZ	49+0,77,102	4153a306288353236b0ea78c381b4a2577084666a8772a10ddcd1e0bee32ab9a
 W	Processor.exe (NOLF)	??1CBasePoly@@QAE@XZ	58,86	7daa437a539859b55a0667d34383e6e414dbd69952e54195963621f190678136
 W	Processor.exe (NOLF)	??1CBspGen@@QAE@XZ	58,86	8b36aec48650207b9a5c21fa1866a519844b51756f016f17b26ed81c25b5828e
 W	Processor.exe (NOLF)	??1CCompressedIO@@QAE@XZ	33+0,46,67+0,83+0,90,112+0,130+0,135,157+0,173+0,180,202+0,220+0,225,244+0,261+0,266,293	691ab95b4649f6030ca12d87a363ceda8a1702944673b9aab0db4d339bafdbfb
-W	Processor.exe (NOLF)	??1CEditBrush@@UAE@XZ	63+0,71,89,122,147,171	e2b3c32821b3adca04d4181b681a8a6d7f30a008da6e09c8245132bffa6057e0
+W	Processor.exe (NOLF)	??1CEditBrush@@UAE@XZ	63+0,71,89,122,147,171	f4a559396ed8f4f3ec51b7d0e85532419964ecf5282b5fe95cfb9ce5c28651ae
 W	Processor.exe (NOLF)	??1CEditPoly@@QAE@XZ	56+0,64,82,97,122,134	4f8b73cad4463954c090b6835ec1573a9bc8c6d6ed98dd48f717ae81a2446511
-W	Processor.exe (NOLF)	??1CEditRegion@@QAE@XZ	97,118,160,181,220,238,253,278,290,302,332,347,377	8f0bf44899d42d346bf3db5a19c7e2c78a9175c83f96ac5db0d78bad2bf70c27
-W	Processor.exe (NOLF)	??1CLightMapMaker@@QAE@XZ	84+0,94+0,102,123,144,165,186,225,253,283,298,313,328	8a57d889efb788293cf8a7abf62a3e8ccd82a54163e6945bb0c525fc9ddb053e
+W	Processor.exe (NOLF)	??1CEditRegion@@QAE@XZ	97,118,160,181,220,238,253,278,290,302,332,347,377	bfe4d3637721b5372f13a20cdc135ad7aca9b2fcfdd486c36f47725d49dabea8
+W	Processor.exe (NOLF)	??1CLightMapMaker@@QAE@XZ	84+0,94+0,102,123,144,165,186,207,225,253,268,283,298,313,328	cd3fd276c409a461d1a96f4089b30234dc85457fb3f6f68d381634e90006d6f4
 W	Processor.exe (NOLF)	??1CMemoryIO@@QAE@XZ	65,80,105,117	c4958aa8fe18771b107acb4991ca69f075449f118d0c0811d0290f3683f3c277
 W	Processor.exe (NOLF)	??1CMoFileIO@@QAE@XZ	31+0,44,59	96646a0c27efea7b6a0509830bd83706d0917ca0d8f2fc9e78df34bbc7fee18a
 W	Processor.exe (NOLF)	??1CNavigatorPosItem@@UAE@XZ	49+0,57,75,103	93edd58791b288b436705588771a5272884dcd47b691f194bd305853c7a14183
@@ -4250,7 +4257,7 @@ W	Processor.exe (NOLF)	??1CPreWorld@@QAE@XZ	27,32+0,52+0,57,72,90+0,95,113+0,118
 W	Processor.exe (NOLF)	??1CPropList@@QAE@XZ	48,63,88	8a5047061e629976176a0d1bbfba533ea44a1dfef22484c66a2469b3550e8dd6
 W	Processor.exe (NOLF)	??1CStringHolder@@QAE@XZ	37,56+0,80+0,86+0	d92f13a85572c27a42b292d472c89b1c55ef838bdcbf6a61695e6f60b14690ab
 W	Processor.exe (NOLF)	??1CTJunctionFixer@@QAE@XZ	65,83,111,123	d9df47b962d241d69cb5ad309bf340c38c0dca9c742ed2fadd818224c5af156d
-W	Processor.exe (NOLF)	??1CWorldNode@@UAE@XZ	56+0,64,98,116,144,156	9b2521039d280fb35e89671b3ccc3a29a5a0c84c08317c3ef93a5705274b7dec
+W	Processor.exe (NOLF)	??1CWorldNode@@UAE@XZ	56+0,64,98,116,144,156	497bd564732d5985e9e89737a414ee69f42647ed839ff305c7ccd6e6579a4387
 W	Processor.exe (NOLF)	??1SSFile@@UAE@XZ	49+0	bd8f7d45392493eb8127ccf51c9b1e6295f51a6c1e94a2e01c6811d4d7f64bbc
 W	Processor.exe (NOLF)	??1SSMemStream@@UAE@XZ	65,117	4cf479bffefa448011c85a3e14cb1103ef68c6199bffa6e09cf3e781b4ce2b05
 W	Processor.exe (NOLF)	??1SSWinFileHandle@@UAE@XZ	49+0,67+0	ff65b8caa2096ef7294da84e3fbe940ef0f33642da3f1fc536b64f7a74617fbd
@@ -4258,6 +4265,7 @@ W	Processor.exe (NOLF)	??1TInfo@@QAE@XZ	48+0,57,78,106	e9098d228cdbd23e4730707ae
 W	Processor.exe (NOLF)	??1TempPoly@@QAE@XZ	58,86	3e3f5f5950f81c89743596368bcbce109aa8b095c04e6d9abe16ebac7c935db6
 W	Processor.exe (NOLF)	??1TextureData@@QAE@XZ	13+0,47,98	70237fb7552424ec4843a03edada430fd731b0a3fb76cbc1a1f2bc36a6a5885c
 W	Processor.exe (NOLF)	??1WorldTreeObj@@UAE@XZ	10+0,17	2d530338fdf4ff15e571fa3afb777e4fdf767b9805ffb1692b57ad321178901f
+W	Processor.exe (NOLF)	??4CBaseEditObj@@QAEAAV0@ABV0@@Z	42	26489165301b522cfb1a41103b0dc4a582a32e8fbef2a75eff5d4b35a14fea84
 W	Processor.exe (NOLF)	??E?$_Deque_iterator@VPointElement@@AAV1@PAV1@@@QAEAAU0@XZ	31	ee6f8c0fcab6410a273c63b612d3819e5f3535eac0600723dafdbc18cd6e1386
 W	Processor.exe (NOLF)	??G?$_Deque_iterator@VPointElement@@AAV1@PAV1@@@QBE?AU0@H@Z	39	82e220657951bcaaddb93d8df796d0197332950a7e82df92d6a1783acbd75db3
 W	Processor.exe (NOLF)	??G?$_Deque_iterator@VPointElement@@AAV1@PAV1@@@QBEHABU0@@Z	5	ee6f8c0fcab6410a273c63b612d3819e5f3535eac0600723dafdbc18cd6e1386
@@ -4265,16 +4273,16 @@ W	Processor.exe (NOLF)	??H?$_Deque_iterator@VPointElement@@AAV1@PAV1@@@QBE?AU0@H
 W	Processor.exe (NOLF)	??Y?$_Deque_iterator@VPointElement@@AAV1@PAV1@@@QAEAAU0@H@Z	27,50,66,100,117	1ffad849d675f62a5c8fa9b60cfb7e8aeb6616362019b896549fd0e88dd4c409
 W	Processor.exe (NOLF)	??_GLAlloc@@UAEPAXI@Z	11+0	f6e5e847185e4a20fdb601f7eca319290040921ebfe2873a6c063c0f424e944a
 W	Processor.exe (NOLF)	?AddAnimFrame@CLightMapMaker@@QAEHXZ	98,177	ed8e35170c87515ef34cef397e24d84dfff9690ca5d7b26d5a3b71ab528e2a00
-W	Processor.exe (NOLF)	?AddBacksideNode@@YAPAVCNode@@PAVCPreWorld@@PAV1@@Z	24,55	6338e02f9b07cd9861acd69429e67520686cc63093c5ae6b87e3cf1f9c1c04c4
+W	Processor.exe (NOLF)	?AddBacksideNode@@YAPAVCNode@@PAVCPreWorld@@PAV1@@Z	24,55	1c1b5e549577f00cc0e141db3b22ecce6755f88e07b90158af41f6ace243cefe
 W	Processor.exe (NOLF)	?AddHead@?$CGLinkedList@PAVCPrePlane@@@@QAEPAVCGLLNode@@PAVCPrePlane@@@Z	13	78dca61cffb258ce71e5030f0bfcd88f0169354f8fce5c3eb46ff4ea60c2e76e
+W	Processor.exe (NOLF)	?AddHead@?$CGLinkedList@PAVCPrePoly@@@@QAEPAVCGLLNode@@PAVCPrePoly@@@Z	13	53287a1a221859752827e7853b6e6d8b4073982e0b4ada6a8d2a6e7a29d36337
 W	Processor.exe (NOLF)	?AddHullMakerBacksides@@YAXPAVCPreWorld@@@Z	38,94,119	d7e3c04e77f16418918099743278ed25b531e553481f85d47e7335bd6358f893
-W	Processor.exe (NOLF)	?AddLightDef@CLightMapMaker@@QAEXPAVTLightDef@@V?$_CVector@M@@PAVCPrePoly@@@Z	84,122	f8431acea4838c73aec664ea67a6c3820902bfcd2eea17a3985923f263923332
+W	Processor.exe (NOLF)	?AddLightDef@CLightMapMaker@@QAEXPAVTLightDef@@V?$_CVector@M@@PAVCPrePoly@@@Z	84,122,146	f1ec1bf737f09b30f639d5d0dbc3cd7254f1e2d79fea1d4135dd7e0c3394b858
 W	Processor.exe (NOLF)	?AddNodePoly@@YAXPAVCPreWorld@@PAVCNode@@AAV?$CLinkedList@PAVCPrePoly@@@@@Z	98,185	4bc2edf4b62e0775cbe6f69f6c3fa34df576071549040873cb9541b27a629e43
 W	Processor.exe (NOLF)	?AddPlane@CPreWorld@@QAEPAVCPrePlane@@AAV?$_CVector@M@@M@Z	42	181cef31ec7b642000fc3114c58f197dba5e65e13b47bfefbf611f3e9a6c6668
 W	Processor.exe (NOLF)	?AddPoliesToLeaves@@YAXPAVCPreWorld@@AAV?$GenList@PAVCPrePoly@@@@@Z	106	f43a672ebbb9f82eb8ba11aa969559414173ce771e33b12d9f8e7302af1a32ee
 W	Processor.exe (NOLF)	?AddString@CStringHolder@@QAEPADPBDH@Z	36	d54a90ddc663a1c1a3a837e9bc79468166775ac8f5b2163875afb04245fa131c
 W	Processor.exe (NOLF)	?AddString@CStringHolder@@QAEPADPBDHK@Z	23,138+0,159	8f7663c456185b8c3212800aebc682848d859f70107dcd82e817de9fa2785210
-W	Processor.exe (NOLF)	?AddTail@?$CGLinkedList@PAX@@QAEPAVCGLLNode@@PAX@Z	41	5dcc8003bf1aca941f57869caa4108e2c87641b5f6fdc51d6be316afcb7b0965
 W	Processor.exe (NOLF)	?AddTail@?$CLinkedList@PAVCEditBrush@@@@QAEPAXPAVCEditBrush@@@Z	31,130	f4b44279490c2dd396a6eea7f0dcdcfa699ba8bc9e2c0a6c8a1aebf8561915aa
 W	Processor.exe (NOLF)	?AddTail@?$CMultiLinkList@PAVCPrePoly@@@@QAEPAVCMLLNode@@PAVCPrePoly@@PAV2@@Z	51	5b9eb229af6a915cf596b0d0cfdfd7adce4fcea14b458dc80ec3ef37d3709c18
 W	Processor.exe (NOLF)	?AddToConnectivity@@YAXPAVCPrePoly@@AAV?$CMoArray@V?$CMoArray@PAVCPrePoly@@VDefaultCache@@@@VDefaultCache@@@@@Z	31+0,53	a1d850da8fe9d12ebe407a607025149ebc1372fb3643c58e0d2b28f71cf3b169
@@ -4282,9 +4290,11 @@ W	Processor.exe (NOLF)	?AddToWorld@PointStackEl@@QAEXPAVCPreWorld@@@Z	27+0,45	e3
 W	Processor.exe (NOLF)	?AlignRotation@ILTMath@@UAEKAAVLTRotation@@AAV?$_CVector@M@@1@Z	52,181	ce948b1c86941ed675db473263989ce3ff3ae04ed9dfbd0843f552367be4eef9
 W	Processor.exe (NOLF)	?Alloc@LAlloc@@UAEPAXK@Z	6	acb5edbd1bc3548279cff802071fbd6007ea47718219f978b050d9f0dd228c32
 W	Processor.exe (NOLF)	?AllocVoid@?$ObjectBank@V?$CLLNode@PAVCEditBrush@@@@VNullCS@@@@UAEPAXXZ	41	2ff031a14c2279edc65a955f848f285cf3e153a9af52d603fc5286af35b2f9c2
-W	Processor.exe (NOLF)	?AllocateSameKind@CBaseEditObj@@UAEPAVCWorldNode@@XZ	83	8ad5d524d530e68a462b401a1a765aa38dcc529c58b615f71dfaaf78961d78f9
-W	Processor.exe (NOLF)	?AllocateSameKind@CEditBrush@@UAEPAVCWorldNode@@XZ	83	aab3123e15d6820eec66d9647d02c2995b23e56c9e94152febf2ed6ff09e060c
-W	Processor.exe (NOLF)	?AllocateSameKind@CWorldNode@@UAEPAV1@XZ	80	92c6419526cf8260831b6954f305ee3b40a4baaf844a4a00ad7626f5a22b2772
+W	Processor.exe (NOLF)	?AllocateSameKind@CBaseEditObj@@UAEPAVCWorldNode@@XZ	83	3af92bed6a89bf91d0e5737e44f841531ef5bfd99c500d4eee3e53098d000990
+W	Processor.exe (NOLF)	?AllocateSameKind@CEditBrush@@UAEPAVCWorldNode@@XZ	83	0ac3e2e3876b6a32d8639b1d59ad6199165708563fbc6d6b02c161c54214dba5
+W	Processor.exe (NOLF)	?AllocateSameKind@CWorldNode@@UAEPAV1@XZ	80	ac1591810be5f9b90beca20ca55bf994641b64bf6d7e67d85abe78946c341497
+W	Processor.exe (NOLF)	?Append@?$CGLinkedList@PAVCPrePoly@@@@QAEXPAVCPrePoly@@@Z	31,55	33d3bc4bde5926cda66212afeddfcdb928e0a234ec725e6a84dcb26a683ff557
+W	Processor.exe (NOLF)	?Append@?$CGLinkedList@PAVTInfo@@@@QAEXPAVTInfo@@@Z	29,52	f2dcd6eef735354d822ca79906f07feecf7088686a1f31abc6a456954bca77eb
 W	Processor.exe (NOLF)	?ApplySunLightToPoly@CLightMapMaker@@QAEHPAVCPrePoly@@PAV?$CMoArray@V?$_CVector@M@@VDefaultCache@@@@@Z	81+0,142,294,799	74c7c0c83cfaf98bd667202ab3edda002124508659a48fab8ce08a856269b452
 W	Processor.exe (NOLF)	?ApplyTextureFlagsToWorld@@YAKAAV?$CGLinkedList@PAVTInfo@@@@PAVCPreMainWorld@@@Z	93	5ffa3570018e8fd434b13e9d4eb2682025160a5195ef608a00e35830b50732a4
 W	Processor.exe (NOLF)	?BaseDelete@@YAXPAVLAlloc@@PAV?$CMoArray@UPolyAnimRef@@VDefaultCache@@@@K@Z	22+0,32+0,37	278a6b9c37919d73c85e3809d233b409c81f01d7b19e39fb88d55cef33ea1dfb
@@ -4315,7 +4325,6 @@ W	Processor.exe (NOLF)	?ClearPolyPostRemove@CNode@@QAEXXZ	41,49	da92580d85b1175d
 W	Processor.exe (NOLF)	?ClearSelections@CEditRegion@@QAEXXZ	63+0	91df8a6b1f2dab0a93df5028e942b9da70a83ffe2edb04b1b7697c009cd36a4e
 W	Processor.exe (NOLF)	?ClearStrings@CStringHolder@@QAEXXZ	63+0,68+0	bd278bc0ce1017aa456be38f94a9881538d00c81a3429e5b0ccb0c6437618399
 W	Processor.exe (NOLF)	?CloseLogFile@@YAXXZ	4+0,19+0,37+0	1a9aaa1fe53b2b375e895b213a66a7f7147edba7ba5a480114fa1ff076b5bdcd
-W	Processor.exe (NOLF)	?CompressLightMap@CPreLightMap@@QAEHKKPAG@Z	87,217+0,267+0,303+0	ba25e693044404c372777d3f61fb71c21ca1494a9cd7259b75e0d76cdda7ee9f
 W	Processor.exe (NOLF)	?CompressShadowMap@CPreLightMap@@QAEHKKPAG@Z	87,217+0,267+0,303+0	3328bea00f2fc8a2c3a50d5398f87bafb032a62db0faded97601b382c1a2ea04
 W	Processor.exe (NOLF)	?Construct@CPreWorld@@AAEXPAVCPreMainWorld@@@Z	41	d59ca5a0c8dc0199a02a2f2e156171955f0f75204f3a2061021b19c32cf7746d
 W	Processor.exe (NOLF)	?Convert16to16@@YAKPAVFormatMgr@@PBVFMConvertRequest@@@Z	23,37	e96f57561fde67954e74a2662edc9acbe9f9230f9125a309d16480c268872014
@@ -4329,26 +4338,27 @@ W	Processor.exe (NOLF)	?ConvertMap@CLightMapMaker@@QAEHPAVCFullLightMap@@PAVCPre
 W	Processor.exe (NOLF)	?CopyArray2@?$CMoArray@GVDefaultCache@@@@QAEHABV1@PAVLAlloc@@@Z	95,168	1b24680b8f0b232b254e6394d84325986b6c244a203442faa99efac2acbfe325
 W	Processor.exe (NOLF)	?CopyArray2@?$CMoArray@PAVCTJUnknown@@VDefaultCache@@@@QAEHABV1@PAVLAlloc@@@Z	95,166	3c83f064f87bcdf44f7fe94fd2ae03c9a9f93660ebb9e4ea50e4c47dda5d2156
 W	Processor.exe (NOLF)	?CopyArray2@?$CMoArray@UPolyAnimRef@@VDefaultCache@@@@QAEHABV1@PAVLAlloc@@@Z	24,73	6eb29a06b2c2af2c32ed55383ab77b807b2ad53ed1556adf6fc5d10e5f8694c3
-W	Processor.exe (NOLF)	?CopyArray2@?$CMoArray@VCEditVert@@VDefaultCache@@@@QAEHABV1@PAVLAlloc@@@Z	95,199	cd07b3c3538e2d0628ecc06dd969f973f005a6b176fcc117a71a311d04093001
+W	Processor.exe (NOLF)	?CopyArray2@?$CMoArray@VCEditVert@@VDefaultCache@@@@QAEHABV1@PAVLAlloc@@@Z	199	bcc006bb8b653c08858b9466c45425274de9ff710be5bcab594b34abe929d62f
 W	Processor.exe (NOLF)	?CopyAttributes@CEditPoly@@UAEXPAVCBasePoly@@PAVCStringHolder@@@Z	113	87271c1d85a581802b1b9957525d7cc3981b437a060dca1728359c450c8737cd
 W	Processor.exe (NOLF)	?CopyEditPoly@CEditPoly@@QAEHPAV1@HPAVCStringHolder@@@Z	108+0,189+0	bd278bc0ce1017aa456be38f94a9881538d00c81a3429e5b0ccb0c6437618399
 W	Processor.exe (NOLF)	?CopyValues@CPropList@@QAEXPAV1@@Z	222+0,280+0,316+0,353+0	2f19baafe722ae1a79e161a34c30b0de3410c50d8b16044969c28954deaacdd7
 W	Processor.exe (NOLF)	?CreateKey@CRegMgr@@AAEHPAUHKEY__@@PBDAAPAU2@@Z	28+0,38+0	8e59782ddd8a6c3427106c5414d19a4474ab3f398dbed3160c127156adc160fe
-W	Processor.exe (NOLF)	?CreateLightAnim@CLightMapMaker@@UAEKPBDPAVPreLightAnimFrameInfo@@KI@Z	67,86,106+0,111,151,176,213,220,246,269,316+0,321,350,356+0,361	cdc8e84c9c568213ce427e18a3f1e5eff6b96b21aca8429a5ba7a846450f830d
+W	Processor.exe (NOLF)	?CreateLightAnim@CLightMapMaker@@UAEKPBDPAVPreLightAnimFrameInfo@@KI@Z	67,86,106+0,111,151,176,213,220,246,269,316+0,321,350,356+0,361	6a56d98dc2546a950caefd417100deb41ef2349d20a16178de8c9f8833134045
 W	Processor.exe (NOLF)	?CreateNodes@WorldTree@@QAEIPAV?$_CVector@M@@0P6AIPAV1@PAVWorldTreeNode@@PAX@Z3@Z	20,114,127+0,145	3de06853d70a35fc2e2491b6012ecce49d351aa2f7b4116b29ff2417d737867e
-W	Processor.exe (NOLF)	?CreateNodes_R@@YAHPAVWorldTree@@PAVWorldTreeNode@@PAV?$_CVector@M@@2KPAV?$CMoArray@UWTPolyRef@@VDefaultCache@@@@@Z	38,53,120,128,224,239,334,366	a2417c027ee848e6a68e7594b2bcd697828c21f688d21560843fe9f37363ee50
-W	Processor.exe (NOLF)	?CreateObject@CPreProcessorThread@@SGPAVCObject@@XZ	44,73,129	12f709603a5d0c06e75c246077a3886b3cbcba45d119bf10e1ceeccc0483ddd9
+W	Processor.exe (NOLF)	?CreateNodes_R@@YAHPAVWorldTree@@PAVWorldTreeNode@@PAV?$_CVector@M@@2KPAV?$CMoArray@UWTPolyRef@@VDefaultCache@@@@@Z	53,120,128,224,239,334,366	88477a2aa8894750b11f3172fb3b73eb5319440e9c8aa9bd4262f5ae1d5a1727
+W	Processor.exe (NOLF)	?CreateObject@CPreProcessorThread@@SGPAVCObject@@XZ	44,73,129	dafc14620dd71194cbe2e370127689eb2384478a6e9145cf000fa6a0f2c6118c
 W	Processor.exe (NOLF)	?CreatePropFromCode@@YAPAVCBaseProp@@HPAD@Z	162,242,325,405,485,562	aafc8b3e43e1648f5fa8cda2fc8bdf3f3f08e19fee8a3e6f54c795b5746ca55c
 W	Processor.exe (NOLF)	?CreateSameKind@CBaseProp@@UAEPAV1@XZ	88	37b5e88b632484493a89c061bf4d1187d328ff8e60fd08467d88631cc906494d
 W	Processor.exe (NOLF)	?CreateSameKind@CStringProp@@UAEPAVCBaseProp@@XZ	91	51425a08e6da8f84b9ad79512c0a6960360474d1887f862c1fd30594ad1578fa
 W	Processor.exe (NOLF)	?CustomZAlloc@@YAPAXPAXII@Z	67+0,74+0	2f832b90c09173ba8cdc3fa36d7d23a8ad81b5a059908f244e138d50b4645c1c
+W	Processor.exe (NOLF)	?DecrementPoints@CEditPoly@@QAEXG@Z	24,55	9b3ebcf9472568c9253e75410407fe83ec440962657188d64ff82be8f57848eb
 W	Processor.exe (NOLF)	?DeleteAndClearArray2@@YAXAAV?$CMoArray@PAVCNode@@VDefaultCache@@@@PAVLAlloc@@@Z	48	20c7023713f3c59b45a9b2380bd48229e33c7cadb2b3c9d40b6326a2f8f7c83f
 W	Processor.exe (NOLF)	?DeleteAndClearArray2@@YAXAAV?$CMoArray@PAVTLightDef@@VDefaultCache@@@@PAVLAlloc@@@Z	63	20c7023713f3c59b45a9b2380bd48229e33c7cadb2b3c9d40b6326a2f8f7c83f
 W	Processor.exe (NOLF)	?DetachNode@CEditRegion@@QAEXPAVCWorldNode@@H@Z	23	66cfe3d74a875a789acebc75dfe299c24a5193461c6d6187b31586c506d2c30a
 W	Processor.exe (NOLF)	?Diagonalie@CBasePoly@@QAEHGG@Z	119,136,152,165,193	f3fc3bfd2eb94fc231bdae2b5ecfe6bfa701371173f2b9d21ed89bcdd54788d2
-W	Processor.exe (NOLF)	?DoCopy@CEditBrush@@UAEXPAVCWorldNode@@@Z	30,41	a4a062355e7255eb6b250249f9a34ebc023bd8411271471ed48749eaa29dc867
+W	Processor.exe (NOLF)	?DoCopy@CBaseEditObj@@UAEXPAVCWorldNode@@@Z	40	40d1bd07c415e71f6c4adaa55c24eca37a31a3fbe2ea85e1cb439b51eac13247
+W	Processor.exe (NOLF)	?DoCopy@CEditBrush@@UAEXPAVCWorldNode@@@Z	30,41	a0e03af39f47b8d65907c09bcc71a16f3f918d4b1c202e5d0a253e45a8fc5432
 W	Processor.exe (NOLF)	?DoCopy@CWorldNode@@UAEXPAV1@@Z	63	26489165301b522cfb1a41103b0dc4a582a32e8fbef2a75eff5d4b35a14fea84
-W	Processor.exe (NOLF)	?DoRaySelect@@YAKPAVCPreMainWorld@@PAVCEditRegion@@@Z	97+0,126,138,151,169+0,185,242,466,525	bdc4da946bf2fd08bb2428786c2c6d4dce08b679e6048ad854b38143b03399c8
 W	Processor.exe (NOLF)	?DoVisQuery@WorldTree@@UAEXPAVVisQueryRequest@@@Z	139	c6d487dddf9dd6db1bab28c13352de815c5e20df224a2a73bf02ebaf5303ef81
 W	Processor.exe (NOLF)	?DrawStatusTextIfMainWorld@@YAXPBDZZ	4+0	8fe37e8db5f287c1f81aac880af674ccfa6e6e07aa61a94fdb388411232e664c
 W	Processor.exe (NOLF)	?DrawStatusTextToScreen@@YAXPBD@Z	14+0,59+0,98+0,129+0,170+0	8f08cd45a4cb5125071d617af7fe1d9da7cfdd052e4f11c844707876b2455b16
@@ -4359,18 +4369,18 @@ W	Processor.exe (NOLF)	?EulerRotateZ@ILTMath@@UAEKAAVLTRotation@@M@Z	41	78aad081
 W	Processor.exe (NOLF)	?ExtractNames@CHelpers@@SAHPBDPAD111@Z	27,53	dc8b27f7c796fe72b7fefff7227bd0614aba7e08d6a4fdcf6760b94618e4ad21
 W	Processor.exe (NOLF)	?Fast_NiceSetSize@?$CMoArray@UWTPolyRef@@VDefaultCache@@@@QAEHK@Z	27+0	91df8a6b1f2dab0a93df5028e942b9da70a83ffe2edb04b1b7697c009cd36a4e
 W	Processor.exe (NOLF)	?FilterObj_R@@YAXPAVWorldTreeNode@@PAVFilterObjInfo@@@Z	103	bf2ef063d7e928e37613f68dbeb450ae719b5bb11e15909d5ac1c8d1f77d3adc
-W	Processor.exe (NOLF)	?FilterTerrainPolies_R@@YAXPAVCPreWorld@@PAVCNode@@AAV?$GenList@PAVCPrePoly@@@@2@Z	112,187,219,276,311	832383192b76a51db5c4ec0ee062ef4303faecc990972ba772b951f2c01b1a6a
+W	Processor.exe (NOLF)	?FilterTerrainPolies_R@@YAXPAVCPreWorld@@PAVCNode@@AAV?$GenList@PAVCPrePoly@@@@2@Z	112,187,219,276,311	1c1382e1c5a9905e3e410e8baaa86f2c42ec19d6962042b3e2d2feba8e0a9b94
 W	Processor.exe (NOLF)	?FindInsideLeaf@@YAPAVCPreLeaf@@PAVCPreWorld@@PAPAVCBaseEditObj@@@Z	17+0,29,48+0,54,67+0,73,86+0,92	28c682d79472ee92493537e9052dce73630f637145e56e47863997d0dc993ff7
 W	Processor.exe (NOLF)	?FindIntersecters@@YAXAAV?$CMoArray@PAUTempBrush@@VDefaultCache@@@@0@Z	426+0,536+0,573+0	6ab2356c957c6ca58d2426f4dc2e29323aba53ab1d15343ffd18a033da45a472
 W	Processor.exe (NOLF)	?FindLMPlane@@YAKV?$_CVector@M@@@Z	26+24	814f884a841313c58e0340f686f2a740062c4bdde3a8c152a06b71f2458634de
-W	Processor.exe (NOLF)	?FindLeakPath@@YAHPAVCPreLeaf@@0AAV?$CMoArray@VPVertex@@VDefaultCache@@@@@Z	82,141,202,230,245,300,330,343,356,371,394	716569144c43997e778ced0572f6edc0d7bca8e823dbcbc41f55be647fae37cf
+W	Processor.exe (NOLF)	?FindLeakPath@@YAHPAVCPreLeaf@@0AAV?$CMoArray@VPVertex@@VDefaultCache@@@@@Z	38,82,141,168,202,230,245,300,330,343,356,371,394	a33fb72fa4da9017099b0a62e4bccd2ce9097098516bbde2f2cc357ce15cc2bd
 W	Processor.exe (NOLF)	?FindOrAddPlane@CPreWorld@@QAEPAVCPrePlane@@V?$_CVector@M@@M@Z	90	d6e595792a190ae3e6d137027faefa77e0b53bbae0dd8512e60e98f102fab992
 W	Processor.exe (NOLF)	?FindSameLists@@YAPAVCPreLeaf@@PAVCPreWorld@@AAV?$CMoArray@PAVCPreLeafList@@VDefaultCache@@@@K@Z	42	d133f3a797b5bd8294e856184fa92247c01658f91dae76066d445c0c92f50c23
 W	Processor.exe (NOLF)	?FindSurfaceUsers@@YAXPAVCPreWorld@@AAV?$CMoArray@EVDefaultCache@@@@AAV?$CMoArray@PAUPreSurfaceUser@@VDefaultCache@@@@@Z	266+0,377+0	bd278bc0ce1017aa456be38f94a9881538d00c81a3429e5b0ccb0c6437618399
 W	Processor.exe (NOLF)	?FindTInfo@@YAPAVTInfo@@AAV?$CGLinkedList@PAVTInfo@@@@PBD@Z	47	2b0196f88971df8a1b5c6b08eda968ce942a3f8636883340bfaf2cafc6c6a6aa
 W	Processor.exe (NOLF)	?FindTextureOrigins@CPreWorld@@QAEXXZ	45	68626f707731cb45165017faaacea041e39d2b004c491f50b5a67c2cabf48827
-W	Processor.exe (NOLF)	?FindWorldModels@@YAXPAVCEditRegion@@AAV?$CMoArray@PAVCWorldModelDef@@VDefaultCache@@@@@Z	38,72,131,168,191+0,210,227	d14c7a14ae477253bed4eed56e99a90215e44b19e9b5ddc82edf84bb07510f86
-W	Processor.exe (NOLF)	?FixWorldTJunctions@@YAXPAVCPreWorld@@@Z	38,50+0,77,92,117	f2af4853db1695833f80d22630d180f72f716d9939191e7881f795176fe95232
+W	Processor.exe (NOLF)	?FindWorldModels@@YAXPAVCEditRegion@@AAV?$CMoArray@PAVCWorldModelDef@@VDefaultCache@@@@@Z	38,72,131,168,191+0,210,227	49ec9fcdfae0c48ab1f7a85e769b925783c15a4c34e70c91ae95c1d032ba0924
+W	Processor.exe (NOLF)	?FixWorldTJunctions@@YAXPAVCPreWorld@@@Z	38,50+0,77,92,117	839079f87201d696f117c9158297978995c4c220ec7ac5518b057bbb929ed1c3
 W	Processor.exe (NOLF)	?Free@LAlloc@@UAEXPAX@Z	6	c8e01eeab0dd4f367887fb71f33951543f1420eaac23de38a11e99223a7c8092
 W	Processor.exe (NOLF)	?FreePoly@?$CPreBasePolyInitializer@VCPrePortal@@@@SAXPAVCPrePortal@@@Z	14	5122da4517ff3023aeef3dcc6549719ae6d1a94cc02f6a0248b78ea30b4cc86c
 W	Processor.exe (NOLF)	?GDeleteAndRemoveElements@@YAXAAV?$CGLinkedList@PAVCPreSurface@@@@@Z	37	8b8c32fe79bb3da34598e2388f84b934431fa1b3caa26aa2e68ea51097ef59d7
@@ -4378,7 +4388,7 @@ W	Processor.exe (NOLF)	?GatherWorldModelBrushes@@YAXPAVCWorldNode@@AAV?$CMoArray
 W	Processor.exe (NOLF)	?GenAppend@?$CLinkedList@PAVCEditBrush@@@@UAEHAAPAVCEditBrush@@@Z	88,178	4bc2edf4b62e0775cbe6f69f6c3fa34df576071549040873cb9541b27a629e43
 W	Processor.exe (NOLF)	?GenAppend@?$CMoArray@PAVTLightDef@@VDefaultCache@@@@UAEHAAPAVTLightDef@@@Z	73+0,81,201+0,212	aa693111845a9c52483201703c3971bdbff784c453436e34c70f4f56110ada2d
 W	Processor.exe (NOLF)	?GenAppend@?$CMoArray@ULeafPolyRef@@VDefaultCache@@@@UAEHAAULeafPolyRef@@@Z	82+0,92,266+0,277	aa693111845a9c52483201703c3971bdbff784c453436e34c70f4f56110ada2d
-W	Processor.exe (NOLF)	?GenAppend@?$CMoArray@VCEditVert@@VDefaultCache@@@@UAEHAAVCEditVert@@@Z	97+0,110,332+0,346	95e2c8f3fb0829795d24197f7366a308727e9873bf82e4f045bbe3db016c748b
+W	Processor.exe (NOLF)	?GenAppend@?$CMoArray@VCEditVert@@VDefaultCache@@@@UAEHAAVCEditVert@@@Z	97+0,332+0,346	437da4a5bad21bc21d74cba5a010767c7e879fe8065b26031070faaaf10e81ae
 W	Processor.exe (NOLF)	?GenAppend@?$CMoArray@VSBank@@VDefaultCache@@@@UAEHAAVSBank@@@Z	24+0,41+0,183+0,189+0	2f19baafe722ae1a79e161a34c30b0de3410c50d8b16044969c28954deaacdd7
 W	Processor.exe (NOLF)	?GenAppendList@?$CLinkedList@PAVCEditBrush@@@@UAEHABV?$GenList@PAVCEditBrush@@@@@Z	177,267	4bc2edf4b62e0775cbe6f69f6c3fa34df576071549040873cb9541b27a629e43
 W	Processor.exe (NOLF)	?GenAppendList@?$CMoArray@EVDefaultCache@@@@UAEHABV?$GenList@E@@@Z	51+0,56,211+0,222	77296941e069efaa26ae544fc15c50e0d0d223e67b8bf5f34ea04194a709d0db
@@ -4390,11 +4400,13 @@ W	Processor.exe (NOLF)	?GenAppendList@?$CMoArray@UPolyAnimRef@@VDefaultCache@@@@
 W	Processor.exe (NOLF)	?GenAppendList@?$CMoArray@USaveNode@@VDefaultCache@@@@UAEHABV?$GenList@USaveNode@@@@@Z	51+0,56,240+0,251	de4c717760032d4d659e5bb934f7e7e4ea7919c0e7d634fd528e47ca9d5a963b
 W	Processor.exe (NOLF)	?GenAppendList@?$CMoArray@UVertexPolies@@VDefaultCache@@@@UAEHABV?$GenList@UVertexPolies@@@@@Z	30+0,40,171+0,180	51a11e752db3d5dc4f1941f57ed895ca8b5e73c62daafb3081de2816a9b7f121
 W	Processor.exe (NOLF)	?GenAppendList@?$CMoArray@V?$CMoArray@UPolyAnimRef@@VDefaultCache@@@@VDefaultCache@@@@UAEHABV?$GenList@V?$CMoArray@UPolyAnimRef@@VDefaultCache@@@@@@@Z	37+0,48,150,167+0,172,224	51e0abd625755d569f449e2e221e9bd70da7e34ca9b0265b22f21621b860b0ef
+W	Processor.exe (NOLF)	?GenAppendList@?$CMoArray@VCEditVert@@VDefaultCache@@@@UAEHABV?$GenList@VCEditVert@@@@@Z	51+0,56,248+0,259	3a9708539634d2bdced55c0839c678013fedc341b01ffe19959855658da5c660
 W	Processor.exe (NOLF)	?GenAppendList@?$CMoArray@VCNode@@VDefaultCache@@@@UAEHABV?$GenList@VCNode@@@@@Z	51+0,56,248+0,259	8cb289ff8abb216f6de2ad9e2bc465917000e857869fa9cd13fbb86a18615929
 W	Processor.exe (NOLF)	?GenAppendList@?$CMoArray@VCPrePolyRef@@VDefaultCache@@@@UAEHABV?$GenList@VCPrePolyRef@@@@@Z	27+0,37,154+0,163	4be8f61ea757b5a1cc5b79f28777d65f38e19402505033fd99d7095dc11c99e0
 W	Processor.exe (NOLF)	?GenAppendList@?$CMoArray@VSBank@@VDefaultCache@@@@UAEHABV?$GenList@VSBank@@@@@Z	26+0,36,184+0,189	700b411dccadfad407b1cecbcb6aff67c89f324e12c8a22511fcdc4cc60fcf89
 W	Processor.exe (NOLF)	?GenCopyList@?$CMoArray@EVDefaultCache@@@@UAEHABV?$GenList@E@@@Z	232+0,243,261+0,271,327+0,341	68c892d4ca648a9803af9324d440207d2703a7b09da9135c5cf3183ec3314748
 W	Processor.exe (NOLF)	?GenCopyList@?$CMoArray@GVDefaultCache@@@@UAEHABV?$GenList@G@@@Z	233+0,244,262+0,272,328+0,342	ca5e85d90d5669d40079e502bd1cfb9a6c04988baa46fb505d931818d0e0fc3b
+W	Processor.exe (NOLF)	?GenCopyList@?$CMoArray@PAVTLightDef@@VDefaultCache@@@@UAEHABV?$GenList@PAVTLightDef@@@@@Z	232+0,243,261+0,271,327+0,341	9bf3d7447dc6d930ab993d949f07586b60bae195d9704854ed8a7a530b374c39
 W	Processor.exe (NOLF)	?GenCopyList@?$CMoArray@ULeafPolyRef@@VDefaultCache@@@@UAEHABV?$GenList@ULeafPolyRef@@@@@Z	263+0,274,292+0,302,358+0,372	9bf3d7447dc6d930ab993d949f07586b60bae195d9704854ed8a7a530b374c39
 W	Processor.exe (NOLF)	?GenCopyList@?$CMoArray@UPBNodeBox@@VDefaultCache@@@@UAEHABV?$GenList@UPBNodeBox@@@@@Z	269+0,280,298+0,308,364+0,378	094f6b9ed50e6f0a81a1e2720b11422afe383403c61ba85a26b91e4831585c03
 W	Processor.exe (NOLF)	?GenCopyList@?$CMoArray@UPolyAnimRef@@VDefaultCache@@@@UAEHABV?$GenList@UPolyAnimRef@@@@@Z	22+0,30,116+0,125	fb283f3df89b77b9e43fa4723c9c5909c17793994ba532db52536c7ff7f38a39
@@ -4416,7 +4428,7 @@ W	Processor.exe (NOLF)	?GenRemoveAll@?$CMoArray@VSBank@@VDefaultCache@@@@UAEXXZ	
 W	Processor.exe (NOLF)	?GenRemoveAt@?$CGLinkedList@PAX@@UAEXVGenListPos@@@Z	5	a15e43fb00d86f08163504866efa1d4a6d15702cdd512752cdc998d22553dd2f
 W	Processor.exe (NOLF)	?GenRemoveAt@?$CMoArray@PAVTLightDef@@VDefaultCache@@@@UAEXVGenListPos@@@Z	87+0,100,192+0,203	aa693111845a9c52483201703c3971bdbff784c453436e34c70f4f56110ada2d
 W	Processor.exe (NOLF)	?GenRemoveAt@?$CMoArray@ULeafPolyRef@@VDefaultCache@@@@UAEXVGenListPos@@@Z	121+0,134,284+0,295	aa693111845a9c52483201703c3971bdbff784c453436e34c70f4f56110ada2d
-W	Processor.exe (NOLF)	?GenRemoveAt@?$CMoArray@VCEditVert@@VDefaultCache@@@@UAEXVGenListPos@@@Z	123+0,136,298+0,309	95e2c8f3fb0829795d24197f7366a308727e9873bf82e4f045bbe3db016c748b
+W	Processor.exe (NOLF)	?GenRemoveAt@?$CMoArray@VCEditVert@@VDefaultCache@@@@UAEXVGenListPos@@@Z	123+0,298+0,309	437da4a5bad21bc21d74cba5a010767c7e879fe8065b26031070faaaf10e81ae
 W	Processor.exe (NOLF)	?GenRemoveAt@?$CMoArray@VSBank@@VDefaultCache@@@@UAEXVGenListPos@@@Z	26+0,36+0,181+0,187+0	2f19baafe722ae1a79e161a34c30b0de3410c50d8b16044969c28954deaacdd7
 W	Processor.exe (NOLF)	?GenerateUniqueID@@YAKXZ	88+0,223+0,373+0,486+0	2f19baafe722ae1a79e161a34c30b0de3410c50d8b16044969c28954deaacdd7
 W	Processor.exe (NOLF)	?GenericCopy@@YAKPAVFormatMgr@@PBVFMConvertRequest@@@Z	16,189	b83ac3072355676059966fef982b5d3281cd42cf41d8beebc835e811dedb6666
@@ -4440,6 +4452,7 @@ W	Processor.exe (NOLF)	?GetNodePath@WorldTreeNode@@IAEIPAV1@PAVNodePath@@@Z	127	
 W	Processor.exe (NOLF)	?GetNodesWithPoly@@YAXAAV?$CMoArray@PAVCNode@@VDefaultCache@@@@PAVCPrePoly@@PAVCNode@@@Z	129+0,236+0	bd278bc0ce1017aa456be38f94a9881538d00c81a3429e5b0ccb0c6437618399
 W	Processor.exe (NOLF)	?GetPolyLightAnims@CPreWorld@@QAEHAAV?$CMoArray@V?$CMoArray@UPolyAnimRef@@VDefaultCache@@@@VDefaultCache@@@@AAK@Z	83+0,89,159+0,177	c21c7e3ab68e50a6626fad063f8400eca918e611e8b16418b79926e31b3458a5
 W	Processor.exe (NOLF)	?GetPolyLightmapSize@CLightMapMaker@@QAEXPAVCPrePoly@@@Z	18+0,66,202+0,207	eee28c6cf1f3a2900937c85abd124de989ac54c36a5a97bed5a9ba06610664df
+W	Processor.exe (NOLF)	?GetPolySide@CEditPlane@@QAE?AW4PolySide@@PAVCBasePoly@@@Z	16+0,21+0,26+0,67,123+0,138+0,148+0,179+0,191+0,200+0,278+0,287+0,298+0,308+0	fd104c4b662c13df2dd303f56b1d639ff89a2f3eba91a44903ce39dea5f53284
 W	Processor.exe (NOLF)	?GetPos@CWorldNode@@QAEAAV?$_CVector@M@@XZ	16+0,42,58+0	10019d5c647bb11e9fc85836846b5ad38d3123222f51033b04d4c62e9e9e6850
 W	Processor.exe (NOLF)	?GetPos@SSWinFileHandle@@UAEKPAK@Z	43+0	7088601df3d48411b339d4bb656cbffa12e475edebe5524c64e68c2aeee64e5f
 W	Processor.exe (NOLF)	?GetPropGeneric@CLightMapMaker@@UAEKKPBDPAUGenericProp@@@Z	45,116	f1f4c6de28fd5036b10ccf51ed4edbc3c5a47ecfe69856e692fda1acc2a23d46
@@ -4447,21 +4460,23 @@ W	Processor.exe (NOLF)	?GetRealProp@@YAKPAVCPropList@@PADK@Z	29	624ef56e3ab1e841
 W	Processor.exe (NOLF)	?GetRotationVectors@CLightMapMaker@@UAEKAAVLTRotation@@AAV?$_CVector@M@@11@Z	43	7d5c73c7bdb1cc78b77ae8971273842d504c37b1a4556c798cfc347be673b2b3
 W	Processor.exe (NOLF)	?GetSurfaceBoundingBox@CPreWorld@@QAEXPAUPreSurfaceUser@@PAV?$_CVector@M@@1@Z	6+0,34+0,110	f67ad0530839dfee313fa2a3ccf97516947bb975bc748e0fa8a156d748a273f9
 W	Processor.exe (NOLF)	?GetSystemMenu@CWnd@@QBEPAVCMenu@@H@Z	16+0	1ea0a51450fb7fff7cab57489997d2ca7f1e6f1c568d29232f76c09b9cd20440
-W	Processor.exe (NOLF)	?GetTextureInfo@@YAKPAVCPreMainWorld@@AAV?$CGLinkedList@PAVTInfo@@@@@Z	46	92c6419526cf8260831b6954f305ee3b40a4baaf844a4a00ad7626f5a22b2772
+W	Processor.exe (NOLF)	?GetTextureInfo@@YAKPAVCPreMainWorld@@AAV?$CGLinkedList@PAVTInfo@@@@@Z	46	77a09d9baa610ccbf6812c0c12d4140d55823dfd40852186b6d3c5a719e4467a
 W	Processor.exe (NOLF)	?GetTextureNames@CPreWorld@@QAEXAAV?$CMoArray@PBDVDefaultCache@@@@@Z	14+0,23,110+0,119	690706be124b998844def737e8e0d15f1f85c0e44f8ccc20c9da429435b592fa
 W	Processor.exe (NOLF)	?GetUpperLeftCornerPos@CBaseEditObj@@UAE?AV?$_CVector@M@@XZ	15	ec78a915aa58d0641d5dc4d5e67fd54e0e6693beac726d6a9b101aa509e00b5f
 W	Processor.exe (NOLF)	?GetVisBspBrushes@@YAXAAV?$GenList@PAVCEditBrush@@@@0@Z	83	b98e777d7828cc78990b74e693b56eef7a8a5cf29eb727526edb51a924a6303d
 W	Processor.exe (NOLF)	?GetWorldModelRuntimePos@CLightMapMaker@@UAEKKAAV?$_CVector@M@@@Z	78,90	60c8ffb6f7cb24b64eeb524aefb8a96639b308ec35d0c5185f870f628810844c
-W	Processor.exe (NOLF)	?GetWorldStats@@YAXPAVCPreMainWorld@@@Z	38,50+0,63+0,74+0,85+0,96+0,107+0,121,127+0,141,146+0,172,210,219+0,250,310,316+0,331+0,351,357+0,371,377+0,394,400+0,414,420+0,443,473,498	b555fd950fd6d68ea3c59935185ac81c18aabe134706459254e1e0fe1f8a47d5
+W	Processor.exe (NOLF)	?GetWorldStats@@YAXPAVCPreMainWorld@@@Z	38,50+0,63+0,74+0,85+0,96+0,107+0,121,127+0,141,146+0,172,210,219+0,250,280,310,316+0,331+0,351,357+0,371,377+0,394,400+0,414,420+0,443,473,498	57382dc9f28a8b5005febb32b5b1d0f71114620c4384ad1fb27a981b806a2e4c
 W	Processor.exe (NOLF)	?Init@CRegMgr@@QAEHPBD000PAXPAD@Z	107+4,113+0,131+8,156,179,202,225,243	e030c80402ad8fe7515a40958fbf00f369244d590b49ae941d9993f0e4205d93
 W	Processor.exe (NOLF)	?InitControls@CProcessingOptionsDlg@@QAEXXZ	53+0,100+0,147+0,194+0,241+0,288+0,335+0,382+0,429+0,476+0,560+0,602+0,682+0	e66cab32e0d1ea0c1898207c9fc7072130d3cf2f465bec2303f4671cb730f8e0
-W	Processor.exe (NOLF)	?InitInstance@CPreProcessorApp@@UAEHXZ	67,139,169	bf38843b35249f74552abeb5ef222932ee17b7c2e3af95ba073d7636eff3c47a
-W	Processor.exe (NOLF)	?InitInstance@CPreProcessorThread@@UAEHXZ	10+0,15,24+0,30+0,92+0,106+0	34ed73d1d37a221662c0287dc26a4d6b5d72d1faae8fd70a012aaa86c883a76b
+W	Processor.exe (NOLF)	?InitInstance@CPreProcessorApp@@UAEHXZ	67,139,169	3c50fad52e45151c4eb0e924c5b04440d828826cd6771e22c61b68d6c2fb99f7
+W	Processor.exe (NOLF)	?InitInstance@CPreProcessorThread@@UAEHXZ	10+0,15,24+0,30+0,92+0,106+0	c31d0969c3051a376d62e1cc43f9abb99802edad4aecc024b43369260f8caed8
 W	Processor.exe (NOLF)	?InitPolyVertexIndices@CPreWorld@@QAEXXZ	29,46,51+0,67,153,168,230,245,321+0,336,356,368,435,441+0,490,509,549,561,569,602,617,643,655	29bf791fb80845ee4d985c184d68e1693dfdb22c57c0002db8beb664f1c9c98d
 W	Processor.exe (NOLF)	?InitRead@CCompressedIO@@QAEHPAVCAbstractIO@@@Z	46,88+0,97,104+0,113,193+0,202,294+0,299,327+0,332,389+0,394,422+0,427,460,509,520+0	b3dce957f128c7c31dbffa1998746c50b2eef409e250aef0af358c074647a044
+W	Processor.exe (NOLF)	?Insert2@?$CMoArray@GVDefaultCache@@@@QAEHKABGPAVLAlloc@@@Z	122,261	1b24680b8f0b232b254e6394d84325986b6c244a203442faa99efac2acbfe325
 W	Processor.exe (NOLF)	?Insert2@?$CMoArray@UPolyAnimRef@@VDefaultCache@@@@QAEHKABUPolyAnimRef@@PAVLAlloc@@@Z	38,130	74f84653112bb18073909237c0aa94069db4cd5db71e7d1f8c85ad25982168fa
 W	Processor.exe (NOLF)	?Insert2@?$CMoArray@UVertexPolies@@VDefaultCache@@@@QAEHKABUVertexPolies@@PAVLAlloc@@@Z	44,185	6e72823b9b2d469b89856fe81402f27b79b2385ce3ac603a6000e0bc5e34d91c
 W	Processor.exe (NOLF)	?Insert2@?$CMoArray@V?$CMoArray@UPolyAnimRef@@VDefaultCache@@@@VDefaultCache@@@@QAEHKABV?$CMoArray@UPolyAnimRef@@VDefaultCache@@@@PAVLAlloc@@@Z	45,69+0,98,157,194,217,249+0,285,315	cf435cce3d5bc3f1dd8cb8ededea8fe1cae248ffcd1ef7e3b36e8f57d3e279ac
+W	Processor.exe (NOLF)	?Insert2@?$CMoArray@VCEditVert@@VDefaultCache@@@@QAEHKABVCEditVert@@PAVLAlloc@@@Z	428	bcc006bb8b653c08858b9466c45425274de9ff710be5bcab594b34abe929d62f
 W	Processor.exe (NOLF)	?Insert2@?$CMoArray@VCPrePolyRef@@VDefaultCache@@@@QAEHKABVCPrePolyRef@@PAVLAlloc@@@Z	200,442	44412e19c63e5b520d777fd63a354225e31a0b24055fda2d6ffa3081a1816112
 W	Processor.exe (NOLF)	?InsertAfter@?$CLinkedList@PAVCEditBrush@@@@QAEPAXPAXPAVCEditBrush@@@Z	76	2ff031a14c2279edc65a955f848f285cf3e153a9af52d603fc5286af35b2f9c2
 W	Processor.exe (NOLF)	?InsertObject@WorldTree@@QAEXPAVWorldTreeObj@@W4NodeObjArray@@@Z	68	44e91ba4554ed9271cbee7b235a4cdbb16b70904f30e6aeac618bc12cafc6031
@@ -4475,6 +4490,7 @@ W	Processor.exe (NOLF)	?IsIconic@CWnd@@QBEHXZ	12+0	0bd67fb10614d31816ed3cca9776c
 W	Processor.exe (NOLF)	?IsPolyInsideSurface@@YAHPAVCTempSurface@@PAVCPrePoly@@@Z	43,56,74,87,107,120,265,279,289	d20c36e3d4c2dfa004b72d1f195a8fcea29b896c6c9a57e814ab186d2f42ec3d
 W	Processor.exe (NOLF)	?JoinPolies@CPreWorld@@QAEXM@Z	13	6657283f50b06751d3e9813f1e6eddae24d6ed1794b68809ead9c7ac55298595
 W	Processor.exe (NOLF)	?JoinPolyList@CPreWorld@@QAEXAAV?$CGLinkedList@PAVCPrePoly@@@@M@Z	25,38+0,53,231,296,355,376,446,535,561+0,573+0,578	d40f4830fd289de2dc210861b0387c60f7cbd01d2766f2176373aa2585fa3d8d
+W	Processor.exe (NOLF)	?JoinPolygons@CEditBrush@@QAEPAVCEditPoly@@PAV2@0GG@Z	72,94,115,136,153,235,285,299+0,304,321,333,349,376,391,407,423,457,469,493,508,530,542,558,580,598	d0169959cbbb14eff967743a5e5d13a731e9bb01ab097e167d1a3a61f1689dbd
 W	Processor.exe (NOLF)	?JoinPolygons@CPreWorld@@QAEPAVCPrePoly@@PAV2@0GGGG@Z	58,114,198	60414b3a20b32b4f16bd6dfead1a77e674350aff4ed1462c08b25c8bffc10d0a
 W	Processor.exe (NOLF)	?Left@CBasePoly@@QAEHGGG@Z	20,57,80	78d43e0218490f4bbd3a92b4d95f6ad1f204ef4a0eab72348a05f6483e466bf0
 W	Processor.exe (NOLF)	?LeftOn@CBasePoly@@QAEHGGG@Z	20,57,80	78d43e0218490f4bbd3a92b4d95f6ad1f204ef4a0eab72348a05f6483e466bf0
@@ -4483,24 +4499,26 @@ W	Processor.exe (NOLF)	?LoadCurChunk@CCompressedIO@@IAEXXZ	77+0,124,144+0,151+0,
 W	Processor.exe (NOLF)	?LoadDATFile@@YAHPAVCPreMainWorld@@HPAH@Z	38,62,67+0,87+0,95,111+0,123+0,128,146,196,207+0,219+0,224,242,261,276	9f1c9dedbefc67842ce3b61b44208ee8ef44b8ed0e25c5558db763b838ff749b
 W	Processor.exe (NOLF)	?LoadData@CStringProp@@UAEXAAVCAbstractIO@@@Z	29	9d3b39c6a0046a3405572d595a72b473d262587042681e6dd56feacd75b61b24
 W	Processor.exe (NOLF)	?LoadEditPolyTBW@CEditPoly@@QAEHAAVCAbstractIO@@PAVCStringHolder@@K@Z	20,321,386	92afb5410605a9f275289b5f490d7b0352cde64a8ad92527c89d23fb309637fa
-W	Processor.exe (NOLF)	?LoadFile@CPreMainWorld@@UAEKAAVCAbstractIO@@@Z	34,45,88,272,290,314,337,359,382,431,470,515,529,544,583,593,604,615,630,650,662,670+0	31bf5c3a5fd175f3c364cff4ae433138dadfb7dfa3afdc9a0fd43074f5acbce7
+W	Processor.exe (NOLF)	?LoadFile@CPreMainWorld@@UAEKAAVCAbstractIO@@@Z	34,45,88,272,290,314,337,359,382,431,470,515,529,544,583,593,604,615,630,650,662,670+0	e06ffadb0779cd5056bd9324c6e19f54303ab055be76248860982c5613f48b5f
+W	Processor.exe (NOLF)	?LoadIconA@CWinApp@@QBEPAUHICON__@@I@Z	22+0	55f53abe3d24ccb2c8af78b394f2aa67f1e4eddd47e6a6ca575f04c7dfb76fa9
 W	Processor.exe (NOLF)	?LoadLayout@WorldTree@@QAEIPAVILTStream@@@Z	277,308	445d6b07ca264795d14c0e6da343b570d2aa3cb8add22127e8f077263d4f8646
-W	Processor.exe (NOLF)	?LoadLayout@WorldTreeNode@@QAEIPAVILTStream@@AAE1@Z	14,82,135,162	77b849b3f8201880726ff8a2ff73cf1427369245cc5ec8f380151f0c23f57832
+W	Processor.exe (NOLF)	?LoadLayout@WorldTreeNode@@QAEIPAVILTStream@@AAE1@Z	14,82,135,162	767b18fdfd2e71040752792269cf76bedf155bca9ce9557b1efac31c4a15f112
 W	Processor.exe (NOLF)	?LoadPBlockTable@CPreWorld@@QAEHAAVCAbstractIO@@PAUPBlockTable@@@Z	81,101,251	a2fc4aff7fff38bd2461b2c170371e2db831bcc19159dfb7b273db47495d1206
 W	Processor.exe (NOLF)	?LoadSubBsp@CPreWorld@@QAEHAAVCAbstractIO@@AAV?$CMoArray@PAVCPrePoly@@VDefaultCache@@@@PAVCPreSubBsp@@@Z	23,49+0,68,104,317+0,326,363,390+0,402,484,501+0,521,548,558+0,570+0,582+0,587	c9b21c37cc4bf3650eec13a92b04d6c2a031445d6b3c5178b01212dfb1900f94
+W	Processor.exe (NOLF)	?MakeBspBrush@CEditBrush@@QAEPAV1@XZ	43,104,146,180,210+0,219,239,247,330	626ffac4620aa91ce070ebabff77d62c5713910280988e9450f263545106ffc8
 W	Processor.exe (NOLF)	?MakeNodePortal@@YAPAVCPrePortal@@PAVCPreLeaf@@PAVCPrePoly@@@Z	19	7cc69a05d59ab815fc093423fd431999b34635b5a0345135c315630ef7db201f
 W	Processor.exe (NOLF)	?MakePBlockNodes_R@@YAGPAVCNode@@AAV?$CMoArray@USaveNode@@VDefaultCache@@@@@Z	55,77,90+0,282+0,523+0	7ddb670f5f76c6eb60768a8fabfa65d77c390b5b5ae0425630fc799d894897d1
 W	Processor.exe (NOLF)	?MakePolyEdges@CPreWorld@@QAEKAAUPolyEdges@@@Z	22,60+0,72,233,399+0,411+0,416	e211a6ee5bf3b7e5a55bf557eb3e16ecbd8f70f503218c7c70ebc7f727ece0a8
 W	Processor.exe (NOLF)	?MakePortalVis@@YAXPAVCPrePortal@@@Z	9+0,64+0,84+0,101+0,122+0,131+0,176+0,230+0	e8901b77fc91771f338d7e20965392563190eccdb41b26bfc15e3a498af45e8c
-W	Processor.exe (NOLF)	?MakeVisBSP@@YAHPAVCEditRegion@@PAVCWorldModelDef@@PAVCPreWorld@@@Z	38,61,77,93,115,142,148+0,153,181,203,219,225+0,230,241,263,284,292,300,306+0,311,345,362,372,394,407,416,422+0,427,438,452,479+0,484,489+0,521+0,526,531+0,550,568	8f2a7126566d5356e1cd5187b796f0ad2551dbb568d4742840878b6f29233f5a
-W	Processor.exe (NOLF)	?MakeWorldPVS@@YAHPAVCPreMainWorld@@@Z	44,59,74,92,114,132,159,190+0,265,281+0,286,304,322,336,354,372,391,400,407+0,412,430,448	2897878ec763456ddcad03ffe5a85cc2e7563c1f7937905e582a74737ae7cff9
+W	Processor.exe (NOLF)	?MakeVisBSP@@YAHPAVCEditRegion@@PAVCWorldModelDef@@PAVCPreWorld@@@Z	38,61,77,93,115,142,148+0,153,181,203,219,225+0,230,241,263,284,292,300,306+0,311,345,362,372,394,407,416,422+0,427,438,452,479+0,484,489+0,521+0,526,531+0,550,568	5b08adb55b55f6a6c638fd512c43dfbec8de50d6422abaa7525f7ada28d55569
+W	Processor.exe (NOLF)	?MakeWorldPVS@@YAHPAVCPreMainWorld@@@Z	44,59,74,92,114,132,159,190+0,265,281+0,286,304,322,336,354,372,391,400,407+0,412,430,448	7f36932f349456d6fb58caa9909b15d82eb69bd52005081323d6fc1a6545be73
 W	Processor.exe (NOLF)	?MarkInsideLeaves@CUnseenPolyRemover@@QAEXPAVCPreWorld@@PAV?$CMoArray@PAVCBaseEditObj@@VDefaultCache@@@@@Z	20,89,118+0,150,175,191	0b8101233730bfb10590090a2180df38e64294960d3c27b3ec966fb1030e5810
 W	Processor.exe (NOLF)	?MarkLeaf_R@CUnseenPolyRemover@@QAEXPAVCPreLeaf@@@Z	73	535d9444dd1979f4f2589a8cf4d78480a34cef28d7116a36527cfc90ebbf16e1
 W	Processor.exe (NOLF)	?MatchSurface$$1@@YAHPAVCTempSurface@@PAVCPrePoly@@@Z	180	0df25a9447cf98bd4a8912a9f4c4ef7f82f178f3a53bafe92330323f3b9f8e8c
 W	Processor.exe (NOLF)	?MatchSurface@@YAPAVCTempSurface@@AAV?$CMoArray@PAVCTempSurface@@VDefaultCache@@@@PAVCPrePoly@@@Z	37	e573f66ebee7563bbf2534cba3f5db6ffd0bb964cf736964ccb25d50f1660534
 W	Processor.exe (NOLF)	?MatrixToRotation@@YAXPAVLTMatrix@@PAVLTRotation@@@Z	17	7ad641f2838ca72c2bc80033f76e0ba3b9d5eb13b3f8e43ad8dcb45480d07de4
 W	Processor.exe (NOLF)	?MaybeThrowIOException@CAbstractIO@@IAEXW4LithIOExceptionType@@@Z	16+0,23+0	303f9ca4e1be4b784ec6adf517966e274c30ca42de5515a83c76c52bafbc29de
-W	Processor.exe (NOLF)	?MergeBrushes@@YAHAAV?$GenList@PAVCEditBrush@@@@PAVCPreWorld@@@Z	24+0,31+0,62,88,104,120+0,138+0,159+0,180+0	d73e3ece3e019db6635f6d9869fb9ecd3bd99776923ee25fd17317348925a2e9
+W	Processor.exe (NOLF)	?MergeBrushes@@YAHAAV?$GenList@PAVCEditBrush@@@@PAVCPreWorld@@@Z	24+0,31+0,62,88,104,120+0,138+0,159+0,180+0	964fdb7975b3b3448901246f3dd1abe8505bb134f117b5831174c8204f463e8b
 W	Processor.exe (NOLF)	?MinimizeSurfaceTCoords@CPreMainWorld@@QAEXXZ	27	e21a3642a3c52d74af551beaf3b7ffb5f39a1cb3a07b23bcf3107adbae05600f
 W	Processor.exe (NOLF)	?MinimizeSurfaceTCoords@CPreWorld@@QAEXXZ	14,63,73	abe6cf05ba8abca8c660c50ee2edb5fcd85bba4ecd7949b3947e0e8542760855
 W	Processor.exe (NOLF)	?MinimizeTCoordValues@@YAXPAVCPreSurface@@PAVCPrePoly@@@Z	50+0,235+0,243+0	9bfdd9fb08136a5a8683cc9a789a833fb2e35df27b998ad7a86a2dce930f24ec
@@ -4508,12 +4526,12 @@ W	Processor.exe (NOLF)	?NumDetailNodes@CPreWorld@@QAEKXZ	43	4dba539d4197cded5ebd
 W	Processor.exe (NOLF)	?NumSubtreeNodes@WorldTreeNode@@QAEKXZ	26	d7b09f49a84153ce41e3118d33fdb15fd4f738d046f46478f254760422b2ff2b
 W	Processor.exe (NOLF)	?OnHScroll@CPreProcessorDlg@@IAEXIIPAVCScrollBar@@@Z	69+0,85+0,98,103+0,156+0,170+0,184+0,198+0,212+0,226+0	67f8dcd2c8931a64713f1a76756cfa9374a33f6d98846580b75e444d61144d97
 W	Processor.exe (NOLF)	?OnImportGeometry@CProcessingOptionsDlg@@QAEXXZ	42+0,58	c2190aba6bb19c9739364ffb909e46ade36ebe5c5d13e790e7186f0891273762
-W	Processor.exe (NOLF)	?OnInitDialog@CPreProcessorDlg@@MAEHXZ	60,73+0,93+0,100+0,121+0,139,172+0,182+0,194+28,207+28,212+0,217+228,241+0,277+0,295,311,345+0,353+0,361+0,369+0,390,446+0,459,477,496,507,538,570,578,608,645,682,698+0,721+0,731+0,764	002e22f66d4ad460cd0b007036b467b7118d1b6a7ea0227f7ec7c344399c4fc3
+W	Processor.exe (NOLF)	?OnInitDialog@CPreProcessorDlg@@MAEHXZ	60,73+0,93+0,100+0,121+0,139,172+0,182+0,194+28,207+28,212+0,217+228,241+0,277+0,295,311,345+0,353+0,361+0,369+0,390,446+0,459,477,496,507,538,570,578,608,645,682,698+0,721+0,731+0,764	58e60f1f4ad34f4f36b365a23b2745243f3c0a3c43688bbd2ce1c58f9b92efb5
 W	Processor.exe (NOLF)	?OnLight@CProcessingOptionsDlg@@QAEXXZ	42+0,58	c2190aba6bb19c9739364ffb909e46ade36ebe5c5d13e790e7186f0891273762
 W	Processor.exe (NOLF)	?OnOK@CProcessingOptionsDlg@@UAEXXZ	43,58,73,88,112,123+0,211,223,269,277+0,282+0,305,319+0,342,356+0	b156006ceedc8f3f9d566c54266756c127f6a5608e7b85ebfdcdebedf50e08bc
 W	Processor.exe (NOLF)	?OnOptimize@CProcessingOptionsDlg@@QAEXXZ	42+0,58	c2190aba6bb19c9739364ffb909e46ade36ebe5c5d13e790e7186f0891273762
 W	Processor.exe (NOLF)	?OnReplaceTextures@CProcessingOptionsDlg@@QAEXXZ	42+0,58	c2190aba6bb19c9739364ffb909e46ade36ebe5c5d13e790e7186f0891273762
-W	Processor.exe (NOLF)	?OnSysCommand@CPreProcessorDlg@@IAEXIJ@Z	56,98,121,148	b657032de5c385231d7069dc2052df837135257589876c94a1c988728e036a6d
+W	Processor.exe (NOLF)	?OnSysCommand@CPreProcessorDlg@@IAEXIJ@Z	56,98,121,148	66a18a64ea43ff5557bcfb60fb4058420834be887de16e160d09376dd067d7c6
 W	Processor.exe (NOLF)	?OpenLogFile@@YAXXZ	11+0,32+0,42+0,116+0,130+0,147+0	9f423297b8e60e42603fa9a1391393cd8a3f98e5d7c036af2794d89eee6020c2
 W	Processor.exe (NOLF)	?PVSProgressFn@@YAXM@Z	13,35	52714b385402446ee81ea4dba9ed8e1bcce2c17d52862464eeac27fa79a465a9
 W	Processor.exe (NOLF)	?Parse@CLightMapMaker@@UAEKPAVConParse@@@Z	10	024f106a88159fcc447593b715455245c716ffe2eeae5fed4139f27039e8afbb
@@ -4521,7 +4539,7 @@ W	Processor.exe (NOLF)	?Parse@ConParse@@QAEIXZ	43	fc18357dc8986a50205821ea322aef
 W	Processor.exe (NOLF)	?ParseAmbientLight@@YAIPADPAV?$_CVector@M@@@Z	43+0,70	7ee1f99f68fa56644c7bf9363be5c99cc9d251cd09ea8dcacb4b8565e09f2e0c
 W	Processor.exe (NOLF)	?ParseFind@ConParse@@QAEIPADIK@Z	25,117	5ed94d14e64b318fa5d6cf60c7b0a844263579d7927407e46381d36e33d0cd6e
 W	Processor.exe (NOLF)	?PostJoinFixup@CPrePoly@@QAEHM@Z	18	b495086b71824e216320a3359ff935458e1e357e7c9475fe28afe4a17f32c0cc
-W	Processor.exe (NOLF)	?Process@CLightMapMaker@@QAEHXZ	14,24+0,29,40,51,58,77,84,93+0,110,124+0,129,139,150,159+0,176	59daf5b80c14bb3ddd25913cb69e6012f199e30acff87667fe5194c4244c3732
+W	Processor.exe (NOLF)	?Process@CLightMapMaker@@QAEHXZ	14,24+0,29,40,51,58,77,84,93+0,110,124+0,129,139,150,159+0,176	ef5dd5ddad0da5f21ad505fd576dbb6ce1675ff72c7a7277a9ba8fabc544194d
 W	Processor.exe (NOLF)	?ProcessorApp_EndStage@@YAXHHH@Z	9+0,27+0,74+0,91+0,121+0,150+0	479600a80a82efcae1b1f846d6cf9fc7c88dc050d7b802e47b2bac22ae636e2a
 W	Processor.exe (NOLF)	?ProcessorApp_GetTime@@YAKXZ	5+0	d11439723e6e2c06d49304f3491d34ce174cb510d5805a8e68bf0f07864e465f
 W	Processor.exe (NOLF)	?ProcessorApp_StartStage@@YAXHH@Z	13+0,24+0,38+0,68+0,96+0,135+0	41b66087f86eb176775b22362b0484cfd67773985d8bb772130968a75a60c9b7
@@ -4530,8 +4548,9 @@ W	Processor.exe (NOLF)	?Read@CMemoryIO@@UAEHPAXK@Z	26	ecab421b007ef089b108352ee0
 W	Processor.exe (NOLF)	?Read@CMoFileIO@@UAEHPAXK@Z	47	ecab421b007ef089b108352ee00bbd22cf9bfffc504d0f13ebee383dae30cf48
 W	Processor.exe (NOLF)	?Read@SSWinFileHandle@@UAEKPAXK@Z	72+0	27aab0afcddd24f4c35a51d7ab597704d4f91044ba438ee822d9503f4f6a39b2
 W	Processor.exe (NOLF)	?RecurseAndAddMainBrushes@@YAXPAVCWorldNode@@AAV?$CMoArray@PAVCEditBrush@@VDefaultCache@@@@@Z	87,105+0,150+0,261+0	1eeef5cb92194fef0324a16d76f9b1d55f2019036792bc1d16c87de3ab9c27d7
-W	Processor.exe (NOLF)	?RecurseAndAddWorldModels@@YAXPAVCEditRegion@@PAVCWorldNode@@AAV?$CMoArray@PAVCWorldModelDef@@VDefaultCache@@@@@Z	38,81,106,187,215+0,220,251,306,334+0,381,395+0,413,455,472,488,514+0,519	8c204de0e6928b2a92a38735cfd8d45933d36a499d808063bb5efc4e3a47013e
-W	Processor.exe (NOLF)	?RecurseAndCreateNodes@WorldTree@@IAEIPAVWorldTreeNode@@PAV?$_CVector@M@@1P6AIPAV1@0PAX@Z3K@Z	17,81,141,219,246	e5db3e3aa1757312c4d882e63d0a6838fbae56c0c754e597644a065209ec0a57
+W	Processor.exe (NOLF)	?RecurseAndAddWorldModels@@YAXPAVCEditRegion@@PAVCWorldNode@@AAV?$CMoArray@PAVCWorldModelDef@@VDefaultCache@@@@@Z	38,61,81,106,187,215+0,220,251,306,334+0,381,395+0,413,455,472,488,514+0,519	e73b983c39c93b4455f14f6b4906ca0ece16eb3e558ac6a02e7c1c0a4765a877
+W	Processor.exe (NOLF)	?RecurseAndCreateNodes@WorldTree@@IAEIPAVWorldTreeNode@@PAV?$_CVector@M@@1P6AIPAV1@0PAX@Z3K@Z	17,81,141,219,246	9f32c00ec1f2d8279b869003d008233d51ee14a9a8f2d53ce698d50bdc956005
+W	Processor.exe (NOLF)	?RecurseAndFindNodeByName@@YAPAVCWorldNode@@PAV1@PAD@Z	20+0,36	c63166184d6938d3a07c11d3f93f53c76d2206500834b25e995abb3524450da3
 W	Processor.exe (NOLF)	?RecurseAndSaveNode@CEditRegion@@QAEXAAVCAbstractIO@@PAVCWorldNode@@@Z	189,203,285,304+0,309	67bda7daf4f1b3a695da3825ed85b6457ec75ef299644948b9680a873605aae9
 W	Processor.exe (NOLF)	?ReleaseUniqueID@@YAXK@Z	100+0,231+0	bd278bc0ce1017aa456be38f94a9881538d00c81a3429e5b0ccb0c6437618399
 W	Processor.exe (NOLF)	?Remove2@?$CMoArray@GVDefaultCache@@@@QAEXKPAVLAlloc@@@Z	102,206	1b24680b8f0b232b254e6394d84325986b6c244a203442faa99efac2acbfe325
@@ -4540,6 +4559,7 @@ W	Processor.exe (NOLF)	?Remove2@?$CMoArray@V?$CMoArray@UPolyAnimRef@@VDefaultCac
 W	Processor.exe (NOLF)	?Remove2@?$CMoArray@VCPrePolyRef@@VDefaultCache@@@@QAEXKPAVLAlloc@@@Z	163,368	44412e19c63e5b520d777fd63a354225e31a0b24055fda2d6ffa3081a1816112
 W	Processor.exe (NOLF)	?RemoveAllLightMaps@CPreMainWorld@@QAEXXZ	4+0,10	4f9d273671d5ee6fb720dcb44177ebb52d13279086cd43ea408d4177f9055289
 W	Processor.exe (NOLF)	?RemoveAllNodes@CPreWorld@@QAEXXZ	8	8d4b89bb4d4dce1f37c7124c03bf14104901adf66724fbc657963fda84c97806
+W	Processor.exe (NOLF)	?RemoveCollinearVertices@CBasePoly@@QAEXXZ	48,62,132,146,584+0,693+0	4d57f845d5b29f3ab7079c67bc7f00e97353526f393af0df6ae554555c96768d
 W	Processor.exe (NOLF)	?RemoveDetailBrushes@@YAXPAVCEditRegion@@@Z	62,68+0,129,154	0cb9524b5e12ec2ddfca449321980fa09a43b0165130359082b5a6e31c59643d
 W	Processor.exe (NOLF)	?RemoveLightAnim@CPreMainWorld@@QAEXPAVCPreLightAnim@@@Z	55+0,63,74	0ff4da86aae5aeaced81e313ac5a26d25455c68c8ad8648eddcbb7055e5e60f9
 W	Processor.exe (NOLF)	?RemoveUnseenPolies@CUnseenPolyRemover@@QAEKPAVCPreWorld@@PAV?$CMoArray@PAVCBaseEditObj@@VDefaultCache@@@@@Z	51,65	7cb63a04a0923670d9e6c550d501d3b2ac61f9b13603b9fd921ed8dc1556e138
@@ -4552,9 +4572,9 @@ W	Processor.exe (NOLF)	?RemoveUnusedSurfaces@CPreWorld@@QAEXXZ	14,60,71,89	c245e
 W	Processor.exe (NOLF)	?ReplaceTexturesInWorld@@YAHAAV?$CMoArray@PAVCTempSurface@@VDefaultCache@@@@PAVCPreWorld@@@Z	62,167,185,207+0	c2f676a24ea62f39c0b81d974c63ef7fa67a51b30589b0617e09612bc7d03d2d
 W	Processor.exe (NOLF)	?SaveControls@CProcessingOptionsDlg@@QAEXXZ	42+0,87+0,132+0,177+0,222+0,267+0,312+0,357+0,402+0,447+0,526+0	57f7fdefb6974f09a1ffb44843e3781d82fc4919a963bc4f042f36a23fa43638
 W	Processor.exe (NOLF)	?SaveData@CStringProp@@UAEXAAVCAbstractIO@@@Z	42,52+0,57	1352906448856937bae0c13953108bbbf959bde6eeaf64ed9f1d41c6393cacf7
-W	Processor.exe (NOLF)	?SaveEDFile@@YAHXZ	44,68+0,76+0,114+0,119,138+0,154,172,204+0,209,230	96e46b402bb51b45944a9ea071e9d7621e817c1d7e294194268c0d4e31d449c3
+W	Processor.exe (NOLF)	?SaveEDFile@@YAHXZ	44,68+0,76+0,114+0,119,138+0,154,172,204+0,209,230	4e8b9b6cca7e7328819b0fba78fe43530df9defd4d2209edff1065acc5afd4b8
 W	Processor.exe (NOLF)	?SaveEditPolyTBW@CEditPoly@@QAEXAAVCAbstractIO@@@Z	20,31	e28735a6764214f66db9770e76137099d8b01d6f742aa673bba7a0cf7c2da4fa
-W	Processor.exe (NOLF)	?SaveFile@CPreMainWorld@@UAEHAAVCAbstractIO@@@Z	22,28+0,56+0,98,105,453,468,688,701,707,733,751,767,801,852,871,893,910,923,933,941,964,981,998,1015,1032,1044,1062,1080,1095	1973c361ad4398ce59960fc59c16bd6ebe2d393734fdacd5b5a950cb23f1d79c
+W	Processor.exe (NOLF)	?SaveFile@CPreMainWorld@@UAEHAAVCAbstractIO@@@Z	22,28+0,56+0,98,105,453,468,688,701,707,733,751,767,801,852,871,893,910,923,933,941,964,981,998,1015,1032,1044,1062,1080,1095	8ba806a3eb148bcb83559296bffed692cf49aa05187c000f3a9842c5ef44ee38
 W	Processor.exe (NOLF)	?SaveLayout@WorldTree@@QAEIPAVILTStream@@@Z	177,273	ced3f22f0ffbf21917531e1a89ccd361e1cc0c4006be23d3c46f7c5e6baea911
 W	Processor.exe (NOLF)	?SaveLayout@WorldTreeNode@@QAEXPAVILTStream@@AAE1@Z	122	c9eebe7ba2b9982ac296c1160d8b1c9595398e3667174058b55e77228fefec2c
 W	Processor.exe (NOLF)	?SaveLightAnims@CPreMainWorld@@QAEHAAVCAbstractIO@@@Z	10,64,212	1a661a5f7ec299e546fb30c7a77de7954981ae2d3362f8f10ac1c00a93496d47
@@ -4571,8 +4591,8 @@ W	Processor.exe (NOLF)	?SeekTo@CMemoryIO@@UAEHK@Z	14	ecab421b007ef089b108352ee00
 W	Processor.exe (NOLF)	?SeekTo@CMoFileIO@@UAEHK@Z	45	ecab421b007ef089b108352ee00bbd22cf9bfffc504d0f13ebee383dae30cf48
 W	Processor.exe (NOLF)	?SeekTo@SSWinFileHandle@@UAEKK@Z	39+0	7088601df3d48411b339d4bb656cbffa12e475edebe5524c64e68c2aeee64e5f
 W	Processor.exe (NOLF)	?SelectNode@CEditRegion@@QAEXPAVCWorldNode@@H@Z	153+0,273+0	bd278bc0ce1017aa456be38f94a9881538d00c81a3429e5b0ccb0c6437618399
-W	Processor.exe (NOLF)	?SelectOutOfBoundsBrushes@@YAHPAVCEditRegion@@@Z	12+0,17,24+0,29,34+8,43+0,48,55+0,60,70+8,85+4,105,111+8,120	f682dadce1cf10c65039b4c1ffc97fce76f6957e2913d18248566ff6cf231551
-W	Processor.exe (NOLF)	?SelectProblemBrushes@@YAHPAVCEditRegion@@@Z	12+0,17,24+0,29,34+8,40+8,51+0,56,63+0,68,78+8,93+4,113,119+8,130+8,142+4,162,168+8,177	ff768418f44a89293c367dd2e5e83648b7cdc9a4032c2892fa35c299bdf616b4
+W	Processor.exe (NOLF)	?SelectOutOfBoundsBrushes@@YAHPAVCEditRegion@@@Z	12+0,17,24+0,29,34+8,43+0,48,55+0,60,70+8,85+4,105,111+8,120	1fe265507a81ee48a04f6789c0d0019543b54b76b0b1dfdafe5afaec2ea8a08e
+W	Processor.exe (NOLF)	?SelectProblemBrushes@@YAHPAVCEditRegion@@@Z	12+0,17,24+0,29,34+8,40+8,51+0,56,63+0,68,78+8,93+4,113,119+8,130+8,142+4,162,168+8,177	69282fb18f1c12b246398e060b52cfc204a1dbf51b63a718eb2e88316b990d2f
 W	Processor.exe (NOLF)	?SendMessageA@CWnd@@QAEJIIJ@Z	38+0	788595de2494a87e92e03609c84809b97c674d9930eaaebd4ee756edbc222846
 W	Processor.exe (NOLF)	?Set@CRegMgr@@QAEHPBDK@Z	39+0	4e100aef376609b0b90932053fc538a302fe6542e1cf5e032bf9c26e9c7c0b89
 W	Processor.exe (NOLF)	?SetFullOptimization@@YAXXZ	11+0,19+0	5f92e81dfe1a777b195a99327c308bea26dfbf0aa8c84d63b62fe3ba85802f78
@@ -4600,16 +4620,16 @@ W	Processor.exe (NOLF)	?SetupString@CVectorProp@@UAEXPAD@Z	28+0	f9c66e1b85f105f3
 W	Processor.exe (NOLF)	?SetupSurface@@YAXPAVCPreSurface@@@Z	18,24+0,36,42+0,57,63+0,75,81+0,100,115,141,161,181	5ebbc03ec830d71276435e2f98f46dbf7968fc36bc704216e7ec80545ea29cd5
 W	Processor.exe (NOLF)	?SetupSurfaceLMVectors@CPreWorld@@QAEXXZ	34	b253cd307b611afcc6413dc2d56924c8972f1ae7393fa9fa49a904e97db217f3
 W	Processor.exe (NOLF)	?SetupSurfaceTextureVectors@CPreWorld@@QAEXXZ	35,45	050dbb01ffb1f08d9206626f697bb8a3036dd4395dc27e0bbbd1d2246c71f0e4
-W	Processor.exe (NOLF)	?SetupTempBrush@@YAPAUTempBrush@@PAVCPreWorld@@PAVCEditBrush@@@Z	15	92c6419526cf8260831b6954f305ee3b40a4baaf844a4a00ad7626f5a22b2772
+W	Processor.exe (NOLF)	?SetupTempBrush@@YAPAUTempBrush@@PAVCPreWorld@@PAVCEditBrush@@@Z	15	2e55ee81541e372ba47c309ead7ab65fe5c590be89e9d7121730ef0c88b9198e
 W	Processor.exe (NOLF)	?SetupTransformationMatrix@ILTMath@@UAEKAAVLTMatrix@@AAV?$_CVector@M@@AAVLTRotation@@@Z	35	bb1c6ff386f10992cba27ced7edbfd1267200e27ce91dbed824abae83d7fc729
 W	Processor.exe (NOLF)	?SetupTranslationMatrix@ILTMath@@UAEKAAVLTMatrix@@AAV?$_CVector@M@@@Z	29	bb1c6ff386f10992cba27ced7edbfd1267200e27ce91dbed824abae83d7fc729
 W	Processor.exe (NOLF)	?ShowStatusText@@YAXKK@Z	17+0,81+0,100+0,106+0,139+0,145+0,182+0,201+0,207+0,240+0,246+0,279+0,285+0,318+0,324+0,357+0,363+0,400+0,419+0,425+0,458+0,464+0,501+0,520+0,526+0,568+0,574+0,616+0,622+0,671+0,693+0,699+0,798+0	ea17b5121cd9dc677cf6563ea32f7f87df2c0b8c5f1681afd0a08fdc44a47fe7
 W	Processor.exe (NOLF)	?SplitPolyArray@CBspGen@@QAEXAAVCPolyList@@PAVCPrePoly@@QAPAV2@@Z	140	581985cb47ceac84738d0486be851ee7eb05973543ae48533810c9739f8b2816
-W	Processor.exe (NOLF)	?SplitThreadFn@@YAXPAX@Z	38,55	28b2492f6c73fa3ef07de097081ab26d22d92afa79d7ad9e5c83a1434e9a9671
+W	Processor.exe (NOLF)	?SplitThreadFn@@YAXPAX@Z	38,55	bec16f7ffae9488b260902c5a6704e91266c63c93201695905a1f55b342078cc
 W	Processor.exe (NOLF)	?StartProgressStage@@YAXH@Z	78+0,93+0	00448717fb86f035e9687851ba0a89c980ac0d17d03a7f133df838e2e32cd702
 W	Processor.exe (NOLF)	?TJ_SplitPoly@@YAHPAVCPreWorld@@PAPAVCPrePoly@@PAVLTPlane@@PAV?$_CVector@M@@@Z	307,359,400,1083,1154,1564+0,1688+0,1871+0	fe232f1d539b12c36cddc913158f287710927470e880cc6fca5ba67d2a74a700
 W	Processor.exe (NOLF)	?Term@CCompressedIO@@QAEXXZ	45+0,50,77+0,84,113+0,118,147+0,152,178+0,183	01559c86b46a449b33fdbca3bd662f6e1d2ebb5c9ce4ff5f1ad005cb65be4ff4
-W	Processor.exe (NOLF)	?Term@CEditBrush@@UAEXXZ	78,92+0,128+0,162+0,173	65aa7198017d21079c7c08e7b3f05c2f64104cecf9372401d12875f5e4efe816
+W	Processor.exe (NOLF)	?Term@CEditBrush@@UAEXXZ	78,92+0,128+0,162+0,173	b5e498208affb541892c4e65110d8e0add462e970223ea2aea98cebdb1050ba3
 W	Processor.exe (NOLF)	?Term@CEditRegion@@QAEXXZ	15,183+0,222+0	e158413bcee81e8ca6cfeb5e82be74a85a34dd06c438f6c418ab5cdc9fe0f9cd
 W	Processor.exe (NOLF)	?Term@CNavigatorPosItem@@QAEXXZ	88+0	91df8a6b1f2dab0a93df5028e942b9da70a83ffe2edb04b1b7697c009cd36a4e
 W	Processor.exe (NOLF)	?Term@CPreMainWorld@@QAEXXZ	5+0,15,47+0,52,59	43597cffd04c58b15c3c50ee97e1946f1298a7d91ae8f83055a4039979b7e5d4
@@ -4623,29 +4643,30 @@ W	Processor.exe (NOLF)	?TermGeometry@CPreMainWorld@@QAEXXZ	4+0,16,26,33	ddc07878
 W	Processor.exe (NOLF)	?TermGeometry@CPreWorld@@QAEXXZ	42,68+0,74,86,95,199,208,214+0,228,241	652ac2c62029487473977cf7140a061961a611b9e4a6eedde443b28ee5da7bad
 W	Processor.exe (NOLF)	?TermLeaves@CPreWorld@@QAEXXZ	4+0,13	f53028aff8e9d3c5500a7ff33eb81641a9861f3b2700bebd8ec5f3101902d340
 W	Processor.exe (NOLF)	?TerrainBspProgressFn@@YAXPAVCBspGen@@M@Z	4+0,15+0,49	019b55273bf3ea29db542303ba0a03fb9cf3a4999715a813c81476d7a1ff3767
+W	Processor.exe (NOLF)	?ThreadCB@CLightMapMaker@@SAXPAX@Z	7	1f277f1f983b253b588731c07f6cdf5e0edc2af241ca7a4e60fb37aa28d0b12b
 W	Processor.exe (NOLF)	?ThreadGetNextJob@CLightMapMaker@@QAEHAAK@Z	22,52	d8578b58eb856e0ccaf32685b74d45b0c16abeae94e0a54344de12cb0b60e2ba
-W	Processor.exe (NOLF)	?ThreadMain@CLightMapMaker@@QAEXXZ	17,32,47,63	8ef60325e447ff8ba9955079afac84611c3d7330468d80193d07bed2930ba1c5
+W	Processor.exe (NOLF)	?ThreadMain@CLightMapMaker@@QAEXXZ	17,32,47,63	4f419a4c1cfcc8da87f0f2d0d0d7e4e5dfeec8852b6bfad5523d051224049604
 W	Processor.exe (NOLF)	?ThreadSignalError@CLightMapMaker@@QAEXXZ	17,35	d8578b58eb856e0ccaf32685b74d45b0c16abeae94e0a54344de12cb0b60e2ba
-W	Processor.exe (NOLF)	?ThreadedRecurseOnList@CBspGen@@QAEXAAVCPolyList@@PAPAVCNode@@K@Z	106,114,143	c4a942a0757340b6aa394fc19cb5e83f4ed87e107b2a60917186ec915370a5dd
+W	Processor.exe (NOLF)	?ThreadedRecurseOnList@CBspGen@@QAEXAAVCPolyList@@PAPAVCNode@@K@Z	106,114,143	c9d56ace9c2c25cf419b9d7197099459128c2c7a5a7f7f5dd8e80bd3ddfb0292
 W	Processor.exe (NOLF)	?UnloadClassModule@CLightMapMaker@@QAEXXZ	17	8c12ba01dcf65d7ffa89a75be57721da98321a7d8940be7c86ac642d7d79ed84
 W	Processor.exe (NOLF)	?UnselectNode@CEditRegion@@QAEXPAVCWorldNode@@H@Z	170+0,264+0	bd278bc0ce1017aa456be38f94a9881538d00c81a3429e5b0ccb0c6437618399
 W	Processor.exe (NOLF)	?UpdateBoundingBox@CPreWorld@@QAEXXZ	15	7f1675952b4566cee2c93e7365a912d16117096a0585c883c6dd9c9dd417860f
 W	Processor.exe (NOLF)	?UpdateControls@CProcessingOptionsDlg@@QAEXXZ	93+0,185+0,232+0,303+0,368+0,578+0	95dcc091df06089d60a9c6f04f8cb14dd86cd8abf27f3d6f4d5abff59d35106a
 W	Processor.exe (NOLF)	?UpdatePlane@CBasePoly@@QAEXXZ	52,66,80,94,134,148,162,176,214,228,242,252,396	24b95e0def6475734d210ffe68628490673027e4135f4daddf27488a418dcb0f
-W	Processor.exe (NOLF)	?UpdatePolyTriangles@CEditRegion@@QAEXXZ	64	0cf6a2cabd47e26cda73d9ec4b994107e984e4a5a57398f54771dacdcb00f3ae
-W	Processor.exe (NOLF)	?UpdateTriangles@CEditPoly@@QAEXXZ	41+0,47,124,177	3f5eadff0e87f92ae8cf65fac215696b2bd0c0a14bba2fc2665ecd2ae7e5c6da
+W	Processor.exe (NOLF)	?UpdatePolyTriangles@CEditRegion@@QAEXXZ	64	2468a2a17897fdb802deb3c6537ac723ca06f40d36369891f67bc1ab8cb363f7
+W	Processor.exe (NOLF)	?UpdateTriangles@CEditPoly@@QAEXXZ	41+0,47,124,177	3130012988ea18f5cda3df5a441787ab35b836cfac0a0e91ecc3975ed0dd130c
 W	Processor.exe (NOLF)	?ValidTriangle@CBasePoly@@QAEHGGG@Z	35,69	0d58298e2938a1094aa26393995f75d4c8591a3487d289c3dfacdf657820e188
 W	Processor.exe (NOLF)	?VisCollectLeaves@@YAXPAVCPreWorld@@PAVCNode@@PAVCPreLeafList@@@Z	15+0,21+0,30+4,41+8,52+16,61,76+0,92+4,102+12	640dc8b7d2e99ece5e7d3f4181a113513207ef73cb7e4e37c355c8edc6e47e8f
 W	Processor.exe (NOLF)	?VisCollectLeaves_R@@YAXPAVCNode@@@Z	20+0,25+0,57+0,98+0,103+0,135+0,159,185+0,190+0,222+0,246,261+8,266+12,276+12,285+4,294+8,304+16,313+0,361+4,380+8,390+4,403+8,419+4,428+16,434+4,439+12,451+0,467+4,477+12	76c52f5a273ecf40096bd138a6b0d44835b822bd0e8a7eba37c07c1801398bdc
 W	Processor.exe (NOLF)	?VisFindZone@@YAPAUPVSZone@@PAUPVSInfo@@PBD@Z	37	aacfb21d8dd3f5ea577cce2b27500467be4ecd61fbd2dab62a02dc959f909856
 W	Processor.exe (NOLF)	?VisFindZonePortal@@YAPAVCPrePortal@@AAV?$CMoArray@EVDefaultCache@@@@0PAVCPreLeaf@@KH@Z	184	d97797fa7a4960b1677e2d649aa455140a44c5ec2275c5b8bee36bd27a39c8ef
 W	Processor.exe (NOLF)	?VisFloodZone@@YAXAAV?$CMoArray@EVDefaultCache@@@@00KPAVCPreLeaf@@@Z	236,267	4b2e17c74120c63b93d16615e76163528b8a52fa92f15f93e37b026c967a0af7
-W	Processor.exe (NOLF)	?VisFlowPortal@@YAXPAVCPreLeaf@@PAVCPrePortal@@@Z	38,74,99,105+0,117,125,142+0,162+0,179,187,204+0,246,283,297,307,319+0	a0798333254b2bbdeb78891c030a26c61d74a2b0e716ae069d6d2c2143b04af4
+W	Processor.exe (NOLF)	?VisFlowPortal@@YAXPAVCPreLeaf@@PAVCPrePortal@@@Z	38,74,99,105+0,117,125,142+0,162+0,179,187,204+0,246,283,297,307,319+0	932c8a3196322b3e8e0293bd611b826d16c732b8d4f1529c6a556e206ed15497
 W	Processor.exe (NOLF)	?VisGetNextLeaf@@YAKXZ	5+0,13,18+0,46+0,54	b3a39425ed72334e655ff8f5805c6c45a06f2c0c70e656bc06c544b384123f80
 W	Processor.exe (NOLF)	?VisLeafDone@@YAXXZ	4+0,12,17+0,25+0,84+0,92	d5c830f800018f870ea206e5c6ae15f7e292f81d80882ae778ba5efd04da05d4
 W	Processor.exe (NOLF)	?VisMarkFastApprox_R@@YAXPAVCPreLeaf@@@Z	34+0,94	f3c5ac8824b9c0466d8826eded5f049eea444ee748749d547f0f51de1aed8861
 W	Processor.exe (NOLF)	?VisQuery_R@@YAXPAVWorldTreeNode@@PAVVisQueryRequest@@K@Z	325,369,428,469	740e05714a8da9693811a4e8cc95f73e6b86bf3dda0814192b644f5f890228a4
-W	Processor.exe (NOLF)	?VisThreadFn@@YAXPAX@Z	6,16+0,31+0,67,80	d5a6b31fcdbe0ae293bcebcf48f0ca3a1bb629fe19b0201606e8c2a47e385a7e
+W	Processor.exe (NOLF)	?VisThreadFn@@YAXPAX@Z	6,16+0,31+0,67,80	59f0fcbdd68e11fca4c09946e7891e2c02b9962a6707ca739a28d0bcaf7dd4ff
 W	Processor.exe (NOLF)	?Walk_40bab0@CMBNode@@QAEXXZ	35,56,64,85,93	30274d1f3bf283f861b6f88d7cbd861e2cc3bb98ab32cfb89d9aa518a4efc6f8
 W	Processor.exe (NOLF)	?Write@CMemoryIO@@UAEHPAXK@Z	79+0,84,171+0,176,289	b5169afb83bcea6e944d40454ced403729f40bab69ea2910957f7b47eda505d8
 W	Processor.exe (NOLF)	?Write@CMoFileIO@@UAEHPAXK@Z	47	ecab421b007ef089b108352ee00bbd22cf9bfffc504d0f13ebee383dae30cf48
@@ -4654,6 +4675,7 @@ W	Processor.exe (NOLF)	?Write@SSWinFileHandle@@UAEKPBXK@Z	69+0	9aecd03a14bb050e1
 W	Processor.exe (NOLF)	?WriteChunk@CCompressedIO@@IAEKAAVCAbstractIO@@0AAV?$CMoArray@EVDefaultCache@@@@1K@Z	47+0,95,115+0,122+0,147,159,180+0,187+0	326655d86890ca2b0f528f07ee2167a04809a02e68a6c8c797c50d64218de6df
 W	Processor.exe (NOLF)	?WriteListBits@@YAXAAV?$CMoArray@EVDefaultCache@@@@PAVCPreLeafList@@K@Z	8+0,30+0,47+0,82+0,147+0,197+0,228+0	b6f38c95c4ff4209c5465956f74108d14bbc4bbd07e10f08898bde7e1b003c65
 W	Processor.exe (NOLF)	?WriteStream@CCompressedIO@@QAEHPAVCAbstractIO@@0KK@Z	32+0,46,59,80,93,98+0,116,129,147,160,332+0,346,358+0,368,428,454+0,465,481+0,492,563,580+0,591,615+0,635,759+0,788+0,797,838+0,843,852+0,886+0,891,947+0,952	60ba4c5c4ef074db1e30b36da7b35a1eab173ae9c84616f1b83f0f839798a34b
+W	Processor.exe (NOLF)	?WriteTreeBits_R@@YAXPAVCNode@@AAV?$CMoArray@EVDefaultCache@@@@AAK@Z	258+0,376+0,529+0,647+0,803+0,921+0	1811ecb747cfc40b997bf956d50ad72026696a61caaf977f08d26bd51e633378
 W	Processor.exe (NOLF)	?WriteVisibleLeaves@@YAXPAVCPreLeafList@@PAKPAVCNode@@PAU_iobuf@@@Z	78,98,110,130,142,162+0	e4d2c7a0f662de31cb6707e7bd26f6a7b257f393150105ac82a934ef6f4baf35
 W	Processor.exe (NOLF)	?_Doraise@bad_alloc@std@@MBEXXZ	11,19+0	6648bbe9987cc3cb2cc1acdbc9b7662e05babbcdf864a50c239534bef7d7b791
 W	Processor.exe (NOLF)	?_M_acquire_lock@_STL_mutex_lock@@QAEXXZ	9+0,33+0,38+0,140+0,146+0,194+0,200+0	aca561031f0e6fa7f158731fe8f30453d1296083d7c2d189dd6b16622256a822
@@ -4688,7 +4710,7 @@ W	Processor.exe (NOLF)	?dalloc@@YAPAXK@Z	36+0,58+0	3420916ece631371f057f0b5d154d
 W	Processor.exe (NOLF)	?dalloc_z@@YAPAXK@Z	53+0,75+0	3420916ece631371f057f0b5d154d8b125c32e33ef0e50324591b44901622d60
 W	Processor.exe (NOLF)	?deallocate@?$__default_alloc_template@$00$0A@@@SAXPAXI@Z	30+0,37+4294967292,42,58+0	7b0792aea245bb2a290519588db8cb94e9f89246603b5b5ae44500372966a434
 W	Processor.exe (NOLF)	?destroy@@YAXU?$_Deque_iterator@VPointElement@@AAV1@PAV1@@@0@Z	13,28,33	661fd4a1449ec92684a845bc2b1a782a05f049d94e688876369ec1e8a34f5bcb
-W	Processor.exe (NOLF)	?dtx_Create@@YAKPAVILTStream@@PAPAVTextureData@@II@Z	166,406,553,683,695,703+0,715+0,723+0,734+0,742+0,747,785,793+0,805+0,813+0,824+0,832+0,837,868,876+0,888+0,896+0,907+0,915+0,920,941,949+0,961+0,969+0,980+0,988+0,993,1014,1022+0,1034+0,1042+0,1053+0,1061+0,1066	6f430abe23f5d5bd9132a03c75369997e9197b22c51a697e4a2930a98d8e950a
+W	Processor.exe (NOLF)	?dtx_Create@@YAKPAVILTStream@@PAPAVTextureData@@II@Z	166,406,553,683,695,703+0,715+0,723+0,734+0,742+0,747,785,793+0,805+0,813+0,824+0,832+0,837,868,876+0,888+0,896+0,907+0,915+0,920,941,949+0,961+0,969+0,980+0,988+0,993,1014,1022+0,1034+0,1042+0,1053+0,1061+0,1066	efe084a1121848a0f42bcd9912413a4295c5716ca15d3951fddb30b3e8f47ff7
 W	Processor.exe (NOLF)	?dtx_SetupDTXFormat2@@YAXW4BPPIdent@@PAVPFormat@@@Z	52	fd73fc3c230937efd40491de310586358f8498b3d9620a845d2be6f009c76133
 W	Processor.exe (NOLF)	?erase@?$list@PAVPointStackEl@@V?$__default_alloc_template@$00$0A@@@@@QAE?AU?$_List_iterator@PAVPointStackEl@@AAPAV1@PAPAV1@@@U2@@Z	19	c9839c9b54bd0ecd6aa8ba46b0778a40629fd198b5551135a6d9149e21cf3347
 W	Processor.exe (NOLF)	?gp_InitFloat@@YAXPAUGenericProp@@M@Z	12	183a1c876cf4888eeeef2de016bc638840113b04b4577d5f817fb6cd90406328
@@ -4702,7 +4724,7 @@ W	Processor.exe (NOLF)	?gr_SetupMatrixEuler@@YAXQAY03MMMM@Z	52	59946b0b419131f72
 W	Processor.exe (NOLF)	?gr_SetupTransformation@@YAXPAV?$_CVector@M@@PAVLTRotation@@0PAVLTMatrix@@@Z	25	3e65dcfe549defa11d85c88368fcae372f8eb38654e6a51b8e534becbbeb8152
 W	Processor.exe (NOLF)	?insert@?$list@PAVPointStackEl@@V?$__default_alloc_template@$00$0A@@@@@QAE?AU?$_List_iterator@PAVPointStackEl@@AAPAV1@PAPAV1@@@U2@ABQAVPointStackEl@@@Z	5	ae805b15b3da079287c10ee58baac455901c3e8335e55837c90ec86ae76a873c
 W	Processor.exe (NOLF)	?no_AttachNode@@YAXPAVCEditRegion@@PAVCWorldNode@@1@Z	41	66cfe3d74a875a789acebc75dfe299c24a5193461c6d6187b31586c506d2c30a
-W	Processor.exe (NOLF)	?no_CreateNewBrush@@YAPAVCEditBrush@@PAVCEditRegion@@PAVCWorldNode@@@Z	80,110,138	5dc6b2821add50d1483cda2f5826f67a0f660130ff6cad4e3d7fa92e45ffd42e
+W	Processor.exe (NOLF)	?no_CreateNewBrush@@YAPAVCEditBrush@@PAVCEditRegion@@PAVCWorldNode@@@Z	80,110,138	a467a0213b6bfa9c885811ea2b6c844c6c1e18e98c69da41cf6fb9e94e69cbaf
 W	Processor.exe (NOLF)	?no_DestroyNode@@YAXPAVCEditRegion@@PAVCWorldNode@@H@Z	40,94,149,166,358+0,498+0,833+0,958+0	95f93c225c2ac194a26bb2424371e147d4b05909d1161d1a796dd67ea68de395
 W	Processor.exe (NOLF)	?no_InitializeNewNode@@YAXPAVCEditRegion@@PAVCWorldNode@@1@Z	59,90,145+0,283+0,421,545	7730dc2d79dafdf3d78cdeab22f407aeefe04016ee9deb285bc9436fa4e9b635
 W	Processor.exe (NOLF)	?pop@?$priority_queue@VPointElement@@V?$deque@VPointElement@@V?$__default_alloc_template@$00$0A@@@$0A@@@U?$less@VPointElement@@@@@@QAEXXZ	37,51,62,76,81,91,114	172df9dc81a486574fcf56a3ff7a9f92e5dc9ba4e80d496976cb40d728ddf9cd
@@ -4722,7 +4744,7 @@ W	Processor.exe (NOLF)	?streamsim_Open@@YAPAVILTStream@@PBD0@Z	104	df3c75794b24f
 W	Processor.exe (NOLF)	?streamsim_OpenMemStream@@YAPAVILTStream@@K@Z	81	543e1cc67bd5ccc04ffc0f2a1cab9ecfd8a378a246173f9ade6df744adca9704
 W	Processor.exe (NOLF)	?streamsim_OpenWinFileHandle@@YAPAVILTStream@@PBDK@Z	82+0,141	f69fc84d4bac91f5905db030f204c49f9fc4fe825ba9e7fe2538dd1fea6b4876
 W	Processor.exe (NOLF)	?sub_447220@@YAXPAVCNode@@PAVCPrePoly@@AAV?$CMoArray@PAVCPrePoly@@VDefaultCache@@@@@Z	454,583+0,743+0	a426931219f622161cc60d686659383f37ba3d8ef347bdd4a226fe98a37d5c6e
-W	Processor.exe (NOLF)	?sub_447940@@YAXPAVCPreWorld@@AAV?$CGLinkedList@PAVCNode@@@@PAVCPrePoly@@22@Z	84	7f6fdab2d1a16e391acad1de7e71f07b6ebc8266535fa1b2c9b16a2e171c7de0
+W	Processor.exe (NOLF)	?sub_447940@@YAXPAVCPreWorld@@AAV?$CGLinkedList@PAVCNode@@@@PAVCPrePoly@@22@Z	84	37d0d1f988f27768c3ff1027f03284582f184bb838d582ea6b46679f18b68936
 W	Processor.exe (NOLF)	?thd_BeginThread@@YAKP6AXPAX@Z0@Z	64+0	de65a0b97c94c091f264cad0f2eaae08b15cb3085c910d3f39442b020e87ced6
 W	Processor.exe (NOLF)	?thd_CreateCriticalSection@@YAPAXXZ	28+0	e8cff5e0b64039ee23ccd4e0be033fc4fdb225cc39d7622988910bcf39ef5791
 W	Processor.exe (NOLF)	?thd_DeleteCriticalSection@@YAXPAX@Z	14+0	2009c22d55731d4783ef3a5f4f2aa940c32803e48f7c9b3c145ae89a2420b0c8
