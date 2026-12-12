@@ -28,13 +28,221 @@
 #include "editpoly.h"
 
 
+#ifndef TOOLS_2000
+
+// talon: NOLF's brush splitter, 0x412770..0x4134f0: MakeCap,
+// SimpleSplitBrush and the BSP walk that calls it. Nothing that the
+// processor runs calls them. The link keeps them because each icl object's
+// .data1 has the exception tables of its functions with an EH frame, and
+// these tables point into the functions (MakeCap and SimpleSplitBrush have
+// one; the walk is kept by its caller, 0x414a40, which has one). The 2000
+// tools (LandExport) do not have them.
+
+#include "editplane.h"
+#include "node_ops.h"
+
+CEditBrush* no_CreateNewBrush(CEditRegion *pRegion, CWorldNode *pParent);
+
+
+// talon: 0x412770: Build 69's, with one texture (SetTextureSpace, 0x412964)
+// and the cap's triangles made at the end (0x412e0f). The cap's brush is
+// not set again after CopyAttributes.
+// talon: retail bug (RETAIL_BUGS.md): the front piece of a split is
+// deleted as a CBasePoly (0x412dbb), so its triangles stay.
+CEditPoly* MakeCap( CEditPoly *pCapBase, CEditBrush *pChopper, CEditBrush *pCapBrush )
+{
+	CEditPoly	*pCap;
+	uint32		i;
+	
+	CReal		size = 20000.0f;
+	CVector		points[4];
+	PolySide	side;
+
+	CBasePoly	*newPolies[2];
+
+
+	// Build the cap (make a huge poly out of the base cap).
+	pCap = new CEditPoly( pCapBrush );
+	pCap->CopyAttributes( pCapBase );
+	pCapBase->UpdatePlane();
+
+	CVector u = pCapBase->Pt(1) - pCapBase->Pt(0);
+	CVector v = u.Cross( pCapBase->Normal() );
+
+	u.Norm();
+	v.Norm();
+
+	// Set up the texture space for the cap
+	pCap->SetTextureSpace(CVector(0.0f,0.0f,0.0f), u,v);
+
+	u *= size;
+	v *= size;
+
+	pCap->m_Indices.SetSize(4);
+
+	CVector basePt = (CVector&)pCapBase->Pt(0);
+
+	for( i=0; i < 4; i++ )
+		pCap->m_Indices[i] = (WORD)(pCapBrush->m_Points + i);
+
+	points[0] = ( basePt + (-u + v) );
+	points[1] = ( basePt + ( u + v) );
+	points[2] = ( basePt + ( u - v) );
+	points[3] = ( basePt + (-u - v) );
+
+	for( i=0; i < 4; i++ )
+		pCapBrush->m_Points.Append( points[i] );
+
+	// Make sure the polygon goes the right way.
+	pCap->UpdatePlane();
+	if( pCap->Normal().Dot(pCapBase->Normal()) < 0 )
+		pCap->Flip();
+
+	
+	// Chop the cap up on the chopper brush.
+	for( i=0; i < pChopper->m_Polies; i++ )
+	{
+		side = pChopper->m_Polies[i]->m_Plane.GetPolySide( pCap );
+
+		if( g_nEditIntersect == pCap->NumVerts() )
+		{
+		}
+		else
+		{
+			if( side == Intersect )
+			{
+				newPolies[0] = new CEditPoly( pCapBrush );
+				newPolies[1] = new CEditPoly( pCapBrush );
+
+				pChopper->m_Polies[i]->m_Plane.SplitPoly( pCap, newPolies, pCapBrush->m_Points );
+
+				delete newPolies[FrontSide];
+				delete pCap;
+				pCap = (CEditPoly*)newPolies[BackSide];
+			}
+		}
+	}
+
+	pCap->UpdateTriangles();
+	return pCap;
+}
+
+
+// talon: 0x412e90: Build 69's, with the 1998 one's triangles for the split
+// pieces (0x4131fc) and its unused sides[2]. No RefreshAllProperties or
+// UpdateBrushGeometry.
+void SimpleSplitBrush( CEditRegion *pRegion, CEditPoly *pRoot, CEditBrush *pToSplit, CEditBrush *newBrushes[2] )
+{
+	CBasePoly *newPolies[2];
+	CEditPoly *pPoly, *pNewPoly, *pCap;
+
+	PolySide side;
+	CMoArray<CEditPoly*> sides[2];
+	uint32 i, k;
+	
+
+	newBrushes[0] = no_CreateNewBrush(pRegion, NULL);
+	newBrushes[1] = no_CreateNewBrush(pRegion, NULL);
+
+	newBrushes[0]->m_PropList.CopyValues(&pToSplit->m_PropList);
+	newBrushes[1]->m_PropList.CopyValues(&pToSplit->m_PropList);
+
+	// Classify the sides that each poly is on.
+	for( i=0; i < pToSplit->m_Polies; i++ )
+	{
+		pPoly = pToSplit->m_Polies[i];
+		
+		side = pRoot->m_Plane.GetPolySide( pPoly );
+		if( side == Intersect )
+		{
+			newPolies[0] = new CEditPoly( newBrushes[0] );
+			newPolies[1] = new CEditPoly( newBrushes[1] );
+
+			pRoot->m_Plane.SplitPoly( pPoly, newPolies, newBrushes[0]->m_Points, newBrushes[1]->m_Points );
+
+			((CEditPoly*)newPolies[0])->UpdateTriangles();
+			((CEditPoly*)newPolies[1])->UpdateTriangles();
+
+			newBrushes[0]->m_Polies.Append( (CEditPoly*)newPolies[0] );
+			newBrushes[1]->m_Polies.Append( (CEditPoly*)newPolies[1] );
+		}
+		else
+		{
+			pNewPoly = new CEditPoly(pPoly);
+			pNewPoly->m_pBrush = newBrushes[side];
+			pNewPoly->m_Indices.Term();
+
+			for( k=0; k < pPoly->NumVerts(); k++ )
+			{
+				newBrushes[side]->m_Points.Append( pPoly->Pt(k) );
+				pNewPoly->m_Indices.Append( (WORD)newBrushes[side]->m_Points.LastI() );
+			}
+
+			newBrushes[side]->m_Polies.Append( pNewPoly );
+		}
+	}
+
+
+	if (!pToSplit->IsOpen())
+	{
+		// If it was split, add a 'cap' polygon from pRoot.
+		if( (newBrushes[0]->m_Polies > 0) && (newBrushes[1]->m_Polies > 0) )
+		{
+			pCap = MakeCap( pRoot, pToSplit, newBrushes[BackSide] );
+			newBrushes[BackSide]->m_Polies.Append( pCap );
+
+			pCap = MakeCap( pRoot, pToSplit, newBrushes[FrontSide] );
+			pCap->Flip();
+
+			newBrushes[FrontSide]->m_Polies.Append( pCap );
+			newBrushes[FrontSide]->RemoveUnusedVerts();
+
+			// And join the new polygons to the old polygons
+			newBrushes[0]->RemoveDuplicatePoints(0.01f);
+			newBrushes[1]->RemoveDuplicatePoints(0.01f);
+		}
+	}
+}
+
+
+// talon: 0x413350 (name ours, the 1998 one's): splits pToSplit on the BSP
+// of polies at pRoot. A piece with fewer than four polies is destroyed;
+// lists[side] gets each piece that reaches a leaf.
+void SplitBrushOnTree( CEditRegion *pRegion, CEditPoly *pRoot, CEditBrush *pToSplit, CMoArray<CEditBrush*> *lists[2] )
+{
+	CEditBrush	*newBrushes[2];
+	uint32		i;
+
+	SimpleSplitBrush( pRegion, pRoot, pToSplit, newBrushes );
+
+	for( i=0; i < 2; i++ )
+	{
+		if( newBrushes[i]->m_Polies < 4 )
+		{
+			no_DestroyNode( pRegion, newBrushes[i], FALSE );
+		}
+		else if( pRoot->m_Sides[i] )
+		{
+			SplitBrushOnTree( pRegion, pRoot->m_Sides[i], newBrushes[i], lists );
+			no_DestroyNode( pRegion, newBrushes[i], FALSE );
+		}
+		else
+		{
+			lists[i]->Append( newBrushes[i] );
+		}
+	}
+}
+
+#endif // TOOLS_2000
+
+
 // 0x40d6f0; Build 69's.
 CEditBrush::CEditBrush()
 {
 	m_Type			= Node_Brush;
 
 	m_Unknown_ac	= 1;		// talon: 0x40d7cf
-	m_pRegion		= NULL;
+	m_pBspTree		= NULL;
 
 	m_Polies.SetCacheSize( 15 );
 	m_Points.SetCacheSize( 15 );
@@ -42,6 +250,16 @@ CEditBrush::CEditBrush()
 	r = g = b = 255;
 
 }
+
+
+#ifndef TOOLS_2000
+// talon: NOLF's (0x413610; nothing calls it): the 1998 one's.
+CEditBrush::CEditBrush( CEditBrush &copyFrom )
+{
+	m_Type = Node_Brush;
+	CopyEditBrush( &copyFrom );
+}
+#endif
 
 
 // 0x40d890; Build 69's.
@@ -353,6 +571,31 @@ void CEditBrush::RemoveVertex( WORD iVert )
 }
 
 
+// talon: NOLF's (0x414200; SimpleSplitBrush calls it, 0x413312): Build
+// 69's, with a WORD index for RemoveVertex.
+void CEditBrush::RemoveUnusedVerts()
+{
+	CMoByteArray	vertsUsed;
+	uint32			i, k, nRemoved=0;
+
+	vertsUsed.SetSize( m_Points.GetSize() );
+	memset( vertsUsed.GetArray(), 0, vertsUsed.GetSize() );
+
+	for( i=0; i < m_Polies; i++ )
+		for( k=0; k < m_Polies[i]->m_Indices; k++ )
+			vertsUsed[ m_Polies[i]->m_Indices[k] ] = TRUE;
+
+	for( i=0; i < vertsUsed; i++ )
+	{
+		if( !vertsUsed[i] )
+		{
+			RemoveVertex( (WORD)(i - nRemoved) );
+			nRemoved++;
+		}
+	}
+}
+
+
 // talon: NOLF's (0x4143c0): Build 69's, but the squared threshold is a
 // double (0x4143e2) and the distance is from a copy of the current point
 // (0x414426).
@@ -398,3 +641,259 @@ void CEditBrush::RemoveDuplicatePoints( CReal distThresh )
 		}
 	}
 }
+
+
+#ifndef TOOLS_2000
+
+// talon: NOLF's (0x414670; nothing calls it): the 1998 one's.
+CEditPoly* CEditBrush::JoinPolygons( CEditPoly *pPoly1, CEditPoly *pPoly2, WORD v1, WORD v2 )
+{
+	CEditPoly		*pNew;
+	WORD			i, temp, i1, i2;
+	WORD			iPoly1, iPoly2;
+	WORD			nPtsAdded;
+	CMoWordArray	&indices1 = pPoly1->m_Indices;
+	CMoWordArray	&indices2 = pPoly2->m_Indices;
+
+
+	iPoly1 = (WORD)m_Polies.FindElement( pPoly1 );
+	iPoly2 = (WORD)m_Polies.FindElement( pPoly2 );
+
+	i1 = (WORD)indices2.FindElement( v1 );
+	i2 = (WORD)indices2.FindElement( v2 );
+
+	if( i2 == indices2.NextI(i1) )
+	{
+		temp = v1;
+		v1 = v2;
+		v2 = temp;
+	}
+
+
+	// Join the two.
+	pNew = new CEditPoly;
+	pNew->CopyEditPoly( pPoly1 );
+
+	pNew->m_Indices.Term();
+	for( i = (WORD)indices1.NextI(indices1.FindElement(v2)); indices1[i] != v1; i = (WORD)indices1.NextI(i) )
+		pNew->m_Indices.Append( indices1[i] );
+
+	nPtsAdded = 0;
+	for( i = (WORD)indices2.FindElement(v1); nPtsAdded < indices2; i = (WORD)indices2.NextI(i) )
+	{
+		pNew->m_Indices.Append( indices2[i] );
+		++nPtsAdded;
+	}
+
+
+	pNew->RemoveCollinearVertices();
+
+	// Delete the old polies and replace them with the new one.
+	m_Polies[iPoly1] = pNew;
+	m_Polies.Remove(iPoly2);
+
+	delete pPoly1;
+	delete pPoly2;
+
+	return pNew;
+}
+
+
+// talon: NOLF's BSP code (0x414a40..0x4157c0): the 1998 one's, but the
+// pieces are the region's brushes (no_CreateNewBrush, no_DestroyNode).
+
+// talon: 0x414a40. TRUE when pCutter's tree cuts pToSplit into pieces on
+// both sides; the pieces outside are in outside.
+BOOL CEditBrush::CarveBrush( CEditRegion *pRegion, CEditBrush *pToSplit, CEditBrush *pCutter, CMoArray<CEditBrush*> &outside )
+{
+	CMoArray<CEditBrush*>	inside;
+	CMoArray<CEditBrush*>	*lists[2];
+	uint32					nInside, nOutside, i;
+
+	lists[0] = &inside;
+	lists[1] = &outside;
+
+	SplitBrushOnTree( pRegion, pCutter->m_pBspTree, pToSplit, lists );
+
+	nOutside = lists[1]->GetSize();
+	nInside = lists[0]->GetSize();
+
+	for( i=0; i < *lists[0]; i++ )
+		no_DestroyNode( pRegion, (*lists[0])[i], FALSE );
+
+	if( (nInside == 0) || (nOutside == 0) )
+	{
+		for( i=0; i < outside; i++ )
+			no_DestroyNode( pRegion, outside[i], FALSE );
+
+		outside.Term();
+		return FALSE;
+	}
+
+	return TRUE;
+}
+
+
+// talon: 0x414bf0. A copy of pSrc with its polies split on pCutter's tree;
+// for each side whose bKeep is set, the pieces on it are kept and
+// startIndex is where they start in the new brush's m_Polies.
+// talon: retail bug (RETAIL_BUGS.md): the first new brush is never used or
+// freed (0x414c1b).
+CEditBrush* CEditBrush::SplitBrushPolies( CEditBrush *pSrc, CEditBrush *pCutter, BOOL bKeep[2], uint32 startIndex[2] )
+{
+	CEditBrush	*pNew = new CEditBrush;
+	CMoArray<CEditPoly*>	sides[2];
+	WORD		i;
+
+	pNew = new CEditBrush;
+	pNew->CopyEditBrush( pSrc );
+
+	SplitPolyList( pCutter->m_pBspTree, pNew, pNew->m_Polies, sides );
+	pNew->m_Polies.Term();
+
+	for( i=0; i < 2; i++ )
+	{
+		if( bKeep[i] )
+		{
+			startIndex[i] = pNew->m_Polies.GetSize();
+			pNew->m_Polies.AppendArray( sides[i] );
+		}
+		else
+		{
+			DeleteAndClearArray( sides[i] );
+		}
+	}
+
+	pNew->RemoveUnusedVerts();
+	return pNew;
+}
+
+
+// talon: 0x414e40.
+void CEditBrush::SplitPolyList( CEditPoly *pRoot, CEditBrush *pBrush, CMoArray<CEditPoly*> &polies, CMoArray<CEditPoly*> outSides[2] )
+{
+	CMoArray<CEditPoly*>	sides[2];
+	CBasePoly				*newPolies[2];
+	PolySide				side;
+	uint32					i;
+
+	for( i=0; i < polies; i++ )
+	{
+		side = pRoot->m_Plane.GetPolySide( polies[i] );
+		if( side == Intersect )
+		{
+			newPolies[0] = new CEditPoly( pBrush );
+			newPolies[1] = new CEditPoly( pBrush );
+
+			pRoot->m_Plane.SplitPoly( polies[i], newPolies, pBrush->m_Points );
+
+			sides[0].Append( (CEditPoly*)newPolies[0] );
+			sides[1].Append( (CEditPoly*)newPolies[1] );
+
+			delete polies[i];
+		}
+		else
+		{
+			sides[side].Append( polies[i] );
+		}
+	}
+
+	polies.Term();
+
+	for( i=0; i < 2; i++ )
+	{
+		if( pRoot->m_Sides[i] )
+			SplitPolyList( pRoot->m_Sides[i], pBrush, sides[i], outSides );
+		else
+			outSides[i].AppendArray( sides[i] );
+	}
+}
+
+
+// talon: 0x415130. A copy of the brush whose polies are the nodes of its
+// BSP.
+CEditBrush* CEditBrush::MakeBspBrush()
+{
+	CMoArray<CEditPoly*>	nodes;
+	CEditBrush				*pBrush;
+
+	pBrush = new CEditBrush;
+	pBrush->CopyEditBrush( this );
+
+	pBrush->m_pBspTree = BuildBsp( pBrush, pBrush->m_Polies, nodes );
+	if( pBrush->m_pBspTree )
+		nodes.Append( pBrush->m_pBspTree );
+
+	DeleteAndClearArray( pBrush->m_Polies );
+	pBrush->m_Polies.CopyArray( nodes );
+	pBrush->RemoveUnusedVerts();
+
+	return pBrush;
+}
+
+
+// talon: 0x4152a0. Each node is a new poly; nodes gets every node but the
+// root.
+CEditPoly* CEditBrush::BuildBsp( CEditBrush *pBrush, CMoArray<CEditPoly*> &polies, CMoArray<CEditPoly*> &nodes )
+{
+	CMoArray<CEditPoly*>	sides[2];
+	CEditPoly				*pRoot;
+
+	if( polies.GetSize() == 0 )
+		return NULL;
+
+	if( polies.GetSize() == 1 )
+		return new CEditPoly( polies[0] );
+
+	pRoot = ChooseRoot( pBrush, polies, sides );
+
+	pRoot->m_Sides[0] = BuildBsp( pBrush, sides[0], nodes );
+	pRoot->m_Sides[1] = BuildBsp( pBrush, sides[1], nodes );
+
+	if( pRoot->m_Sides[0] )
+		nodes.Append( pRoot->m_Sides[0] );
+
+	if( pRoot->m_Sides[1] )
+		nodes.Append( pRoot->m_Sides[1] );
+
+	DeleteAndClearArray( sides[0] );
+	DeleteAndClearArray( sides[1] );
+
+	return pRoot;
+}
+
+
+// talon: 0x4154f0. The first poly is the root; the others go to its sides,
+// split where they cross it.
+CEditPoly* CEditBrush::ChooseRoot( CEditBrush *pBrush, CMoArray<CEditPoly*> &polies, CMoArray<CEditPoly*> sides[2] )
+{
+	CEditPoly	*pRoot;
+	CBasePoly	*newPolies[2];
+	PolySide	side;
+	uint32		i;
+
+	pRoot = new CEditPoly( polies[0] );
+
+	for( i=1; i < polies; i++ )
+	{
+		side = pRoot->m_Plane.GetPolySide( polies[i] );
+		if( side == Intersect )
+		{
+			newPolies[0] = new CEditPoly( pBrush );
+			newPolies[1] = new CEditPoly( pBrush );
+
+			pRoot->m_Plane.SplitPoly( polies[i], newPolies, pBrush->m_Points );
+
+			sides[0].Append( (CEditPoly*)newPolies[0] );
+			sides[1].Append( (CEditPoly*)newPolies[1] );
+		}
+		else
+		{
+			sides[side].Append( new CEditPoly(polies[i]) );
+		}
+	}
+
+	return pRoot;
+}
+
+#endif // TOOLS_2000

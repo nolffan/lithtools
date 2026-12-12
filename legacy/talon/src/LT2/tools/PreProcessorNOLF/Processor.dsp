@@ -154,6 +154,10 @@ SOURCE=..\sharedNOLF\world\EditObjects.cpp
 # End Source File
 # Begin Source File
 
+SOURCE=..\sharedNOLF\world\EditPlane.cpp
+# End Source File
+# Begin Source File
+
 SOURCE=..\sharedNOLF\world\EditPoly.cpp
 # End Source File
 # Begin Source File
