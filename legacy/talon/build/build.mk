@@ -279,6 +279,9 @@ ehsplit = $(if $(call ehsplit_obj,$(1)), && mkdir -p $(ROOT)/$(EHSPLIT_DIR)/ob0 
     && python3 $(ROOT)/build/ehsplit.py $(ROOT)/$(1) $(ROOT)/$(EHSPLIT_DIR)/ob0/$(notdir $(1)) \
        --emit $(ROOT)/$(EHSPLIT_DIR)/emit/$(basename $(notdir $(1))).txt \
        --list $(ROOT)/$(EHSPLIT_DIR)/ob0/$(basename $(notdir $(1))).ehsplit.txt)
+# A change to the split's tools changes the objects but not the command:
+# the split objects depend on the tools' files.
+EHSPLIT_TOOLS := $(ROOT)/build/ehsplit.py $(ROOT)/build/ehemit.py
 
 # A debug compile (/ZI or /Zi) writes the project's program database; a
 # parallel build gives each object one of its own, <object>.pdb, as
@@ -290,7 +293,7 @@ define compile
 OBJECTS += $(1)
 cmd_$(1) := cd $(2) && $(4) $(WINE) $(5) $(call q,$(6) $(call pdbflag,$(1),$(6)) $(3) $(TALON_CFLAGS))$(call ehsplit,$(1),cd $(2) && $(4) $(WINE) $(5) $(call q,$(6) $(3) $(TALON_CFLAGS)),$(3))
 DEPSPEC += $(subst $(space),|,$(1)$(tab)$(2)$(tab)$(3)$(tab)$(strip $(6)))
-$(1): $$(call cmd_changed,$(1)) | $(7)
+$(1): $$(call cmd_changed,$(1)) $(if $(call ehsplit_obj,$(1)),$(EHSPLIT_TOOLS)) | $(7)
 endef
 
 # $(call tool,<output>,<prerequisites>,<command>): any other build step
