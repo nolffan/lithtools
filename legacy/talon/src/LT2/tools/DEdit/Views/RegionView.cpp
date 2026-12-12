@@ -214,7 +214,7 @@ BEGIN_MESSAGE_MAP(CRegionView, CView)
 	ON_COMMAND(ID_POPUP_FUNCTIONS_FINDCONCAVEBRUSHES, OnFindConcaveBrushes)
 	ON_COMMAND(ID_POPUP_OPTIONS_SHOWEDITGRID, OnShowEditGrid)
 	ON_COMMAND(ID_POPUP_OPTIONS_SHOWMARKER, OnShowMarker)
-	// talon: TODO (not written yet): ON_COMMAND(ID_POPUP_EXPORTQUAKEMAP, OnExportQuakeMap)
+	ON_COMMAND(ID_POPUP_EXPORTQUAKEMAP, OnExportQuakeMap)
 	ON_COMMAND(ID_POPUP_VIEWMODE_4VIEWCONFIGURATION, On4ViewConfiguration)
 	ON_UPDATE_COMMAND_UI(ID_RV2001_INDICATOR_VIEWTYPE, OnUpdateStatus )
 	ON_COMMAND(ID_USEDEVICE1, OnUseDevice1)
@@ -228,8 +228,8 @@ BEGIN_MESSAGE_MAP(CRegionView, CView)
 	ON_COMMAND(ID_USEDIRECT3D, OnUseDirect3D)
 	ON_COMMAND(ID_POPUP_REPLACEALLTEXTURES,OnReplaceTextures)
 	ON_COMMAND(ID_POPUP_SELECTTEXTURE,OnSelectTexture)
-	// talon: TODO (not written yet): ON_COMMAND(ID_EDIT_SURFACE_FLAGS, OnEditSurfaceFlags)
-	// talon: TODO (not written yet): ON_COMMAND(ID_EDIT_SURFACE_COLOR, OnEditSurfaceColor)
+	ON_COMMAND(ID_EDIT_SURFACE_FLAGS, OnEditSurfaceFlags)
+	ON_COMMAND(ID_EDIT_SURFACE_COLOR, OnEditSurfaceColor)
 	ON_WM_CHAR()
 	ON_COMMAND(ID_RESET_DETAIL_LEVELS, OnResetDetailLevels)
 	ON_COMMAND(ID_NAVIGATOR_STORE, OnNavigatorStore)
@@ -272,7 +272,7 @@ BEGIN_MESSAGE_MAP(CRegionView, CView)
 	ON_COMMAND(ID_SELECTION_GENERATE_UNIQUE_NAMES, OnSelectionGenerateUniqueNames)
 	ON_UPDATE_COMMAND_UI(ID_SELECTION_GENERATE_UNIQUE_NAMES, OnUpdateSelectionGenerateUniqueNames)
 	ON_COMMAND(ID_WORLD_OBJECT_BROWSER, OnWorldObjectBrowser)
-	// talon: TODO (not written yet): ON_COMMAND(ID_WORLD_DEBUG_LOADLEAKFILE, OnWorldDebugLoadLeakFile)
+	ON_COMMAND(ID_WORLD_DEBUG_LOADLEAKFILE, OnWorldDebugLoadLeakFile)
 	ON_COMMAND(ID_WORLD_DEBUG_CLEARLEAKFINDER, OnWorldDebugClearLeakFinder)
 	ON_COMMAND(ID_RV2001_PLACE_MARKER_AT_VECTOR, OnPlaceMarkerAtVector)
 	ON_COMMAND(ID_WORLD_DEBUG_FIND_NAMING_CONFLICTS, OnWorldDebugFindNamingConflicts)
@@ -280,7 +280,7 @@ BEGIN_MESSAGE_MAP(CRegionView, CView)
 	ON_COMMAND(ID_MAP_TEXTURE_TO_VIEW, OnMapTextureToView)
 	ON_COMMAND(ID_RESET_TEXTURE_COORDS, OnResetTextureCoords)
 	ON_COMMAND(ID_SELECTION_SCALE, OnMatchTextureCoords)
-	// talon: TODO (not written yet): ON_COMMAND(0, OnCommandZero)
+	ON_COMMAND(0, OnUpdateZoneProperties)
 	ON_COMMAND(ID_SELECTION_HIDEINVERSE, OnSelectionHideInverse)
 	ON_UPDATE_COMMAND_UI(ID_SELECTION_HIDEINVERSE, OnUpdateSelectionHideInverse)
 	ON_COMMAND(ID_SELECTION_UNHIDEINVERSE, OnSelectionUnhideInverse)
@@ -2612,6 +2612,31 @@ void CRegionView::OnShowMarker()
 	SetShowMarker(!IsShowMarker());
 	DrawRect( );
 }
+
+
+// 0x458eb5: 2001's; the name is ours. Writes the world as a Quake .map
+// file (CEditRegion::ExportMapFile) beside the world file.
+void CRegionView::OnExportQuakeMap()
+{
+	CString		str;
+	CMoFileIO	file;
+	char		baseName[256], fileName[256], pathName[256], ext[256];
+
+	CHelpers::ExtractPathAndFileName( GetDocument()->GetPathName(), pathName, fileName );
+	CHelpers::ExtractFileNameAndExtension( fileName, baseName, ext );
+	strcat( baseName, ".map" );
+
+	if( file.Open(baseName, "wt") )
+	{
+		m_pRegion->ExportMapFile( file );
+		file.Close();
+	}
+	else
+	{
+		str.Format( IDS_ERROROPENINGQUAKEMAP, baseName );
+		AppMessageBox( str, MB_OK );
+	}
+}
  
 void CRegionView::On4ViewConfiguration() 
 {
@@ -3117,80 +3142,84 @@ void CRegionView::OnReplaceTextures()
 
 
 
+// 0x45a1bb: 2001's: the texture of the immediate poly only.
 void CRegionView::OnSelectTexture()
 {
-	//(YF 11-29-00)
-	CEditPoly* pPoly = NULL;	
-
-	//see if we are in geometry mode
-	if( GetEditMode() == GEOMETRY_EDITMODE )		
-	{	
-		//we are in geometry mode. See if we are pointing at a face currently
-		if( !IPoly( ).IsValid( ))
-
-		{	
-			// Not pointing at a face so select texture from first selected poly
-			CMoArray<CEditPoly*> polies;
-			polies.SetCacheSize(50);
-			GetSelectedPolies( polies );
-			if( polies > 0 )
-			{
-				pPoly = polies[ 0 ];
-			}
-		}
-		else
-		{
-			//we are pointing at a face, so lets get the texture from that
-			pPoly = IPoly()();
-		}
-	}
-	else
+	if( IPoly().IsValid() )
 	{
-		//we are in brush editing mode, and should therefore 
-		CEditRegion *pRegion = GetRegion();
-		for( uint32 nCurrNode = 0; nCurrNode < pRegion->GetNumSelections(); ++nCurrNode )
-		{
-			CWorldNode* pNode = pRegion->GetSelection( nCurrNode );
-			if( pNode->GetType() == Node_Brush )
-			{
-				CEditBrush* pBrush = pNode->AsBrush();
-				ASSERT( pBrush );
-
-				for( uint32 nCurrPoly = 0; nCurrPoly < pBrush->m_Polies; ++nCurrPoly )
-				{
-					//get this current polygon
-					pPoly = pBrush->m_Polies[ nCurrPoly ];
-
-					//see if this polygon has a valid texture
-					if( pPoly && pPoly->GetTexture(GetCurrTexture()).m_pTextureName && 
-						(strlen( pPoly->GetTexture(GetCurrTexture()).m_pTextureName ) > 0) && 
-						stricmp( pPoly->GetTexture(GetCurrTexture()).m_pTextureName, "Default" ) != 0 )
-					{
-						// polygon with a texture found, so break out of the 2 for loops.
-						nCurrNode = pRegion->GetNumSelections();	// this breaks out of the i loop.
-						break;										// this breaks out of the j loop.
-					}
-				}
-			}
-		}
-	}
-
-	//if we have found a polygon, grab its texture
-	if( pPoly )
-	{	
 		//actually select the texture
-		GetProjectBar()->SetCurTextureSel( pPoly->GetTexture(GetCurrTexture()).m_pTextureFile );	
+		GetProjectBar()->SetCurTextureSel( IPoly()()->m_pTextureFile );	
 		GetProjectBar()->FindCurTextureSel();
 
 		//set up the main frame status bar
 		CMainFrame* pFrame = (CMainFrame*)AfxGetMainWnd();
-		pFrame->UpdateStatusText( ID_INDICATOR_TEXTURE, pPoly->GetTexture(GetCurrTexture()).m_pTextureName );
+		pFrame->UpdateStatusText( ID_INDICATOR_TEXTURE, IPoly()()->m_pTextureName );
 		GetTextureDlg()->RenderLargeImage();
-	}	
-
-	return;
+	}
 }
 
+
+// 0x45a221: 2001's; the name is ours. The surface flags of the immediate
+// poly, as a number.
+void CRegionView::OnEditSurfaceFlags()
+{
+	CStringDlg	dlg;
+	CEditPoly	*pPoly;
+
+	if( !IPoly().IsValid() )
+		return;
+
+	pPoly = IPoly()();
+	dlg.m_EnteredText.Format( IDS_NUMBER_STRING, pPoly->m_SurfaceFlags );
+	dlg.m_bAllowNumbers = TRUE;
+	dlg.m_bAllowLetters = FALSE;
+	dlg.m_bAllowOthers = FALSE;
+	dlg.m_bBeeping = FALSE;
+
+	if( dlg.DoModal(IDS_SURFACEFLAGS, IDS_ENTERSURFACEFLAGS) == IDOK )
+	{
+		GetRegionDoc()->Modify(TRUE, new CPreAction(ACTION_MODIFYNODE, pPoly->m_pBrush), TRUE);
+		pPoly->m_SurfaceFlags = (uint16)atoi( dlg.m_EnteredText );
+	}
+}
+
+
+// 0x45a30c: 2001's; the name is ours. The ambient color of the selected
+// polies, from the first one.
+void CRegionView::OnEditSurfaceColor()
+{
+	CMoArray<CEditPoly*>	polies;
+	PreActionList			actionList;
+	DWORD					i;
+
+	GetSelectedPolies( polies );
+
+	if( polies.GetSize() > 0 )
+	{
+		CColorPicker	colorPicker;
+		CEditPoly		*pPoly;
+
+		colorPicker.Init();
+		pPoly = polies[0];
+		colorPicker.SetCurrentColor( RGB(pPoly->m_Ambient[0], pPoly->m_Ambient[1], pPoly->m_Ambient[2]) );
+
+		if( colorPicker.DoModal() == IDOK )
+		{
+			COLORREF color = colorPicker.GetColor();
+
+			for( i=0; i < polies; i++ )
+			{
+				AddToActionListIfNew( &actionList, new CPreAction(ACTION_MODIFYNODE, polies[i]->m_pBrush), TRUE );
+				polies[i]->m_Ambient[0] = GetRValue(color);
+				polies[i]->m_Ambient[1] = GetGValue(color);
+				polies[i]->m_Ambient[2] = GetBValue(color);
+			}
+		}
+
+		GetRegionDoc()->Modify( &actionList, TRUE );
+		GetRegionDoc()->RedrawAllViews();
+	}
+}
 
 
 
@@ -4879,6 +4908,47 @@ void CRegionView::OnWorldObjectBrowser()
 	}
 }
 
+// 0x45c28a: 2001's; the name is ours. Reads the leak vertices of a .lek
+// file (each line: six floats, the first three the vertex) into the
+// region's leak list.
+void CRegionView::OnWorldDebugLoadLeakFile()
+{
+	CEditRegion		*pRegion = m_pRegion;
+	CString			sDir;
+
+	sDir = GetApp()->m_ExeDirectory;
+	sDir += "*.lek";
+
+	CFileDialog dlg( TRUE, "lek", sDir, OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT,
+		"Leak Files (*.lek)|*.lek|All Files (*.*)|*.*||", NULL );
+
+	if( dlg.DoModal() == IDOK )
+	{
+		CStdioFile file;
+
+		if( !file.Open(dlg.GetPathName(), CFile::modeRead) )
+		{
+			MessageBox( "Error: Cannot open " + dlg.GetPathName() + " for reading.", "Error", MB_ICONERROR );
+			return;
+		}
+
+		pRegion->m_Unknown_b4.SetSize( 0 );
+		m_nCurLeakVertex = 0;
+
+		CString sLine;
+		while( file.ReadString(sLine) )
+		{
+			CVector	vLeak;
+			float	fUnused;
+
+			sscanf( sLine, "%f %f %f %f %f %f", &vLeak.x, &vLeak.y, &vLeak.z, &fUnused, &fUnused, &fUnused );
+			pRegion->m_Unknown_b4.Append( vLeak );
+		}
+
+		file.Close();
+	}
+}
+
 // talon: 2001 (0x45c49d).
 void CRegionView::OnWorldDebugClearLeakFinder()
 {
@@ -5175,6 +5245,67 @@ void CRegionView::OnMatchTextureCoords()
 
 	GetRegionDoc()->Modify();
 	GetRegionDoc()->RedrawAllViews();
+}
+
+
+// 0x45cc13: 2001's; the name is ours. Its message map entry has the
+// command ID 0, so no menu item or key starts it. Each Zone object gets a
+// bool property for each Zone object (named for that zone; a new one is
+// TRUE), and loses the bool properties that do not name a zone.
+// NEAR (457/457): 2001's keeps the new property in the slot of the new
+// expression's temporary; ours has a slot for each, so the frame is 4
+// bytes bigger.
+void CRegionView::OnUpdateZoneProperties()
+{
+	CMoArray<bool>	bUsed;
+	CEditRegion		*pRegion = m_pRegion;
+	CBaseEditObj	*pZone, *pOther;
+	CBaseProp		*pProp;
+	uint32			i, j, index;
+
+	for( i=0; i < pRegion->m_Objects; i++ )
+	{
+		pZone = pRegion->m_Objects[i];
+		if( strcmp(pZone->m_TypeName, "Zone") != 0 )
+			continue;
+
+		bUsed.SetSizeInit2( pZone->m_PropList.m_Props.GetSize(), false );
+
+		for( j=0; j < pRegion->m_Objects; j++ )
+		{
+			pOther = pRegion->m_Objects[j];
+			if( strcmp(pOther->m_TypeName, "Zone") != 0 )
+				continue;
+
+			// talon: 2001's calls GetName here and does not use the result.
+			pOther->GetName();
+
+			if( pZone->m_PropList.GetProp(pOther->GetName(), FALSE, &index) )
+			{
+				bUsed[index] = true;
+			}
+			else
+			{
+				CBoolProp *pBool = new CBoolProp( pOther->GetName() );
+				pBool->m_Value = TRUE;
+				pProp = pBool;
+				pZone->m_PropList.m_Props.Append( pProp );
+				bUsed.Append( true );
+			}
+		}
+
+		for( j=0; j < pZone->m_PropList.m_Props; j++ )
+		{
+			CBaseProp *pOld = pZone->m_PropList.m_Props[j];
+			if( (pOld->m_Type == PT_BOOL) && !bUsed[j] )
+			{
+				delete pOld;
+				pZone->m_PropList.m_Props.Remove( j );
+				bUsed.Remove( j );
+				j--;
+			}
+		}
+	}
 }
 
 

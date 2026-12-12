@@ -497,6 +497,8 @@
 		afx_msg void OnReplaceTextures();
 		afx_msg void OnSelectTexture();
 		afx_msg void OnSelectBrushColor();
+		afx_msg void OnEditSurfaceFlags();
+		afx_msg void OnEditSurfaceColor();
 		afx_msg void OnResetDetailLevels();
 		afx_msg void OnNavigatorStore();
 		afx_msg void OnNavigatorOrganize();
@@ -550,6 +552,8 @@
 		afx_msg void OnUpdateSelectionSavePrefab(CCmdUI* pCmdUI);
 		afx_msg void OnMatchTextureCoords();
 		afx_msg void OnFindConcaveBrushes();
+		afx_msg void OnExportQuakeMap();
+		afx_msg void OnUpdateZoneProperties();
 		afx_msg void OnHollowBrush();
 		// talon: 2001's (the message map 0x4dbb40).
 		afx_msg void OnUpdateShrinkPixelScale(CCmdUI* pCmdUI);
@@ -563,6 +567,7 @@
 		afx_msg void OnUseDirect3D();
 		afx_msg void OnChar(UINT nChar, UINT nRepCnt, UINT nFlags);
 		afx_msg void OnSelectDetailBrushes();
+		afx_msg void OnWorldDebugLoadLeakFile();
 		afx_msg void OnWorldDebugClearLeakFinder();
 		afx_msg void OnUpdateWorldDebugClearLeakFinder(CCmdUI* pCmdUI);
 		afx_msg void OnWorldDebugGotoNextLeakVertice();
