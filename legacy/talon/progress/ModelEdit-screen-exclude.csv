@@ -75,3 +75,4 @@ addr,reason
 0x0042ff95,"not a function: interior block of a model_load function (0x42ff10, 235 bytes); the function table starts a row inside it"
 0x00430000,"not a function: interior block of a model_load function (0x42fffb, 373 bytes); the function table starts a row inside it"
 0x0043027d,"not a function: interior block of a model_load function (0x43022c, 544 bytes); the function table starts a row inside it"
+0x0041970f,"not a function: interior block of the function at 0x00418ad2 (CModelEditDlg::OnImport: mov eax,0x46f939, whose handler names FuncInfo 0x0048091c); the catch block of try 0 (its HandlerType at 0x004808f8 gives 0x41970f), which returns the continuation 0x00419729 (mov eax,0x419729; ret): the parent function's own code up to its ret at 0x004197c3. Our ModelEditDlg.obj has the catch block and the continuation inside ?OnImport@CModelEditDlg@@QAEXXZ"
