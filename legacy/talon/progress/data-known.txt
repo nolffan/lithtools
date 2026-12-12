@@ -313,3 +313,6 @@ LithExport.dll (NOLF)	ours	s:\\lt2\\lithshared\\stdlith\\dynarray.h
 LithExport.dll (NOLF)	ours	s:\\lt2\\lithshared\\stdlith\\fileio.cpp
 LithExport.dll (NOLF)	ours	s:\\lt2\\tools\\model\\model_save.cpp
 LithExport.dll (NOLF)	ours	s:\\lt2\\tools\\model\\softexport\\convmodel_soft.cpp
+
+# Not text: the float 0x3F50624D ("MbP?") and then CLTAAnimSetCmd::Exec's address in its vtable (retail 0x00426332, "2cB"; ours 0x00425422, '"TB'). The address moves with the code layout
+ModelEdit.exe	ours	MbP?"TB
