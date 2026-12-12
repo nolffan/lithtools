@@ -1050,6 +1050,9 @@ void CRegionView::UpdateSplitPolyVertex( CPoint &point )
 }
 
 
+// 0x467a3f: 2001's.  With a brush in m_Unknown620 it looks in that brush
+// alone; otherwise it looks in the selection when there is one (Build 69
+// leaves out a selection of objects only).
 BOOL CRegionView::UpdateImmediateSelection()
 {
 	CPoint			point = GetCurMousePos();
@@ -1057,37 +1060,29 @@ BOOL CRegionView::UpdateImmediateSelection()
 	CEdgeRef		edge;
 	CPolyRef		poly;
 	CBrushRef		brush;
-	CObjectRef		obj;
 	CEditRay		ray;
 	BOOL			bRet = FALSE;
-	BOOL			bSelectionsOnly = GetRegion()->m_Selections.GetSize() > 0; // do we want to restrict the cast to selection?
-
-
-	// We don't want to restrict the cast to the selection if it includes 
-	// only objects (no geometry), so check the selection list
-
-	if (bSelectionsOnly) 
-	{
-		bSelectionsOnly = false; // we will assume that the selected list is all objects until proven otherwise
-
-		for (int i=0; (!bSelectionsOnly) && (i < GetRegion()->m_Selections.GetSize()) ; i++) {
-
-			// if this is true, the selection list includes at least one brush
-			if (GetRegion()->m_Selections[i]->GetType() != Node_Object)  bSelectionsOnly = TRUE;
-		}
-	}
 
 
 	if( GetEditMode() == GEOMETRY_EDITMODE )
 	{
 		ray = ViewDef()->MakeRayFromScreenPoint( point );
 
-		vert = GetClosestVert( point, bSelectionsOnly );
-		edge = GetClosestEdge( point, bSelectionsOnly );
-		poly = CastRayAtPolies( ray, NULL, 0.0f, bSelectionsOnly );
-			
-		brush.Init(poly.m_pBrush);
-		
+		if( m_Unknown620.m_pBrush )
+		{
+			vert = GetClosestVert( m_Unknown620.m_pBrush, point );
+			edge = GetClosestEdge( m_Unknown620.m_pBrush, point );
+			poly = CastRayAtPolies( m_Unknown620.m_pBrush, ray );
+			brush = m_Unknown620;
+		}
+		else
+		{
+			vert = GetClosestVert( point, GetRegion()->m_Selections > 0 );
+			edge = GetClosestEdge( point, GetRegion()->m_Selections > 0 );
+			poly = CastRayAtPolies( ray, NULL, 0.0f, GetRegion()->m_Selections > 0 );
+			brush.Init(poly.m_pBrush);
+		}
+
 		if( (vert != IVert()) || (edge != IEdge()) || (poly != IPoly()) || (brush != IBrush()) )
 			bRet = TRUE;
 	}
