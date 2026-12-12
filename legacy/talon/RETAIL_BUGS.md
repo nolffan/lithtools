@@ -699,6 +699,31 @@ changes to the other selected pieces runs while `i <= NumPieces()`.
 
 Not fixed yet.
 
+### Merging pieces uses the vertex after the equal one, and removes the wrong weights
+
+ModelEdit.exe 0x41ec5d (CModelEditDlg::OnPieceMerge,
+src/LT2/tools/ModelEdit/ModelEditDlg.cpp; identical). Three faults, all in
+the branch for a vertex that is equal to a vertex of the first piece:
+
+- The search loop increments its index before it stops (0x41f132). The
+  triangles (0x41f170) and the weights (0x41f1ce) then use the vertex
+  after the equal one. If the equal vertex is the last one, the code reads
+  one element past the end of the vertex array.
+- The triangle indices of the other piece already have the vertex count
+  of the first piece added to them (0x41ef93), but the code compares them
+  with the vertex's index in the other piece (0x41f16b). Thus it decrements
+  almost all the indices, not only those after the removed vertex.
+- The loop that replaces the weight pointers goes through all the pieces,
+  the other piece included. It thus changes the weight pointer of the
+  vertex it compares with (0x41f1da). After that, the model removes the
+  weights of the vertex that stays (0x41f21b..0x41f24d), not those of the
+  removed vertex.
+
+The merged piece has incorrect triangles and weights when one or more
+vertices are equal. If no vertex is equal, the merge is correct.
+
+Not fixed yet.
+
 ### Model info shows each LOD's memory under the next LOD's heading
 
 ModelEdit.exe 0x421bad (CModelInfoDlg::OnInitDialog,

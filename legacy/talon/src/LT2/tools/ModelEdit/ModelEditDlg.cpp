@@ -123,6 +123,19 @@ inline LODInfo* GetModelLODInfo(Model *pModel, uint32 i)
 	else
 		return NULL;
 }
+
+// talon: the same, in the shape that OnPieceMerge has it (0x41ed13): the
+// index is decremented in place.  The name is ours.
+inline LODInfo* GetModelLODInfoDec(Model *pModel, uint32 i)
+{
+	if (i == 0)
+		return &pModel->m_BaseLODInfo;
+	i--;
+	if (i < pModel->m_LODs.GetSize())
+		return &pModel->m_LODs[i];
+	else
+		return NULL;
+}
 static BOOL ImportKeyStrings(AnimInfo *pDest, AnimInfo *pSrc);
 BOOL CreateKeyframe(ModelAnim *pAnim, int iPrev, int iNext, float fPercent);
 int IsFilenameLTAExt( const char *filename );
@@ -4886,13 +4899,27 @@ void CModelEditDlg::OnPieceInfo()
 }
 
 
-// talon: stand-in: 2001's OnPieceMerge (0x41ec5d..0x41f530, 2259 bytes:
-// merges the selected pieces' coincident vertices, "Finished.\nRemoved %d
-// vertices\nMerged %d vertices", then rebuilds the LODs) is not written
-// yet.  This only reports what the 2001 one says when there is nothing to
-// merge.
+// talon: 2001's OnPieceMerge (0x41ec5d..0x41f530).  No source of it is
+// available: it is written from the shipped code, and all the local names
+// are ours.  The frame slots agree with these variables: the vertex loop
+// and the selection loop at the end use the same one.  It merges into the
+// first selected piece each selected piece that follows it and that has the
+// same texture, specular values and LOD weight.  A vertex of the other
+// piece that is equal to a vertex of the first piece (position, normal and
+// weights, to 0.001) is removed.  The other vertices and all the triangles
+// are added to the first piece.  Then it builds the LODs again.
 void CModelEditDlg::OnPieceMerge()
 {
+	DWORD i;
+	int j;
+	ModelPiece *pPiece;
+	DWORD iVert, n, k;
+	ModelVert *pBase;
+	BOOL bFound;
+	DWORD iBase;
+	DWORD nMerged, nRemoved;
+	BOOL bLODs;
+	char msg[512];
 	IdleChanger idle(&m_cWinIdle, IDLE_DIALOG_DELAY);  	
 
 	if (!m_pModel || !m_pModel->NumPieces())
@@ -4901,7 +4928,248 @@ void CModelEditDlg::OnPieceMerge()
 		return;
 	}
 
-	MessageBox("No pieces were found to merge.", "Try again", MB_OK|MB_ICONINFORMATION);
+	nMerged = 0;
+	nRemoved = 0;
+	bLODs = m_pModel->NumLODs() > 1;
+
+	BuildLODRequest request;
+
+	BeginWaitCursor();
+
+	// Keep the triangle count of each LOD, then remove the LODs.
+	if (bLODs)
+	{
+		LODRequestInfo info;
+		DWORD iLOD, iPiece;
+
+		// talon: the triangle count is multiplied and then divided by the
+		// same CalcNumTris(0) (0x41ed36..0x41ed61).
+		request.m_pModel = m_pModel;
+		for (iLOD=0; iLOD < m_pModel->NumLODs(); iLOD++)
+		{
+			if (iLOD)
+			{
+				info.m_Dist = GetModelLODInfoDec(m_pModel, iLOD)->m_Dist;
+				info.m_nTris = (m_pModel->CalcNumTris(iLOD) * m_pModel->CalcNumTris(0)) / m_pModel->CalcNumTris(0);
+				request.m_LODInfos.Append(info);
+			}
+		}
+
+		m_pModel->m_LODs.SetSize(0);
+		for (iPiece=0; iPiece < m_pModel->NumPieces(); iPiece++)
+		{
+			m_pModel->GetPiece(iPiece)->m_LODs.SetSize(0);
+		}
+	}
+
+	for (i=0; i < (DWORD)m_PieceList.GetItemCount(); i++)
+	{
+		// Find the subsequent selected piece.
+		for (j=i; j < m_PieceList.GetItemCount(); j++)
+		{
+			if (m_PieceList.GetItemState(j, LVIS_SELECTED))
+				break;
+		}
+
+		if (j >= m_PieceList.GetItemCount() || j >= (int)m_pModel->NumPieces())
+		{
+			if (i == 0)
+			{
+				MessageBox("Select a piece first", "Try again", MB_OK|MB_ICONINFORMATION);
+				EndWaitCursor();
+				return;
+			}
+			break;
+		}
+
+		i = j;
+
+		pPiece = m_pModel->GetPiece(j);
+		ModelPiece *pOther;
+		CMoArray<int> indices;
+		CMoArray<ModelPiece*> pieces;
+
+		// Find the selected pieces after it that can merge with it.
+		for (j=i+1; j < m_PieceList.GetItemCount(); j++)
+		{
+			if (m_PieceList.GetItemState(j, LVIS_SELECTED))
+			{
+				pOther = m_pModel->GetPiece(j);
+				if (pOther != pPiece &&
+					pOther->m_SpecularPower == pPiece->m_SpecularPower &&
+					pOther->m_SpecularScale == pPiece->m_SpecularScale &&
+					pOther->m_iTexture == pPiece->m_iTexture &&
+					pOther->GetLODWeight() == pPiece->GetLODWeight())
+				{
+					indices.Append(j);
+					pieces.Append(pOther);
+				}
+			}
+		}
+
+		if (indices.GetSize() == 0)
+			continue;
+
+		for (k=0; k < pieces.GetSize(); k++)
+		{
+			ModelPiece *pSrc = pieces[k];
+			DWORD t, nBase;
+
+			// Move the triangle indices after the vertices of the first piece.
+			nBase = pPiece->m_Verts.GetSize();
+			for (t=0; t < pSrc->m_Tris.GetSize(); t++)
+			{
+				pSrc->m_Tris[t].m_Indices[0] += (uint16)nBase;
+				pSrc->m_Tris[t].m_Indices[1] += (uint16)nBase;
+				pSrc->m_Tris[t].m_Indices[2] += (uint16)nBase;
+			}
+
+			for (iVert=0; iVert < pSrc->m_Verts.GetSize(); iVert++)
+			{
+				ModelVert *pVert = &pSrc->m_Verts[iVert];
+
+				// Find an equal vertex in the first piece.
+				bFound = FALSE;
+				for (iBase=0; !bFound && iBase < pPiece->m_Verts.GetSize(); iBase++)
+				{
+					pBase = &pPiece->m_Verts[iBase];
+					// talon: n gets its 0 only when the vertices are equal
+					// (0x41f034): the loop below does not set it.
+					if (pVert->m_Vec.Equals(pBase->m_Vec, 0.001f) &&
+						pVert->m_Normal.Equals(pBase->m_Normal, 0.001f) &&
+						pVert->m_nWeights == pBase->m_nWeights)
+					{
+						bFound = TRUE;
+						n = 0;
+					}
+					else
+					{
+						bFound = FALSE;
+					}
+
+					for (; bFound && n < pVert->m_nWeights; n++)
+					{
+						bFound &= (pVert->m_Weights[n].m_iNode == pBase->m_Weights[n].m_iNode &&
+							(float)fabs(pVert->m_Weights[n].m_Vec[0] - pBase->m_Weights[n].m_Vec[0]) < 0.001f &&
+							(float)fabs(pVert->m_Weights[n].m_Vec[1] - pBase->m_Weights[n].m_Vec[1]) < 0.001f &&
+							(float)fabs(pVert->m_Weights[n].m_Vec[2] - pBase->m_Weights[n].m_Vec[2]) < 0.001f &&
+							(float)fabs(pVert->m_Weights[n].m_Vec[3] - pBase->m_Weights[n].m_Vec[3]) < 0.001f);
+					}
+				}
+
+				if (bFound)
+				{
+					DWORD iTri, c, iCur, iVert2, iWeight, nDel;
+					ModelPiece *pCur;
+
+					// talon: RETAIL BUG: iBase is one more than the index of
+					// the equal vertex here (the loop above increments it
+					// before it stops, 0x41f132).  The triangles and the
+					// weights below use the vertex after the equal one, or
+					// read one element past the end of the array.
+					// talon: RETAIL BUG: iVert is an index into the other
+					// piece, but the triangle indices already have nBase
+					// added to them (0x41f16b).
+
+					for (iTri=0; iTri < pSrc->m_Tris.GetSize(); iTri++)
+					{
+						for (c=0; c < 3; c++)
+						{
+							if (pSrc->m_Tris[iTri].m_Indices[c] == iVert)
+								pSrc->m_Tris[iTri].m_Indices[c] = (uint16)iBase;
+							else if (pSrc->m_Tris[iTri].m_Indices[c] > iVert)
+								pSrc->m_Tris[iTri].m_Indices[c]--;
+						}
+					}
+
+					// Remove the weights of the vertex from the model.
+					// talon: RETAIL BUG: the loop includes the other piece,
+					// thus it also changes pVert->m_Weights (0x41f1da).
+					// After that, the comparisons, and iWeight below, use the
+					// weights of the vertex in the first piece: the weights
+					// that the model removes are those of the vertex that
+					// stays.
+					for (iCur=0; iCur < m_pModel->NumPieces(); iCur++)
+					{
+						pCur = m_pModel->GetPiece(iCur);
+						for (iVert2=0; iVert2 < pCur->m_Verts.GetSize(); iVert2++)
+						{
+							if (pCur->m_Verts[iVert2].m_Weights == pVert->m_Weights)
+								pCur->m_Verts[iVert2].m_Weights = pPiece->m_Verts[iBase].m_Weights;
+							else if (pCur->m_Verts[iVert2].m_Weights >= pVert->m_Weights)
+								pCur->m_Verts[iVert2].m_Weights -= pVert->m_nWeights;
+						}
+					}
+
+					iWeight = pVert->m_Weights - m_pModel->m_VertexWeights.GetArray();
+					for (nDel=0; nDel < pVert->m_nWeights; nDel++)
+					{
+						m_pModel->m_VertexWeights.Remove(iWeight);
+					}
+
+					nRemoved++;
+				}
+				else
+				{
+					pPiece->m_Verts.Append(*pVert);
+					nMerged++;
+				}
+			}
+
+			for (t=0; t < pSrc->m_Tris.GetSize(); t++)
+			{
+				pPiece->m_Tris.Append(pSrc->m_Tris[t]);
+			}
+		}
+
+		// Remove the merged pieces.  Each removal moves the subsequent
+		// pieces down by one.
+		for (k=0; k < indices.GetSize(); k++)
+		{
+			delete m_pModel->m_Pieces[indices[k] - k];
+			m_pModel->m_Pieces.Remove(indices[k] - k);
+			m_PieceList.DeleteItem(indices[k] - k);
+		}
+	}
+
+	m_pModel->CalcNumVerts();
+	m_pModel->CalcNumTris(0);
+
+	for (iVert=0; iVert < m_pModel->NumPieces(); iVert++)
+	{
+		m_RenderWnd.m_SelectedPieces[iVert] = m_PieceList.GetItemState(iVert, LVIS_SELECTED) != 0;
+	}
+
+	// Make the LODs again.
+	if (bLODs)
+	{
+		request.m_PieceWeights.SetSizeInit2(m_pModel->NumPieces(), 1.0f);
+		for (i=0; i < m_pModel->NumPieces(); i++)
+		{
+			request.m_PieceWeights[i] = m_pModel->GetPiece(i)->GetLODWeight();
+		}
+
+		request.m_MaxEdgeLength = 1000.0f;
+		request.m_nMinPieceTris = 8;
+
+		if (!BuildLODs(&request))
+		{
+			MessageBox("The LOD's didn't regenerate correctly, by the way..", "Warning!", MB_OK|MB_ICONINFORMATION);
+		}
+	}
+
+	EndWaitCursor();
+
+	if (nRemoved + nMerged == 0)
+	{
+		MessageBox("No pieces were found to merge.", "Try again", MB_OK|MB_ICONINFORMATION);
+	}
+	else
+	{
+		sprintf(msg, "Finished.\nRemoved %d vertices\nMerged %d vertices", nRemoved, nMerged);
+		MessageBox(msg, "Results", MB_OK|MB_ICONINFORMATION);
+		m_bChangesMade = TRUE;
+	}
 }
 
 
