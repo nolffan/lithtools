@@ -472,6 +472,16 @@ CBaseEditObj::CBaseEditObj()
 }
 
 
+#ifndef TOOLS_2000
+// talon: NOLF's (0x417ee0; nothing calls it): Build 69's.
+CBaseEditObj::CBaseEditObj( const CBaseEditObj& src )
+{
+	// Call assignment operator...
+	this->operator=( src );
+}
+#endif
+
+
 // CBaseEditObj::~CBaseEditObj (0x40f4f0; its scalar deleting destructor
 // 0x40f4d0).
 CBaseEditObj::~CBaseEditObj()
@@ -485,11 +495,35 @@ CBaseEditObj::~CBaseEditObj()
 // (CEditVert's operator=(const LTVector&)).
 void CBaseEditObj::DoCopy(CWorldNode *pOther)
 {
+#ifdef TOOLS_2000
 	CEditVert vert = ((CBaseEditObj*)pOther)->m_Vert;
 	m_Vert.operator=((const LTVector&)vert);
+#else
+	// talon: NOLF's (0x417ff0) copies the position through an LTVector.
+	LTVector vPos = ((CBaseEditObj*)pOther)->m_Vert;
+	m_Vert = vPos;
+#endif
 
 	CWorldNode::DoCopy(pOther);
 }
+
+
+#ifndef TOOLS_2000
+// talon: NOLF's (0x418030; only the copy constructor calls it): Build
+// 69's, but the vertex's position alone is copied, through an LTVector
+// (0x41803d), and the class name with strcpy
+// (0x418066), as CopyRegionObjects does.
+CBaseEditObj& CBaseEditObj::operator=( const CBaseEditObj& src )
+{
+	LTVector vPos = src.m_Vert;
+	m_Vert = vPos;
+
+	m_PropList.CopyValues(( CPropList * ) &src.m_PropList );
+	strcpy(m_TypeName, src.m_TypeName);
+
+	return *this;
+}
+#endif
 
 
 // talon: 0x4180c0, the processor's: `return TRUE` (node_ops'
