@@ -3091,49 +3091,48 @@ void CModelEditDlg::OnAnimationFramerate()
 
 // The error at keyframe iKey of pNode and its children if the keyframe
 // were removed (interpolated at t between its neighbours instead).
+// talon: 0x41b413. The shipped code calls the three-float constructor of
+// LTVector (0x420858, four calls) and LTMatrix::SetTranslation(float,
+// float, float) (0x41b650) out of line. The compiler has a limit on the
+// inline expansions in one function. The calls at depth one use the limit
+// first. Thus, the eight LTRotation::operator[] calls in the dot product
+// leave no room for the calls at depth two (the constructor in each vector
+// operator, and SetTranslation(float, float, float) in
+// SetTranslation(LTVector)). Do not replace operator[] with m_Quat[] here.
+// The vector operators give the copy of pPrev->m_Translation at 0x41b4ac
+// (a parameter by value). The LTMAX gives the "je" at 0x41b5f2.
 static float CalcRemovalError(BOOL bRotation, DWORD iKey, float t, AnimNode *pNode,
 	LTMatrix *pParent, LTMatrix *pInterpParent)
 {
 	LTMatrix mat, global, interpGlobal;
 	LTRotation rot, interpRot;
-	LTVector scaled, interpPos, diff, pos, interp;
+	LTVector pos, interp;
 	NodeKeyFrame *pPrev, *pNext;
 	float error, dot;
 	DWORD i;
 
 	pNode->m_KeyFrames[iKey].ConvertToMatrix(mat);
 	MatMul(&global, pParent, &mat);
-	pos.x = global.m[0][3];
-	pos.y = global.m[1][3];
-	pos.z = global.m[2][3];
-	quat_ConvertFromMatrix(rot.m_Quat, global.m);
+	global.GetTranslation(pos);
+	rot.ConvertFromMatrix(global);
 
 	pPrev = &pNode->m_KeyFrames[iKey-1];
 	pNext = &pNode->m_KeyFrames[iKey+1];
-	quat_Slerp(interpRot.m_Quat, pPrev->m_Quaternion.m_Quat, pNext->m_Quaternion.m_Quat, t);
+	interpRot.Slerp(pPrev->m_Quaternion, pNext->m_Quaternion, t);
 
-	interp = pPrev->m_Translation;
-	interp.Init(pNext->m_Translation.x - interp.x, pNext->m_Translation.y - interp.y, pNext->m_Translation.z - interp.z);
-	scaled.Init(interp.x * t, interp.y * t, interp.z * t);
-	interpPos.Init(scaled.x + pPrev->m_Translation.x, scaled.y + pPrev->m_Translation.y, scaled.z + pPrev->m_Translation.z);
-
-	quat_ConvertToMatrix(interpRot.m_Quat, mat.m);
-	mat.SetTranslation(interpPos.x, interpPos.y, interpPos.z);
+	interp = pPrev->m_Translation + (pNext->m_Translation - pPrev->m_Translation) * t;
+	interpRot.ConvertToMatrix(mat);
+	mat.SetTranslation(interp);
 	MatMul(&interpGlobal, pInterpParent, &mat);
-	interp.x = interpGlobal.m[0][3];
-	interp.y = interpGlobal.m[1][3];
-	interp.z = interpGlobal.m[2][3];
-	quat_ConvertFromMatrix(interpRot.m_Quat, interpGlobal.m);
+	interpGlobal.GetTranslation(interp);
+	interpRot.ConvertFromMatrix(interpGlobal);
 
-	diff.Init(pos.x - interp.x, pos.y - interp.y, pos.z - interp.z);
-	error = diff.Mag();
+	error = (pos - interp).Mag();
 
 	if (bRotation)
 	{
-		dot = rot.m_Quat[1]*interpRot.m_Quat[1] + rot.m_Quat[2]*interpRot.m_Quat[2] + 
-			rot.m_Quat[3]*interpRot.m_Quat[3] + interpRot.m_Quat[0]*rot.m_Quat[0];
-		if (dot <= 0.0001f)
-			dot = 0.0001f;
+		dot = rot[1]*interpRot[1] + rot[2]*interpRot[2] + rot[3]*interpRot[3] + rot[0]*interpRot[0];
+		dot = LTMAX(dot, 0.0001f);
 
 		error = (1.0f - dot + error) / dot;
 	}
@@ -3184,8 +3183,8 @@ static BOOL FindRemovableKeyframe(ModelAnim *pAnim, float maxVariance, BOOL bRot
 		ident.Identity();
 		variance = CalcRemovalError(bRotation, i, GetKeyframePercent(pAnim, i), pAnim->GetRootNode(), &ident, &ident);
 
-		if (variance <= minVariance)
-			minVariance = variance;
+		// talon: the LTMIN gives the "fld; fcomp" at 0x41b738 and the "jnp" at 0x41b745.
+		minVariance = LTMIN(minVariance, variance);
 
 		if (variance > *pVariance && variance < maxVariance)
 		{
