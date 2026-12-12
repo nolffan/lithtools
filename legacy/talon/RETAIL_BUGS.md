@@ -1451,3 +1451,25 @@ from clrInit, dwFlags and pParentWnd and destroys it at once
 arguments. All callers use the defaults, so nothing shows.
 
 Not fixed yet.
+
+### DEdit's "Find Concave Brushes" adds a brush more than one time
+
+DEdit.exe 0x458c9e (CRegionView::OnFindConcaveBrushes,
+src/LT2/tools/DEdit/Views/RegionView.cpp; identical). The function adds a
+brush to its list one time for each vertex that is not on the plane of a
+poly, not one time for each brush. Thus the list can have the same brush
+many times. SelectNode ignores a node that is already selected, so the
+user does not see the duplicates.
+
+Not fixed yet.
+
+### DEdit's NormalToAngles makes a pitch rotation that it does not use
+
+DEdit.exe 0x4581e3 (NormalToAngles, src/LT2/tools/DEdit/Views/
+RegionView.cpp; identical). After it calculates the pitch angle, the
+function makes a rotation matrix for that angle, but it does not use the
+matrix. It also calculates a right vector that it does not use. This is
+dead code: the angles that the copy-polygon-normal commands get are
+correct.
+
+Not fixed yet.
