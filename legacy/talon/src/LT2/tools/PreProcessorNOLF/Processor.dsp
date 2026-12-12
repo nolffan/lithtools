@@ -121,18 +121,6 @@ SOURCE=..\sharedNOLF\engine\conparse.cpp
 # Begin Source File
 
 SOURCE=.\create_world_tree.cpp
-# talon: /Ob0 for the whole file, a stand-in, on top of build/ehsplit.py's
-# split (build.mk): this file's /Ob0 copies of CMoArray templates are the
-# ones the image has (0x418200, 0x451a40, 0x451b60, 0x45a490). Measured
-# 2026-11-13 against the split alone: four more identical, 1.5 KB fewer
-# identical bytes, 25 more of ours unplaced.
-
-!IF  "$(CFG)" == "Processor - Win32 Release"
-
-# ADD CPP /Ob0
-
-!ENDIF 
-
 # End Source File
 # Begin Source File
 
