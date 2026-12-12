@@ -284,6 +284,88 @@ lists what each object took (134 functions in 53 objects at the start).
   came from one compile; ours from two. It goes when a compiler build
   that does what Monolith's did turns up.
 
+## What the coverage round learned (2026-12-12)
+
+The counts went from 1,681 identical, 60 unplaced to 1,712 identical,
+15 unplaced. Unwritten went from 43 to 55. Our image now has 48 fewer
+functions that the scorer counts: /Ob0 copies that the image does not
+have, and an invented class. Before, many of those were paired as nears
+with rows that they do not match. Those rows are now unwritten. Thus
+the higher unwritten count is the true count, not a loss.
+
+Changes:
+
+- **The EH split takes COMDAT ANY functions.** `build/ehsplit.py` took
+  only ordinary functions (COMDAT NODUPLICATES). The out-of-line copies of
+  inline functions (COMDAT ANY) that have an EH frame are now taken too,
+  for example ObjectBank's destructor (0x410450) and PVSInfo's
+  constructor (0x451f50).
+- **A deleting destructor is taken if the normal compile gives it an EH
+  frame.** The /Ob0 compile has no frame there, because the frame is the
+  inlined destructor's. The image calls these destructors, for example
+  SSFile's (0x456ad0) and CProcessingOptionsDlg's (0x442ba0). Do not
+  apply this rule to other functions: the realign stubs 0x408c60,
+  0x40b330, 0x40d4e0 and 0x410600 are lost when you do.
+- **create_world_tree.cpp is not compiled /Ob0.** The image inlines in
+  this file.
+- **PreWorld.cpp uses SSAbstractIOWrapper (streamsim.h).** The image's
+  constructor (0x456940) sets the vtable 0x4837a4. The entries of that
+  vtable are PreWorld.obj functions (0x446eac..0x446f51). Thus PreWorld
+  wraps its streams with this class. Our earlier class
+  (CAbstractIOLTStream) was an invention, and is removed.
+  tools/PreProcessor/PreWorld.cpp (AvP2) has the same invented class. It
+  is not changed in this round.
+- **The emit compile gives constructors and destructors.**
+  `build/ehemit.py` cannot name the constructor or destructor of a class
+  that is not a template. Now a function that calls it is compiled with
+  `#pragma optimize("", off)`, in a file of its own
+  (`<stem>.<1000 + height>.cpp`). The pragma keeps the call. The copy
+  itself is compiled with the usual options, so its callees are inlined
+  as in the image: TLightDef's (0x41fbe0), CNode's (0x40abd0),
+  CLightDef's (0x42e2b0) and CBoundingBox's (0x416910) constructors.
+  Do not put these calls in the same file as the other emit lines: the
+  copies that file emits then have nothing inlined (CPolyList::GetSize,
+  0x40ab20, is lost).
+- **Eleven own_symbols pins are removed.** Nine had no effect. Two
+  (LMMWorld GenRemoveAt, CNode GenFindElement) made the pairing worse.
+
+Tests that gave no gain (do not do them again):
+
+- **Placement operator delete for icl.** With `|| defined(__ICL)` on the
+  `#if _MSC_VER != 1100` of l_allocator.h and object_bank.h, BaseNew and
+  CreatePoly get EH frames, as in the image. The net result was more
+  unplaced. To keep BaseNew out of line, neither an explicit
+  instantiation, nor a global or volatile function pointer, nor a dead
+  call (`if(0)`) stops icl from inlining it. Explicit instantiation does
+  stop inlining for a member of a class template (CreatePoly).
+- **A wrapper compile that replaces the object** (explicit instantiation
+  or address-taking of each EH-framed inline function) was neutral.
+- **One emit file for all heights** (instead of one file for each inline
+  height) loses 52 identical rows.
+- **The realign frame.** The image's realign stubs (0x408c6e
+  MinimizeNodePolySize, 0x4042ce) align and size the frame "as if
+  inlined" (0x44c). Our /Ob0 compile has no realign (frame 0x408), the
+  normal compile has a frame of 0x9dc. These options did not change it:
+  unused or volatile double locals, `-mIPOPT_inline_limit=0`,
+  `-mIPOPT_opt_mask=0xffef`, `-mIPOPT_align_frames=TRUE/FALSE`,
+  `-mP3OPT_align_doubles=TRUE/FALSE`. `-mGLOB_auto_align` needs the
+  `<num>MOD<num>` syntax.
+- CompressLightMap (0x43ef50) and DoRaySelect (0x455050) stay size-exact
+  nears (one add's operand order; two fld operands). Both change with
+  what else the object holds, not with their own statements.
+
+Open:
+
+- The mispaired chains. The scorer pairs nears greedily in name order.
+  Thus a function of ours without its row takes the row of another:
+  MakeCap is near at 0x45c470, where MakeLeafLists belongs; MakeZones
+  takes ChooseRoot's row (0x4154f0); LightMapMaker's
+  GenRemoveAt<CMoArray<CPrePoly*>> takes ParseLightDefs's row
+  (0x41f540). ParseLightDefs's row is a realign stub with $$1 (as are
+  0x408c6e and 0x4042ce); ours has the stub only when the file inlines.
+- 0x4515c0, 0x451250, 0x42c620, 0x42c2b0: the CMoArray<CMoArray<..>>
+  members. The image does not inline the inner CMoArray.
+
 ## What the fifth round learned (2026-12-12)
 
 One agent on the unwritten and unplaced rows. 1,599 -> 1,682 identical.
