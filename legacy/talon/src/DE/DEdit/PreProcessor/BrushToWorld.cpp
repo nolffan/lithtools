@@ -497,3 +497,16 @@ BOOL BrushToWorld(
 
 	return TRUE;
 }
+
+
+// talon: This object has CMoArray<PVector>::Insert (0x00405780, between
+// talon: the array's Init 0x00405750 and SetSize 0x004059b0), but nothing
+// talon: calls it. Intel C/C++ 2.4 does not keep a static function that
+// talon: nothing calls, but it makes the templates that the function uses.
+// talon: Thus a static function of the 1998 file, which nothing called,
+// talon: added a point to a CMoArray<PVector>. Its name and its other code
+// talon: are not known: this one is ours, and has only that Append.
+static void AddPoint(CMoArray<PVector> &points, PVector &pt)
+{
+	points.Append(pt);
+}
