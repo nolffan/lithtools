@@ -493,6 +493,15 @@ LTBOOL Model::LoadWeightSets(ILTStream &file)
 // expands that and calls insert(iterator, n, x).  The error code sits in
 // pRequest's top byte (0xb(%ebp)) in the image, in its own slot here.
 // ------------------------------------------------------------------------
+// talon: DEdit's build of this file (0x438124) calls push_back out of line
+// at the six adds (0x438b5b, 0x438b89); ModelEdit's expands push_back and
+// calls insert (above).
+#ifdef DIRECTEDITOR_BUILD
+#define MODEL_LOAD_ADD(v, x)	(v).push_back(x)
+#else
+#define MODEL_LOAD_ADD(v, x)	(v).insert((v).end(), x)
+#endif
+
 LTRESULT Model::Load(ModelLoadRequest *pRequest)
 {
 	uint32 i, j, curOffset, nChildModels, nToLoad;
@@ -617,14 +626,14 @@ LTRESULT Model::Load(ModelLoadRequest *pRequest)
 			if(!LoadString(file, pFilename))
 				{error_val = 15; goto ChildError;}
 
-			filenames.insert(filenames.end(), pFilename);
+			MODEL_LOAD_ADD(filenames, pFilename);
 
 			pInfo = new ChildInfo;
 			pInfo->m_pParentModel = this;
 			if(!pInfo->Load(file))
 				{error_val = 16; goto ChildError;}
 
-			infos.insert(infos.end(), pInfo);
+			MODEL_LOAD_ADD(infos, pInfo);
 		}
 
 		// Remap the names the caller asks for.
@@ -640,15 +649,15 @@ LTRESULT Model::Load(ModelLoadRequest *pRequest)
 
 				m_Unknown190 = 1;
 				pName = AddString(it->c_str());
-				loadNames.insert(loadNames.end(), pName);
-				loadInfos.insert(loadInfos.end(), pInfo);
+				MODEL_LOAD_ADD(loadNames, pName);
+				MODEL_LOAD_ADD(loadInfos, pInfo);
 				nToLoad++;
 				it++;
 			}
 			else
 			{
-				loadNames.insert(loadNames.end(), pName);
-				loadInfos.insert(loadInfos.end(), pInfo);
+				MODEL_LOAD_ADD(loadNames, pName);
+				MODEL_LOAD_ADD(loadInfos, pInfo);
 				nToLoad++;
 			}
 		}
