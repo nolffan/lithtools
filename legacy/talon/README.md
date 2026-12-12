@@ -28,7 +28,7 @@ they are re-implemented.
 
 | Binary | | Byte-identical functions | Byte-identical code | | Unwritten | Unplaced |
 |---|---|--:|--:|---|--:|--:|
-| `DEdit.exe` | world editor (Talon, Update 1/2) | 3,904 / 4,301 | 470,811 / 570,059 bytes | `████████████████░░░░` 82.5% | 38 | 40 |
+| `DEdit.exe` | world editor (Talon, Update 1/2) | 3,956 / 4,297 | 485,959 / 570,059 bytes | `█████████████████░░░` 85.2% | 2 | 36 |
 | `ModelEdit.exe` | model editor (Talon, Update 1/2) | 1,716 / 1,891 | 191,780 / 221,245 bytes | `█████████████████░░░` 86.6% | 0 | 4 |
 | `Processor.exe (AvP2)` | world processor, AvP2 (v1.0) | 1,399 / 1,503 | 267,366 / 339,484 bytes | `███████████████░░░░░` 78.7% | 3 | 2 |
 | `Processor.exe (NOLF)` | world processor, NOLF (Tools 001) | 1,681 / 2,217 | 220,938 / 414,793 bytes | `██████████░░░░░░░░░░` 53.2% | 43 | 60 |
@@ -66,7 +66,7 @@ they are re-implemented.
 | `MaxWorldExport40.dle:rsrc` | 3ds Max world exporter for 3ds Max 4 (Update 2): resources, not in the total | 4 / 4 resources | 3,062 / 3,062 bytes | `████████████████████` 100.0% | 0 | -- |
 | `MaxWorldImport30.dli:rsrc` | 3ds Max world importer for 3ds Max 3 (Update 2): resources, not in the total | 4 / 4 resources | 2,266 / 2,266 bytes | `████████████████████` 100.0% | 0 | -- |
 | `MaxWorldImport40.dli:rsrc` | 3ds Max world importer for 3ds Max 4 (Update 2): resources, not in the total | 4 / 4 resources | 2,266 / 2,266 bytes | `████████████████████` 100.0% | 0 | -- |
-| **All** | | **18,158 / 21,513** | **2,640,667 / 3,161,262 bytes** | `████████████████░░░░` **83.5%** | **84** | **106** |
+| **All** | | **18,210 / 21,509** | **2,655,815 / 3,161,262 bytes** | `████████████████░░░░` **84.0%** | **48** | **102** |
 <!-- progress:end -->
 
 A function is *identical* when our object's code is the shipped code byte

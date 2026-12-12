@@ -33,6 +33,7 @@
 #include "newprojectdlg.h"
 #include "deditoptions.h"
 #include "version_resource.h"
+#include "quickhelpdlg.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -44,16 +45,6 @@ static char THIS_FILE[] = __FILE__;
 TCHAR szRegKeyCompany[] = _T( "LithTech Inc.\\Talon" );
 TCHAR szRegKeyApp[] = _T( "DEdit" );
 TCHAR szRegKeyVer[] = _T( "Settings" );
-
-
-// talon: stand-in: 2001's Quick Help dialog (dialog 198, its constructor
-// 0x44eeca), whose source (QuickHelpDlg.cpp by its place in the image)
-// isn't written yet; its constructor is at the end of this file.
-class CQuickHelpDlg : public CDialog
-{
-public:
-	CQuickHelpDlg(CWnd* pParent = NULL);
-};
 
 
 /////////////////////////////////////////////////////////////////////////////
@@ -886,15 +877,6 @@ void CDEditApp::OnUpdateFileSaveWorldAs( CCmdUI *pCmdUI )
 		pCmdUI->Enable(FALSE);
 }
 
-
-// ------------------------------------------------------------------------
-// talon: stand-in: the Quick Help dialog (see the top of this file).
-// ------------------------------------------------------------------------
-
-CQuickHelpDlg::CQuickHelpDlg(CWnd* pParent)
-	: CDialog(IDD_QUICKHELP, pParent)
-{
-}
 
 // talon: no DefStdlithAlloc and DefStdlithFree here: the 2001 StdLith
 // (its allocator-override build, as ModelEdit's) has them, in l_allocator

@@ -36,22 +36,14 @@ ModelEdit.exe	ours	ELL32.dll
 ModelEdit.exe	retail	MbP?2cB
 ModelEdit.exe	retail	SHELL32.dll
 
-# UNREVIEWED: retail-only strings of code still to be written (the Quake .map export: classname, worldspawn, wad; the processor command line), and ours-only strings of the later source (DETAILTEX, Gouraud, frozen, ...)
+# UNREVIEWED: retail-only strings of code still to be written (the Quake .map export: classname, worldspawn, wad), and ours-only strings of the later source (DETAILTEX, Gouraud, frozen, ...)
 DEdit.exe	ours	 Failed to load:\n %s\n System Error Code: %d\n Description: %s\n
 DEdit.exe	ours	DefaultBrushSize
 DEdit.exe	ours	Gouraud
 DEdit.exe	ours	Lighting
-DEdit.exe	ours	frozen
 DEdit.exe	ours	group
-DEdit.exe	ours	patch
-DEdit.exe	ours	showmodel
-DEdit.exe	retail	-fast 
-DEdit.exe	retail	-light 
-DEdit.exe	retail	-optimize 
-DEdit.exe	retail	-unseen 
 DEdit.exe	retail	LightMap
 DEdit.exe	retail	LithTech Inc.
-DEdit.exe	retail	Processor 
 DEdit.exe	retail	Text (*.txt)|*.txt||
 DEdit.exe	retail	default_app_dlls
 DEdit.exe	retail	group1

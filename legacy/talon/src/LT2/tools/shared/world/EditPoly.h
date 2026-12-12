@@ -138,8 +138,10 @@
 		// members by offset).
 		public:
 
-			uint32				m_Unknown_2c;
-			uint32				m_Unknown_30;
+			// talon: 0x2c: the front and back children of a BSP of polies
+			// (the 1998 one's m_Sides[2]): DEdit's brush splitter walks them
+			// (0x421cbd) and BuildBsp sets them (0x421f65).
+			CEditPoly			*m_Side0, *m_Side1;
 			LTVector			O, P, Q;			// 0x34: the texture vectors
 			uint8				m_Ambient[3];		// 0x58: the surface's ambient light
 			CMoArray<CBasePoly*>	m_Triangles;	// 0x5c

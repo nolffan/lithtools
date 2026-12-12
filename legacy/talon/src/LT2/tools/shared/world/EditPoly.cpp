@@ -58,8 +58,8 @@ inline void CEditPoly::CommonConstructor( )
 	m_pUser1				= NULL;
 	m_Unknown_78			= 0;
 	m_pBrush				= NULL;
-	m_Unknown_30			= 0;
-	m_Unknown_2c			= 0;
+	m_Side1			= NULL;
+	m_Side0			= NULL;
 
 	m_pTextureName			= "Default";
 	m_SurfaceFlags			= 0;
@@ -102,8 +102,8 @@ void CEditPoly::Term()
 {
 	DeleteAndClearArray(m_Triangles);
 	m_Indices.SetSize(0);
-	m_Unknown_30 = 0;
-	m_Unknown_2c = 0;
+	m_Side1 = NULL;
+	m_Side0 = NULL;
 }
 
 

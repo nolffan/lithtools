@@ -32,7 +32,11 @@
 
 						CEditVert() {}
 
+#ifdef DIRECTEDITOR_BUILD
+						CEditVert( const CVector &vec )		{ x=vec.x; y=vec.y; z=vec.z; }
+#else
 						CEditVert( const CVector &vec ) : LTVector(vec) {}
+#endif
 
 			// talon: a CEditVert assigned from a CEditVert is taken whole by
 			// value and only its position copied: every CEditVert assigned in
