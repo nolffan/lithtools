@@ -2196,14 +2196,16 @@ void CRegionView::OnRemoveExtraEdges()
 		LPOS pos;
 
 		// MIKE 12/29/97 - Switched from CountUndoTextures to just TRUE.
-		GetRegionDoc()->Modify();
+		GetRegionDoc()->Modify(TRUE);
 
 		for(pos=m_pRegion->m_Brushes; pos; )
 		{
 			CEditBrush* pBrush = m_pRegion->m_Brushes.GetNext(pos);
 			pBrush->RemoveExtraEdges( normalThresh, distThresh );
-			m_pRegion->UpdateBrushGeometry(pBrush);
 		}
+
+		// talon: 2001 (0x457cc3) updates the triangles of all polies here.
+		m_pRegion->UpdatePolyTriangles();
 
 		DrawRect();
 		SetFocus();
@@ -6279,7 +6281,9 @@ void CRegionView::OnHollowBrush()
 				pNewPoly->Dist() = pPoly->Dist();
 
 				// Copy texture attributes
-				pNewPoly->CopyAttributes(pPoly);
+				// talon: 2001 copies the texture name and file (0x4594a1).
+				pNewPoly->m_pTextureName = pPoly->m_pTextureName;
+				pNewPoly->m_pTextureFile = pPoly->m_pTextureFile;
 
 				// Extrude.
 				polyRef.Init( pNewBrush, 0 );
@@ -6301,20 +6305,15 @@ void CRegionView::OnHollowBrush()
 							pNewBrush->m_Polies[i]->Flip();
 						}
 						pNewBrush->m_Polies[j]->UpdatePlane();								
+						pNewBrush->m_Polies[j]->UpdateTriangles();
 						
 						// Setup the base texture space
-						for(uint32 nCurrTex = 0; nCurrTex < CEditPoly::NUM_TEXTURES; nCurrTex++)
-						{
-							pNewBrush->m_Polies[j]->SetupBaseTextureSpace(nCurrTex);
-						}
+						pNewBrush->m_Polies[j]->SetupBaseTextureSpace();
 					}
 				}
 
-				// Clean up this brush
-				CReal normalThresh = 0.05f;
-				CReal distThresh = 0.0001f;
-				pNewBrush->RemoveExtraEdges( normalThresh, distThresh );
-				m_pRegion->UpdateBrushGeometry(pNewBrush);
+				// talon: 2001 (0x45957f) does not clean up the brush or update
+				// its geometry.
 
 				// Add to the undo list
 				actionList.AddTail(new CPreAction(ACTION_ADDEDNODE, pNewBrush));

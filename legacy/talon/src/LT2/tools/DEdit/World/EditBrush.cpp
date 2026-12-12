@@ -613,7 +613,7 @@ uint32 CEditBrush::FindClosestVert(const LTVector &vec )
 
 
 
-BOOL CEditBrush::FindPoliesWithEdge( uint32 v1, uint32 v2, CEditPoly*&pPoly1, CEditPoly*&pPoly2, uint32 &nContaining )
+BOOL CEditBrush::FindPoliesWithEdge( WORD v1, WORD v2, CEditPoly*&pPoly1, CEditPoly*&pPoly2, uint32 &nContaining )
 {
 	uint32		i, index;
 
@@ -644,7 +644,7 @@ BOOL CEditBrush::FindPoliesWithEdge( uint32 v1, uint32 v2, CEditPoly*&pPoly1, CE
 
 
 
-void CEditBrush::RemovePolyVerts( CMoDWordArray &indices, CMoArray<CEditPoly*> &exclude, CMoArray<CEditPoly*> &changedPolies )
+void CEditBrush::RemovePolyVerts( CMoArray<WORD> &indices, CMoArray<CEditPoly*> &exclude, CMoArray<CEditPoly*> &changedPolies )
 {
 	uint32			i, k, index;
 	CEditPoly		*pPoly;
@@ -779,7 +779,7 @@ void CEditBrush::UpdateTriangles()
 //      PURPOSE:        Joins the two polygons, removing both the originals.
 // ----------------------------------------------------------------------- //
 
-CEditPoly* CEditBrush::JoinPolygons( CEditPoly *pPoly1, CEditPoly *pPoly2, uint32 v1, uint32 v2 )
+CEditPoly* CEditBrush::JoinPolygons( CEditPoly *pPoly1, CEditPoly *pPoly2, WORD v1, WORD v2 )
 {
 	CEditPoly		*pNew;
 	uint32			i, temp, i1, i2;

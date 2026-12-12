@@ -1485,7 +1485,7 @@ void CRegionView::DeleteTaggedEdges( BOOL bRemoveOriginalPolyPoints )
 	uint32					nContaining, i;
 
 	CMoArray<CEditPoly*>	excludeList;
-	CMoDWordArray			pointList;
+	CMoArray<WORD>			pointList;
 	CMoArray<CEditPoly*>	changedList;
 
 
@@ -1497,6 +1497,7 @@ void CRegionView::DeleteTaggedEdges( BOOL bRemoveOriginalPolyPoints )
 		{
 			pNew = IEdge().m_pBrush->JoinPolygons( pPoly1, pPoly2, IEdge().m_Vert1, IEdge().m_Vert2 );
 			pNew->UpdatePlane();
+			pNew->UpdateTriangles();
 
 			// Remove the points from any connected polies.
 			pointList.Append( IEdge().m_Vert1 );
@@ -1506,7 +1507,12 @@ void CRegionView::DeleteTaggedEdges( BOOL bRemoveOriginalPolyPoints )
 				IEdge().m_pBrush->RemovePolyVerts( pointList, excludeList, changedList );
 
 			IEdge().m_pBrush->RemoveUnusedVerts();
-			GetRegion()->UpdateBrushGeometry(IEdge().m_pBrush);
+
+			// talon: 2001 (0x468915) updates the planes and the triangles
+			// here, not the brush geometry.
+			IEdge().m_pBrush->UpdatePlanes();
+			for( i=0; i < IEdge().m_pBrush->m_Polies; i++ )
+				IEdge().m_pBrush->m_Polies[i]->UpdateTriangles();
 
 			UpdateImmediateSelection();
 			ClearSelections();
@@ -1851,7 +1857,7 @@ void CRegionView::MirrorSelectedNodes(CVector vAxis)
 				boundingBox.Extend(pBrush->m_Points[j]);
 			}
 
-			m_pView->GetRegion()->UpdateBrushGeometry(pBrush);
+			// talon: 2001 (0x46929f) does not update the brush geometry here.
 		}
 		else if (pNode->GetType() == Node_Object)
 		{
@@ -1980,7 +1986,7 @@ void CRegionView::MirrorSelectedNodes(CVector vAxis)
 	GetRegionDoc()->SetupPropertiesDlg( FALSE );
 }
 
-bool CRegionView::ExtrudePoly( CPolyRef poly, CVertRefArray &newVerts, bool bRemoveOriginal, bool bFlipAll, bool bNewBrush)
+BOOL CRegionView::ExtrudePoly( CPolyRef poly, CVertRefArray &newVerts, BOOL bRemoveOriginal, BOOL bFlipAll, BOOL bNewBrush)
 {
 	uint32			i;
 	CEditPoly		*pExtruder;
@@ -1993,7 +1999,7 @@ bool CRegionView::ExtrudePoly( CPolyRef poly, CVertRefArray &newVerts, bool bRem
 		pBrush = no_CreateNewBrush(GetRegion(), GetRegion()->GetActiveParentNode());
 		ASSERT( pBrush );
 		if( !pBrush )
-			return false;
+			return FALSE;
 	}
 	else
 	{
@@ -2010,7 +2016,7 @@ bool CRegionView::ExtrudePoly( CPolyRef poly, CVertRefArray &newVerts, bool bRem
 	{
 		if(bNewBrush) 
 			delete pBrush;
-		return false;
+		return FALSE;
 	}
 
 	pCap->m_Indices.SetSize( pExtruder->NumVerts() );
@@ -2024,7 +2030,7 @@ bool CRegionView::ExtrudePoly( CPolyRef poly, CVertRefArray &newVerts, bool bRem
 		if( !pBase )
 		{
 			delete pBrush;
-			return false;
+			return FALSE;
 		}
 
 		pBase->m_Indices.SetSize( pExtruder->NumVerts() );
@@ -2139,7 +2145,7 @@ bool CRegionView::ExtrudePoly( CPolyRef poly, CVertRefArray &newVerts, bool bRem
 	//update bounding information
 	pBrush->UpdateBoundingInfo();
 
-	return true;
+	return TRUE;
 }
 
 void CRegionView::ClearSelections( BOOL bClearVerts, BOOL bClearEdges, BOOL bClearPolies, BOOL bClearBrushes )
@@ -2751,7 +2757,9 @@ void CRegionView::DoCreatePrimitiveBox( CVector &vCenter, CReal fSide )
 		}
 	}
 
-	GetRegion()->UpdateBrushGeometry(pNewBrush);
+	// talon: 2001 updates the planes of all brushes (0x46af1d); it has no
+	// CEditRegion::UpdateBrushGeometry.
+	GetRegion()->UpdatePlanes();
 	GetRegion()->CleanupGeometry();
 
 	// Setup the node stuff.
@@ -2873,7 +2881,9 @@ void CRegionView::DoCreatePrimitiveCylinder( CVector &vCenter, int nNumSides, CR
 		}
 	}
 
-	GetRegion()->UpdateBrushGeometry(pNewBrush);
+	// talon: 2001 updates the planes of all brushes (0x46af1d); it has no
+	// CEditRegion::UpdateBrushGeometry.
+	GetRegion()->UpdatePlanes();
 	GetRegion()->CleanupGeometry();
 
 	// Setup the node stuff.
@@ -2992,7 +3002,9 @@ void CRegionView::DoCreatePrimitivePyramid( CVector &vCenter, int nNumSides, CRe
 		pNewBrush->m_Polies.Append( pNewPoly[i+1] );
 	}
 
-	GetRegion()->UpdateBrushGeometry(pNewBrush);
+	// talon: 2001 updates the planes of all brushes (0x46af1d); it has no
+	// CEditRegion::UpdateBrushGeometry.
+	GetRegion()->UpdatePlanes();
 	GetRegion()->CleanupGeometry();
 
 	// Setup the node stuff.
@@ -3250,7 +3262,9 @@ void CRegionView::DoCreatePrimitiveSphere(CVector &vCenter, int nSubdivisionsX, 
 	delete []ppNewPoly;
 	ppNewPoly=NULL;
 
-	GetRegion()->UpdateBrushGeometry(pNewBrush);
+	// talon: 2001 updates the planes of all brushes (0x46af1d); it has no
+	// CEditRegion::UpdateBrushGeometry.
+	GetRegion()->UpdatePlanes();
 	GetRegion()->CleanupGeometry();
 
 	// Make the new brush the selection.

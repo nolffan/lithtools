@@ -111,7 +111,13 @@
 			void					CopyEditBrush( CEditBrush *pOther, CStringHolder *pStringHolder=NULL );
 			
 			uint32					FindPolyWithPoints( uint32 index1, uint32 index2 );
+#ifdef DIRECTEDITOR_BUILD
+			// talon: 2001 (0x420cd7, 0x421114): WORD vertex indices (the
+			// callers load them with `mov ...,%cx`).
+			BOOL					FindPoliesWithEdge( WORD v1, WORD v2, CEditPoly*&pPoly1, CEditPoly*&pPoly2, uint32 &nContaining );
+#else
 			BOOL					FindPoliesWithEdge( uint32 v1, uint32 v2, CEditPoly*&pPoly1, CEditPoly*&pPoly2, uint32 &nContaining );
+#endif
 
 			//this will add a vertex to the list, unless it can find one that is within
 			//fThreshold distance of the one trying to be added, in which case it will use that
@@ -120,7 +126,13 @@
 			// index (`ret $0x10`, `mov %di,%ax`).
 			WORD					AddVertOrGetClosest(CVector vPos, CReal fThreshold);
 			
+#ifdef DIRECTEDITOR_BUILD
+			// talon: 2001 (0x420d95): WORD indices (`mov (%ecx,%esi,2),%cx`;
+			// DeleteTaggedEdges, 0x4687d2, fills a CMoArray<WORD>).
+			void					RemovePolyVerts( CMoArray<WORD> &indices, CMoArray<CEditPoly*> &exclude, CMoArray<CEditPoly*> &changedPolies );
+#else
 			void					RemovePolyVerts( CMoDWordArray &indices, CMoArray<CEditPoly*> &exclude, CMoArray<CEditPoly*> &changedPolies );
+#endif
 			void					RemoveVertex( uint32 iVert );
 			void					RemoveExtraEdges( CReal normalThresh, CReal distThresh );
 			void					RemoveDuplicatePoints( CReal distThresh );
@@ -129,7 +141,11 @@
 
 		public:
 			
+#ifdef DIRECTEDITOR_BUILD
+			CEditPoly*				JoinPolygons( CEditPoly *pPoly1, CEditPoly *pPoly2, WORD v1, WORD v2 );
+#else
 			CEditPoly*				JoinPolygons( CEditPoly *pPoly1, CEditPoly *pPoly2, uint32 v1, uint32 v2 );
+#endif
 
 			//called to update all bounding volume information
 			void					UpdateBoundingInfo()		{ UpdateBSphere(); }

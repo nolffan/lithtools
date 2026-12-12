@@ -347,7 +347,9 @@
 		void						GenerateUniqueNamesForSelected(BOOL bUpdateRefProps, BOOL bUpdateSelPropsOnly, BOOL bDisplayReport=FALSE, BOOL bGenerateUndoInfo=TRUE);
 
 		// Extrudes the given polygon.
-		bool						ExtrudePoly( CPolyRef poly, CVertRefArray &newVerts, bool bRemoveOriginal, bool bFlipAll, bool bNewBrush = false);
+		// talon: 2001's (0x469838) takes and returns BOOLs (its callers test
+		// eax; it compares its flags as dwords).
+		BOOL						ExtrudePoly( CPolyRef poly, CVertRefArray &newVerts, BOOL bRemoveOriginal, BOOL bFlipAll, BOOL bNewBrush = FALSE);
 
 		// Clears the given selection categories.
 		void						ClearSelections( BOOL bClearVerts=TRUE, BOOL bClearEdges=TRUE, BOOL bClearPolies=TRUE, BOOL bClearBrushes=TRUE );

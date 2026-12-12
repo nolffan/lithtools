@@ -971,6 +971,8 @@ void CEditRegion::CleanupGeometry(CLinkedList<CEditBrush*> *pBrushes)
 
 
 // Remove invalid point references in polygons and remove invalid polygons
+// talon: 2001's (0x428485) sets each poly's brush and does not update the
+// brush geometry.
 void CEditRegion::FixInvalidBrushes(CLinkedList<CEditBrush*> *pBrushes)
 {
 	if(!pBrushes)
@@ -983,6 +985,7 @@ void CEditRegion::FixInvalidBrushes(CLinkedList<CEditBrush*> *pBrushes)
 		for (uint32 nPolyLoop = 0; nPolyLoop < pBrush->m_Polies.GetSize(); ++nPolyLoop)
 		{
 			CEditPoly *pPoly = pBrush->m_Polies[nPolyLoop];
+			pPoly->m_pBrush = pBrush;
 
 			for (uint32 nPointLoop = 0; nPointLoop < pPoly->NumVerts(); ++nPointLoop)
 			{
@@ -991,7 +994,6 @@ void CEditRegion::FixInvalidBrushes(CLinkedList<CEditBrush*> *pBrushes)
 				{
 					pPoly->m_Indices.Remove(nPointLoop);
 					--nPointLoop;
-					UpdateBrushGeometry(pBrush);
 				}
 			}
 
@@ -1001,7 +1003,6 @@ void CEditRegion::FixInvalidBrushes(CLinkedList<CEditBrush*> *pBrushes)
 				delete pPoly;
 				pBrush->m_Polies.Remove(nPolyLoop);
 				--nPolyLoop;
-				UpdateBrushGeometry(pBrush);
 			}
 		}
 	}
