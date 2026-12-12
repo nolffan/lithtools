@@ -101,7 +101,9 @@
 			// texture index.
 			void				SetupBaseTextureSpace();
 
-			void				SetTextureSpace(uint32 nTex, const LTVector& newO, const LTVector& newP, const LTVector& newQ);
+			// talon: NOLF's (0x41a610, MakeCap calls it at 0x412964): one
+			// texture, the vectors by value (`ret $0x24`).
+			void				SetTextureSpace(LTVector newO, LTVector newP, LTVector newQ);
 
 			// sets up OPQs based on uv coordinates of the first 3 verts
 			bool				SetUVTextureSpace(uint32 nTex, const float* coords, const int texWidth, const int texHeight );
@@ -122,8 +124,10 @@
 		// members by offset).
 		public:
 
-			uint32				m_Unknown_2c;
-			uint32				m_Unknown_30;
+			// talon: 0x2c: the front and back children of a BSP of polies
+			// (the 1998 one's name). NOLF's brush splitter (0x413350) walks
+			// them (0x41339b).
+			CEditPoly			*m_Sides[2];
 			LTVector			O, P, Q;			// 0x34: the texture vectors
 			uint8				m_Ambient[3];		// 0x58: the surface's ambient light
 			CMoArray<CBasePoly*>	m_Triangles;	// 0x5c
