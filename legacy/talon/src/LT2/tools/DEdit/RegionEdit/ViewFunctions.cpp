@@ -39,8 +39,6 @@
 #include "geomroutines.h"
 #include "converge.h"
 
-#include <set>
-#include <vector>
 
 
 // These define which way brush selection handles want to scale.
@@ -1500,82 +1498,23 @@ void CRegionView::DeleteTaggedEdges( BOOL bRemoveOriginalPolyPoints )
 }
 
 
+// 0x4689ba: 2001's deletes the immediate poly only (Build 69's deletes
+// every tagged poly through a std::set and a std::vector).
 void CRegionView::DeleteTaggedPolygons()
 {
-	CPolyRefArray &aTaggedPolys = GetRegionDoc()->m_TaggedPolies;
-	// Don't delete the "immediate" poly unless it's the only one in the array
-	uint32 nStartPoly = (aTaggedPolys.GetSize() > 1) ? 1 : 0;
-	uint32 nCurPoly, nPolyCount = 0;
-
-	// Get the set of brushes we're going to be operating on
-	typedef std::set<CEditBrush*> TBrushSet;
-	TBrushSet aBrushSet;
-	for (nCurPoly = nStartPoly; nCurPoly < aTaggedPolys.GetSize(); ++nCurPoly)
+	if( IPoly().IsValid() )
 	{
-		CPolyRef &cCurPoly = aTaggedPolys[nCurPoly];
-		if( cCurPoly.IsValid() )
-		{
-			aBrushSet.insert(cCurPoly.m_pBrush);
-			++nPolyCount;
-		}
-	}
+		GetRegionDoc()->Modify(TRUE, new CPreAction(ACTION_MODIFYNODE, IPoly().m_pBrush), TRUE);
 
-	// You don't seem to have anything valid selected....
-	if (aBrushSet.empty())
-		return;
+		delete IPoly()();
+		IPoly().m_pBrush->m_Polies.Remove( IPoly().m_iPoly );
+		IPoly().m_pBrush->RemoveUnusedVerts();
 
-	// Set up an undo
-	PreActionList actionList;
-	TBrushSet::iterator iCurBrush = aBrushSet.begin();
-	for (; iCurBrush != aBrushSet.end(); ++iCurBrush)
-	{
-		actionList.Append(new CPreAction(ACTION_MODIFYNODE, *iCurBrush));
-	}
-	GetRegionDoc()->Modify(&actionList, TRUE);
+		m_pRegion->RemoveUnusedBrushes();
 
-	// Remove the polys from the brushes
-	// Note : This can't just delete them because the renderer might want to
-	// draw during this function.  (For some unknown reason....)
-	typedef std::vector<CEditPoly *> TPolyList;
-	TPolyList aGarbage;
-	aGarbage.reserve(nPolyCount);
-	for (nCurPoly = nStartPoly; nCurPoly < aTaggedPolys.GetSize(); ++nCurPoly)
-	{
-		CPolyRef &cCurPoly = aTaggedPolys[nCurPoly];
-		if( cCurPoly.IsValid() )
-		{
-			cCurPoly.m_pBrush->m_Polies[cCurPoly.m_iPoly] = 0;
-			aGarbage.push_back(cCurPoly());
-			cCurPoly.m_pBrush = 0;
-		}
-	}
-
-	// Clean up the brushes
-	for (iCurBrush = aBrushSet.begin(); iCurBrush != aBrushSet.end(); ++iCurBrush)
-	{
-		CEditBrush *pCurBrush = *iCurBrush;
-		for (uint32 nCleanupPolyArray = 0; nCleanupPolyArray < pCurBrush->m_Polies.GetSize(); )
-		{
-			if (pCurBrush->m_Polies[nCleanupPolyArray])
-				++nCleanupPolyArray;
-			else
-				pCurBrush->m_Polies.Remove(nCleanupPolyArray);
-		}
-		pCurBrush->RemoveUnusedVerts();
-	}
-
-	// Clean up the region & views
-	m_pRegion->RemoveUnusedBrushes();
-	UpdateImmediateSelection();
-	ClearSelections();
-	GetRegionDoc()->UpdateAllViews(this);
-	DrawRect();
-
-	// Actually delete the polys
-	while (!aGarbage.empty())
-	{
-		delete aGarbage.back();
-		aGarbage.pop_back();
+		UpdateImmediateSelection();
+		ClearSelections();
+		GetDocument()->UpdateAllViews( this );
 	}
 }
 
