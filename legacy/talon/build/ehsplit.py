@@ -240,7 +240,9 @@ def split(normal, ob0):
         smap[bss] = nss
         # the symbols of the section: n's, moved to the /Ob0 values where
         # b has the same name, else left at 0 (only the normal compile's
-        # own, now unreferenced, tables name them); b's others added
+        # own, now unreferenced, tables name them) and made plain labels,
+        # not functions (a function symbol there is a second name for the
+        # /Ob0 function, which a scorer then counts twice); b's others added
         nsyms_here = {n.syms[k][0]: k for k, s in enumerate(n.syms)
                       if s is not None and s[2] == num and k != nss}
         for k, sym in enumerate(b.syms):
@@ -254,6 +256,7 @@ def split(normal, ob0):
                 smap[k] = n.add_symbol([sym[0], sym[1], num, sym[3], sym[4], sym[5]])
         for nk2 in nsyms_here.values():
             n.syms[nk2][1] = 0
+            n.syms[nk2][3] = 0
         queue.append(("relocs", bnum))
 
     # the /Ob0 compile's literals and exception tables
