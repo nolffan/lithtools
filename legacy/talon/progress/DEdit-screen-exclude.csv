@@ -42,6 +42,7 @@ addr,reason
 0x00416570,not a function: interior block of CDEditApp::CDEditApp (0x0041653e..0x004165b2); the function table starts a row inside it
 0x00416574,not a function: interior block of CDEditApp::CDEditApp (0x0041653e..0x004165b2); the function table starts a row inside it
 0x00416575,not a function: interior block of CDEditApp::CDEditApp (0x0041653e..0x004165b2); the function table starts a row inside it
+0x00416674,"not a function: interior block of DEdit.obj's atexit registration (0x00416671..0x0041667d: 68 7d 66 41 00 e8 fb 7e 07 00 59 c3, push 0x41667d; call atexit 0x48e576; pop ecx; ret, ours _$E390); the row starts at the third byte of the push operand, found only as a data pointer (ptr)"
 0x004166da,not a function: interior block of CDEditApp::InitInstance (0x00416687..0x004168af); the function table starts a row inside it
 0x0041676c,not a function: interior block of CDEditApp::InitInstance (0x00416687..0x004168af); the function table starts a row inside it
 0x0041676e,not a function: interior block of CDEditApp::InitInstance (0x00416687..0x004168af); the function table starts a row inside it
@@ -114,6 +115,8 @@ addr,reason
 0x004565d6,not a function: interior block of CRegionView::OnFileImportWorld (0x00456566..0x0045670c); the function table starts a row inside it
 0x004574de,"not a function: interior block of CRegionView::OnBindToObject (0x00457261..0x004574f0); its catch block, which the function table takes for a function"
 0x00457ce6,"not a function: interior block of CRegionView::OnRemoveExtraEdges (0x00457c3d..0x00457cf8); its catch block, which the function table takes for a function"
+0x004588f0,"not a function: interior of CRegionView::RotateNode (0x00458774..0x0045896b; the name is ours; OnRotateSelection calls it at 0x004586ed). The enumerator took the bytes e8 83 4d fc ff at 0x00493b68 (inside mov esp,[ebp-0x18] / or dword [ebp-0x4],-1: 8b 65 e8 83 4d fc ff) as a call to 0x004588f0. 0x004588f0 is the mov ecx,ebx before the call to CEditPoly::SetTextureSpace (0x0042555d) in the poly loop, a branch target in the function."
+0x0045915c,"not a function: interior of CRegionView::OnHollowBrush (0x0045906f..0x0045966f, the handler of ID_HOLLOW_BRUSH in the message map entry at 0x004dbc90). 0x0045915c is the second byte of the jmp at 0x0045915b (eb a9, back to 0x00459106). The enumerator took the bytes e8 01 00 00 00 inside mov [ebp-0x18],1 at 0x00459154 (c7 45 e8 01 00 00 00) as a call to 0x0045915c."
 0x0045b7e2,"not a function: interior block of CRegionView::OnBrushUnJoin (0x0045b794..0x0045ba49); the function table starts a row inside it, mid-instruction"
 0x0045f94e,not a function: interior block of CRotationEdit::OnInitDialog (0x0045f903..0x0045fa10); the function table starts a row inside it
 0x00460440,not a function: interior block of dalloc_z (0x00460433..0x0046045f); the function table starts a row inside it
@@ -127,6 +130,8 @@ addr,reason
 0x0047534d,not a function: interior block of CRVTrackerCurveEdit::OnStart (0x00475340..0x0047551b); the function table starts a row inside it
 0x00479b33,"not game code: MFC, ??_9@$BOA@AE (nafxcw.lib ppgfont.obj and 1 more, byte-identical in msvc-6.00-9044), a header function an object of ours instantiates"
 0x0047c059,not a function: interior block of CRVTrackerVertScale::WatchEvent (0x0047c01c..0x0047c066); the function table starts a row inside it
+0x0047d02c,"not game code: the linker's import thunk for DirectDrawCreate (DDRAW.dll, ddraw.lib), jmp [0x4d407c] (__imp__DirectDrawCreate@12; ours: ddraw:DDRAW.dll _DirectDrawCreate@12)"
+0x0047d032,"not game code: the linker's import thunk for DirectDrawEnumerateA (DDRAW.dll, ddraw.lib), jmp [0x4d4080] (__imp__DirectDrawEnumerateA@8; ours: ddraw:DDRAW.dll _DirectDrawEnumerateA@8)"
 0x00484848,not a function: interior block of CButeMgr::DisplayMessage (0x00484810..0x004848e3); the function table starts a row inside it
 0x0048bdea,not a function: interior block of CLTANode::Free (0x0048bdc0..0x0048be30); the function table starts a row inside it
 0x0048d17c,not a function: interior block of CLTANodeBuilder::AddValue (0x0048d110..0x0048d1c2); the function table starts a row inside it

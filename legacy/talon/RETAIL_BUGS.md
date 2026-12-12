@@ -1416,3 +1416,38 @@ Processing.cpp; identical). The function calls GetDetailLevel but does
 not keep the result, so m_bDetail of each surface is always 0.
 
 Not fixed yet.
+
+### Rotating a selection moves objects but does not turn them
+
+DEdit.exe 0x458774 (CRegionView::RotateNode, the name is ours;
+src/LT2/tools/DEdit/Views/RegionView.cpp; identical). Rotate Selection
+(0x45853c) and the node-rotate and draw-poly trackers call this function
+for each selected node. For a brush, it turns the points and the texture
+space of the polies. For an object, it turns only the position about the
+center. The rotation of the object does not change, so an object that
+points along a wall points the wrong way after the wall turns. Build 69's
+CWorldNode::Rotate also turns the object's Euler angles.
+
+Not fixed yet.
+
+### The zone property command cannot be started
+
+DEdit.exe 0x45cc13 (CRegionView::OnUpdateZoneProperties, the name is
+ours; src/LT2/tools/DEdit/Views/RegionView.cpp; near). The function gives
+each Zone object a bool property for each Zone object and removes the
+bool properties that do not name a zone. Its entry in the view's message
+map (0x4dc8c0) has the command ID 0. No menu item or key sends the
+command ID 0, so DEdit never calls the function.
+
+Not fixed yet.
+
+### The color picker ignores its constructor arguments
+
+DEdit.exe CColorPicker::CColorPicker (inline, for example in
+CRegionView::OnEditSurfaceColor at 0x45a35f; src/LT2/tools/DEdit/
+ColorPicker.h). The constructor body makes a temporary CColorDialog
+from clrInit, dwFlags and pParentWnd and destroys it at once
+(0x45a37b, 0x45a386). The base CColorDialog gets the default
+arguments. All callers use the defaults, so nothing shows.
+
+Not fixed yet.

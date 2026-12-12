@@ -332,6 +332,35 @@ BOOL CEditBrush::LoadLTA( CLTANode* pNode, CStringHolder *pStringHolder )
 
 
 
+// 0x4206ef: 2001's; the name is ours. CRegionView::OnFindConcaveBrushes
+// (0x458cf7) calls it.
+BOOL CEditBrush::IsConcave()
+{
+	uint32 i, j, k;
+
+	for( i=0; i < m_Polies; i++ )
+	{
+		CEditPlane *pPlane = &m_Polies[i]->m_Plane;
+
+		for( j=0; j < m_Polies; j++ )
+		{
+			CEditPoly *pPoly = m_Polies[j];
+
+			for( k=0; k < pPoly->NumVerts(); k++ )
+			{
+				CVector vPt = pPoly->Pt(k);
+				CReal fDist = pPlane->DistTo(vPt);
+
+				if( fDist > 0.1 )
+					return TRUE;
+			}
+		}
+	}
+
+	return FALSE;
+}
+
+
 //////////////////////////////////////////////////////////////////////////////
 // Determines whether or not the brush has an open side
 // Note : Brushes containing T-Junctions will be reported as open
@@ -733,6 +762,14 @@ void CEditBrush::UpdatePlanes()
 {
 	for( uint32 i=0; i < m_Polies; i++ )
 		m_Polies[i]->UpdatePlane();
+}
+
+
+// 0x4210f5: 2001's; the name is ours.
+void CEditBrush::UpdateTriangles()
+{
+	for( uint32 i=0; i < m_Polies; i++ )
+		m_Polies[i]->UpdateTriangles();
 }
 
 

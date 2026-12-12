@@ -171,12 +171,12 @@ BEGIN_MESSAGE_MAP(CRegionView, CView)
 	ON_WM_SETFOCUS()
 	ON_COMMAND(ID_POPUP_FUNCTIONS_REMOVEEXTRAEDGES, OnRemoveExtraEdges)
 	ON_COMMAND(ID_POPUP_FUNCTIONS_MAPTEXTURECOORDS, OnMapTextureCoords)
-	// talon: TODO (not written yet): ON_COMMAND(ID_RV2001_NORMAL_TO_FORWARD, OnNormalToForward)
-	// talon: TODO (not written yet): ON_COMMAND(ID_RV2001_NORMAL_TO_UP, OnNormalToUp)
-	// talon: TODO (not written yet): ON_COMMAND(ID_RV2001_NORMAL_TO_RIGHT, OnNormalToRight)
-	// talon: TODO (not written yet): ON_UPDATE_COMMAND_UI(ID_RV2001_NORMAL_TO_FORWARD, OnUpdateNormalToVector)
-	// talon: TODO (not written yet): ON_UPDATE_COMMAND_UI(ID_RV2001_NORMAL_TO_UP, OnUpdateNormalToVector)
-	// talon: TODO (not written yet): ON_UPDATE_COMMAND_UI(ID_RV2001_NORMAL_TO_RIGHT, OnUpdateNormalToVector)
+	ON_COMMAND(ID_RV2001_NORMAL_TO_FORWARD, OnNormalToForward)
+	ON_COMMAND(ID_RV2001_NORMAL_TO_UP, OnNormalToUp)
+	ON_COMMAND(ID_RV2001_NORMAL_TO_RIGHT, OnNormalToRight)
+	ON_UPDATE_COMMAND_UI(ID_RV2001_NORMAL_TO_FORWARD, OnUpdateNormalToVector)
+	ON_UPDATE_COMMAND_UI(ID_RV2001_NORMAL_TO_UP, OnUpdateNormalToVector)
+	ON_UPDATE_COMMAND_UI(ID_RV2001_NORMAL_TO_RIGHT, OnUpdateNormalToVector)
 	ON_COMMAND(ID_POPUP_FUNCTIONS_ROTATESELECTION, OnRotateSelection)
 	ON_COMMAND(ID_POPUP_FUNCTIONS_RESETALLTEXTURECOORDINATES, OnResetAllTextureCoords)
 	ON_COMMAND(ID_EDIT_UNDO, OnEditUndo)
@@ -211,10 +211,10 @@ BEGIN_MESSAGE_MAP(CRegionView, CView)
 	ON_UPDATE_COMMAND_UI(ID_FILE_SAVE_AS, OnUpdateFileSaveAs)
 	ON_COMMAND(ID_POPUP_FUNCTIONS_CLEANUPGEOMETRY, OnCleanupGeometry)
 	ON_COMMAND(ID_POPUP_FUNCTIONS_UPDATEPLANES, OnUpdatePlanes)
-	// talon: TODO (not written yet): ON_COMMAND(ID_POPUP_FUNCTIONS_FINDCONCAVEBRUSHES, OnFindConcaveBrushes)
+	ON_COMMAND(ID_POPUP_FUNCTIONS_FINDCONCAVEBRUSHES, OnFindConcaveBrushes)
 	ON_COMMAND(ID_POPUP_OPTIONS_SHOWEDITGRID, OnShowEditGrid)
 	ON_COMMAND(ID_POPUP_OPTIONS_SHOWMARKER, OnShowMarker)
-	// talon: TODO (not written yet): ON_COMMAND(ID_POPUP_EXPORTQUAKEMAP, OnExportQuakeMap)
+	ON_COMMAND(ID_POPUP_EXPORTQUAKEMAP, OnExportQuakeMap)
 	ON_COMMAND(ID_POPUP_VIEWMODE_4VIEWCONFIGURATION, On4ViewConfiguration)
 	ON_UPDATE_COMMAND_UI(ID_RV2001_INDICATOR_VIEWTYPE, OnUpdateStatus )
 	ON_COMMAND(ID_USEDEVICE1, OnUseDevice1)
@@ -228,8 +228,8 @@ BEGIN_MESSAGE_MAP(CRegionView, CView)
 	ON_COMMAND(ID_USEDIRECT3D, OnUseDirect3D)
 	ON_COMMAND(ID_POPUP_REPLACEALLTEXTURES,OnReplaceTextures)
 	ON_COMMAND(ID_POPUP_SELECTTEXTURE,OnSelectTexture)
-	// talon: TODO (not written yet): ON_COMMAND(ID_EDIT_SURFACE_FLAGS, OnEditSurfaceFlags)
-	// talon: TODO (not written yet): ON_COMMAND(ID_EDIT_SURFACE_COLOR, OnEditSurfaceColor)
+	ON_COMMAND(ID_EDIT_SURFACE_FLAGS, OnEditSurfaceFlags)
+	ON_COMMAND(ID_EDIT_SURFACE_COLOR, OnEditSurfaceColor)
 	ON_WM_CHAR()
 	ON_COMMAND(ID_RESET_DETAIL_LEVELS, OnResetDetailLevels)
 	ON_COMMAND(ID_NAVIGATOR_STORE, OnNavigatorStore)
@@ -272,7 +272,7 @@ BEGIN_MESSAGE_MAP(CRegionView, CView)
 	ON_COMMAND(ID_SELECTION_GENERATE_UNIQUE_NAMES, OnSelectionGenerateUniqueNames)
 	ON_UPDATE_COMMAND_UI(ID_SELECTION_GENERATE_UNIQUE_NAMES, OnUpdateSelectionGenerateUniqueNames)
 	ON_COMMAND(ID_WORLD_OBJECT_BROWSER, OnWorldObjectBrowser)
-	// talon: TODO (not written yet): ON_COMMAND(ID_WORLD_DEBUG_LOADLEAKFILE, OnWorldDebugLoadLeakFile)
+	ON_COMMAND(ID_WORLD_DEBUG_LOADLEAKFILE, OnWorldDebugLoadLeakFile)
 	ON_COMMAND(ID_WORLD_DEBUG_CLEARLEAKFINDER, OnWorldDebugClearLeakFinder)
 	ON_COMMAND(ID_RV2001_PLACE_MARKER_AT_VECTOR, OnPlaceMarkerAtVector)
 	ON_COMMAND(ID_WORLD_DEBUG_FIND_NAMING_CONFLICTS, OnWorldDebugFindNamingConflicts)
@@ -280,7 +280,7 @@ BEGIN_MESSAGE_MAP(CRegionView, CView)
 	ON_COMMAND(ID_MAP_TEXTURE_TO_VIEW, OnMapTextureToView)
 	ON_COMMAND(ID_RESET_TEXTURE_COORDS, OnResetTextureCoords)
 	ON_COMMAND(ID_SELECTION_SCALE, OnMatchTextureCoords)
-	// talon: TODO (not written yet): ON_COMMAND(0, OnCommandZero)
+	ON_COMMAND(0, OnUpdateZoneProperties)
 	ON_COMMAND(ID_SELECTION_HIDEINVERSE, OnSelectionHideInverse)
 	ON_UPDATE_COMMAND_UI(ID_SELECTION_HIDEINVERSE, OnUpdateSelectionHideInverse)
 	ON_COMMAND(ID_SELECTION_UNHIDEINVERSE, OnSelectionUnhideInverse)
@@ -2320,6 +2320,155 @@ void CRegionView::OnMapTextureCoords()
 
 
 
+// 0x4580b7: 2001's; the name is ours. The first selected poly, or NULL.
+CEditPoly* CRegionView::GetFirstSelectedPoly()
+{
+	CMoArray<CEditPoly*>	polies;
+
+	polies.SetCacheSize(1);
+	GetSelectedPolies(polies);
+
+	return (polies.GetSize() == 0) ? NULL : polies[0];
+}
+
+
+// 0x45811d: 2001's; the name is ours. Puts the three values on the
+// clipboard as text, through a hidden edit control.
+static void CopyVectorToClipboard( float fX, float fY, float fZ )
+{
+	CEdit	edit;
+	CRect	rect;
+
+	edit.Create( 0, rect, AfxGetMainWnd(), 0 );
+
+	CString str;
+	str.Format( "%.4f %.4f %.4f", fX, fY, fZ );
+	edit.SetWindowText( str );
+	edit.SetSel( 0, -1 );
+	edit.Copy();
+}
+
+
+// 0x4581e3: 2001's; the names are ours. The angles (in degrees, 0 to 360)
+// that turn the forward vector to vNormal: fYaw about the up axis, then
+// fPitch about the right axis. fRoll is 0. The rotation for fPitch is made
+// and not used.
+static void NormalToAngles( const LTVector &vNormal, float &fYaw, float &fPitch, float &fRoll )
+{
+	LTVector	vDir = vNormal;
+	LTVector	vUp(0.0f, 1.0f, 0.0f);
+	LTVector	vRight;
+	LTMatrix	mRot;
+	float		fLen;
+
+	vRight = vDir.Cross(vUp);
+	fRoll = 0.0f;
+
+	fLen = fabs(vDir.z);
+	if( fLen > 0.0001f )
+		fYaw = atan2(vDir.x, vDir.z);
+	else
+		fYaw = 0.0f;
+
+	vUp.Init(0.0f, 1.0f, 0.0f);
+	gr_SetupRotationAroundVector( &mRot, vUp, -fYaw );
+	mRot.Apply( vDir );
+	vDir.Norm();
+
+	fLen = fabs(vDir.z);
+	if( fLen > 0.0001f )
+		fPitch = -atan2(vDir.y, vDir.z);
+	else
+		fPitch = 0.0f;
+
+	vRight.Init(1.0f, 0.0f, 0.0f);
+	gr_SetupRotationAroundVector( &mRot, vRight, -fPitch );
+
+	fYaw *= 57.29578f;
+	fPitch *= 57.29578f;
+	fRoll *= 57.29578f;
+
+	if( fYaw < 0.0f )
+		fYaw += 360.0f;
+	if( fPitch < 0.0f )
+		fPitch += 360.0f;
+	if( fRoll < 0.0f )
+		fRoll += 360.0f;
+}
+
+
+// 0x458394: 2001's; the name is ours.
+void CRegionView::OnNormalToForward()
+{
+	CEditPoly *pPoly = GetFirstSelectedPoly();
+
+	if( pPoly )
+	{
+		LTVector	vNormal = pPoly->Normal();
+		float		fYaw, fPitch, fRoll;
+
+		NormalToAngles( vNormal, fYaw, fPitch, fRoll );
+		CopyVectorToClipboard( fYaw, fPitch, fRoll );
+	}
+}
+
+
+// 0x4583e6: 2001's; the name is ours.
+void CRegionView::OnNormalToUp()
+{
+	CEditPoly *pPoly = GetFirstSelectedPoly();
+
+	if( pPoly )
+	{
+		LTVector	vNormal = pPoly->Normal();
+		float		fYaw, fPitch, fRoll;
+
+		NormalToAngles( vNormal, fYaw, fRoll, fPitch );
+
+		fRoll += 90.0f;
+		if( fRoll >= 360.0f )
+			fRoll -= 360.0f;
+
+		CopyVectorToClipboard( fYaw, fRoll, fPitch );
+	}
+}
+
+
+// 0x458463: 2001's; the name is ours.
+void CRegionView::OnNormalToRight()
+{
+	CEditPoly *pPoly = GetFirstSelectedPoly();
+
+	if( pPoly )
+	{
+		LTVector	vNormal = pPoly->Normal();
+		float		fYaw, fPitch, fRoll;
+
+		NormalToAngles( vNormal, fRoll, fYaw, fPitch );
+
+		fRoll -= 90.0f;
+		if( fRoll < 0.0f )
+			fRoll += 360.0f;
+
+		if( fYaw > 180.0f )
+			fYaw -= 360.0f;
+
+		fPitch = -fYaw;
+		if( fPitch < 0.0f )
+			fPitch += 360.0f;
+
+		CopyVectorToClipboard( fRoll, 0.0f, fPitch );
+	}
+}
+
+
+// 0x45851f: 2001's; the name is ours.
+void CRegionView::OnUpdateNormalToVector(CCmdUI* pCmdUI)
+{
+	pCmdUI->Enable( GetEditMode() == GEOMETRY_EDITMODE );
+}
+
+
 void CRegionView::OnRotateSelection() 
 {
 	CRotateSelection dlg;
@@ -2355,9 +2504,9 @@ void CRegionView::OnRotateSelection()
 		vRotationVector.Norm( );
 		vRotationCenter = GetRegion()->m_vMarker;
 
-		//now setup the rotation matrix. Note the use of the negative angle, this is
-		//to cause the rotation to be clockwise which the artists requested.
-		gr_SetupRotationAroundVector(&matRot, vRotationVector, -rRotation);
+		// talon: 2001's (0x458674) uses the angle as it is; Build 69 negates
+		// it, for a clockwise rotation.
+		gr_SetupRotationAroundVector(&matRot, vRotationVector, rRotation);
 
 		// Setup undos...
 		for(i=0; i < pRegion->m_Selections; i++)
@@ -2368,7 +2517,7 @@ void CRegionView::OnRotateSelection()
 		// Loop over all selected nodes...
 		for( i = 0; i < pRegion->m_Selections.GetSize( ); i++ )
 		{
-			pRegion->m_Selections[i]->Rotate( matRot, vRotationCenter );
+			RotateNode( pRegion->m_Selections[i], matRot, vRotationCenter );
 			
 			if(pRegion->m_Selections[i]->GetType() == Node_Brush)
 			{
@@ -2382,6 +2531,54 @@ void CRegionView::OnRotateSelection()
 		GetRegionDoc()->UpdateSelectionBox();
 
 		EndWaitCursor( );
+	}
+}
+
+
+// 0x458774: 2001's; the name is ours (Build 69 has CWorldNode::Rotate).
+// A brush turns its points and the texture space of its polies; an object
+// turns its position only (its rotation does not change).
+void CRegionView::RotateNode( CWorldNode *pNode, LTMatrix &mRot, LTVector &vCenter )
+{
+	uint32		i;
+
+	if( pNode->GetType() == Node_Brush )
+	{
+		CEditBrush *pBrush = pNode->AsBrush();
+
+		for( i=0; i < pBrush->m_Points; i++ )
+		{
+			CEditVert &vert = pBrush->m_Points[i];
+
+			vert -= vCenter;
+			mRot.Apply( vert );
+			vert += vCenter;
+		}
+
+		for( i=0; i < pBrush->m_Polies; i++ )
+		{
+			CEditPoly *pPoly = pBrush->m_Polies[i];
+
+			if( pPoly->m_Unknown_70 )
+			{
+				LTVector vO, vP, vQ;
+
+				pPoly->UpdatePlane();
+				mRot.Apply( pPoly->P, vP );
+				mRot.Apply( pPoly->Q, vQ );
+				vO = pPoly->O - vCenter;
+				mRot.Apply( vO );
+				pPoly->SetTextureSpace( vO + vCenter, vP, vQ );
+			}
+		}
+	}
+	else if( pNode->GetType() == Node_Object )
+	{
+		LTVector &vPos = pNode->GetPos();
+
+		vPos -= vCenter;
+		mRot.Apply( vPos );
+		vPos += vCenter;
 	}
 }
 
@@ -2529,6 +2726,69 @@ void CRegionView::OnUpdatePlanes()
 	}
 }
 
+
+// 0x458c9e: 2001's; the name is ours (Build 69 has the command, not the
+// handler). It selects the brushes that have fewer than three points or
+// that are concave (CEditBrush::IsConcave). When there are none, it
+// selects the brushes that have a vertex more than 0.1 off the plane of
+// its poly: such a brush goes in the list once for each of these
+// vertices.
+void CRegionView::OnFindConcaveBrushes()
+{
+	CMoArray<CEditBrush*> brushes;
+	CEditRegion *pRegion = m_pRegion;
+	LPOS pos;
+	CEditBrush *pBrush;
+	CEditPoly *pPoly;
+	uint32 i, j;
+
+	BeginWaitCursor();
+
+	for(pos=pRegion->m_Brushes; pos; )
+	{
+		pBrush = pRegion->m_Brushes.GetNext(pos);
+
+		if((pBrush->m_Points < 3) || pBrush->IsConcave())
+			brushes.Append(pBrush);
+	}
+
+	if(brushes.GetSize() == 0)
+	{
+		for(pos=pRegion->m_Brushes; pos; )
+		{
+			pBrush = pRegion->m_Brushes.GetNext(pos);
+
+			for(i=0; i < pBrush->m_Polies; i++)
+			{
+				pPoly = pBrush->m_Polies[i];
+
+				for(j=0; j < pPoly->NumVerts(); j++)
+				{
+					CVector vPt = pPoly->Pt(j);
+					CReal fDist = pPoly->m_Plane.DistTo(vPt);
+
+					if((fDist < -0.1) || (fDist > 0.1))
+						brushes.Append(pBrush);
+				}
+			}
+		}
+	}
+
+	m_pRegion->ClearSelections();
+
+	if(brushes.GetSize() != 0)
+	{
+		for(i=0; i < brushes; i++)
+			m_pRegion->SelectNode(brushes[i], TRUE);
+
+		GetRegionDoc()->NotifySelectionChange();
+		GetRegionDoc()->RedrawAllViews();
+		MessageBeep(0);
+	}
+
+	EndWaitCursor();
+}
+
 void CRegionView::OnCleanupGeometry() 
 {
 	// MIKE 12/29/97 - removed this call.. full undos puff and CleanupGeometry is a hack anyway.
@@ -2548,6 +2808,31 @@ void CRegionView::OnShowMarker()
 {
 	SetShowMarker(!IsShowMarker());
 	DrawRect( );
+}
+
+
+// 0x458eb5: 2001's; the name is ours. Writes the world as a Quake .map
+// file (CEditRegion::ExportMapFile) beside the world file.
+void CRegionView::OnExportQuakeMap()
+{
+	CString		str;
+	CMoFileIO	file;
+	char		baseName[256], fileName[256], pathName[256], ext[256];
+
+	CHelpers::ExtractPathAndFileName( GetDocument()->GetPathName(), pathName, fileName );
+	CHelpers::ExtractFileNameAndExtension( fileName, baseName, ext );
+	strcat( baseName, ".map" );
+
+	if( file.Open(baseName, "wt") )
+	{
+		m_pRegion->ExportMapFile( file );
+		file.Close();
+	}
+	else
+	{
+		str.Format( IDS_ERROROPENINGQUAKEMAP, baseName );
+		AppMessageBox( str, MB_OK );
+	}
 }
  
 void CRegionView::On4ViewConfiguration() 
@@ -2759,8 +3044,9 @@ void CRegionView::OnApplyTexture()
 			
 					for( k=0; k < pBrush->m_Polies; k++ )
 					{
-						pBrush->m_Polies[k]->GetTexture(GetCurrTexture()).m_pTextureName = pCurTexName;
-						pBrush->m_Polies[k]->GetTexture(GetCurrTexture()).UpdateTextureID();
+						// talon: 2001's poly has one texture (0x459a66).
+						pBrush->m_Polies[k]->m_pTextureName = pCurTexName;
+						pBrush->m_Polies[k]->UpdateTextureID();
 					}
 				}
 			}
@@ -2774,8 +3060,8 @@ void CRegionView::OnApplyTexture()
 			actionList.AddTail(new CPreAction(ACTION_MODIFYNODE, IPoly().m_pBrush));
 			GetRegionDoc()->Modify(&actionList, TRUE);
 			
-			IPoly()()->GetTexture(GetCurrTexture()).m_pTextureName = pCurTexName;
-			IPoly()()->GetTexture(GetCurrTexture()).UpdateTextureID();
+			IPoly()()->m_pTextureName = pCurTexName;
+			IPoly()()->UpdateTextureID();
 		}
 	}
 
@@ -2995,13 +3281,14 @@ void CRegionView::OnUseDirect3D()
 
 
 
-void CRegionView::ReplaceTextures(bool bSelectedOnly)
+// 0x45a00d: 2001's; Build 69 moved the body into ReplaceTextures(bool),
+// for its replace-in-selection command.
+void CRegionView::OnReplaceTextures()
 {
 	LPOS lPos;
 	DWORD i;
 	CEditBrush *pBrush;
 	CEditPoly *pPoly;
-	int nOccurences;
 	char szTextName[MAX_PATH], *pSrcTextureName;
 	PreActionList actionList;
 	CEditRegion *pRegion;
@@ -3011,33 +3298,25 @@ void CRegionView::ReplaceTextures(bool bSelectedOnly)
 		return;
 
 	GetProjectBar()->GetCurrentTextureName(szTextName);
-	pSrcTextureName = IPoly()()->GetTexture(GetCurrTexture()).m_pTextureName;
+	pSrcTextureName = IPoly()()->m_pTextureName;
 	pRegion = GetRegion();
 	
-	nOccurences = 0;	
 	for(lPos=pRegion->m_Brushes; lPos; )
 	{
 		pBrush = pRegion->m_Brushes.GetNext(lPos);
-	
-		//see if we want to skip this one because it isn't selected
-		if(bSelectedOnly && !pBrush->IsFlagSet(NODEFLAG_SELECTED))
-			continue;
 	
 		for(i=0; i < pBrush->m_Polies; i++)
 		{
 			pPoly = pBrush->m_Polies[i];
 
-			const char* pszTextureName = pPoly->GetTexture(GetCurrTexture()).m_pTextureName;
-
-			if(pszTextureName)
+			if(pPoly->m_pTextureName)
 			{
-				if(CHelpers::UpperStrcmp(pszTextureName, pSrcTextureName))
+				if(CHelpers::UpperStrcmp(pPoly->m_pTextureName, pSrcTextureName))
 				{
-					++nOccurences;
 					// Add an undo.
 					AddToActionListIfNew(&actionList, new CPreAction(ACTION_MODIFYNODE, pBrush), TRUE);
 					// Add it to the modify list
-					cPolyList.Add(pPoly);
+					cPolyList.Append(pPoly);
 				}
 			}
 		}
@@ -3050,103 +3329,94 @@ void CRegionView::ReplaceTextures(bool bSelectedOnly)
 	for(i = 0; i < cPolyList.GetSize(); i++)
 	{
 		pPoly = cPolyList[i];
-		const char* pszTextureName = pPoly->GetTexture(GetCurrTexture()).m_pTextureName;
-
-		if(pszTextureName)
-		{
-			if(CHelpers::UpperStrcmp(pszTextureName, pSrcTextureName))
-			{
-				pPoly->GetTexture(GetCurrTexture()).m_pTextureName = pRegion->m_pStringHolder->AddString(szTextName);
-				pPoly->GetTexture(GetCurrTexture()).UpdateTextureID();
-			}
-		}
+		pPoly->m_pTextureName = pRegion->m_pStringHolder->AddString(szTextName);
+		pPoly->UpdateTextureID();
 	}
 
 	GetRegionDoc()->RedrawAllViews();
 }
 
-void CRegionView::OnReplaceTextures()
-{
-	ReplaceTextures(false);
-}
 
 
 
-
+// 0x45a1bb: 2001's: the texture of the immediate poly only.
 void CRegionView::OnSelectTexture()
 {
-	//(YF 11-29-00)
-	CEditPoly* pPoly = NULL;	
-
-	//see if we are in geometry mode
-	if( GetEditMode() == GEOMETRY_EDITMODE )		
-	{	
-		//we are in geometry mode. See if we are pointing at a face currently
-		if( !IPoly( ).IsValid( ))
-
-		{	
-			// Not pointing at a face so select texture from first selected poly
-			CMoArray<CEditPoly*> polies;
-			polies.SetCacheSize(50);
-			GetSelectedPolies( polies );
-			if( polies > 0 )
-			{
-				pPoly = polies[ 0 ];
-			}
-		}
-		else
-		{
-			//we are pointing at a face, so lets get the texture from that
-			pPoly = IPoly()();
-		}
-	}
-	else
+	if( IPoly().IsValid() )
 	{
-		//we are in brush editing mode, and should therefore 
-		CEditRegion *pRegion = GetRegion();
-		for( uint32 nCurrNode = 0; nCurrNode < pRegion->GetNumSelections(); ++nCurrNode )
-		{
-			CWorldNode* pNode = pRegion->GetSelection( nCurrNode );
-			if( pNode->GetType() == Node_Brush )
-			{
-				CEditBrush* pBrush = pNode->AsBrush();
-				ASSERT( pBrush );
-
-				for( uint32 nCurrPoly = 0; nCurrPoly < pBrush->m_Polies; ++nCurrPoly )
-				{
-					//get this current polygon
-					pPoly = pBrush->m_Polies[ nCurrPoly ];
-
-					//see if this polygon has a valid texture
-					if( pPoly && pPoly->GetTexture(GetCurrTexture()).m_pTextureName && 
-						(strlen( pPoly->GetTexture(GetCurrTexture()).m_pTextureName ) > 0) && 
-						stricmp( pPoly->GetTexture(GetCurrTexture()).m_pTextureName, "Default" ) != 0 )
-					{
-						// polygon with a texture found, so break out of the 2 for loops.
-						nCurrNode = pRegion->GetNumSelections();	// this breaks out of the i loop.
-						break;										// this breaks out of the j loop.
-					}
-				}
-			}
-		}
-	}
-
-	//if we have found a polygon, grab its texture
-	if( pPoly )
-	{	
 		//actually select the texture
-		GetProjectBar()->SetCurTextureSel( pPoly->GetTexture(GetCurrTexture()).m_pTextureFile );	
+		GetProjectBar()->SetCurTextureSel( IPoly()()->m_pTextureFile );	
 		GetProjectBar()->FindCurTextureSel();
 
 		//set up the main frame status bar
 		CMainFrame* pFrame = (CMainFrame*)AfxGetMainWnd();
-		pFrame->UpdateStatusText( ID_INDICATOR_TEXTURE, pPoly->GetTexture(GetCurrTexture()).m_pTextureName );
+		pFrame->UpdateStatusText( ID_INDICATOR_TEXTURE, IPoly()()->m_pTextureName );
 		GetTextureDlg()->RenderLargeImage();
-	}	
-
-	return;
+	}
 }
 
+
+// 0x45a221: 2001's; the name is ours. The surface flags of the immediate
+// poly, as a number.
+void CRegionView::OnEditSurfaceFlags()
+{
+	CStringDlg	dlg;
+	CEditPoly	*pPoly;
+
+	if( !IPoly().IsValid() )
+		return;
+
+	pPoly = IPoly()();
+	dlg.m_EnteredText.Format( IDS_NUMBER_STRING, pPoly->m_SurfaceFlags );
+	dlg.m_bAllowNumbers = TRUE;
+	dlg.m_bAllowLetters = FALSE;
+	dlg.m_bAllowOthers = FALSE;
+	dlg.m_bBeeping = FALSE;
+
+	if( dlg.DoModal(IDS_SURFACEFLAGS, IDS_ENTERSURFACEFLAGS) == IDOK )
+	{
+		GetRegionDoc()->Modify(TRUE, new CPreAction(ACTION_MODIFYNODE, pPoly->m_pBrush), TRUE);
+		pPoly->m_SurfaceFlags = (uint16)atoi( dlg.m_EnteredText );
+	}
+}
+
+
+// 0x45a30c: 2001's; the name is ours. The ambient color of the selected
+// polies, from the first one.
+void CRegionView::OnEditSurfaceColor()
+{
+	CMoArray<CEditPoly*>	polies;
+	PreActionList			actionList;
+	DWORD					i;
+
+	GetSelectedPolies( polies );
+
+	if( polies.GetSize() > 0 )
+	{
+		CColorPicker	colorPicker;
+		CEditPoly		*pPoly;
+
+		colorPicker.Init();
+		pPoly = polies[0];
+		colorPicker.SetCurrentColor( RGB(pPoly->m_Ambient[0], pPoly->m_Ambient[1], pPoly->m_Ambient[2]) );
+
+		if( colorPicker.DoModal() == IDOK )
+		{
+			COLORREF color = colorPicker.GetColor();
+
+			for( i=0; i < polies; i++ )
+			{
+				AddToActionListIfNew( &actionList, new CPreAction(ACTION_MODIFYNODE, polies[i]->m_pBrush), TRUE );
+				polies[i]->m_Ambient[0] = GetRValue(color);
+				polies[i]->m_Ambient[1] = GetGValue(color);
+				polies[i]->m_Ambient[2] = GetBValue(color);
+			}
+		}
+
+		GetRegionDoc()->Modify( &actionList, TRUE );
+		GetRegionDoc()->RedrawAllViews();
+	}
+}
 
 
 
@@ -4094,6 +4364,7 @@ void CRegionView::OnBrushSplitBrush()
 						{
 							sides[indSide]->RemoveUnusedVerts();
 							sides[indSide]->UpdateBoundingInfo();
+							sides[indSide]->UpdateTriangles();	// talon: 2001's (0x45b3e0)
 						}
 
 						no_AttachNode(pRegion, sides[0], pToSplit->GetParent());
@@ -4300,6 +4571,7 @@ void CRegionView::OnBrushJoin()
 		return;
 
 	pNewBrush->UpdateBoundingInfo();
+	pNewBrush->UpdateTriangles();	// talon: 2001's (0x45b74d)
 
 	// Delete the selected brushes
 	DeleteSelectedNodes();
@@ -4380,6 +4652,7 @@ void CRegionView::OnBrushUnJoin()
 
 			// Update the brush
 			pOutBrush->UpdateBoundingInfo();
+			pOutBrush->UpdateTriangles();	// talon: 2001's (0x45b948)
 
 			// Add it to the undo list
 			actionList.AddTail(new CPreAction(ACTION_ADDEDNODE, pOutBrush));
@@ -4832,6 +5105,47 @@ void CRegionView::OnWorldObjectBrowser()
 	}
 }
 
+// 0x45c28a: 2001's; the name is ours. Reads the leak vertices of a .lek
+// file (each line: six floats, the first three the vertex) into the
+// region's leak list.
+void CRegionView::OnWorldDebugLoadLeakFile()
+{
+	CEditRegion		*pRegion = m_pRegion;
+	CString			sDir;
+
+	sDir = GetApp()->m_ExeDirectory;
+	sDir += "*.lek";
+
+	CFileDialog dlg( TRUE, "lek", sDir, OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT,
+		"Leak Files (*.lek)|*.lek|All Files (*.*)|*.*||", NULL );
+
+	if( dlg.DoModal() == IDOK )
+	{
+		CStdioFile file;
+
+		if( !file.Open(dlg.GetPathName(), CFile::modeRead) )
+		{
+			MessageBox( "Error: Cannot open " + dlg.GetPathName() + " for reading.", "Error", MB_ICONERROR );
+			return;
+		}
+
+		pRegion->m_Unknown_b4.SetSize( 0 );
+		m_nCurLeakVertex = 0;
+
+		CString sLine;
+		while( file.ReadString(sLine) )
+		{
+			CVector	vLeak;
+			float	fUnused;
+
+			sscanf( sLine, "%f %f %f %f %f %f", &vLeak.x, &vLeak.y, &vLeak.z, &fUnused, &fUnused, &fUnused );
+			pRegion->m_Unknown_b4.Append( vLeak );
+		}
+
+		file.Close();
+	}
+}
+
 // talon: 2001 (0x45c49d).
 void CRegionView::OnWorldDebugClearLeakFinder()
 {
@@ -4984,44 +5298,13 @@ void CRegionView::OnWorldScaleGeometry()
 }
 
 
-//given a list of polygons, it will back up all the nodes associated with them
-//and set up the undo
-void CRegionView::MakeUndoForPolygons(CMoArray<CEditPoly*>* pPolyList)
-{
-	ASSERT(pPolyList);
-
-	// Setup the undo information 
-	PreActionList actionList;	
-
-	for(uint32 i=0; i < pPolyList->GetSize(); i++)
-	{
-		bool bMakeUndo = true;
-
-		//make sure another poly doesn't already have this brush
-		for(uint32 j = 0; j < i; j++)
-		{
-			if((*pPolyList)[j]->m_pBrush == (*pPolyList)[i]->m_pBrush)
-			{
-				bMakeUndo = false;
-				break;
-			}
-		}
-
-		if(bMakeUndo)
-			actionList.AddTail(new CPreAction(ACTION_MODIFYNODE, (*pPolyList)[i]->m_pBrush));
-
-	}
-
-	//register the undo
-	GetRegionDoc()->Modify(&actionList, TRUE);
-}
-
-
+// 0x45c78f: 2001's. There is no undo (Build 69 makes one for the brushes
+// of the polies, MakeUndoForPolygons).
 void CRegionView::OnMapTextureToView()
 {
+	CMoArray<CEditPoly*> polies;
 	DVector O, P, Q;
 	DWORD i;
-	CMoArray<CEditPoly*> polies;
 
 	O.Init();
 	P = ViewDef()->m_Nav.Right();
@@ -5030,26 +5313,24 @@ void CRegionView::OnMapTextureToView()
 	polies.SetCacheSize(256);
 	GetSelectedPolies(polies);
 
-	MakeUndoForPolygons(&polies);
-
-
-	//now that the undo is done, actually do the operation
 	for(i = 0; i < polies.GetSize(); i++)
 	{
-		polies[i]->SetTextureSpace(GetCurrTexture(), O, P, Q);
+		polies[i]->SetTextureSpace(O, P, Q);
 	}
 
+	GetRegionDoc()->Modify();
 	GetRegionDoc()->RedrawAllViews();
 }
 
 
 
 
+// 0x45c88b: 2001's. There is no undo. In geometry mode with more than one
+// poly it sets up the base texture space of each poly, as brush mode does.
+// NEAR (445/440): 2001's calls the _CVector(x, y, z) constructor out of
+// line for Pt(1) - Pt(0) (0x45cb3c); ours expands it.
 void CRegionView::OnResetTextureCoords()
 {
-	// Setup the undo information 
-	PreActionList actionList;	
-
 	if((GetEditMode() == BRUSH_EDITMODE) || (GetEditMode() == GEOMETRY_EDITMODE))
 	{
 		DWORD i;
@@ -5060,16 +5341,14 @@ void CRegionView::OnResetTextureCoords()
 
 		CEditPoly *pPoly;
 
-		MakeUndoForPolygons(&polies);
-
 		// If using brush mode
 		if (GetEditMode() == BRUSH_EDITMODE)
 		{
 			// Use cubic mapping
 			for(i=0; i < polies; i++)
 			{
-				polies[i]->SetupBaseTextureSpace(GetCurrTexture());
-				polies[i]->GetTexture(GetCurrTexture()).SetO(LTVector(0.0f, 0.0f, 0.0f));
+				polies[i]->SetupBaseTextureSpace();
+				polies[i]->O.Init();
 			}
 		}
 		else if (GetEditMode() == GEOMETRY_EDITMODE)
@@ -5079,40 +5358,151 @@ void CRegionView::OnResetTextureCoords()
 			{
 				// Use the polygon orientations as the texture space
 				pPoly = polies[0];
-				CTexturedPlane& PolyTex = pPoly->GetTexture(GetCurrTexture());
 
-				LTVector vP = pPoly->Pt(0) - pPoly->Pt(1);
-				vP.Norm();
+				pPoly->O = pPoly->Pt(0);
+				pPoly->P = pPoly->Pt(1) - pPoly->Pt(0);
+				pPoly->P.Norm();
+				pPoly->Q = pPoly->Normal().Cross(pPoly->P);
+				pPoly->Q.Norm();
+			}
+			else
+			{
+				for(i=0; i < polies; i++)
+				{
+					polies[i]->SetupBaseTextureSpace();
+					polies[i]->O.Init();
+				}
+			}
+		}
+	}
 
-				LTVector vQ = vP.Cross(pPoly->Normal());
-				vQ.Norm();
+	GetRegionDoc()->Modify();
+	GetRegionDoc()->RedrawAllViews();
+}
 
-				PolyTex.SetO(pPoly->Pt(0));
-				PolyTex.SetP(vP);
-				PolyTex.SetQ(vQ);
+
+// 0x45ca43: 2001's (ID_SELECTION_SCALE). As OnResetTextureCoords, but in
+// geometry mode with more than one poly the others take the texture space
+// of the first poly. There is no undo.
+void CRegionView::OnMatchTextureCoords()
+{
+	if((GetEditMode() == BRUSH_EDITMODE) || (GetEditMode() == GEOMETRY_EDITMODE))
+	{
+		DWORD i;
+		CMoArray<CEditPoly*> polies;
+
+		polies.SetCacheSize(256);
+		GetSelectedPolies(polies);
+
+		CEditPoly *pPoly;
+
+		// If using brush mode
+		if (GetEditMode() == BRUSH_EDITMODE)
+		{
+			// Use cubic mapping
+			for(i=0; i < polies; i++)
+			{
+				polies[i]->SetupBaseTextureSpace();
+				polies[i]->O.Init();
+			}
+		}
+		else if (GetEditMode() == GEOMETRY_EDITMODE)
+		{
+			// If only one polygon is selected..
+			if (polies.GetSize() < 2)
+			{
+				// Use the polygon orientations as the texture space
+				pPoly = polies[0];
+
+				pPoly->O = pPoly->Pt(0);
+				pPoly->P = pPoly->Pt(1) - pPoly->Pt(0);
+				pPoly->P.Norm();
+				pPoly->Q = pPoly->Normal().Cross(pPoly->P);
+				pPoly->Q.Norm();
 			}
 			else
 			{
 				// Otherwise use the texture space from the first polygon
 				CVector cVectorO, cVectorP, cVectorQ;
 				pPoly = polies[0];
-				CTexturedPlane& PolyTex = pPoly->GetTexture(GetCurrTexture());
 
-				cVectorO = PolyTex.GetO();
-				cVectorP = PolyTex.GetP();
-				cVectorQ = PolyTex.GetQ();
+				cVectorO = pPoly->O;
+				cVectorP = pPoly->P;
+				cVectorQ = pPoly->Q;
 				for (i = 1; i < polies.GetSize(); i++)
 				{
 					pPoly = polies[i];
-					pPoly->GetTexture(GetCurrTexture()).SetO(cVectorO);
-					pPoly->GetTexture(GetCurrTexture()).SetP(cVectorP);
-					pPoly->GetTexture(GetCurrTexture()).SetQ(cVectorQ);
+					pPoly->O = cVectorO;
+					pPoly->P = cVectorP;
+					pPoly->Q = cVectorQ;
 				}
 			}
 		}
 	}
 
+	GetRegionDoc()->Modify();
 	GetRegionDoc()->RedrawAllViews();
+}
+
+
+// 0x45cc13: 2001's; the name is ours. Its message map entry has the
+// command ID 0, so no menu item or key starts it. Each Zone object gets a
+// bool property for each Zone object (named for that zone; a new one is
+// TRUE), and loses the bool properties that do not name a zone.
+// NEAR (457/457): 2001's keeps the new property in the slot of the new
+// expression's temporary; ours has a slot for each, so the frame is 4
+// bytes bigger.
+void CRegionView::OnUpdateZoneProperties()
+{
+	CMoArray<bool>	bUsed;
+	CEditRegion		*pRegion = m_pRegion;
+	CBaseEditObj	*pZone, *pOther;
+	CBaseProp		*pProp;
+	uint32			i, j, index;
+
+	for( i=0; i < pRegion->m_Objects; i++ )
+	{
+		pZone = pRegion->m_Objects[i];
+		if( strcmp(pZone->m_TypeName, "Zone") != 0 )
+			continue;
+
+		bUsed.SetSizeInit2( pZone->m_PropList.m_Props.GetSize(), false );
+
+		for( j=0; j < pRegion->m_Objects; j++ )
+		{
+			pOther = pRegion->m_Objects[j];
+			if( strcmp(pOther->m_TypeName, "Zone") != 0 )
+				continue;
+
+			// talon: 2001's calls GetName here and does not use the result.
+			pOther->GetName();
+
+			if( pZone->m_PropList.GetProp(pOther->GetName(), FALSE, &index) )
+			{
+				bUsed[index] = true;
+			}
+			else
+			{
+				CBoolProp *pBool = new CBoolProp( pOther->GetName() );
+				pBool->m_Value = TRUE;
+				pProp = pBool;
+				pZone->m_PropList.m_Props.Append( pProp );
+				bUsed.Append( true );
+			}
+		}
+
+		for( j=0; j < pZone->m_PropList.m_Props; j++ )
+		{
+			CBaseProp *pOld = pZone->m_PropList.m_Props[j];
+			if( (pOld->m_Type == PT_BOOL) && !bUsed[j] )
+			{
+				delete pOld;
+				pZone->m_PropList.m_Props.Remove( j );
+				bUsed.Remove( j );
+				j--;
+			}
+		}
+	}
 }
 
 
@@ -5741,58 +6131,6 @@ BOOL CRegionView::OnEditLightNode(CUITracker *pTracker)
 
 
 
-
-
-
-
-void CRegionView::OnMatchTextureCoords()
-{
-	//only allow this if we are in geometry mode and have more than one polygon
-	//selected
-	if((GetEditMode() == GEOMETRY_EDITMODE) && (TaggedPolies().GetSize() < 2))
-	{
-		return;
-	}
-
-	//we need to build up a list of polygons that we will be adjusting
-	CMoArray<CEditPoly*> PolyList;
-
-	PolyList.SetCacheSize(256);
-	GetSelectedPolies(PolyList);
-
-	//first setup an undo
-	MakeUndoForPolygons(&PolyList);
-
-	//we will be taking the settings from the first polygon
-	CEditPoly* pSource = PolyList[0];
-
-	//get the texture coordinates and size of this polygon
-	LTVector vSrcO, vSrcP, vSrcQ;
-	pSource->GetTexture(GetCurrTexture()).GetTextureSpace(vSrcO, vSrcP, vSrcQ);
-
-	uint32 nSrcWid = pSource->GetTexture(GetCurrTexture()).GetBaseTextureWidth();
-	uint32 nSrcHgt = pSource->GetTexture(GetCurrTexture()).GetBaseTextureHeight();
-
-	//now for all the other polygons we want to set the texture space to match
-	for(uint32 nCurrPoly = 1; nCurrPoly < PolyList.GetSize(); nCurrPoly++)
-	{
-		CEditPoly* pCurr = PolyList[nCurrPoly];
-
-		//get the size of this texture
-		uint32 nCurrWid = pCurr->GetTexture(GetCurrTexture()).GetBaseTextureWidth();
-		uint32 nCurrHgt = pCurr->GetTexture(GetCurrTexture()).GetBaseTextureHeight();
-
-		//find out what scale factor we are going to want to apply
-		CReal fXScale = (CReal)nCurrWid / (CReal)nSrcWid;
-		CReal fYScale = (CReal)nCurrHgt / (CReal)nSrcHgt;
-
-		//setup the new texture space
-		pCurr->SetTextureSpace(GetCurrTexture(), vSrcO, vSrcP * fXScale, vSrcQ * fYScale);
-	}
-
-	//redraw the textured views
-	GetRegionDoc()->RedrawPerspectiveViews();
-}
 
 
 

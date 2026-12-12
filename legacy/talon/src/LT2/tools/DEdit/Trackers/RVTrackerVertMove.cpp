@@ -141,9 +141,6 @@ BOOL CRVTrackerVertMove::OnUpdate(const CUIEvent &cEvent)
 		for( i=0; i < m_cMovingVerts; i++ )
 		{
 			m_cMovingVerts[i]() -= vNormal * (CReal)(m_cCurPt.y - m_cLastPt.y);
-
-			//update the planes of the brushes
-			m_pView->GetRegion()->UpdateBrushGeometry(m_cMovingVerts[i].m_pBrush);
 		}
 	}
 	else if (GetVertexFromPoint(m_cCurPt, newVert))
@@ -156,9 +153,6 @@ BOOL CRVTrackerVertMove::OnUpdate(const CUIEvent &cEvent)
 		for( i=0; i < m_cMovingVerts; i++ )
 		{
 			m_cMovingVerts[i]() += newVert;
-
-			//update the planes of the brushes
-			m_pView->GetRegion()->UpdateBrushGeometry(m_cMovingVerts[i].m_pBrush);
 		}
 
 		m_vStartVec += newVert;
@@ -182,7 +176,10 @@ BOOL CRVTrackerVertMove::OnEnd()
 {
 	DWORD i;
 
+	// talon: 2001's (0x47c410) updates the planes and the triangles here
+	// only, not in OnUpdate.
 	m_pView->UpdatePlanesOfPolies( m_cMovingVerts );
+	m_pView->UpdateTrianglesOfPolies( m_cMovingVerts );
 
 	m_cMovingVerts.Term();
 

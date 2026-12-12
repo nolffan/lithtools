@@ -39,8 +39,6 @@
 #include "geomroutines.h"
 #include "converge.h"
 
-#include <set>
-#include <vector>
 
 
 // These define which way brush selection handles want to scale.
@@ -982,6 +980,16 @@ void CRegionView::UpdatePlanesOfPolies( CVertRefArray &verts )
 }
 
 
+// 0x46775a: 2001's; the name is ours.
+void CRegionView::UpdateTrianglesOfPolies( CVertRefArray &verts )
+{
+	uint16			i;
+
+	for( i=0; i < verts; i++ )
+		verts[i].m_pBrush->UpdateTriangles();
+}
+
+
 // talon: near (0x467782): 2001's CEditGrid::IntersectRay (0x4230d8) has no
 // bSnapToGrid (EditGrid.h's default still pushes one).
 BOOL CRegionView::GetVertexFromPoint( CPoint point, CVector &vertex )
@@ -1042,6 +1050,9 @@ void CRegionView::UpdateSplitPolyVertex( CPoint &point )
 }
 
 
+// 0x467a3f: 2001's.  With a brush in m_Unknown620 it looks in that brush
+// alone; otherwise it looks in the selection when there is one (Build 69
+// leaves out a selection of objects only).
 BOOL CRegionView::UpdateImmediateSelection()
 {
 	CPoint			point = GetCurMousePos();
@@ -1049,37 +1060,29 @@ BOOL CRegionView::UpdateImmediateSelection()
 	CEdgeRef		edge;
 	CPolyRef		poly;
 	CBrushRef		brush;
-	CObjectRef		obj;
 	CEditRay		ray;
 	BOOL			bRet = FALSE;
-	BOOL			bSelectionsOnly = GetRegion()->m_Selections.GetSize() > 0; // do we want to restrict the cast to selection?
-
-
-	// We don't want to restrict the cast to the selection if it includes 
-	// only objects (no geometry), so check the selection list
-
-	if (bSelectionsOnly) 
-	{
-		bSelectionsOnly = false; // we will assume that the selected list is all objects until proven otherwise
-
-		for (int i=0; (!bSelectionsOnly) && (i < GetRegion()->m_Selections.GetSize()) ; i++) {
-
-			// if this is true, the selection list includes at least one brush
-			if (GetRegion()->m_Selections[i]->GetType() != Node_Object)  bSelectionsOnly = TRUE;
-		}
-	}
 
 
 	if( GetEditMode() == GEOMETRY_EDITMODE )
 	{
 		ray = ViewDef()->MakeRayFromScreenPoint( point );
 
-		vert = GetClosestVert( point, bSelectionsOnly );
-		edge = GetClosestEdge( point, bSelectionsOnly );
-		poly = CastRayAtPolies( ray, NULL, 0.0f, bSelectionsOnly );
-			
-		brush.Init(poly.m_pBrush);
-		
+		if( m_Unknown620.m_pBrush )
+		{
+			vert = GetClosestVert( m_Unknown620.m_pBrush, point );
+			edge = GetClosestEdge( m_Unknown620.m_pBrush, point );
+			poly = CastRayAtPolies( m_Unknown620.m_pBrush, ray );
+			brush = m_Unknown620;
+		}
+		else
+		{
+			vert = GetClosestVert( point, GetRegion()->m_Selections > 0 );
+			edge = GetClosestEdge( point, GetRegion()->m_Selections > 0 );
+			poly = CastRayAtPolies( ray, NULL, 0.0f, GetRegion()->m_Selections > 0 );
+			brush.Init(poly.m_pBrush);
+		}
+
 		if( (vert != IVert()) || (edge != IEdge()) || (poly != IPoly()) || (brush != IBrush()) )
 			bRet = TRUE;
 	}
@@ -1447,6 +1450,8 @@ void CRegionView::DeleteTaggedVertices()
 				verts[k].m_iVert--;
 	}
 
+	// talon: 2001's (0x468728) updates the triangles, then the planes.
+	UpdateTrianglesOfPolies( verts );
 	UpdatePlanesOfPolies( verts );
 
 	for(LPOS iterateMPos=m_pRegion->m_Brushes; iterateMPos; )
@@ -1500,82 +1505,23 @@ void CRegionView::DeleteTaggedEdges( BOOL bRemoveOriginalPolyPoints )
 }
 
 
+// 0x4689ba: 2001's deletes the immediate poly only (Build 69's deletes
+// every tagged poly through a std::set and a std::vector).
 void CRegionView::DeleteTaggedPolygons()
 {
-	CPolyRefArray &aTaggedPolys = GetRegionDoc()->m_TaggedPolies;
-	// Don't delete the "immediate" poly unless it's the only one in the array
-	uint32 nStartPoly = (aTaggedPolys.GetSize() > 1) ? 1 : 0;
-	uint32 nCurPoly, nPolyCount = 0;
-
-	// Get the set of brushes we're going to be operating on
-	typedef std::set<CEditBrush*> TBrushSet;
-	TBrushSet aBrushSet;
-	for (nCurPoly = nStartPoly; nCurPoly < aTaggedPolys.GetSize(); ++nCurPoly)
+	if( IPoly().IsValid() )
 	{
-		CPolyRef &cCurPoly = aTaggedPolys[nCurPoly];
-		if( cCurPoly.IsValid() )
-		{
-			aBrushSet.insert(cCurPoly.m_pBrush);
-			++nPolyCount;
-		}
-	}
+		GetRegionDoc()->Modify(TRUE, new CPreAction(ACTION_MODIFYNODE, IPoly().m_pBrush), TRUE);
 
-	// You don't seem to have anything valid selected....
-	if (aBrushSet.empty())
-		return;
+		delete IPoly()();
+		IPoly().m_pBrush->m_Polies.Remove( IPoly().m_iPoly );
+		IPoly().m_pBrush->RemoveUnusedVerts();
 
-	// Set up an undo
-	PreActionList actionList;
-	TBrushSet::iterator iCurBrush = aBrushSet.begin();
-	for (; iCurBrush != aBrushSet.end(); ++iCurBrush)
-	{
-		actionList.Append(new CPreAction(ACTION_MODIFYNODE, *iCurBrush));
-	}
-	GetRegionDoc()->Modify(&actionList, TRUE);
+		m_pRegion->RemoveUnusedBrushes();
 
-	// Remove the polys from the brushes
-	// Note : This can't just delete them because the renderer might want to
-	// draw during this function.  (For some unknown reason....)
-	typedef std::vector<CEditPoly *> TPolyList;
-	TPolyList aGarbage;
-	aGarbage.reserve(nPolyCount);
-	for (nCurPoly = nStartPoly; nCurPoly < aTaggedPolys.GetSize(); ++nCurPoly)
-	{
-		CPolyRef &cCurPoly = aTaggedPolys[nCurPoly];
-		if( cCurPoly.IsValid() )
-		{
-			cCurPoly.m_pBrush->m_Polies[cCurPoly.m_iPoly] = 0;
-			aGarbage.push_back(cCurPoly());
-			cCurPoly.m_pBrush = 0;
-		}
-	}
-
-	// Clean up the brushes
-	for (iCurBrush = aBrushSet.begin(); iCurBrush != aBrushSet.end(); ++iCurBrush)
-	{
-		CEditBrush *pCurBrush = *iCurBrush;
-		for (uint32 nCleanupPolyArray = 0; nCleanupPolyArray < pCurBrush->m_Polies.GetSize(); )
-		{
-			if (pCurBrush->m_Polies[nCleanupPolyArray])
-				++nCleanupPolyArray;
-			else
-				pCurBrush->m_Polies.Remove(nCleanupPolyArray);
-		}
-		pCurBrush->RemoveUnusedVerts();
-	}
-
-	// Clean up the region & views
-	m_pRegion->RemoveUnusedBrushes();
-	UpdateImmediateSelection();
-	ClearSelections();
-	GetRegionDoc()->UpdateAllViews(this);
-	DrawRect();
-
-	// Actually delete the polys
-	while (!aGarbage.empty())
-	{
-		delete aGarbage.back();
-		aGarbage.pop_back();
+		UpdateImmediateSelection();
+		ClearSelections();
+		GetDocument()->UpdateAllViews( this );
 	}
 }
 
@@ -2181,13 +2127,11 @@ void CRegionView::FinishDrawingPoly()
 
 				for( i=0; i < pNewBrush->m_Polies; i++ )
 				{
+					// talon: 2001's (0x469d2e): the plane, the triangles,
+					// then the one texture's space.
 					pNewBrush->m_Polies[i]->UpdatePlane();
-
-					for(uint32 nCurrTex = 0; nCurrTex < CEditPoly::NUM_TEXTURES; nCurrTex++)
-					{
-						pNewBrush->m_Polies[i]->SetupBaseTextureSpace(nCurrTex);
-						pNewBrush->m_Polies[i]->GetTexture(nCurrTex).UpdateTextureID();
-					}
+					pNewBrush->m_Polies[i]->UpdateTriangles();
+					pNewBrush->m_Polies[i]->SetupBaseTextureSpace();
 				}
 			}
 			else
@@ -2269,14 +2213,15 @@ void CRegionView::SetupDrawingBrush( CEditBrush* pNewBrush )
 	if( (pNew->Normal().Dot(Nav().Pos()) - pNew->Dist()) < 0 )
 		pNew->Flip();
 
-	for(uint32 nCurrTex = 0; nCurrTex < CEditPoly::NUM_TEXTURES; nCurrTex++)
-		pNew->SetupBaseTextureSpace(nCurrTex);
+	pNew->SetupBaseTextureSpace();
 	
 	// if a texture is selected, assign it
 	if( GetCurrentTextureName(pTexName) )
-		pNew->GetTexture(GetCurrTexture()).m_pTextureName = pTexName;
+		pNew->m_pTextureName = pTexName;
 
-	pNew->GetTexture(GetCurrTexture()).UpdateTextureID();
+	// talon: 2001's (0x469f45): one texture, then the triangles.
+	pNew->UpdateTextureID();
+	pNew->UpdateTriangles();
 }
 
 #pragma optimize ("", on)

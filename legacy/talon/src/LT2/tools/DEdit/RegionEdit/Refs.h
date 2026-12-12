@@ -45,10 +45,13 @@
 
 			CEditVert&		operator () ();
 			// talon: memberwise, a 16-bit store (CLinkedList<CVertRef>::AddHead,
-			// 0x4525a9); the implicit one copies a dword.
-			CVertRef&		operator = ( const CVertRef &other )			{ m_pBrush=other.m_pBrush; m_iVert=other.m_iVert; return *this; }
+			// 0x4525a9); the implicit one copies a dword. 2001's assignment and
+			// inequality take the other by value, as CEdgeRef's and CPolyRef's
+			// do (UpdateImmediateSelection, 0x467a3f: each compared ref is
+			// loaded as two dwords first).
+			CVertRef&		operator = ( CVertRef other )					{ m_pBrush=other.m_pBrush; m_iVert=other.m_iVert; return *this; }
 			bool			operator == ( const CVertRef &other ) const		{ return (m_pBrush==other.m_pBrush) && (m_iVert==other.m_iVert); }
-			bool			operator != ( const CVertRef &other ) const		{ return (m_pBrush!=other.m_pBrush) || (m_iVert!=other.m_iVert); }
+			bool			operator != ( CVertRef other ) const		{ return (m_pBrush!=other.m_pBrush) || (m_iVert!=other.m_iVert); }
 
 
 		public:
@@ -71,16 +74,18 @@
 							CEdgeRef( CEditBrush *pBrush, uint32 v1, uint32 v2 );
 							// talon: 2001's copy constructor is the compiler's (0x466ec3).
 			
-			BOOL			Init( CEditBrush *pBrush, uint32 v1, uint32 v2 );
+			// talon: 2001's index parameters are uint16s (its callers push the
+			// words as they are, 0x467af7).
+			BOOL			Init( CEditBrush *pBrush, uint16 v1, uint16 v2 );
 			void			Term()							{ m_pBrush = NULL; }
 			BOOL			IsValid() const					{ return !!m_pBrush; }
 			
 			CEditVert&		Vert1();
 			CEditVert&		Vert2();
 			
-			CEdgeRef&		operator = ( const CEdgeRef &other );
+			CEdgeRef&		operator = ( CEdgeRef other );
 			bool			operator == ( const CEdgeRef &other ) const;
-			bool			operator != ( const CEdgeRef &other ) const;
+			bool			operator != ( CEdgeRef other ) const;
 			
 			void			Sort();
 
@@ -110,9 +115,9 @@
 
 			CVertRef		Vert( uint32 i );
 
-			CPolyRef&		operator = ( const CPolyRef &other );
+			CPolyRef&		operator = ( CPolyRef other );
 			bool			operator == ( const CPolyRef &other ) const;
-			bool			operator != ( const CPolyRef &other ) const;
+			bool			operator != ( CPolyRef other ) const;
 			CEditPoly*		operator () ();
 
 		
@@ -201,7 +206,7 @@
 	}
 
 
-	inline BOOL CEdgeRef::Init( CEditBrush *pBrush, uint32 v1, uint32 v2 )
+	inline BOOL CEdgeRef::Init( CEditBrush *pBrush, uint16 v1, uint16 v2 )
 	{
 		m_pBrush = pBrush;
 		m_Vert1 = v1;
@@ -223,7 +228,10 @@
 	}
 
 
-	inline CEdgeRef& CEdgeRef::operator = ( const CEdgeRef &other )
+	// talon: 2001's takes the other by value and does not inline Sort (the
+	// CMoArray<CEdgeRef> copies, 0x46cc99..0x46d10b: a copy of the element,
+	// then the fields, then a call to 0x466ead).
+	inline CEdgeRef& CEdgeRef::operator = ( CEdgeRef other )
 	{
 		Init( other.m_pBrush, other.m_Vert1, other.m_Vert2 );
 		return *this;
@@ -236,7 +244,7 @@
 	}
 
 
-	inline bool CEdgeRef::operator != ( const CEdgeRef &other ) const
+	inline bool CEdgeRef::operator != ( CEdgeRef other ) const
 	{
 		return (other.m_pBrush!=m_pBrush) || (other.m_Vert1!=m_Vert1) || (other.m_Vert2!=m_Vert2);
 	}
@@ -260,14 +268,13 @@
 
 
 	// talon: 2001's copies the brush first, then a 16-bit store
-	// (GenCopyList<CPolyRef>, 0x451639). NEAR there (165/166): the shipped
-	// code loads the index as a dword (mov 4(%eax),%eax; mov %ax,4(%edi)),
-	// ours as a word; Init (as Build 69) loads it first, an implicit copy
-	// stores a dword.
-	inline CPolyRef& CPolyRef::operator = ( const CPolyRef &other )
+	// (GenCopyList<CPolyRef>, 0x451639), through Init from a copy of the
+	// other: it takes it by value, so the index is loaded as a dword (mov
+	// 4(%eax),%eax; mov %ax,4(%edi)), and Remove2<CPolyRef> (0x4523b7)
+	// indexes as the shipped one does. An implicit copy stores a dword.
+	inline CPolyRef& CPolyRef::operator = ( CPolyRef other )
 	{
-		m_pBrush = other.m_pBrush;
-		m_iPoly = other.m_iPoly;
+		Init( other.m_pBrush, other.m_iPoly );
 		return *this;
 	}
 
@@ -278,7 +285,7 @@
 	}
 
 
-	inline bool CPolyRef::operator != ( const CPolyRef &other ) const
+	inline bool CPolyRef::operator != ( CPolyRef other ) const
 	{
 		return (m_pBrush != other.m_pBrush) || (m_iPoly != other.m_iPoly);
 	}

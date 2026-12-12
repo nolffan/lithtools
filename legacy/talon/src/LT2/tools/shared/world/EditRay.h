@@ -27,6 +27,12 @@
 			
 						CEditRay()								{}
 						CEditRay( CVector &pos, CVector &dir )	{ m_Pos=pos; m_Dir=dir; }
+#ifdef DIRECTEDITOR_BUILD
+						// talon: 2001's DEdit takes the other by value and copies the
+						// two vectors (CRegionView::GetMouseOverBrush, 0x46644e: a copy
+						// of the ray, then its two vectors).
+						CEditRay& operator=( CEditRay other )	{ m_Pos=other.m_Pos; m_Dir=other.m_Dir; return *this; }
+#endif
 			
 			// Get the distance from the ray to a point
 			float		DistTo(const CVector& vPoint) 
