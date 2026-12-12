@@ -407,3 +407,18 @@ DWORD MakeHulls(CHullInfo *pInfo, CPreWorld *pWorld,
 
 	return 0;
 }
+
+
+// talon: 0x0040a860 and 0x0040a870: two functions that nothing calls,
+// talon: after CPreLeafList's ??_G (dbg 0x0040ca70 and 0x0040ca80, at the
+// talon: same place). Each gives back its argument: a DWORD, then a WORD.
+// talon: No string or assert gives them names: the names are ours.
+DWORD BHM_GetDWord(DWORD val)
+{
+	return val;
+}
+
+WORD BHM_GetWord(WORD val)
+{
+	return val;
+}
