@@ -183,10 +183,19 @@ def split(normal, ob0, emits=()):
             raise SystemExit("ehsplit: %s differs between the compiles" % name.decode())
     nf, bf = functions(n), functions(b)
     skip = initializers(n) | initializers(b)
-    # EH-framed in the /Ob0 compile; and a deleting destructor that is
-    # EH-framed only in the normal compile, where the frame is the
-    # inlined destructor's: the image's call it (SSFile's, 0x456ad0..)
-    dtors = {f for f in eh_framed(n, skip) if f.startswith((b"??_G", b"??_E"))}
+    # EH-framed in the /Ob0 compile; and a deleting destructor that calls
+    # an EH-framed destructor out of line in the normal compile. The image's
+    # calls the destructor and CObject::operator delete out of line
+    # (CPreProcessorThread's, 0x442ba0, which its vtable 0x48a140 holds).
+    # Not one that is EH-framed only in the normal compile, where the
+    # destructor is inlined: CProcessingOptionsDlg's (0x453f10, vtable
+    # 0x48a350) calls the destructor but has operator delete inlined,
+    # which neither compile gives, and its /Ob0 form looks like 0x442ba0.
+    framed = eh_framed(n, skip)
+    classes = {f[3:f.rindex(b"@@") + 2] for f in framed | eh_framed(b, skip)
+               if f.startswith(b"??1") and b"@@" in f}
+    dtors = {f for f in nf if f.startswith((b"??_G", b"??_E")) and
+             f not in framed and f[4:].startswith(tuple(classes))}
     take = sorted((eh_framed(b, skip) | dtors) & set(nf) & set(bf))
 
     # named symbols of n, a definition preferred
