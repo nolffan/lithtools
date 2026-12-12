@@ -115,6 +115,7 @@ addr,reason
 0x004565d6,not a function: interior block of CRegionView::OnFileImportWorld (0x00456566..0x0045670c); the function table starts a row inside it
 0x004574de,"not a function: interior block of CRegionView::OnBindToObject (0x00457261..0x004574f0); its catch block, which the function table takes for a function"
 0x00457ce6,"not a function: interior block of CRegionView::OnRemoveExtraEdges (0x00457c3d..0x00457cf8); its catch block, which the function table takes for a function"
+0x0045915c,"not a function: interior of CRegionView::OnHollowBrush (0x0045906f..0x0045966f, the handler of ID_HOLLOW_BRUSH in the message map entry at 0x004dbc90). 0x0045915c is the second byte of the jmp at 0x0045915b (eb a9, back to 0x00459106). The enumerator took the bytes e8 01 00 00 00 inside mov [ebp-0x18],1 at 0x00459154 (c7 45 e8 01 00 00 00) as a call to 0x0045915c."
 0x0045b7e2,"not a function: interior block of CRegionView::OnBrushUnJoin (0x0045b794..0x0045ba49); the function table starts a row inside it, mid-instruction"
 0x0045f94e,not a function: interior block of CRotationEdit::OnInitDialog (0x0045f903..0x0045fa10); the function table starts a row inside it
 0x00460440,not a function: interior block of dalloc_z (0x00460433..0x0046045f); the function table starts a row inside it
