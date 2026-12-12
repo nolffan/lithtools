@@ -1525,6 +1525,85 @@ void CRegionView::DeleteTaggedPolygons()
 	}
 }
 
+// talon: 0x468a81 (Build 69 keeps only the name, in OnBrushCarve's
+// commented-out call). Cuts the selected brush out of each visible brush
+// whose box touches its box: each brush cut is replaced by its pieces
+// outside the selected brush, under a new null node at the cut brush's
+// parent.
+void CRegionView::DoCarveOperation()
+{
+	CMoArray<CEditBrush*>	touching, outside;
+	PreActionList			actionList;
+	CMoArray<CEditBrush*>	toDelete;
+	CEditRegion				*pRegion;
+	CEditBrush				*pBrush, *pBspBrush;
+	CWorldNode				*pParent;
+	LPOS					pos;
+	uint32					i, k;
+
+	pRegion = GetRegion();
+
+	if( (pRegion->m_Selections == 1) && (pRegion->m_Selections[0]->GetType() == Node_Brush) )
+	{
+		pBrush = pRegion->m_Selections[0]->AsBrush();
+
+		for( pos=m_pRegion->m_Brushes; pos; )
+			m_pRegion->m_Brushes.GetNext(pos)->UpdateBoundingInfo();
+
+		m_pRegion->GetBoxIntersectBrushes( pBrush, touching );
+
+		// Hidden brushes are not cut.
+		for( i=0; i < touching; i++ )
+		{
+			if( touching[i]->IsFlagSet(NODEFLAG_HIDDEN) )
+			{
+				touching.Remove(i);
+				i--;
+			}
+		}
+
+		if( touching > 0 )
+		{
+			pBspBrush = pBrush->MakeBspBrush();
+
+			for( i=0; i < touching; i++ )
+			{
+				if( pBrush->CarveBrush( pRegion, touching[i], pBspBrush, outside ) )
+				{
+					pParent = pRegion->AddNullNode( touching[i]->GetParent() );
+					actionList.AddTail( new CPreAction(ACTION_ADDEDNODE, pParent) );
+
+					for( k=0; k < outside; k++ )
+					{
+						pRegion->AttachNode( outside[k], pParent );
+						GetNodeView()->AddNode( outside[k] );
+						actionList.AddTail( new CPreAction(ACTION_ADDEDNODE, outside[k]) );
+					}
+
+					actionList.AddTail( new CPreAction(ACTION_MODIFYNODE, touching[i]) );
+					toDelete.Append( touching[i] );
+					outside.Term();
+				}
+			}
+
+			GetRegionDoc()->Modify( &actionList, TRUE );
+
+			for( i=0; i < toDelete; i++ )
+				no_DestroyNode( pRegion, toDelete[i], FALSE );
+
+			delete pBspBrush;
+
+			ClearSelections();
+			GetRegionDoc()->RedrawAllViews();
+		}
+	}
+	else
+	{
+		AppMessageBox( IDS_CANTCARVEWITHOUTSELECTEDBRUSH, MB_OK );
+	}
+}
+
+
 void CRegionView::DoFlipOperation()
 {
 	PreActionList actionList;

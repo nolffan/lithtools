@@ -6338,8 +6338,8 @@ void CRegionView::OnBrushCarve()
 	if((pRegion->GetNumSelections() < 1) || (pRegion->GetSelection(0)->GetType() != Node_Brush))
 		return;
 
-	//TODO: re-implement carve
-	//DoCarveOperation();	
+	// talon: 2001's carves (0x45b5d0, a tail jump)
+	DoCarveOperation();
 }
 
 /************************************************************************/
