@@ -2,7 +2,7 @@
 // talon: bytes; progress/TProcessor_map.md). The name is the 2001
 // talon: processor's (src/LT2/tools/PreProcessor/LeakFile.cpp, also ours
 // talon: there). FindLeakPath (0x00418730) and MakeLeakFile (0x004189d0),
-// talon: then the COMDATs of PVertexArray: Init (0x00418d80), CopyArray
+// talon: then the COMDATs of CMoArray<LeakVertex>: Init (0x00418d80), CopyArray
 // talon: (0x00418db0), Insert (0x00418ed0), SetSize (0x00419100),
 // talon: _InitArray, _DeleteAndDestroyArray, _AllocateTArray
 // talon: (0x00419170..0x004191c0). The debug Processor.exe has the same code
@@ -24,6 +24,17 @@ CPreLeaf* FindObjectLeaf(CPreWorld *pWorld, const char *pClassName, CBaseEditObj
 CPreLeaf* FindInsideLeaf(CPreWorld *pWorld, CBaseEditObj **ppObj);
 
 
+// talon: The point type of the leak path (name ours). The shipped
+// talon: CMoArray<T>::Insert of this object (0x00418ed0, and its debug twin
+// talon: dbg 0x0041d3d0) copies the six dwords of each element straight,
+// talon: as the compiler's operator= of a class derived from PVector does.
+// talon: PreWorld's copy for PVertex (0x0042c5d0), whose operator= is
+// talon: PreprocessorBase.h's, copies each element through a temporary.
+class LeakVertex : public PVector
+{
+};
+
+
 // talon: CPreLeaf::m_Flags (+0x30): the leak search marks each leaf that
 // talon: it visits (0x0041877c). The name is the 2001 one.
 #define LEAFF_VISITED	(1<<1)
@@ -31,9 +42,9 @@ CPreLeaf* FindInsideLeaf(CPreWorld *pWorld, CBaseEditObj **ppObj);
 
 // Looks for a way through the portals from pLeaf to pTarget. path holds
 // the portal centers on the way to pLeaf, and gets the ones on to pTarget.
-static BOOL FindLeakPath(CPreLeaf *pLeaf, CPreLeaf *pTarget, PVertexArray &path)
+static BOOL FindLeakPath(CPreLeaf *pLeaf, CPreLeaf *pTarget, CMoArray<LeakVertex> &path)
 {
-	PVertexArray testPath;
+	CMoArray<LeakVertex> testPath;
 	CPrePortal *pPortal;
 	DWORD i;
 
@@ -50,7 +61,7 @@ static BOOL FindLeakPath(CPreLeaf *pLeaf, CPreLeaf *pTarget, PVertexArray &path)
 
 		if(pPortal->m_pPartner && pPortal->m_pPartner->m_pLeaf)
 		{
-			PVertex vCenter;
+			LeakVertex vCenter;
 			(PVector&)vCenter = pPortal->m_BasePoly.GetCenter();
 			testPath.CopyArray(path);
 			testPath.Append(vCenter);
@@ -71,10 +82,10 @@ static BOOL FindLeakPath(CPreLeaf *pLeaf, CPreLeaf *pTarget, PVertexArray &path)
 // segments, to pFilename.
 BOOL MakeLeakFile(CPreWorld *pWorld, const char *pFilename)
 {
-	PVertexArray path;
+	CMoArray<LeakVertex> path;
 	CBaseEditObj *pInsideObj, *pOutsideObj;
 	CPreLeaf *pInside, *pOutside;
-	PVertex vPos;
+	LeakVertex vPos;
 	FILE *fp;
 	DWORD i;
 
