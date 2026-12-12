@@ -42,6 +42,7 @@ addr,reason
 0x00416570,not a function: interior block of CDEditApp::CDEditApp (0x0041653e..0x004165b2); the function table starts a row inside it
 0x00416574,not a function: interior block of CDEditApp::CDEditApp (0x0041653e..0x004165b2); the function table starts a row inside it
 0x00416575,not a function: interior block of CDEditApp::CDEditApp (0x0041653e..0x004165b2); the function table starts a row inside it
+0x00416674,"not a function: interior block of DEdit.obj's atexit registration (0x00416671..0x0041667d: 68 7d 66 41 00 e8 fb 7e 07 00 59 c3, push 0x41667d; call atexit 0x48e576; pop ecx; ret, ours _$E390); the row starts at the third byte of the push operand, found only as a data pointer (ptr)"
 0x004166da,not a function: interior block of CDEditApp::InitInstance (0x00416687..0x004168af); the function table starts a row inside it
 0x0041676c,not a function: interior block of CDEditApp::InitInstance (0x00416687..0x004168af); the function table starts a row inside it
 0x0041676e,not a function: interior block of CDEditApp::InitInstance (0x00416687..0x004168af); the function table starts a row inside it
@@ -127,6 +128,8 @@ addr,reason
 0x0047534d,not a function: interior block of CRVTrackerCurveEdit::OnStart (0x00475340..0x0047551b); the function table starts a row inside it
 0x00479b33,"not game code: MFC, ??_9@$BOA@AE (nafxcw.lib ppgfont.obj and 1 more, byte-identical in msvc-6.00-9044), a header function an object of ours instantiates"
 0x0047c059,not a function: interior block of CRVTrackerVertScale::WatchEvent (0x0047c01c..0x0047c066); the function table starts a row inside it
+0x0047d02c,"not game code: the linker's import thunk for DirectDrawCreate (DDRAW.dll, ddraw.lib), jmp [0x4d407c] (__imp__DirectDrawCreate@12; ours: ddraw:DDRAW.dll _DirectDrawCreate@12)"
+0x0047d032,"not game code: the linker's import thunk for DirectDrawEnumerateA (DDRAW.dll, ddraw.lib), jmp [0x4d4080] (__imp__DirectDrawEnumerateA@8; ours: ddraw:DDRAW.dll _DirectDrawEnumerateA@8)"
 0x00484848,not a function: interior block of CButeMgr::DisplayMessage (0x00484810..0x004848e3); the function table starts a row inside it
 0x0048bdea,not a function: interior block of CLTANode::Free (0x0048bdc0..0x0048be30); the function table starts a row inside it
 0x0048d17c,not a function: interior block of CLTANodeBuilder::AddValue (0x0048d110..0x0048d1c2); the function table starts a row inside it
