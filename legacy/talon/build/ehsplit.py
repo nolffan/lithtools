@@ -182,7 +182,12 @@ def split(normal, ob0, emits=()):
         if sn != sb:
             raise SystemExit("ehsplit: %s differs between the compiles" % name.decode())
     nf, bf = functions(n), functions(b)
-    take = sorted(eh_framed(b, initializers(n) | initializers(b)) & set(nf))
+    skip = initializers(n) | initializers(b)
+    # EH-framed in the /Ob0 compile; and a deleting destructor that is
+    # EH-framed only in the normal compile, where the frame is the
+    # inlined destructor's: the image's call it (SSFile's, 0x456ad0..)
+    dtors = {f for f in eh_framed(n, skip) if f.startswith((b"??_G", b"??_E"))}
+    take = sorted((eh_framed(b, skip) | dtors) & set(nf) & set(bf))
 
     # named symbols of n, a definition preferred
     named = {}
