@@ -1520,3 +1520,24 @@ dead code: the angles that the copy-polygon-normal commands get are
 correct.
 
 Not fixed yet.
+
+### DEdit's software renderer colours an untextured poly with its address
+
+DEdit.exe 0x42a41d (CEditRender::DrawTexturedPoly,
+src/LT2/tools/DEdit/draw/EditSoftRender.cpp; near). When a poly has no
+texture, or its texture does not load, the function calls DrawFlatPoly
+with the low 16 bits of the poly's address as the colour. Thus the colour
+of the poly is random and changes when the brush is loaded again. The
+function must use a fixed colour, or the poly's own colour.
+
+Not fixed yet.
+
+### DEdit's software renderer uses the "new" result without a check
+
+DEdit.exe 0x42b02b (dm_CreateNormalDrawMgr,
+src/LT2/tools/DEdit/draw/EditSoftRender.cpp; identical). The function
+calls Init on the result of new, also when new gives NULL. If there is
+not sufficient memory, DEdit stops with an access violation. The
+function must return NULL when new fails.
+
+Not fixed yet.
