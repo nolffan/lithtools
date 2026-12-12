@@ -28,7 +28,6 @@
 #include "threads.h"
 #include "editpoly.h"
 #include "VisLeaves.h"
-#include "TJunctions.h"
 
 // talon: the application's clock (ProcessorApp.cpp, 0x430210: winmm's
 // timeGetTime through its thunk).
@@ -45,29 +44,14 @@ uint32 MakePVS(PVSInfo *pInfo);
 BOOL SetupVisBSPLeaves(CPreWorld *pVisBSP);
 
 // talon: the template code this module emits for m_Unknown_04
-// (0x441d30..0x442e10) expands less than LightMapMaker's
-// CMoArray< CMoArray<CPrePoly*> > (0x41fb50..), whose code ours otherwise
-// is. GenAppend (0x441ea0) leaves DefaultCache's GetCacheSize and
-// SetCacheSize (0x4420b0, 0x4420c0) out of line in its deepest inline: an
-// inline depth of 7 instead of 8 reproduces it and the two accessors
-// exactly (the stand-in at the end of this file). InternalNiceSetSize
-// (0x442a80), _DeleteAndDestroyArray (0x442c20), BaseDelete (0x442ce0)
-// and the element's ??_G (0x442e10) call the element's destructor
-// (0x4429a0) where ours expands it (still near). Measured, none of which
-// moves it: an element class derived from CMoArray<X*> reproduces those
-// three modulo relocations, but then its constructor is a call in
-// FixWorldTJunctions and BaseNew, and the vtables (0x47575c is stored by
-// m_Unknown_18's constructor and destructor, by BaseNew's and by 0x4429a0)
-// say there is no derived class; the element type (a pointer, a 4-byte
-// struct) and where the class is declared; explicit instantiations of
-// either array early or late; FixWorldTJunctions moved to the top or the
-// bottom; inline constructor or destructor on CTJunctionFixer;
-// m_Unknown_18 of another type (that moves the inner array's code after
-// CMoArray<CWorldModelDef*>'s, as shipped, but changes nothing in it);
-// ~CMoArray defined outside the class; up to 2000 extra declarations;
-// #pragma auto_inline, inline_recursion, other inline depths; cl 8447.
-// LightMapMaker has the same thing: its BaseDelete for CMoArray<uint32>
-// (0x423880, called at 0x418e4c) calls the destructor 0x41e0d0 too.
+// (0x441d30..0x442e10) is CMoArray<CTJUnknownList>'s (TJunctions.h): its
+// element is a struct that holds a CMoArray, and the element's implicit
+// destructor (0x4429a0) is called where a CMoArray element's would be
+// expanded. The element's implicit operator= is the inline level that
+// leaves DefaultCache's GetCacheSize and SetCacheSize (0x4420b0, 0x4420c0)
+// out of line in GenAppend (0x441ea0). LightMapMaker has the same thing:
+// its BaseDelete (0x423880, called at 0x418e4c) calls the destructor
+// 0x41e0d0 (see CalculateLightFrame).
 
 // The problem brush module: a world model's BSP (0x40b540; bPhysicsBSP
 // for the physics BSP) and the vis BSP (0x40cbd0).
@@ -561,6 +545,13 @@ CEditBrush* FindBrushWithPoly(CEditRegion *pRegion, CEditPoly *pPoly)
 
 	return NULL;
 }
+
+
+// talon: the T-junction fixer's declaration comes here, just before its
+// one user, not with the other includes: there, the instances that
+// CTJUnknownList brings in change the order of an add in CHullInfo's
+// destructor in MakeWorldPVS (0x43f428: the cache size + m_nElements).
+#include "TJunctions.h"
 
 
 // (0x43f810; the name is ours.)
@@ -1533,12 +1524,3 @@ void CheckRegion(CEditRegion *pRegion)
 {
 }
 
-
-// talon: stand-in: the shipped CMoArray< CMoArray<CTJUnknown*> >::GenAppend
-// (0x441ea0) leaves the deepest level of its inlined element copy,
-// DefaultCache's GetCacheSize and SetCacheSize, out of line (0x4420b0,
-// 0x4420c0), as if the inline depth were one less than VC6's default; the
-// template code this object emits is compiled after everything above, so
-// this pragma changes that code only (it changes no behaviour). No source
-// form was found that does it: see the note on m_Unknown_04 at the top.
-#pragma inline_depth(7)
