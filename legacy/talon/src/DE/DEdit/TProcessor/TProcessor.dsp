@@ -29,7 +29,13 @@ RSC=rc.exe
 # PROP Target_Dir ""
 # ADD CPP /nologo /MT /W3 /GX /Zi /O2 /I "..\PreProcessor" /I "..\Shared" /I "..\..\AppHeaders" /I "..\..\..\StdLith" /I "..\..\..\incs" /D "WIN32" /D "NDEBUG" /D "_CONSOLE" /D "_MBCS" /FD /c
 LINK32=link.exe
-# ADD LINK32 kernel32.lib winmm.lib /nologo /subsystem:console /machine:I386 /nodefaultlib:"\proj\libs\release\zlib.lib"
+# talon: /debug: the image has a debug directory (0x453180, 0x54 bytes) and
+# talon: the PDB path F:\Proj\DE\DEdit\TProcessor\Release\TProcessor.pdb. With
+# talon: /debug, link 5.10 does not remove unreferenced COMDATs: the image keeps
+# talon: functions that nothing calls (0x401000, 0x401060, CBasePoly::IsConvex
+# talon: 0x402100, ExportMapFile 0x413210). dsp2mk.py removes /debug from the
+# talon: link, thus /opt:noref gives the same result here.
+# ADD LINK32 kernel32.lib winmm.lib /nologo /subsystem:console /debug /machine:I386 /nodefaultlib:"\proj\libs\release\zlib.lib" /opt:noref
 
 !ENDIF
 
