@@ -157,7 +157,10 @@ void model_Unknown_100045e0(Model *pModel)
 
 
 // Merges each vertex with another one at the same position on the same
-// node.
+// node. talon: 0x10004600. VEC_MAGSQR and the two separate stores at the
+// end set the inline budget: with them, VC6 expands the constructor's
+// Init (calls to SetSize 0x10005040 and _InitArray 0x10005270) and
+// Remove, as the shipped code does.
 static void gn_RemoveDuplicateVertices(Model *pModel)
 {
 	CMoArray<ModelVert> verts;
@@ -178,7 +181,7 @@ static void gn_RemoveDuplicateVertices(Model *pModel)
 			if(verts[i].m_iNode == verts[j].m_iNode)
 			{
 				VEC_SUB(vTemp, verts[i].m_Vec, verts[j].m_Vec);
-				dist = vTemp.MagSqr();
+				dist = VEC_MAGSQR(vTemp);
 				if(dist < 0.00001f)
 				{
 					// Replace i with j.
@@ -198,7 +201,8 @@ static void gn_RemoveDuplicateVertices(Model *pModel)
 		delete [] pModel->m_Verts;
 		pModel->m_Verts = new ModelVert[verts.GetSize()];
 		memcpy(pModel->m_Verts, verts.GetArray(), verts.GetSize() * sizeof(ModelVert));
-		pModel->m_nVerts = pModel->m_nNormalVerts = verts.GetSize();
+		pModel->m_nNormalVerts = verts.GetSize();
+		pModel->m_nVerts = verts.GetSize();
 	}
 }
 

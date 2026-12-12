@@ -345,10 +345,14 @@
 
 
 
+	// talon: 0x10005130 (ModelTri). The 1999 copy has no newAllocSize (the
+	// 2001 copy adds it with its `|| newAllocSize == 0` test): with it,
+	// this function and the inline copy in gn_RemoveDuplicateVertices
+	// compile differently.
 	DYNA_TEMPLATE
 	void CMoArray<T, C>::Remove( DWORD index )
 	{
-		DWORD i, newSize, newAllocSize;
+		DWORD i, newSize;
 		T *pNewArray;
 		BOOL bSlideDown;
 
@@ -359,8 +363,7 @@
 		if( m_Cache.GetCacheSize() >= (m_Cache.GetWantedCache()*2) )
 		{
 			newSize = m_nElements - 1;
-			newAllocSize = newSize + m_Cache.GetWantedCache();
-			pNewArray = _AllocateTArray(newAllocSize);
+			pNewArray = _AllocateTArray(newSize + m_Cache.GetWantedCache());
 
 			// Make sure it allocated the array .. if it didn't, just have
 			// it slide all the elements down (this guarantees that Remove()
