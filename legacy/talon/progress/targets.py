@@ -129,32 +129,15 @@ TARGETS = [
                        "src/LT2/lithshared/built/ReleaseNOLF/Lib_StdLith/Lib_StdLith.lib",
                        "src/LT2/lithshared/built/ReleaseNOLF/Lib_ZLib/Lib_ZLib.lib",
                        "src/LT2/lithshared/built/ReleaseNOLF/RegMgr/regmgr.lib"],
-         # Functions of ours too big to pair by size (the inlining limit:
-         # built /Ob0 each comes out at its row's size) whose shipped rows
-         # are otherwise unpaired, named by the calls that reach them:
-         # MakePVS's calls name MakeZones; MakeBoxPortals, FindWorldModels
-         # and RecurseAndAddWorldModels are their callers' and have one row
-         # each in their objects; the Navigator LoadTBWs are Navigator.cpp's
-         # two (round 4's unplaced work). Only a preference: the bytes
-         # still decide.
+         # Pins (only a preference: the bytes still decide).
          own_symbols={
-             "?MakeZones@@YAXPAUPVSInfo@@@Z": 0x45d920,
-             "?MakeBoxPortals@@YAHAAV?$CMoArray@PAVCPrePortal@@VDefaultCache@@@@AAV?$_CVector@M@@1@Z": 0x420300,
-             "?RecurseAndAddWorldModels@@YAXPAVCEditRegion@@PAVCWorldNode@@AAV?$CMoArray@PAVCWorldModelDef@@VDefaultCache@@@@@Z": 0x41cc70,
-             "?FindWorldModels@@YAXPAVCEditRegion@@AAV?$CMoArray@PAVCWorldModelDef@@VDefaultCache@@@@@Z": 0x41cf20,
-             "?LoadTBW@CNavigatorPosItem@@QAEHAAVCAbstractIO@@@Z": 0x431620,
-             "?LoadTBW@CNavigatorPosArray@@QAEHAAVCAbstractIO@@@Z": 0x4318d0,
-             # CMoArray members whose rows lie between the identical members
-             # of the same CMoArray (the vtable's order: GenGetNext, then
-             # GenRemoveAt, GenAppend; GenFindElement before GenAppendList),
-             # each near there (tools/fndiff.py: register choice, or an add
-             # from memory that ours does through a register). The greedy
-             # near pass gives them rows of other CMoArrays first.
-             "?GenRemoveAt@?$CMoArray@VLMMWorld@@VDefaultCache@@@@UAEXVGenListPos@@@Z": 0x42d6c0,
-             "?GenAppend@?$CMoArray@VLMMWorld@@VDefaultCache@@@@UAEHAAVLMMWorld@@@Z": 0x42da60,
-             "?GenFindElement@?$CMoArray@VCNode@@VDefaultCache@@@@UBEHABVCNode@@AAVGenListPos@@@Z": 0x4340e0,
-             "?GenRemoveAt@?$CMoArray@VCNode@@VDefaultCache@@@@UAEXVGenListPos@@@Z": 0x4343c0,
-             "?GenAppend@?$CMoArray@VCNode@@VDefaultCache@@@@UAEHAAVCNode@@@Z": 0x434560,
+             # CMoArray<PBNodeBox> members whose rows lie between the
+             # identical members of the same CMoArray (the vtable's order:
+             # GenGetNext, then GenRemoveAt, GenAppend), each near there
+             # (tools/fndiff.py: an add from memory that ours does through
+             # a register). The greedy near pass gives them rows of other
+             # CMoArrays first. The other pins of earlier rounds made no
+             # change or made the pairing worse, and are removed.
              "?GenRemoveAt@?$CMoArray@UPBNodeBox@@VDefaultCache@@@@UAEXVGenListPos@@@Z": 0x434d70,
              "?GenAppend@?$CMoArray@UPBNodeBox@@VDefaultCache@@@@UAEHAAUPBNodeBox@@@Z": 0x434f10,
          },
