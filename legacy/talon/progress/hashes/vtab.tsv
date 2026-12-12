@@ -2628,11 +2628,11 @@ W	ModelEdit.exe	??1CAnim@@UAE@XZ	19+0,47,61	21879903cd3bc4f1ba66838ca112cad61baf
 W	ModelEdit.exe	??1CAnimSet@@QAE@XZ	73,84,102,115,128	2312a84f4fbd2d56914bde3acc05ffc868321bb8d2a2f7cc9bdf56c3bf270e63
 W	ModelEdit.exe	??1CBitmapButton@@UAE@XZ	22+0	28dffb2ade48d79c8c186ec621a487e16083e81d9ae9a0dcac536c11456a3105
 W	ModelEdit.exe	??1CCriticalSection@@UAE@XZ	8+0,15+0	555a55a2a3fea8fdec26c19d31a2b361c45b6abde88183452bd117aa7d918fe5
-W	ModelEdit.exe	??1CDragList@@UAE@XZ	19+0	ff4b4c047da51a53aa33b4088b204dc155ffd9d08c856d86b05fa07a3adfead9
+W	ModelEdit.exe	??1CDragList@@UAE@XZ	19+0,48	1af2f9d25386d030d5fa4d24f3155cd758a27692c68ec606795e9d0e8c8bb1f8
 W	ModelEdit.exe	??1CKeyFrame@@QAE@XZ	25,38	e9ac1bf9941f289c3860b86dd1a30e353a232066b03d118224184aebe90429fe
 W	ModelEdit.exe	??1CKeyframeWnd@@UAE@XZ	21+0,26+0,48+0,53,64+0,178+0,183	5a8bc40b039db2b0ea9847806548cbdd1c8a274ae3a28985e4e76cf8e3e5a565
 W	ModelEdit.exe	??1CLTAMesh@@QAE@XZ	31,46,58,70,82,94,106,118,130,143	84596a6c5ce0fc84daa8f6e77af8d6d51f5385e7d6c4ba568ab55ff830c9855c
-W	ModelEdit.exe	??1CModelEditDlg@@UAE@XZ	21+0,26+0,46,55,70,89+0,94,137,153+0,162,177,192,207,222,237,252,267,297,327+0,332,362,377,449	4d065024bcaf2fd1b8af8a136c6dccff78e9fd59b554cede1fc0e6fe7304b31c
+W	ModelEdit.exe	??1CModelEditDlg@@UAE@XZ	21+0,26+0,46,55,70,89+0,94,137,153+0,162,177,192,207,222,237,252,267,297,327+0,332,362,377,422,437,449	b25840ae5326b0462d3aeb335f2212ea4b79a0047a9469ca5f1cce5ceeb430da
 W	ModelEdit.exe	??1CParseNode@@UAE@XZ	22+0,67,118,130	f98b1443cda51baa122927a32bd4d2d717a801e2ccdfc97c3dfdba8ff5cf0e9c
 W	ModelEdit.exe	??1CPosQuatAnim@@UAE@XZ	25,36	5f9123a34cad84b6c6b67fccf63154d59df9ddf1b6b935b367f3e39860cc37d2
 W	ModelEdit.exe	??1CRenderWnd@@UAE@XZ	21+0,26+0,37+0,54,74	22e5fad2ac206313b373add23167279f9ba4221df87da3ebda3384c59c88c87e
@@ -3405,11 +3405,11 @@ T	Processor.exe (AvP2)	??_7?$CMoArray@PAVCWorldNode@@VDefaultCache@@@@6B@	12	6b1
 T	Processor.exe (AvP2)	??_7?$CMoArray@PAVTLightDef@@VDefaultCache@@@@6B@	12	6b1019e3452871642d93a290f10113a606b327482a1794705909d58f809f0974
 T	Processor.exe (AvP2)	??_7?$CMoArray@PAXVDefaultCache@@@@6B@	12	6b1019e3452871642d93a290f10113a606b327482a1794705909d58f809f0974
 T	Processor.exe (AvP2)	??_7?$CMoArray@PBDVDefaultCache@@@@6B@	12	6b1019e3452871642d93a290f10113a606b327482a1794705909d58f809f0974
+T	Processor.exe (AvP2)	??_7?$CMoArray@UCTJUnknownList@@VDefaultCache@@@@6B@	12	ba0673a49a5cc1711fa167ebd13d0f9e719638309ab9e4515457210d6a049c1f
 T	Processor.exe (AvP2)	??_7?$CMoArray@ULeafPolyRef@@VDefaultCache@@@@6B@	12	920d4e75ac7d308637cc7b2808ac96f22b223f6d9d2f6d1ee748725a3aad3ba4
 T	Processor.exe (AvP2)	??_7?$CMoArray@UWTPolyRef@@VDefaultCache@@@@6B@	12	3ccaa4be79a0fba032b941375db4df5d0ab9c36179f2ad9dc0b57c312edd75b5
-T	Processor.exe (AvP2)	??_7?$CMoArray@V?$CMoArray@PAVCPrePoly@@VDefaultCache@@@@VDefaultCache@@@@6B@	12	4d3cdbdc17346dcb67fe5f07f6ed655593c9b4d8cabd358b814d98771aa0d857
-T	Processor.exe (AvP2)	??_7?$CMoArray@V?$CMoArray@PAVCTJUnknown@@VDefaultCache@@@@VDefaultCache@@@@6B@	12	34851f94ece36e8366f74f90e1608894d3b43b9ed48f23d18c4248568acbffa5
-T	Processor.exe (AvP2)	??_7?$CMoArray@V?$CMoArray@V?$_CVector@M@@VDefaultCache@@@@VDefaultCache@@@@6B@	12	43ca94dcacd62e0c16a88747b8587ec9d653c3ecd855c2b0180ff60d901c7c94
+T	Processor.exe (AvP2)	??_7?$CMoArray@V?$CMoArray@PAVCPrePoly@@VDefaultCache@@@@VDefaultCache@@@@6B@	12	cc154e3e86be190efad909833900817c063bdaf4937fd8f0756c28c2ef4569ee
+T	Processor.exe (AvP2)	??_7?$CMoArray@V?$CMoArray@V?$_CVector@M@@VDefaultCache@@@@VDefaultCache@@@@6B@	12	f3bc4b239a62c3333d19c9669dbf0c831a5a15ecac01274159e4b11af0a914bf
 T	Processor.exe (AvP2)	??_7?$CMoArray@V?$_CVector@M@@VDefaultCache@@@@6B@	12	96b9dce333a7b0a94e74b8e9df9486fe161462985be4bc91a6846099b7930cd2
 T	Processor.exe (AvP2)	??_7?$CMoArray@VCEditVert@@VDefaultCache@@@@6B@	12	b9be34aee82a6beb32ac5c33884fec1142e4dbe69a26bd33711ad14b0e062f13
 T	Processor.exe (AvP2)	??_7?$CMoArray@VCPolyVert@@VDefaultCache@@@@6B@	12	6ec4cc0a51c21d7555b747f1b0aba7f777f3af2e781b31e0b1a2b3fd268a7a49
@@ -3536,7 +3536,7 @@ W	Processor.exe (AvP2)	??1CPrePoly@@UAE@XZ	32+0,45,52+0,74+0,98+0,104+0	5ece0775
 W	Processor.exe (AvP2)	??1CPrePortal@@QAE@XZ	20+0,32+0,56+0,62+0	52ec5709d111d0461de4307f5c9b03029177f65f8ef8f5ddf19a79a6bd0bab18
 W	Processor.exe (AvP2)	??1CPreProcessorDlg@@UAE@XZ	33+0,38+0,65+0,71+0,86+0,92+0,119	bc950702d1169f0f2b21d57f559f6ffbe812558b854a2ae388e96d28f985796d
 W	Processor.exe (AvP2)	??1CPreWorld@@QAE@XZ	39,52+0,64+0,69,85,96+0,108+0,113,124+0,136+0,141,151+0,173+0,195+0,214+0,237+0,254+0,259,288+0,305+0,310,333+0,352+0	95bd90294abe5f92279648828f7914558cfb97a1fa68cccc9d4e7ee0869d770d
-W	Processor.exe (AvP2)	??1CTJunctionFixer@@QAE@XZ	45+0,62+0,67,99+0,151+0,157+0	ef5761be1f7397b1b3bd03cec4b511479aa2824e0ab5b8de5d061c0feb2113b1
+W	Processor.exe (AvP2)	??1CTJunctionFixer@@QAE@XZ	45+0,62+0,67,99+0,132,151+0,157+0	882c27ec56827ed2285d52c5fe8c32a43d117fd374ca5b0a54a64609ccc8c846
 W	Processor.exe (AvP2)	??1CWorldNode@@UAE@XZ	31+0,44,68+0,87	6dc5d1e68a77729a3645de8ebde5cd85621682964a5655a1ead5dab09eeca6d2
 W	Processor.exe (AvP2)	??1PVSInfo@@QAE@XZ	48+0,65+0,70,98+0,115+0,120,152+0,169+0,174	18278c8cbcf2c3b20d9ba12b31e9691025ffd9775e4f46ef9dc30b2772d4b15a
 W	Processor.exe (AvP2)	??1SSFile@@UAE@XZ	8+0,27+0	29c2f8bda8067a54f00852c55325474f327dbabc2c63ed036bf8fc9cbb82086c
@@ -3691,12 +3691,13 @@ W	Processor.exe (AvP2)	?FindTInfo@@YAPAVTInfo@@AAV?$CGLinkedList@PAVTInfo@@@@PBD
 W	Processor.exe (AvP2)	?FindTextureOrigin@CPrePoly@@QAEXPAV?$_CVector@M@@HM@Z	65,71+0,84+0,151,157+0,170+0,279+0,406+0,454,589,607	d5e1f4082511659b7b4cae97f60ec1fc4cee4dcf562c225d8e457d5c35909b17
 W	Processor.exe (AvP2)	?FindTextureOrigins@CPreWorld@@QAEXXZ	47	68626f707731cb45165017faaacea041e39d2b004c491f50b5a67c2cabf48827
 W	Processor.exe (AvP2)	?FindWorldModels@@YAXPAVCEditRegion@@AAV?$CMoArray@PAVCWorldModelDef@@VDefaultCache@@@@@Z	31+0,44+0,65,75,80+0,90,161,176+0,190,200+0,247+0,252,346+0,353,463+0,483+0,488	f38ea799e8b277f33c763e59d300f4ac851ad036a08b92115c31e856898d55b1
-W	Processor.exe (AvP2)	?FixWorldTJunctions@@YAXPAVCPreWorld@@@Z	28+0,41+0,62,67+0,93,98+0,115+0,136,141+0,167,172+0,201,223+0,241+0,250,276+0,299+0	bad5b8f8fd9b2f295944e0ee59384fb166b138bde316454a03ea542a5ed8aedf
+W	Processor.exe (AvP2)	?FixWorldTJunctions@@YAXPAVCPreWorld@@@Z	28+0,41+0,62,67+0,93,98+0,115+0,136,141+0,167,172+0,201,223+0,241+0,250,276+0,299+0,304	5e1e02993c9f0aac491b4bfd0026cd569d6c71732c945964ba38c5d00a5ac71d
 W	Processor.exe (AvP2)	?GatherWorldModelBrushes@@YAXPAVCWorldNode@@AAV?$CMoArray@PAVCEditBrush@@VDefaultCache@@@@@Z	24+0,40,59+0,72	1477253af874a0fab7484767a6c3500230e0940ad5a38c62dd8edcb40867684d
 W	Processor.exe (AvP2)	?GenAppend@?$CLinkedList@PAVCEditBrush@@@@UAEHAAPAVCEditBrush@@@Z	37,119	4bc2edf4b62e0775cbe6f69f6c3fa34df576071549040873cb9541b27a629e43
 W	Processor.exe (AvP2)	?GenAppend@?$CMoArray@EVDefaultCache@@@@UAEHAAE@Z	24+0,29+0,136+0,141+0	2f19baafe722ae1a79e161a34c30b0de3410c50d8b16044969c28954deaacdd7
 W	Processor.exe (AvP2)	?GenAppend@?$CMoArray@GVDefaultCache@@@@UAEHAAG@Z	24+0,37+0,152+0,157+0	2f19baafe722ae1a79e161a34c30b0de3410c50d8b16044969c28954deaacdd7
 W	Processor.exe (AvP2)	?GenAppend@?$CMoArray@PAVTLightDef@@VDefaultCache@@@@UAEHAAPAVTLightDef@@@Z	24+0,41+0,150+0,155+0	2f19baafe722ae1a79e161a34c30b0de3410c50d8b16044969c28954deaacdd7
+W	Processor.exe (AvP2)	?GenAppend@?$CMoArray@UCTJUnknownList@@VDefaultCache@@@@UAEHAAUCTJUnknownList@@@Z	35+0,40,79+0,90,134+0,144,184+0,193,229,242+0,248+0,297+0,309,351,370+0,375,389,430+0,435	630a70f2a702f1bb21e8df676199b42a257596e61decaf53c930ab6e08c7cb84
 W	Processor.exe (AvP2)	?GenAppend@?$CMoArray@UPBNodeBox@@VDefaultCache@@@@UAEHAAUPBNodeBox@@@Z	34+0,39,213+0,219+0	138d96c5165e9fa539d01e88a6f798edf880b433ea7ce356e0593f9d80582a3c
 W	Processor.exe (AvP2)	?GenAppend@?$CMoArray@USaveNode@@VDefaultCache@@@@UAEHAAUSaveNode@@@Z	28+0,43+0,235+0,241+0	2f19baafe722ae1a79e161a34c30b0de3410c50d8b16044969c28954deaacdd7
 W	Processor.exe (AvP2)	?GenAppend@?$CMoArray@UWTPolyRef@@VDefaultCache@@@@UAEHAAUWTPolyRef@@@Z	24+0,41+0,183+0,189+0	2f19baafe722ae1a79e161a34c30b0de3410c50d8b16044969c28954deaacdd7
@@ -3739,10 +3740,10 @@ W	Processor.exe (AvP2)	?GenCopyList@?$CMoArray@VPVertex@@VDefaultCache@@@@UAEHAB
 W	Processor.exe (AvP2)	?GenFindElement@?$CMoArray@EVDefaultCache@@@@UBEHABEAAVGenListPos@@@Z	16	e1d2564cb7c909e552877cd41f42d1b16e267b9dd94ff6f100f22c25accf0f5f
 W	Processor.exe (AvP2)	?GenFindElement@?$CMoArray@GVDefaultCache@@@@UBEHABGAAVGenListPos@@@Z	16	e1d2564cb7c909e552877cd41f42d1b16e267b9dd94ff6f100f22c25accf0f5f
 W	Processor.exe (AvP2)	?GenFindElement@?$CMoArray@PAVTLightDef@@VDefaultCache@@@@UBEHABQAVTLightDef@@AAVGenListPos@@@Z	16	e1d2564cb7c909e552877cd41f42d1b16e267b9dd94ff6f100f22c25accf0f5f
+W	Processor.exe (AvP2)	?GenFindElement@?$CMoArray@UCTJUnknownList@@VDefaultCache@@@@UBEHABUCTJUnknownList@@AAVGenListPos@@@Z	16	e1d2564cb7c909e552877cd41f42d1b16e267b9dd94ff6f100f22c25accf0f5f
 W	Processor.exe (AvP2)	?GenFindElement@?$CMoArray@UPBNodeBox@@VDefaultCache@@@@UBEHABUPBNodeBox@@AAVGenListPos@@@Z	16	e1d2564cb7c909e552877cd41f42d1b16e267b9dd94ff6f100f22c25accf0f5f
 W	Processor.exe (AvP2)	?GenFindElement@?$CMoArray@USaveNode@@VDefaultCache@@@@UBEHABUSaveNode@@AAVGenListPos@@@Z	16	e1d2564cb7c909e552877cd41f42d1b16e267b9dd94ff6f100f22c25accf0f5f
 W	Processor.exe (AvP2)	?GenFindElement@?$CMoArray@UWTPolyRef@@VDefaultCache@@@@UBEHABUWTPolyRef@@AAVGenListPos@@@Z	16	e1d2564cb7c909e552877cd41f42d1b16e267b9dd94ff6f100f22c25accf0f5f
-W	Processor.exe (AvP2)	?GenFindElement@?$CMoArray@V?$CMoArray@PAVCTJUnknown@@VDefaultCache@@@@VDefaultCache@@@@UBEHABV?$CMoArray@PAVCTJUnknown@@VDefaultCache@@@@AAVGenListPos@@@Z	16	e1d2564cb7c909e552877cd41f42d1b16e267b9dd94ff6f100f22c25accf0f5f
 W	Processor.exe (AvP2)	?GenFindElement@?$CMoArray@VCNode@@VDefaultCache@@@@UBEHABVCNode@@AAVGenListPos@@@Z	16	e1d2564cb7c909e552877cd41f42d1b16e267b9dd94ff6f100f22c25accf0f5f
 W	Processor.exe (AvP2)	?GenFindElement@?$CMoArray@VCPolyVert@@VDefaultCache@@@@UBEHABVCPolyVert@@AAVGenListPos@@@Z	16	e1d2564cb7c909e552877cd41f42d1b16e267b9dd94ff6f100f22c25accf0f5f
 W	Processor.exe (AvP2)	?GenFindElement@?$CMoArray@VLMMWorld@@VDefaultCache@@@@UBEHABVLMMWorld@@AAVGenListPos@@@Z	19	e1d2564cb7c909e552877cd41f42d1b16e267b9dd94ff6f100f22c25accf0f5f
@@ -3824,6 +3825,7 @@ W	Processor.exe (AvP2)	?InsertObject@WorldTree@@QAEXPAVWorldTreeObj@@W4NodeObjAr
 W	Processor.exe (AvP2)	?InsideConvex@@YAHPAVCPrePoly@@AAV?$_CVector@M@@@Z	231+0,244+0,332+0	5b5fe8dbc4f40cbc7528664cd8f578ef75bcb1f9bc772929587a18f24ed0b466
 W	Processor.exe (AvP2)	?InsideDiagonal@CBasePoly@@QAEHGG@Z	47,65,79,109,123	e67f133a8b712c0fcd5b46deaad80a340ebf6e2073793a4112661e8d04519192
 W	Processor.exe (AvP2)	?InternalDrawStatusText@@YAXPBDPAD@Z	27+0,44+0,56+0,75	588ca32fac55e2c4db448597b7646d1bb55aef5d1470c7dfe701e2d597c4c5ee
+W	Processor.exe (AvP2)	?InternalNiceSetSize@?$CMoArray@UCTJUnknownList@@VDefaultCache@@@@AAEHKHPAVLAlloc@@@Z	95,179+0,188,234	6a888d75a5452c5767ee182f99ce9dc4b31a71e8e0c343229102d390d131a875
 W	Processor.exe (AvP2)	?InternalNiceSetSize@?$CMoArray@UPBNodeBox@@VDefaultCache@@@@AAEHKHPAVLAlloc@@@Z	99	dcb6d64f6dcead1240b1236df9847384afb403d32ae5ae5423ebd508501f1ac5
 W	Processor.exe (AvP2)	?InternalNiceSetSize@?$CMoArray@VCEditVert@@VDefaultCache@@@@AAEHKHPAVLAlloc@@@Z	107	2b0f48a8221d637139fa153877b127044c5e5cb525df052440ce6c9bacf3a1ae
 W	Processor.exe (AvP2)	?InternalNiceSetSize@?$CMoArray@VCNode@@VDefaultCache@@@@AAEHKHPAVLAlloc@@@Z	99	84998c5db177679ec31f02f19c40acb9a0d62503f4bbca4fed5e63795df00cfb
@@ -4072,6 +4074,7 @@ W	Processor.exe (AvP2)	?WriteListBits@@YAXAAV?$CMoArray@EVDefaultCache@@@@PAVCPr
 W	Processor.exe (AvP2)	?WriteStream@CCompressedIO@@QAEHPAVCAbstractIO@@0KK@Z	32+0,46,59,80,93,98+0,116,129,147,160,332+0,346,358+0,368,428,454+0,465,481+0,492,563,580+0,591,615+0,635,759+0,788+0,797,838+0,843,852+0,886+0,891,947+0,952	60ba4c5c4ef074db1e30b36da7b35a1eab173ae9c84616f1b83f0f839798a34b
 W	Processor.exe (AvP2)	?WriteTreeBits_R@@YAXPAVCNode@@AAV?$CMoArray@EVDefaultCache@@@@AAK@Z	90+0,104,194+0,208,345+0,350,439+0,444	d2d7c5b8d5d98bc8a0d2356bc11a7ebf5ae6400a3be6f57c56906770fb407295
 W	Processor.exe (AvP2)	?WriteVisibleLeaves@@YAXPAVCPreLeafList@@PAKPAVCNode@@PAU_iobuf@@@Z	26,44,74,94,118	262658e92e690042d87a9daf161ed3bd7c5d8eed0c0c1944fdf19576bd6f0514
+W	Processor.exe (AvP2)	?_DeleteAndDestroyArray@?$CMoArray@UCTJUnknownList@@VDefaultCache@@@@AAEXPAVLAlloc@@K@Z	28	07ae0bf33b1f5b8cddfca6dab785330de3591929530829d255d1f20632774d26
 W	Processor.exe (AvP2)	?_M_allocate_block@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAEXI@Z	19,42+0,47	55524ef6c1a62254caa01dfafa6cfb90a2deba8e45e64b2757799a9142a154df
 W	Processor.exe (AvP2)	?_M_create_node@?$_Rb_tree@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@PAVCLightDef@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@PAVCLightDef@@@_STL@@@2@U?$less@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@PAVCLightDef@@@_STL@@@2@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@PAVCLightDef@@@_STL@@@2@ABU?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@PAVCLightDef@@@2@@Z	34+0,39,53+12,67+12,87,107+12,151+0,189,213,231,270+0,275,283+12,291+12,297+0	a97858bc079d03ab96e9b41de54dd4caa737bbf00b6755333b7b1133a6c132c2
 W	Processor.exe (AvP2)	?_M_do_lock@?$_STL_mutex_spin@$0A@@_STL@@SAXPCK@Z	13+0,27+0,32+0,69+0,146+0,152+0,182+0,204+0,210+0	05fc7c85a205d89511495c025535268c2d5d2357de1a0736300060d0b78bf031

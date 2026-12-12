@@ -29,8 +29,8 @@ they are re-implemented.
 | Binary | | Byte-identical functions | Byte-identical code | | Unwritten | Unplaced |
 |---|---|--:|--:|---|--:|--:|
 | `DEdit.exe` | world editor (Talon, Update 1/2) | 3,956 / 4,297 | 485,959 / 570,059 bytes | `█████████████████░░░` 85.2% | 2 | 36 |
-| `ModelEdit.exe` | model editor (Talon, Update 1/2) | 1,716 / 1,891 | 191,780 / 221,245 bytes | `█████████████████░░░` 86.6% | 0 | 4 |
-| `Processor.exe (AvP2)` | world processor, AvP2 (v1.0) | 1,399 / 1,503 | 267,366 / 339,484 bytes | `███████████████░░░░░` 78.7% | 3 | 2 |
+| `ModelEdit.exe` | model editor (Talon, Update 1/2) | 1,716 / 1,891 | 191,784 / 221,245 bytes | `█████████████████░░░` 86.6% | 0 | 3 |
+| `Processor.exe (AvP2)` | world processor, AvP2 (v1.0) | 1,402 / 1,503 | 267,826 / 339,484 bytes | `███████████████░░░░░` 78.8% | 0 | 2 |
 | `Processor.exe (NOLF)` | world processor, NOLF (Tools 001) | 1,681 / 2,217 | 220,938 / 414,793 bytes | `██████████░░░░░░░░░░` 53.2% | 43 | 60 |
 | `lithrez.exe` | resource (.rez) packer, LithRez 1.00 | 121 / 122 | 21,652 / 22,326 bytes | `███████████████████░` 96.9% | 0 | 0 |
 | `TProcessor.exe` | DirectEngine world processor (1998, NOLF Tools 001) | 1,051 / 1,122 | 197,263 / 252,228 bytes | `███████████████░░░░░` 78.2% | 0 | 0 |
@@ -66,7 +66,7 @@ they are re-implemented.
 | `MaxWorldExport40.dle:rsrc` | 3ds Max world exporter for 3ds Max 4 (Update 2): resources, not in the total | 4 / 4 resources | 3,062 / 3,062 bytes | `████████████████████` 100.0% | 0 | -- |
 | `MaxWorldImport30.dli:rsrc` | 3ds Max world importer for 3ds Max 3 (Update 2): resources, not in the total | 4 / 4 resources | 2,266 / 2,266 bytes | `████████████████████` 100.0% | 0 | -- |
 | `MaxWorldImport40.dli:rsrc` | 3ds Max world importer for 3ds Max 4 (Update 2): resources, not in the total | 4 / 4 resources | 2,266 / 2,266 bytes | `████████████████████` 100.0% | 0 | -- |
-| **All** | | **18,210 / 21,509** | **2,655,815 / 3,161,262 bytes** | `████████████████░░░░` **84.0%** | **48** | **102** |
+| **All** | | **18,213 / 21,509** | **2,656,279 / 3,161,262 bytes** | `████████████████░░░░` **84.0%** | **45** | **101** |
 <!-- progress:end -->
 
 A function is *identical* when our object's code is the shipped code byte

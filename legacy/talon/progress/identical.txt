@@ -12982,6 +12982,7 @@ ModelEdit.exe	sub_40fe41
 ModelEdit.exe	sub_40feb7
 ModelEdit.exe	sub_40fec9
 ModelEdit.exe	sub_40ff03
+ModelEdit.exe	sub_40ff15
 ModelEdit.exe	sub_40ff1a
 ModelEdit.exe	sub_41004a
 ModelEdit.exe	sub_4100ed
@@ -13035,7 +13036,6 @@ ModelEdit.exe	sub_41162e
 ModelEdit.exe	sub_411663
 ModelEdit.exe	sub_4116c2
 ModelEdit.exe	sub_41177f
-ModelEdit.exe	sub_4117e2
 ModelEdit.exe	sub_4117e3
 ModelEdit.exe	sub_411844
 ModelEdit.exe	sub_41189e
@@ -14855,6 +14855,7 @@ Processor.exe (AvP2)	sub_423510
 Processor.exe (AvP2)	sub_423610
 Processor.exe (AvP2)	sub_4236f0
 Processor.exe (AvP2)	sub_423780
+Processor.exe (AvP2)	sub_423880
 Processor.exe (AvP2)	sub_4238b0
 Processor.exe (AvP2)	sub_4239e0
 Processor.exe (AvP2)	sub_423a40
@@ -15322,7 +15323,6 @@ Processor.exe (AvP2)	sub_441da0
 Processor.exe (AvP2)	sub_441e00
 Processor.exe (AvP2)	sub_441e50
 Processor.exe (AvP2)	sub_441ea0
-Processor.exe (AvP2)	sub_4420b0
 Processor.exe (AvP2)	sub_4420c0
 Processor.exe (AvP2)	sub_4420d0
 Processor.exe (AvP2)	sub_4422f0
@@ -15334,9 +15334,12 @@ Processor.exe (AvP2)	sub_442840
 Processor.exe (AvP2)	sub_442960
 Processor.exe (AvP2)	sub_4429a0
 Processor.exe (AvP2)	sub_4429e0
+Processor.exe (AvP2)	sub_442a80
 Processor.exe (AvP2)	sub_442bb0
 Processor.exe (AvP2)	sub_442bd0
+Processor.exe (AvP2)	sub_442c20
 Processor.exe (AvP2)	sub_442c60
+Processor.exe (AvP2)	sub_442ce0
 Processor.exe (AvP2)	sub_442d10
 Processor.exe (AvP2)	sub_442e10
 Processor.exe (AvP2)	sub_442e30
