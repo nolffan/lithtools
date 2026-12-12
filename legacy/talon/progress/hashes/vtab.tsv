@@ -6339,6 +6339,7 @@ W	LithMayaExport.mll	?_AllocateTArray@?$CMoArray@VAnimKeyFrame@@VNoCache@@@@AAEP
 W	LithMayaExport.mll	?creator@CAbcTranslator@@SAPAXXZ	51	664c4121f6398cfd3f30b68f94f759e243bf8ce563c91e7663a54c59836b5d58
 W	LithMayaExport.mll	?defaultExtension@CAbcTranslator@@UBE?AVMString@@XZ	7+0,23+0	b510317bf446cd6e2e999677d8c3974dfc21d0fd74581ac992429cb698719c1e
 W	LithMayaExport.mll	?gn_RemoveDegenerateTris@@YAXPAVModel@@@Z	54,88,251,488,586,651,745	f08eb6a20d311f89428272755a6f2ac79b79ec0837143bf252ab1f9ccdd6cb8c
+W	LithMayaExport.mll	?gn_RemoveDuplicateVertices@@YAXPAVModel@@@Z	33,45,56,66,97,130,304+0,376	8d36be59152c8822539720f66e7541edee73aba0e1537c8b832d19ad4cafe8ae
 W	LithMayaExport.mll	?mod_StartChunk@@YAKPAVCAbstractIO@@PBDK@Z	67	43478c63617e415d1e79fc381a4963e96380fc6cc20d1bde6a3402b1ef677ee6
 W	LithMayaExport.mll	?model_AddFrameBounds@@YAXPAVModel@@PAVModelAnim@@KKMPAV?$_CVector@M@@2@Z	41,56	4d218afe0058676f7ec57e3355dc380e1ca500bd85b2a4f23b00417a63e7a7a1
 W	LithMayaExport.mll	?model_AddString@@YAPADPAVModel@@PBD@Z	97	5e0313a3fcc6f348b8d0382b8e8a761b0f71f136df0cb242b5a29b887705991c

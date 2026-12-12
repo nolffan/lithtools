@@ -35,23 +35,23 @@ they are re-implemented.
 | `lithrez.exe` | resource (.rez) packer, LithRez 1.00 | 121 / 122 | 21,652 / 22,326 bytes | `███████████████████░` 96.9% | 0 | 0 |
 | `TProcessor.exe` | DirectEngine world processor (1998, NOLF Tools 001) | 1,051 / 1,122 | 197,263 / 252,228 bytes | `███████████████░░░░░` 78.2% | 0 | 0 |
 | `LithExport.dll (AvP2)` | Softimage\|3D model exporter (AvP2 v1.0) | 1,371 / 1,374 | 156,417 / 156,434 bytes | `███████████████████░` 99.9% | 0 | 0 |
-| `LithExport.dll (NOLF)` | Softimage\|3D model exporter, debug build (NOLF Tools 001) | 1,852 / 1,857 | 257,080 / 257,907 bytes | `███████████████████░` 99.6% | 1 | 0 |
-| `LandExport.dll (AvP2)` | Softimage\|3D terrain exporter (AvP2 v1.0) | 494 / 561 | 81,961 / 95,070 bytes | `█████████████████░░░` 86.2% | 4 | 0 |
-| `LandExport.dll (NOLF)` | Softimage\|3D terrain exporter (NOLF Tools 001) | 499 / 559 | 84,208 / 94,699 bytes | `█████████████████░░░` 88.9% | 2 | 0 |
-| `LithMayaExport.mll` | Maya model exporter (1999, AvP2 v1.0) | 166 / 201 | 26,177 / 37,704 bytes | `█████████████░░░░░░░` 69.4% | 0 | 1 |
+| `LithExport.dll (NOLF)` | Softimage\|3D model exporter, debug build (NOLF Tools 001) | 1,852 / 1,856 | 257,080 / 257,541 bytes | `███████████████████░` 99.8% | 0 | 0 |
+| `LandExport.dll (AvP2)` | Softimage\|3D terrain exporter (AvP2 v1.0) | 494 / 557 | 81,961 / 95,064 bytes | `█████████████████░░░` 86.2% | 0 | 0 |
+| `LandExport.dll (NOLF)` | Softimage\|3D terrain exporter (NOLF Tools 001) | 499 / 557 | 84,208 / 94,693 bytes | `█████████████████░░░` 88.9% | 0 | 0 |
+| `LithMayaExport.mll` | Maya model exporter (1999, AvP2 v1.0) | 168 / 201 | 27,312 / 37,704 bytes | `██████████████░░░░░░` 72.4% | 0 | 0 |
 | `IMFLithDTX.dll` | Maya .dtx image plug-in (Update 2) | 131 / 186 | 19,243 / 19,893 bytes | `███████████████████░` 96.7% | 0 | 0 |
 | `MaxDTXLoader30.bmi` | 3ds Max .dtx bitmap loader for 3ds Max 3 (Update 2) | 149 / 219 | 19,478 / 20,233 bytes | `███████████████████░` 96.2% | 0 | 0 |
 | `MaxDTXLoader40.bmi` | 3ds Max .dtx bitmap loader for 3ds Max 4 (Update 2) | 153 / 226 | 19,762 / 20,534 bytes | `███████████████████░` 96.2% | 0 | 0 |
-| `MaxModelExport30.dle` | 3ds Max model exporter for 3ds Max 3 (Update 2) | 276 / 420 | 38,280 / 39,886 bytes | `███████████████████░` 95.9% | 0 | 2 |
-| `MaxModelExport40.dle` | 3ds Max model exporter for 3ds Max 4 (Update 2) | 284 / 428 | 41,859 / 43,465 bytes | `███████████████████░` 96.3% | 0 | 2 |
+| `MaxModelExport30.dle` | 3ds Max model exporter for 3ds Max 3 (Update 2) | 278 / 422 | 38,290 / 39,896 bytes | `███████████████████░` 95.9% | 0 | 0 |
+| `MaxModelExport40.dle` | 3ds Max model exporter for 3ds Max 4 (Update 2) | 286 / 430 | 41,869 / 43,475 bytes | `███████████████████░` 96.3% | 0 | 0 |
 | `MaxWorldExport30.dle` | 3ds Max world exporter for 3ds Max 3 (Update 2) | 298 / 475 | 58,604 / 67,673 bytes | `█████████████████░░░` 86.5% | 0 | 0 |
 | `MaxWorldExport40.dle` | 3ds Max world exporter for 3ds Max 4 (Update 2) | 305 / 482 | 59,004 / 68,024 bytes | `█████████████████░░░` 86.7% | 0 | 0 |
-| `MaxWorldImport30.dli` | 3ds Max world importer for 3ds Max 3 (Update 2) | 378 / 569 | 42,331 / 44,521 bytes | `███████████████████░` 95.0% | 0 | 2 |
-| `MaxWorldImport40.dli` | 3ds Max world importer for 3ds Max 4 (Update 2) | 384 / 575 | 42,484 / 44,674 bytes | `███████████████████░` 95.0% | 0 | 2 |
-| `MayaModelExport30.mll` | Maya model exporter for Maya 3 (Update 2) | 263 / 401 | 48,150 / 49,702 bytes | `███████████████████░` 96.8% | 0 | 2 |
-| `MayaModelExport40.mll` | Maya model exporter for Maya 4 (Update 2) | 263 / 401 | 48,150 / 49,702 bytes | `███████████████████░` 96.8% | 0 | 2 |
-| `MayaWorldExport30.mll` | Maya world exporter for Maya 3 (Update 2) | 501 / 707 | 113,227 / 115,652 bytes | `███████████████████░` 97.9% | 0 | 2 |
-| `MayaWorldExport40.mll` | Maya world exporter for Maya 4 (Update 2) | 501 / 707 | 113,227 / 115,652 bytes | `███████████████████░` 97.9% | 0 | 2 |
+| `MaxWorldImport30.dli` | 3ds Max world importer for 3ds Max 3 (Update 2) | 380 / 571 | 42,341 / 44,531 bytes | `███████████████████░` 95.0% | 0 | 0 |
+| `MaxWorldImport40.dli` | 3ds Max world importer for 3ds Max 4 (Update 2) | 386 / 577 | 42,494 / 44,684 bytes | `███████████████████░` 95.0% | 0 | 0 |
+| `MayaModelExport30.mll` | Maya model exporter for Maya 3 (Update 2) | 265 / 403 | 48,160 / 49,712 bytes | `███████████████████░` 96.8% | 0 | 0 |
+| `MayaModelExport40.mll` | Maya model exporter for Maya 4 (Update 2) | 265 / 403 | 48,160 / 49,712 bytes | `███████████████████░` 96.8% | 0 | 0 |
+| `MayaWorldExport30.mll` | Maya world exporter for Maya 3 (Update 2) | 503 / 709 | 113,237 / 115,662 bytes | `███████████████████░` 97.9% | 0 | 0 |
+| `MayaWorldExport40.mll` | Maya world exporter for Maya 4 (Update 2) | 503 / 709 | 113,237 / 115,662 bytes | `███████████████████░` 97.9% | 0 | 0 |
 | `DEdit.exe:rsrc` | world editor (Talon, Update 1/2): resources, not in the total | 224 / 224 resources | 289,504 / 289,504 bytes | `████████████████████` 100.0% | 0 | -- |
 | `ModelEdit.exe:rsrc` | model editor (Talon, Update 1/2): resources, not in the total | 86 / 86 resources | 197,632 / 197,632 bytes | `████████████████████` 100.0% | 0 | -- |
 | `Processor.exe (AvP2):rsrc` | world processor, AvP2 (v1.0): resources, not in the total | 7 / 7 resources | 4,754 / 4,754 bytes | `████████████████████` 100.0% | 0 | -- |
@@ -66,7 +66,7 @@ they are re-implemented.
 | `MaxWorldExport40.dle:rsrc` | 3ds Max world exporter for 3ds Max 4 (Update 2): resources, not in the total | 4 / 4 resources | 3,062 / 3,062 bytes | `████████████████████` 100.0% | 0 | -- |
 | `MaxWorldImport30.dli:rsrc` | 3ds Max world importer for 3ds Max 3 (Update 2): resources, not in the total | 4 / 4 resources | 2,266 / 2,266 bytes | `████████████████████` 100.0% | 0 | -- |
 | `MaxWorldImport40.dli:rsrc` | 3ds Max world importer for 3ds Max 4 (Update 2): resources, not in the total | 4 / 4 resources | 2,266 / 2,266 bytes | `████████████████████` 100.0% | 0 | -- |
-| **All** | | **17,934 / 21,453** | **2,613,261 / 3,160,979 bytes** | `████████████████░░░░` **82.6%** | **111** | **263** |
+| **All** | | **17,952 / 21,462** | **2,614,476 / 3,160,681 bytes** | `████████████████░░░░` **82.7%** | **104** | **246** |
 <!-- progress:end -->
 
 A function is *identical* when our object's code is the shipped code byte

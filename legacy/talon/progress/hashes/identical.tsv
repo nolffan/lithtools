@@ -8444,7 +8444,7 @@ C	LithMayaExport.mll	100016f0	141	expscene.obj:??0CExpScene@@QAE@XZ	3+4,9+4,17+4
 C	LithMayaExport.mll	10001780	106	expscene.obj:??1CExpScene@@QAE@XZ	3+4,9+4,17+4,39+4,53+4,73+4,98+4	fef67b84ce03a7af4a9e6d61850e7d11a6b289bcbd2b9568b4e5d472ff22b8a8
 C	LithMayaExport.mll	100017f0	111	expscene.obj:?Term@CExpScene@@QAEXXZ	44+4,76+4	088e08f7d914e9732692327c6ce45451a7af62a438d5e9c5e2725099bdf779e5
 C	LithMayaExport.mll	10001860	98	expscene.obj:?SetSize@?$CMoArray@PAVCExpTri@@VDefaultCache@@@@QAEHK@Z	11+4,57+4	74b4bf2c2239b075c760531b7c72542785e8371852bffecd36add7d333cd1787
-C	LithMayaExport.mll	100018d0	94	model.obj:?SetSize@?$CMoArray@VTransformMap@@VDefaultCache@@@@QAEHK@Z	11+4,56+4	bdb3985d86dac26091e6ac7e0369be0bd89f1b1f73a735b3d0e6dc8a1026be3f
+C	LithMayaExport.mll	100018d0	94	model_cleanup.obj:?SetSize@?$CMoArray@VModelVert@@VDefaultCache@@@@QAEHK@Z	11+4,56+4	bdb3985d86dac26091e6ac7e0369be0bd89f1b1f73a735b3d0e6dc8a1026be3f
 C	LithMayaExport.mll	10001930	129	expconvert.obj:?ConvertScene@@YAPAVModel@@PAVCExpScene@@H@Z	4+4,23+4,29+4,40+4,50+4,68+4,74+4,80+4,86+4,92+4,98+4,105+4	74755847a4386a809f6b9c5f1d424a6d0c44f102aaf714392e8ec3d1994e7546
 C	LithMayaExport.mll	100019c0	94	expconvert.obj:?ConvertNode@@YAXPAVCExpNode@@PAVModelNode@@@Z	11+4,35+4,71+4	21e453b996399925d95f906b78ecf526451bead8c7cc6a8987e179f5fd57145a
 C	LithMayaExport.mll	10001a20	117	expconvert.obj:?SetupDefVertices@@YAXPAVCExpNode@@PAVModelNode@@@Z	37+4,69+4	96cad3bf633859aa2f357086bb2b27c1a5d1cbde68114841c1c7cdb49fe478bf
@@ -8482,7 +8482,7 @@ C	LithMayaExport.mll	10003d80	50	model.obj:?FindTransformMapByOldIndex@@YAPAVTra
 C	LithMayaExport.mll	10003dc0	70	model.obj:?SetNodePointers@@YAXPAVModelNode@@PAVAnimNode@@@Z	44+4	4055cecbb8fb7627758dbe105afd7345f2f72b15e4a71290b127b086e424f49b
 C	LithMayaExport.mll	10003e10	74	model.obj:?RemoveRemovableNodes@Model@@QAEHXZ	39+4	4f6c89e5a3729e82510525140c7991eb72f4ae61f137b7b4a5045aa2fc95034c
 C	LithMayaExport.mll	10003e60	33	model.obj:??1?$CMoArray@VAnimKeyFrame@@VNoCache@@@@QAE@XZ	11+4	f4742f4c8775931b5c768d985aa39ddde9a99a47c4a2ecc27f2657415443f9d9
-C	LithMayaExport.mll	10003e90	39	model_cleanup.obj:??1VertPolyAdjacency_t@@QAE@XZ	11+4	f85768724a2b06152611f17066bd7e71b43707763b846c78f78b8e51bb380e73
+C	LithMayaExport.mll	10003e90	39	expscene.obj:??1VertPolyAdjacency_t@@QAE@XZ	11+4	f85768724a2b06152611f17066bd7e71b43707763b846c78f78b8e51bb380e73
 C	LithMayaExport.mll	10003ec0	65	model.obj:?SetSize@?$CMoArray@VAnimKeyFrame@@VNoCache@@@@QAEHK@Z	11+4,39+4	c4b5dce56bb633dc008dafba2fb5504a25bac9fc9ba69d28ec1b3853324ed669
 C	LithMayaExport.mll	10003f10	69	model.obj:?SetSize@?$CMoArray@PAVModelAnim@@VNoCache@@@@QAEHK@Z	11+4,40+4	df76a123e8813f3521d031a99886866f195b76ddfdd95c960b0eaad5a6665a88
 C	LithMayaExport.mll	10003f60	327	model.obj:?Insert@?$CMoArray@VTransformMap@@VDefaultCache@@@@QAEHKABVTransformMap@@@Z	41+4,194+4	de30a29fd2f23bb79b152f98ff85224b9422e99ad33da8a4e85368920bf13a2b
@@ -8491,6 +8491,7 @@ C	LithMayaExport.mll	10004120	165	model_cleanup.obj:?gn_GetTriUVs@@YAXAAV?$CMoAr
 C	LithMayaExport.mll	100041d0	605	model_cleanup.obj:?model_BuildVertexNormals@@YAXPAVModel@@@Z	3+4,9+4,17+4,50+4,72+4,77+4,91+4,155+4,186+4,217+4,279+4,288+4,294+4,329+4,353+4,365+4,448+4,461+4,481+4,486+4,492+4,500+4,506+4,513+4,564+4,573+4,579+4,597+4	636446e15fb1d0208f94f0c8a3dc163e4fe6571466c784df86021b361d636740
 C	LithMayaExport.mll	10004430	84	model_cleanup.obj:??0VertPolyAdjacency_t@@QAE@XZ	27+4,63+4	73194215524e410619940914b77ebd6dafadf155a0b993f9fb6c3feb9dfe3970
 C	LithMayaExport.mll	100045e0	28	model_cleanup.obj:?model_Unknown_100045e0@@YAXPAVModel@@@Z	7+4,13+4,19+4	66dd22ea3901c34f059d9088ce3808b720b603d87bb9a1641b10be14d4eeb157
+C	LithMayaExport.mll	10004600	829	model_cleanup.obj:?gn_RemoveDuplicateVertices@@YAXPAVModel@@@Z	3+4,9+4,17+4,33+4,45+4,56+4,66+4,97+4,130+4,304+4,376+4,495+4,603+4,615+4,622+4,677+4,701+4,807+4,821+4	8e9550f8ae6299015102e2f3c5968d98cd8ec201b5c37b9824e435fd93e0acb6
 C	LithMayaExport.mll	10004940	164	model_cleanup.obj:?gn_RemoveVertexRefs@@YAXKPAVModel@@@Z	-	1fb923f93bf8eb0248b2ca86df9ae1c7b3cc4191568dcb82adbc611a7b778b06
 C	LithMayaExport.mll	100049f0	146	model_cleanup.obj:?gn_ReplaceVertexRefs@@YAXKKPAVModel@@@Z	-	3542084b6a7fa3d861d2dc28739447a979d18f41dcea07d009fffb2195d669c1
 C	LithMayaExport.mll	10004a90	199	model_cleanup.obj:?gn_RemoveDefVertex@@YAXPAVModel@@K@Z	91+4,116+4	cc293073e0752dd17a21251decacdc30ae48712d95f4c2527ae4772421ebeeb3
@@ -8499,7 +8500,8 @@ C	LithMayaExport.mll	10004fc0	16	model_cleanup.obj:?Clear@?$CMoArray@VModelVert@
 C	LithMayaExport.mll	10004fd0	101	model_cleanup.obj:?SetSize@?$CMoArray@UModelTriUVs@@VDefaultCache@@@@QAEHK@Z	11+4,60+4	a98e84e965ed7dac3bd96f2225dfcf7b13f25eafd69b78b342cb4899dbeac974
 C	LithMayaExport.mll	10005040	94	model.obj:?SetSize@?$CMoArray@V?$_CVector@M@@VDefaultCache@@@@QAEHK@Z	11+4,56+4	bdb3985d86dac26091e6ac7e0369be0bd89f1b1f73a735b3d0e6dc8a1026be3f
 C	LithMayaExport.mll	100050a0	140	model_cleanup.obj:?Init@?$CMoArray@VModelTri@@VDefaultCache@@@@QAEHKK@Z	14+4,53+4,95+4	ca2d07a985e1d34e7df5090fb63af7253ff0abc8c90517f2254f0b91268287b4
-C	LithMayaExport.mll	10005270	23	animationbuilder.obj:?_InitArray@?$CMoArray@PAKVDefaultCache@@@@AAEXK@Z	-	3891e792293c8beef0fbc9372a36367a73d66eb53d923fd4cd22db59d456c8d8
+C	LithMayaExport.mll	10005130	306	model_cleanup.obj:?Remove@?$CMoArray@VModelTri@@VDefaultCache@@@@QAEXK@Z	51+4,197+4	b6741932073a460b270133255506603a721f98ead2241fd7f059719c6cfabcae
+C	LithMayaExport.mll	10005270	23	animationbuilder.obj:?_InitArray@?$CMoArray@VModelVert@@VDefaultCache@@@@AAEXK@Z	-	3891e792293c8beef0fbc9372a36367a73d66eb53d923fd4cd22db59d456c8d8
 C	LithMayaExport.mll	10005290	90	model_ops.obj:?CreateModel@@YAPAVModel@@XZ	3+4,9+4,17+4,28+4,54+4,65+4,82+4	71934c9a2771a2a2bf1a81bcecbc36465a6494d62195415a32a0b83acbf0c95c
 C	LithMayaExport.mll	100052f0	61	model_ops.obj:?DestroyModel@@YAXPAVModel@@@Z	14+4,20+4,28+4,41+4,46+4,52+4	9ac5d5e95457da1bfe2d87e904f1212a6e93d60b2c8d5c6f0e39b33c08dccd95
 C	LithMayaExport.mll	10005330	86	model_ops.obj:?model_TermNode@@YAXPAVModelNode@@@Z	17+4,52+4,76+4	8373e2dddf9dd9f0ed07dd3bc4e19c9b7a3e06d2ae7473a6e5adb158a54dda22
@@ -8566,8 +8568,8 @@ C	LithMayaExport.mll	10009250	435	animationbuilder.obj:?AddKeyTimes@CAnimationBu
 C	LithMayaExport.mll	10009410	803	animationbuilder.obj:?FindAnimCurve@CAnimationBuilder@@QAE?AVMObject@@V2@VMString@@PAVMStatus@@@Z	3+4,9+4,17+4,48+4,68+4,105+4,118+4,130+4,149+4,163+4,178+4,191+4,227+4,243+4,249+4,292+4,305+4,342+4,357+4,385+4,408+4,421+4,448+4,463+4,478+4,484+4,504+4,524+4,547+4,577+4,600+4,613+4,625+4,644+4,681+4,706+4,723+4,749+4,762+4,779+4	9da736d7d4f20bdba89759e1ccb69f76edb6de47e2704c0df2515392391ee532
 C	LithMayaExport.mll	10009740	12	animationbuilder.obj:??A?$CMoArray@PAVCExpAnim@@VDefaultCache@@@@QBEAAPAVCExpAnim@@K@Z	-	ad09b7da4d9eb9c08f5c1a1b1a728841aa9a79add752be59989d682de3b497bb
 C	LithMayaExport.mll	10009840	94	animationbuilder.obj:?Apply@?$_CMatrix@M@@QAEXAAV?$_CVector@M@@@Z	-	d9931c056bf40eb793072ccb5cc7ffbf250371251cf4d91b78d471e23ecc5a90
-C	LithMayaExport.mll	100098a0	211	animationbuilder.obj:?Insert@?$CMoArray@PAVModelTri@@VDefaultCache@@@@QAEHKABQAVModelTri@@@Z	38+4,123+4	adc434524603aced541c69a86055cd679b0797f5b1215bea0e156928717aa65b
-C	LithMayaExport.mll	10009980	28	model.obj:?_DeleteAndDestroyArray@?$CMoArray@VModelVert@@VDefaultCache@@@@AAEXXZ	7+4	4f818e6e7c8a6302c78a5e9536f878e6c3d68038bc64427a150cec5ce49def3c
+C	LithMayaExport.mll	100098a0	211	model_cleanup.obj:?Insert@?$CMoArray@PAVModelTri@@VDefaultCache@@@@QAEHKABQAVModelTri@@@Z	38+4,123+4	adc434524603aced541c69a86055cd679b0797f5b1215bea0e156928717aa65b
+C	LithMayaExport.mll	10009980	28	model_cleanup.obj:?_DeleteAndDestroyArray@?$CMoArray@VModelVert@@VDefaultCache@@@@AAEXXZ	7+4	4f818e6e7c8a6302c78a5e9536f878e6c3d68038bc64427a150cec5ce49def3c
 C	LithMayaExport.mll	100099a0	39	expscene.obj:?_AllocateTArray@?$CMoArray@VTransformMap@@VDefaultCache@@@@AAEPAVTransformMap@@K@Z	13+4	128d337f64abf97d8c8d45668359ec169635a974792ec1dfabe26cd16520f868
 C	LithMayaExport.mll	100099d0	9	geometrybuilder.obj:??0CGeometryBuilder@@QAE@XZ	4+4	cda72abcdbb1efdc80edc8549a889c40e93418986336d31914aa9a2d9e967cc7
 C	LithMayaExport.mll	100099e0	30	expscene.obj:??_GCExpNode@@UAEPAXI@Z	4+4,17+4	b40481af87cc4bcd23da7d559dd5ce54f616e2f51cadc2008081b4c4e057f65d
@@ -9124,6 +9126,7 @@ C	MaxModelExport30.dle	105bacf0	88	ltamgr(ltacompressedfile.obj):??0CLTACompress
 C	MaxModelExport30.dle	105bad50	86	ltamgr(ltacompressedfile.obj):??1CLTACompressedFile@@QAE@XZ	3+4,9+4,17+4,38+4,51+4,66+4,78+4	89b5424e0c70f5c8de147b9a6fbbabc00bc1a1e829106e706fa43b684ba163ee
 C	MaxModelExport30.dle	105badb0	272	ltamgr(ltacompressedfile.obj):?Open@CLTACompressedFile@@QAE_NPBDW4EOpenMode@CLTAFileBuffer@@I_N@Z	28+4,75+4,120+4,161+4,232+4	63144fcd69e286cd1d0f392154f580dce38fc47bc0e840d4f744554c975701c2
 C	MaxModelExport30.dle	105baec0	31	ltamgr(ltacompressedfile.obj):?Close@CLTACompressedFile@@QAE_NXZ	4+4,18+4,25+4	da28462b683fee08dd60d603e60ed9f892c7d118fa5a36b9def1392007f3c98d
+C	MaxModelExport30.dle	105baee0	5	ltamgr(ltacompressedfile.obj):?IsValid@CLTACompressedFile@@QBE_NXZ	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
 C	MaxModelExport30.dle	105baef0	5	ltamgr(ltacompressedfile.obj):?GetMode@CLTACompressedFile@@QBE?AW4EOpenMode@CLTAFileBuffer@@XZ	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
 C	MaxModelExport30.dle	105baf00	88	ltamgr(ltacompressedfile.obj):?WriteBlock@CLTACompressedFile@@QAE_NPBEI@Z	42+4	a578a30d771f2df70a894163c0a3b0a0df01b2afd1789049b34fe1c842aee02d
 C	MaxModelExport30.dle	105baf60	5	ltamgr(ltaconverter.obj):_$E2	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
@@ -9148,6 +9151,7 @@ C	MaxModelExport30.dle	105bb400	14	ltamgr(ltanodeiterator.obj):?FreeBlock@CLTADe
 C	MaxModelExport30.dle	105bb410	20	ltamgr(ltabitfile.obj):??0CLTABitFile@@QAE@XZ	4+4	f151380a6f9551917219633b778fbd69ceb90b0ab5ec9964e61e117fad2ed6d8
 C	MaxModelExport30.dle	105bb430	5	ltamgr(ltabitfile.obj):??1CLTABitFile@@QAE@XZ	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
 C	MaxModelExport30.dle	105bb440	63	ltamgr(ltabitfile.obj):?Open@CLTABitFile@@QAE_NPBDW4EOpenMode@CLTAFileBuffer@@I_N@Z	35+4	1c08ca429e9b9488d0f5434ed2efdc3e50a8dafd53da0eb1d3f3c545dad893eb
+C	MaxModelExport30.dle	105bb480	5	ltamgr(ltabitfile.obj):?IsValid@CLTABitFile@@QBE_NXZ	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
 C	MaxModelExport30.dle	105bb490	5	ltamgr(ltabitfile.obj):?GetMode@CLTABitFile@@QBE?AW4EOpenMode@CLTAFileBuffer@@XZ	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
 C	MaxModelExport30.dle	105bb4a0	5	ltamgr(ltafile.obj):_$E2	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
 C	MaxModelExport30.dle	105bb4b0	23	ltamgr(ltafile.obj):_$E1	2+4,12+4,18+4	b8800e3db935d5412783ac3a3bcf9ece9dbe0130175d8830035b6ee4f6d5f2f5
@@ -9413,6 +9417,7 @@ C	MaxModelExport40.dle	105bbb40	88	ltamgr(ltacompressedfile.obj):??0CLTACompress
 C	MaxModelExport40.dle	105bbba0	86	ltamgr(ltacompressedfile.obj):??1CLTACompressedFile@@QAE@XZ	3+4,9+4,17+4,38+4,51+4,66+4,78+4	89b5424e0c70f5c8de147b9a6fbbabc00bc1a1e829106e706fa43b684ba163ee
 C	MaxModelExport40.dle	105bbc00	272	ltamgr(ltacompressedfile.obj):?Open@CLTACompressedFile@@QAE_NPBDW4EOpenMode@CLTAFileBuffer@@I_N@Z	28+4,75+4,120+4,161+4,232+4	63144fcd69e286cd1d0f392154f580dce38fc47bc0e840d4f744554c975701c2
 C	MaxModelExport40.dle	105bbd10	31	ltamgr(ltacompressedfile.obj):?Close@CLTACompressedFile@@QAE_NXZ	4+4,18+4,25+4	da28462b683fee08dd60d603e60ed9f892c7d118fa5a36b9def1392007f3c98d
+C	MaxModelExport40.dle	105bbd30	5	ltamgr(ltacompressedfile.obj):?IsValid@CLTACompressedFile@@QBE_NXZ	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
 C	MaxModelExport40.dle	105bbd40	5	ltamgr(ltacompressedfile.obj):?GetMode@CLTACompressedFile@@QBE?AW4EOpenMode@CLTAFileBuffer@@XZ	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
 C	MaxModelExport40.dle	105bbd50	88	ltamgr(ltacompressedfile.obj):?WriteBlock@CLTACompressedFile@@QAE_NPBEI@Z	42+4	a578a30d771f2df70a894163c0a3b0a0df01b2afd1789049b34fe1c842aee02d
 C	MaxModelExport40.dle	105bbdb0	5	ltamgr(ltaconverter.obj):_$E2	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
@@ -9437,6 +9442,7 @@ C	MaxModelExport40.dle	105bc250	14	ltamgr(ltanodeiterator.obj):?FreeBlock@CLTADe
 C	MaxModelExport40.dle	105bc260	20	ltamgr(ltabitfile.obj):??0CLTABitFile@@QAE@XZ	4+4	f151380a6f9551917219633b778fbd69ceb90b0ab5ec9964e61e117fad2ed6d8
 C	MaxModelExport40.dle	105bc280	5	ltamgr(ltabitfile.obj):??1CLTABitFile@@QAE@XZ	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
 C	MaxModelExport40.dle	105bc290	63	ltamgr(ltabitfile.obj):?Open@CLTABitFile@@QAE_NPBDW4EOpenMode@CLTAFileBuffer@@I_N@Z	35+4	1c08ca429e9b9488d0f5434ed2efdc3e50a8dafd53da0eb1d3f3c545dad893eb
+C	MaxModelExport40.dle	105bc2d0	5	ltamgr(ltabitfile.obj):?IsValid@CLTABitFile@@QBE_NXZ	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
 C	MaxModelExport40.dle	105bc2e0	5	ltamgr(ltabitfile.obj):?GetMode@CLTABitFile@@QBE?AW4EOpenMode@CLTAFileBuffer@@XZ	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
 C	MaxModelExport40.dle	105bc2f0	5	ltamgr(ltafile.obj):_$E2	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
 C	MaxModelExport40.dle	105bc300	23	ltamgr(ltafile.obj):_$E1	2+4,12+4,18+4	b8800e3db935d5412783ac3a3bcf9ece9dbe0130175d8830035b6ee4f6d5f2f5
@@ -10421,6 +10427,7 @@ C	MaxWorldImport30.dli	1000c440	88	ltamgr(ltacompressedfile.obj):??0CLTACompress
 C	MaxWorldImport30.dli	1000c4a0	86	ltamgr(ltacompressedfile.obj):??1CLTACompressedFile@@QAE@XZ	3+4,9+4,17+4,38+4,51+4,66+4,78+4	89b5424e0c70f5c8de147b9a6fbbabc00bc1a1e829106e706fa43b684ba163ee
 C	MaxWorldImport30.dli	1000c500	272	ltamgr(ltacompressedfile.obj):?Open@CLTACompressedFile@@QAE_NPBDW4EOpenMode@CLTAFileBuffer@@I_N@Z	28+4,75+4,120+4,161+4,232+4	63144fcd69e286cd1d0f392154f580dce38fc47bc0e840d4f744554c975701c2
 C	MaxWorldImport30.dli	1000c610	31	ltamgr(ltacompressedfile.obj):?Close@CLTACompressedFile@@QAE_NXZ	4+4,18+4,25+4	da28462b683fee08dd60d603e60ed9f892c7d118fa5a36b9def1392007f3c98d
+C	MaxWorldImport30.dli	1000c630	5	ltamgr(ltacompressedfile.obj):?IsValid@CLTACompressedFile@@QBE_NXZ	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
 C	MaxWorldImport30.dli	1000c640	5	ltamgr(ltacompressedfile.obj):?GetMode@CLTACompressedFile@@QBE?AW4EOpenMode@CLTAFileBuffer@@XZ	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
 C	MaxWorldImport30.dli	1000c650	569	ltamgr(ltacompressedfile.obj):?ReadByte@CLTACompressedFile@@QAE_NAAE@Z	40+4,141+4,264+4,476+4	1e6508e3218bfdce776be59e3e19066962eef0fa3e92d61584ecb796aaccc765
 C	MaxWorldImport30.dli	1000c8a0	23	dllmain.obj:_$E512	2+4,12+4,18+4	b8800e3db935d5412783ac3a3bcf9ece9dbe0130175d8830035b6ee4f6d5f2f5
@@ -10433,6 +10440,7 @@ C	MaxWorldImport30.dli	1000c9c0	31	ltamgr(ltanodebuilder.obj):_$E19	2+4,12+4,22+
 C	MaxWorldImport30.dli	1000ca40	20	ltamgr(ltabitfile.obj):??0CLTABitFile@@QAE@XZ	4+4	f151380a6f9551917219633b778fbd69ceb90b0ab5ec9964e61e117fad2ed6d8
 C	MaxWorldImport30.dli	1000ca60	5	ltamgr(ltabitfile.obj):??1CLTABitFile@@QAE@XZ	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
 C	MaxWorldImport30.dli	1000ca70	63	ltamgr(ltabitfile.obj):?Open@CLTABitFile@@QAE_NPBDW4EOpenMode@CLTAFileBuffer@@I_N@Z	35+4	1c08ca429e9b9488d0f5434ed2efdc3e50a8dafd53da0eb1d3f3c545dad893eb
+C	MaxWorldImport30.dli	1000cab0	5	ltamgr(ltabitfile.obj):?IsValid@CLTABitFile@@QBE_NXZ	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
 C	MaxWorldImport30.dli	1000cac0	5	ltamgr(ltabitfile.obj):?GetMode@CLTABitFile@@QBE?AW4EOpenMode@CLTAFileBuffer@@XZ	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
 C	MaxWorldImport30.dli	1000cad0	5	ltamgr(ltafile.obj):_$E2	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
 C	MaxWorldImport30.dli	1000cae0	23	ltamgr(ltafile.obj):_$E1	2+4,12+4,18+4	b8800e3db935d5412783ac3a3bcf9ece9dbe0130175d8830035b6ee4f6d5f2f5
@@ -10808,6 +10816,7 @@ C	MaxWorldImport40.dli	1000c500	88	ltamgr(ltacompressedfile.obj):??0CLTACompress
 C	MaxWorldImport40.dli	1000c560	86	ltamgr(ltacompressedfile.obj):??1CLTACompressedFile@@QAE@XZ	3+4,9+4,17+4,38+4,51+4,66+4,78+4	89b5424e0c70f5c8de147b9a6fbbabc00bc1a1e829106e706fa43b684ba163ee
 C	MaxWorldImport40.dli	1000c5c0	272	ltamgr(ltacompressedfile.obj):?Open@CLTACompressedFile@@QAE_NPBDW4EOpenMode@CLTAFileBuffer@@I_N@Z	28+4,75+4,120+4,161+4,232+4	63144fcd69e286cd1d0f392154f580dce38fc47bc0e840d4f744554c975701c2
 C	MaxWorldImport40.dli	1000c6d0	31	ltamgr(ltacompressedfile.obj):?Close@CLTACompressedFile@@QAE_NXZ	4+4,18+4,25+4	da28462b683fee08dd60d603e60ed9f892c7d118fa5a36b9def1392007f3c98d
+C	MaxWorldImport40.dli	1000c6f0	5	ltamgr(ltacompressedfile.obj):?IsValid@CLTACompressedFile@@QBE_NXZ	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
 C	MaxWorldImport40.dli	1000c700	5	ltamgr(ltacompressedfile.obj):?GetMode@CLTACompressedFile@@QBE?AW4EOpenMode@CLTAFileBuffer@@XZ	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
 C	MaxWorldImport40.dli	1000c710	569	ltamgr(ltacompressedfile.obj):?ReadByte@CLTACompressedFile@@QAE_NAAE@Z	40+4,141+4,264+4,476+4	1e6508e3218bfdce776be59e3e19066962eef0fa3e92d61584ecb796aaccc765
 C	MaxWorldImport40.dli	1000c960	23	dllmain.obj:_$E529	2+4,12+4,18+4	b8800e3db935d5412783ac3a3bcf9ece9dbe0130175d8830035b6ee4f6d5f2f5
@@ -10820,6 +10829,7 @@ C	MaxWorldImport40.dli	1000ca80	31	ltamgr(ltanodebuilder.obj):_$E19	2+4,12+4,22+
 C	MaxWorldImport40.dli	1000cb00	20	ltamgr(ltabitfile.obj):??0CLTABitFile@@QAE@XZ	4+4	f151380a6f9551917219633b778fbd69ceb90b0ab5ec9964e61e117fad2ed6d8
 C	MaxWorldImport40.dli	1000cb20	5	ltamgr(ltabitfile.obj):??1CLTABitFile@@QAE@XZ	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
 C	MaxWorldImport40.dli	1000cb30	63	ltamgr(ltabitfile.obj):?Open@CLTABitFile@@QAE_NPBDW4EOpenMode@CLTAFileBuffer@@I_N@Z	35+4	1c08ca429e9b9488d0f5434ed2efdc3e50a8dafd53da0eb1d3f3c545dad893eb
+C	MaxWorldImport40.dli	1000cb70	5	ltamgr(ltabitfile.obj):?IsValid@CLTABitFile@@QBE_NXZ	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
 C	MaxWorldImport40.dli	1000cb80	5	ltamgr(ltabitfile.obj):?GetMode@CLTABitFile@@QBE?AW4EOpenMode@CLTAFileBuffer@@XZ	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
 C	MaxWorldImport40.dli	1000cb90	5	ltamgr(ltabitfile.obj):?Close@CLTABitFile@@QAE_NXZ	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
 C	MaxWorldImport40.dli	1000cba0	5	ltamgr(ltafilebuffer.obj):_$E2	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
@@ -11062,6 +11072,7 @@ C	MayaModelExport30.mll	1000d280	88	ltamgr(ltacompressedfile.obj):??0CLTACompres
 C	MayaModelExport30.mll	1000d2e0	86	ltamgr(ltacompressedfile.obj):??1CLTACompressedFile@@QAE@XZ	3+4,9+4,17+4,38+4,51+4,66+4,78+4	89b5424e0c70f5c8de147b9a6fbbabc00bc1a1e829106e706fa43b684ba163ee
 C	MayaModelExport30.mll	1000d340	272	ltamgr(ltacompressedfile.obj):?Open@CLTACompressedFile@@QAE_NPBDW4EOpenMode@CLTAFileBuffer@@I_N@Z	28+4,75+4,120+4,161+4,232+4	63144fcd69e286cd1d0f392154f580dce38fc47bc0e840d4f744554c975701c2
 C	MayaModelExport30.mll	1000d450	31	ltamgr(ltacompressedfile.obj):?Close@CLTACompressedFile@@QAE_NXZ	4+4,18+4,25+4	da28462b683fee08dd60d603e60ed9f892c7d118fa5a36b9def1392007f3c98d
+C	MayaModelExport30.mll	1000d470	5	ltamgr(ltacompressedfile.obj):?IsValid@CLTACompressedFile@@QBE_NXZ	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
 C	MayaModelExport30.mll	1000d480	5	ltamgr(ltacompressedfile.obj):?GetMode@CLTACompressedFile@@QBE?AW4EOpenMode@CLTAFileBuffer@@XZ	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
 C	MayaModelExport30.mll	1000d490	88	ltamgr(ltacompressedfile.obj):?WriteBlock@CLTACompressedFile@@QAE_NPBEI@Z	42+4	a578a30d771f2df70a894163c0a3b0a0df01b2afd1789049b34fe1c842aee02d
 C	MayaModelExport30.mll	1000d4f0	5	ltamgr(ltaconverter.obj):_$E2	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
@@ -11085,6 +11096,7 @@ C	MayaModelExport30.mll	1000d990	14	ltamgr(ltanodeiterator.obj):?FreeBlock@CLTAD
 C	MayaModelExport30.mll	1000d9a0	20	ltamgr(ltabitfile.obj):??0CLTABitFile@@QAE@XZ	4+4	f151380a6f9551917219633b778fbd69ceb90b0ab5ec9964e61e117fad2ed6d8
 C	MayaModelExport30.mll	1000d9c0	5	ltamgr(ltabitfile.obj):??1CLTABitFile@@QAE@XZ	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
 C	MayaModelExport30.mll	1000d9d0	63	ltamgr(ltabitfile.obj):?Open@CLTABitFile@@QAE_NPBDW4EOpenMode@CLTAFileBuffer@@I_N@Z	35+4	1c08ca429e9b9488d0f5434ed2efdc3e50a8dafd53da0eb1d3f3c545dad893eb
+C	MayaModelExport30.mll	1000da10	5	ltamgr(ltabitfile.obj):?IsValid@CLTABitFile@@QBE_NXZ	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
 C	MayaModelExport30.mll	1000da20	5	ltamgr(ltabitfile.obj):?GetMode@CLTABitFile@@QBE?AW4EOpenMode@CLTAFileBuffer@@XZ	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
 C	MayaModelExport30.mll	1000da30	5	ltamgr(ltafile.obj):_$E2	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
 C	MayaModelExport30.mll	1000da40	23	ltamgr(ltafile.obj):_$E1	2+4,12+4,18+4	b8800e3db935d5412783ac3a3bcf9ece9dbe0130175d8830035b6ee4f6d5f2f5
@@ -11325,6 +11337,7 @@ C	MayaModelExport40.mll	1000d280	88	ltamgr(ltacompressedfile.obj):??0CLTACompres
 C	MayaModelExport40.mll	1000d2e0	86	ltamgr(ltacompressedfile.obj):??1CLTACompressedFile@@QAE@XZ	3+4,9+4,17+4,38+4,51+4,66+4,78+4	89b5424e0c70f5c8de147b9a6fbbabc00bc1a1e829106e706fa43b684ba163ee
 C	MayaModelExport40.mll	1000d340	272	ltamgr(ltacompressedfile.obj):?Open@CLTACompressedFile@@QAE_NPBDW4EOpenMode@CLTAFileBuffer@@I_N@Z	28+4,75+4,120+4,161+4,232+4	63144fcd69e286cd1d0f392154f580dce38fc47bc0e840d4f744554c975701c2
 C	MayaModelExport40.mll	1000d450	31	ltamgr(ltacompressedfile.obj):?Close@CLTACompressedFile@@QAE_NXZ	4+4,18+4,25+4	da28462b683fee08dd60d603e60ed9f892c7d118fa5a36b9def1392007f3c98d
+C	MayaModelExport40.mll	1000d470	5	ltamgr(ltacompressedfile.obj):?IsValid@CLTACompressedFile@@QBE_NXZ	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
 C	MayaModelExport40.mll	1000d480	5	ltamgr(ltacompressedfile.obj):?GetMode@CLTACompressedFile@@QBE?AW4EOpenMode@CLTAFileBuffer@@XZ	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
 C	MayaModelExport40.mll	1000d490	88	ltamgr(ltacompressedfile.obj):?WriteBlock@CLTACompressedFile@@QAE_NPBEI@Z	42+4	a578a30d771f2df70a894163c0a3b0a0df01b2afd1789049b34fe1c842aee02d
 C	MayaModelExport40.mll	1000d4f0	5	ltamgr(ltaconverter.obj):_$E2	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
@@ -11348,6 +11361,7 @@ C	MayaModelExport40.mll	1000d990	14	ltamgr(ltanodeiterator.obj):?FreeBlock@CLTAD
 C	MayaModelExport40.mll	1000d9a0	20	ltamgr(ltabitfile.obj):??0CLTABitFile@@QAE@XZ	4+4	f151380a6f9551917219633b778fbd69ceb90b0ab5ec9964e61e117fad2ed6d8
 C	MayaModelExport40.mll	1000d9c0	5	ltamgr(ltabitfile.obj):??1CLTABitFile@@QAE@XZ	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
 C	MayaModelExport40.mll	1000d9d0	63	ltamgr(ltabitfile.obj):?Open@CLTABitFile@@QAE_NPBDW4EOpenMode@CLTAFileBuffer@@I_N@Z	35+4	1c08ca429e9b9488d0f5434ed2efdc3e50a8dafd53da0eb1d3f3c545dad893eb
+C	MayaModelExport40.mll	1000da10	5	ltamgr(ltabitfile.obj):?IsValid@CLTABitFile@@QBE_NXZ	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
 C	MayaModelExport40.mll	1000da20	5	ltamgr(ltabitfile.obj):?GetMode@CLTABitFile@@QBE?AW4EOpenMode@CLTAFileBuffer@@XZ	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
 C	MayaModelExport40.mll	1000da30	5	ltamgr(ltafile.obj):_$E2	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
 C	MayaModelExport40.mll	1000da40	23	ltamgr(ltafile.obj):_$E1	2+4,12+4,18+4	b8800e3db935d5412783ac3a3bcf9ece9dbe0130175d8830035b6ee4f6d5f2f5
@@ -11852,6 +11866,7 @@ C	MayaWorldExport30.mll	1001e2d0	88	ltamgr(ltacompressedfile.obj):??0CLTACompres
 C	MayaWorldExport30.mll	1001e330	86	ltamgr(ltacompressedfile.obj):??1CLTACompressedFile@@QAE@XZ	3+4,9+4,17+4,38+4,51+4,66+4,78+4	89b5424e0c70f5c8de147b9a6fbbabc00bc1a1e829106e706fa43b684ba163ee
 C	MayaWorldExport30.mll	1001e390	272	ltamgr(ltacompressedfile.obj):?Open@CLTACompressedFile@@QAE_NPBDW4EOpenMode@CLTAFileBuffer@@I_N@Z	28+4,75+4,120+4,161+4,232+4	63144fcd69e286cd1d0f392154f580dce38fc47bc0e840d4f744554c975701c2
 C	MayaWorldExport30.mll	1001e4a0	31	ltamgr(ltacompressedfile.obj):?Close@CLTACompressedFile@@QAE_NXZ	4+4,18+4,25+4	da28462b683fee08dd60d603e60ed9f892c7d118fa5a36b9def1392007f3c98d
+C	MayaWorldExport30.mll	1001e4c0	5	ltamgr(ltacompressedfile.obj):?IsValid@CLTACompressedFile@@QBE_NXZ	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
 C	MayaWorldExport30.mll	1001e4d0	5	ltamgr(ltacompressedfile.obj):?GetMode@CLTACompressedFile@@QBE?AW4EOpenMode@CLTAFileBuffer@@XZ	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
 C	MayaWorldExport30.mll	1001e4e0	88	ltamgr(ltacompressedfile.obj):?WriteBlock@CLTACompressedFile@@QAE_NPBEI@Z	42+4	a578a30d771f2df70a894163c0a3b0a0df01b2afd1789049b34fe1c842aee02d
 C	MayaWorldExport30.mll	1001e540	569	ltamgr(ltacompressedfile.obj):?ReadByte@CLTACompressedFile@@QAE_NAAE@Z	40+4,141+4,264+4,476+4	1e6508e3218bfdce776be59e3e19066962eef0fa3e92d61584ecb796aaccc765
@@ -11866,6 +11881,7 @@ C	MayaWorldExport30.mll	1001e8b0	31	ltamgr(ltanodeiterator.obj):_$E19	2+4,12+4,2
 C	MayaWorldExport30.mll	1001e930	20	ltamgr(ltabitfile.obj):??0CLTABitFile@@QAE@XZ	4+4	f151380a6f9551917219633b778fbd69ceb90b0ab5ec9964e61e117fad2ed6d8
 C	MayaWorldExport30.mll	1001e950	5	ltamgr(ltabitfile.obj):??1CLTABitFile@@QAE@XZ	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
 C	MayaWorldExport30.mll	1001e960	63	ltamgr(ltabitfile.obj):?Open@CLTABitFile@@QAE_NPBDW4EOpenMode@CLTAFileBuffer@@I_N@Z	35+4	1c08ca429e9b9488d0f5434ed2efdc3e50a8dafd53da0eb1d3f3c545dad893eb
+C	MayaWorldExport30.mll	1001e9a0	5	ltamgr(ltabitfile.obj):?IsValid@CLTABitFile@@QBE_NXZ	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
 C	MayaWorldExport30.mll	1001e9b0	5	ltamgr(ltabitfile.obj):?GetMode@CLTABitFile@@QBE?AW4EOpenMode@CLTAFileBuffer@@XZ	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
 C	MayaWorldExport30.mll	1001e9c0	5	ltamgr(ltafile.obj):_$E2	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
 C	MayaWorldExport30.mll	1001e9d0	23	ltamgr(ltafile.obj):_$E1	2+4,12+4,18+4	b8800e3db935d5412783ac3a3bcf9ece9dbe0130175d8830035b6ee4f6d5f2f5
@@ -12353,6 +12369,7 @@ C	MayaWorldExport40.mll	1001e2d0	88	ltamgr(ltacompressedfile.obj):??0CLTACompres
 C	MayaWorldExport40.mll	1001e330	86	ltamgr(ltacompressedfile.obj):??1CLTACompressedFile@@QAE@XZ	3+4,9+4,17+4,38+4,51+4,66+4,78+4	89b5424e0c70f5c8de147b9a6fbbabc00bc1a1e829106e706fa43b684ba163ee
 C	MayaWorldExport40.mll	1001e390	272	ltamgr(ltacompressedfile.obj):?Open@CLTACompressedFile@@QAE_NPBDW4EOpenMode@CLTAFileBuffer@@I_N@Z	28+4,75+4,120+4,161+4,232+4	63144fcd69e286cd1d0f392154f580dce38fc47bc0e840d4f744554c975701c2
 C	MayaWorldExport40.mll	1001e4a0	31	ltamgr(ltacompressedfile.obj):?Close@CLTACompressedFile@@QAE_NXZ	4+4,18+4,25+4	da28462b683fee08dd60d603e60ed9f892c7d118fa5a36b9def1392007f3c98d
+C	MayaWorldExport40.mll	1001e4c0	5	ltamgr(ltacompressedfile.obj):?IsValid@CLTACompressedFile@@QBE_NXZ	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
 C	MayaWorldExport40.mll	1001e4d0	5	ltamgr(ltacompressedfile.obj):?GetMode@CLTACompressedFile@@QBE?AW4EOpenMode@CLTAFileBuffer@@XZ	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
 C	MayaWorldExport40.mll	1001e4e0	88	ltamgr(ltacompressedfile.obj):?WriteBlock@CLTACompressedFile@@QAE_NPBEI@Z	42+4	a578a30d771f2df70a894163c0a3b0a0df01b2afd1789049b34fe1c842aee02d
 C	MayaWorldExport40.mll	1001e540	569	ltamgr(ltacompressedfile.obj):?ReadByte@CLTACompressedFile@@QAE_NAAE@Z	40+4,141+4,264+4,476+4	1e6508e3218bfdce776be59e3e19066962eef0fa3e92d61584ecb796aaccc765
@@ -12367,6 +12384,7 @@ C	MayaWorldExport40.mll	1001e8b0	31	ltamgr(ltanodeiterator.obj):_$E19	2+4,12+4,2
 C	MayaWorldExport40.mll	1001e930	20	ltamgr(ltabitfile.obj):??0CLTABitFile@@QAE@XZ	4+4	f151380a6f9551917219633b778fbd69ceb90b0ab5ec9964e61e117fad2ed6d8
 C	MayaWorldExport40.mll	1001e950	5	ltamgr(ltabitfile.obj):??1CLTABitFile@@QAE@XZ	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
 C	MayaWorldExport40.mll	1001e960	63	ltamgr(ltabitfile.obj):?Open@CLTABitFile@@QAE_NPBDW4EOpenMode@CLTAFileBuffer@@I_N@Z	35+4	1c08ca429e9b9488d0f5434ed2efdc3e50a8dafd53da0eb1d3f3c545dad893eb
+C	MayaWorldExport40.mll	1001e9a0	5	ltamgr(ltabitfile.obj):?IsValid@CLTABitFile@@QBE_NXZ	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
 C	MayaWorldExport40.mll	1001e9b0	5	ltamgr(ltabitfile.obj):?GetMode@CLTABitFile@@QBE?AW4EOpenMode@CLTAFileBuffer@@XZ	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
 C	MayaWorldExport40.mll	1001e9c0	5	ltamgr(ltafile.obj):_$E2	1+4	e8ebd827d1f36d7cfa5e5220610aa6370284d1589989363f48ac40166362d449
 C	MayaWorldExport40.mll	1001e9d0	23	ltamgr(ltafile.obj):_$E1	2+4,12+4,18+4	b8800e3db935d5412783ac3a3bcf9ece9dbe0130175d8830035b6ee4f6d5f2f5

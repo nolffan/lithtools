@@ -65,9 +65,9 @@
   },
   "LithMayaExport.mll": {
    "cmd": "3ec77a7b6800c83be4e35375f21d0470eea582aea5b6c40b7b91f56475e4abc8",
-   "image": "2da71223d6a1818f023be850de2ab82798e3d9b5eef1531b1ca5855a1b79e088",
+   "image": "027e4a49decda6f444bce2e53adf4486873717e59787e4b91ac2db0bbea6d7cf",
    "link_command": "cd src/LT2/tools/LithMayaExport && { printf '%s\\n' 'Foundation.lib' 'OpenMaya.lib' 'kernel32.lib' '/nologo' '/dll' '/machine:I386' '/libpath:t:\\maya-1.0-devkit\\lib' '/nodefaultlib:\\proj\\libs\\release\\StdLithMFC.lib' '/nodefaultlib:\\proj\\libs\\release\\StdLith.lib' '/nodefaultlib:\\proj\\libs\\release\\zlib.lib' '/nodefaultlib:\\Proj\\Libs\\Release\\lith.lib' '/nodefaultlib:\\proj\\libs\\release\\regmgr.lib' '/out:..\\..\\built\\Release\\tools\\LithMayaExport\\LithMayaExport.mll' '/map:s:\\LT2\\built\\Release\\tools\\LithMayaExport\\LithMayaExport.map' '..\\..\\built\\Release\\tools\\LithMayaExport\\exportutils.obj' '..\\..\\built\\Release\\tools\\LithMayaExport\\ExpScene.obj' '..\\..\\built\\Release\\tools\\LithMayaExport\\ExpConvert.obj' '..\\..\\built\\Release\\tools\\LithMayaExport\\model.obj' '..\\..\\built\\Release\\tools\\LithMayaExport\\model_cleanup.obj' '..\\..\\built\\Release\\tools\\LithMayaExport\\model_ops.obj' '..\\..\\built\\Release\\tools\\LithMayaExport\\modelcallbacks.obj' '..\\..\\built\\Release\\tools\\LithMayaExport\\simple_dalloc.obj' '..\\..\\built\\Release\\tools\\LithMayaExport\\AbcTranslator.obj' '..\\..\\built\\Release\\tools\\LithMayaExport\\AnimationBuilder.obj' '..\\..\\built\\Release\\tools\\LithMayaExport\\GeometryBuilder.obj' '..\\..\\built\\Release\\tools\\LithMayaExport\\PluginMain.obj' '..\\..\\lithshared\\built\\ReleaseSoft\\Lib_StdLith\\Lib_StdLith.lib' > /repo/src/LT2/built/Release/tools/LithMayaExport/LithMayaExport.mll.rsp; } && WINEPREFIX=/repo/.wine/drives WINEPATH='t:\\msvc-6.00-8168\\BIN' INCLUDE='t:\\msvc-6.00-8168\\INCLUDE;t:\\msvc-6.00-8168\\MFC\\INCLUDE' LIB='t:\\msvc-6.00-8168\\LIB;t:\\msvc-6.00-8168\\MFC\\LIB' wine /ext/toolchains/msvc-6.00-8168/BIN/link.exe '@s:\\LT2\\built\\Release\\tools\\LithMayaExport\\LithMayaExport.mll.rsp'",
-   "map": "75da5d12d3417be88d52e653a0a59bfcbcc9700106a262cdd60aea28d0f82840",
+   "map": "c58d9aeac6c649080d8790762882b4643684e08225c6cbe0337c86daa5dbd6db",
    "rsp": "a8954ee13161750186736858b575ed87b281768e25b32f80ab705be751717775"
   },
   "MaxDTXLoader30.bmi": {
@@ -270,8 +270,11 @@
  "config": {
   "progress/DEdit-screen-exclude.csv": "3033b9f066bdad52b06e2f2036ef652e79348a628a0bc1fac464f59e41dce4f0",
   "progress/DEdit_map.md": "8b71fadd6cbb28563c22635d886a845942390d311cd6b5b5b3d70ef30a560bf4",
-  "progress/LandExport_map.md": "c9e150d462657ecfddc765e94f14c781959f8da82f271c057a2516194984f13f",
+  "progress/LandExport-avp2-screen-exclude.csv": "24b6289cdd0f5f0e5c429a0c9b33d197c60cd4896a9759cab39bc5dd0d178f5a",
+  "progress/LandExport-nolf-screen-exclude.csv": "1562e2091677547a6de52e848d0b84045ae146103ff947759af227d46a6e9157",
+  "progress/LandExport_map.md": "9fd9a32cfb15334d4c708e5c3da6fe341b02f8145502b4e2b2b3b36ba8d2d766",
   "progress/LithExport-avp2_map.md": "273919991a64456d452d48a4f3bd71f4a8406519a901c12b90f35101295be54f",
+  "progress/LithExport-nolf-screen-exclude.csv": "91e4f02d4990634180dfc14a3da1a379f474a380b3758967225944a90601e27a",
   "progress/LithExport-nolf_map.md": "8e5fe635cbaf706d8f95c95a2562afbe9b9057ff0b84900658916442485dc0dd",
   "progress/LithMayaExport_map.md": "be21aab6dc2a351d274b120af218852055bdff8dc6f2dd2703c02e8241785998",
   "progress/MaxDTXLoader30-screen-exclude.csv": "75026a650fc8f7a7ddc0e9f2a8cfe1357d834a606a6fc0b9700d0e31a67887fd",
@@ -296,7 +299,7 @@
   "progress/TProcessor_map.md": "03f89e6176af71b79a26174a9b448bda7a6742c73ad15e5e6ecf44e16d227b13",
   "progress/corrections.txt": "64c7b18c9e8110fc35ed05a6929aed623d0cb011f65f2d8479941c35e00c4152",
   "progress/data-known.txt": "0ba1ad60f9249b1ed817c8f6965e98ed29b1c0aee5b94e51f5b30906b09ddda5",
-  "progress/extent-splits.csv": "4e81b3cd6da708c59398ad861b194b280ba3dd8f2c5a98c05441426689399a9c",
+  "progress/extent-splits.csv": "107011509b219720049110f510c67b707f886522dddc0b444ed709a6a5bdb4f0",
   "progress/lithrez-screen-exclude.csv": "4ffd5cd416d3b89929445f85d2ba0ebeef5e01fe4bb415c8419751268cbbd036",
   "progress/reference.sha256": "9c4638b4135965bfcad9e4a91f214bdc832e136ed53f94a6757fc63853f36fc3",
   "progress/targets.py": "e3f91cdc5381d3e4a41dc3546f4217ea660aa802de36dba7f3ff41a55eb70416",
@@ -329,12 +332,12 @@
   "out/reference/nolftools001/Tools/TProcessor.exe": "f67cd04d72681154d58884e2db985b6e3ed1aee440cefbaadf7f1dff4afe5283"
  },
  "result": {
-  "out/progress/functions.csv": "13d8e028492be4e3360ec7f6119fce9f4b71d6760f1b34c5812a99c18e8e8289",
-  "out/progress/summary.json": "f86cf10a1d130b6162b4c0527503bf11de7d8098ca483c06dad43655663232da"
+  "out/progress/functions.csv": "7391bcb0a8b69d7e8da54d94cb800d2bad5dcf02229f450ea4cbb1eb3a8a1c98",
+  "out/progress/summary.json": "e8ad68c3827a6103fde8a6817c259fe60d60d53c4c74ba8ab581b8af14301d10"
  },
  "source": {
   "modified_files": 0,
-  "revision": "4fcbd3950906ef57b41767733a4b7e83ba928054",
+  "revision": "0211d848255b4aaa6e82a53aac1484f7c25f59ea",
   "submodule ext/toolchains": "2f024f8505da79479b8ca0516994fce0fdaff67e",
   "submodule ext/tools": "44f478e29ca92830d3529c6c224d2d3865031ee8"
  },

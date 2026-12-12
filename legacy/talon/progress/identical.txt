@@ -8487,6 +8487,7 @@ LithMayaExport.mll	sub_10004120
 LithMayaExport.mll	sub_100041d0
 LithMayaExport.mll	sub_10004430
 LithMayaExport.mll	sub_100045e0
+LithMayaExport.mll	sub_10004600
 LithMayaExport.mll	sub_10004940
 LithMayaExport.mll	sub_100049f0
 LithMayaExport.mll	sub_10004a90
@@ -8495,6 +8496,7 @@ LithMayaExport.mll	sub_10004fc0
 LithMayaExport.mll	sub_10004fd0
 LithMayaExport.mll	sub_10005040
 LithMayaExport.mll	sub_100050a0
+LithMayaExport.mll	sub_10005130
 LithMayaExport.mll	sub_10005270
 LithMayaExport.mll	sub_10005290
 LithMayaExport.mll	sub_100052f0
@@ -9120,6 +9122,7 @@ MaxModelExport30.dle	sub_105bacf0
 MaxModelExport30.dle	sub_105bad50
 MaxModelExport30.dle	sub_105badb0
 MaxModelExport30.dle	sub_105baec0
+MaxModelExport30.dle	sub_105baee0
 MaxModelExport30.dle	sub_105baef0
 MaxModelExport30.dle	sub_105baf00
 MaxModelExport30.dle	sub_105baf60
@@ -9144,6 +9147,7 @@ MaxModelExport30.dle	sub_105bb400
 MaxModelExport30.dle	sub_105bb410
 MaxModelExport30.dle	sub_105bb430
 MaxModelExport30.dle	sub_105bb440
+MaxModelExport30.dle	sub_105bb480
 MaxModelExport30.dle	sub_105bb490
 MaxModelExport30.dle	sub_105bb4a0
 MaxModelExport30.dle	sub_105bb4b0
@@ -9409,6 +9413,7 @@ MaxModelExport40.dle	sub_105bbb40
 MaxModelExport40.dle	sub_105bbba0
 MaxModelExport40.dle	sub_105bbc00
 MaxModelExport40.dle	sub_105bbd10
+MaxModelExport40.dle	sub_105bbd30
 MaxModelExport40.dle	sub_105bbd40
 MaxModelExport40.dle	sub_105bbd50
 MaxModelExport40.dle	sub_105bbdb0
@@ -9433,6 +9438,7 @@ MaxModelExport40.dle	sub_105bc250
 MaxModelExport40.dle	sub_105bc260
 MaxModelExport40.dle	sub_105bc280
 MaxModelExport40.dle	sub_105bc290
+MaxModelExport40.dle	sub_105bc2d0
 MaxModelExport40.dle	sub_105bc2e0
 MaxModelExport40.dle	sub_105bc2f0
 MaxModelExport40.dle	sub_105bc300
@@ -10417,6 +10423,7 @@ MaxWorldImport30.dli	sub_1000c440
 MaxWorldImport30.dli	sub_1000c4a0
 MaxWorldImport30.dli	sub_1000c500
 MaxWorldImport30.dli	sub_1000c610
+MaxWorldImport30.dli	sub_1000c630
 MaxWorldImport30.dli	sub_1000c640
 MaxWorldImport30.dli	sub_1000c650
 MaxWorldImport30.dli	sub_1000c8a0
@@ -10429,6 +10436,7 @@ MaxWorldImport30.dli	sub_1000c9c0
 MaxWorldImport30.dli	sub_1000ca40
 MaxWorldImport30.dli	sub_1000ca60
 MaxWorldImport30.dli	sub_1000ca70
+MaxWorldImport30.dli	sub_1000cab0
 MaxWorldImport30.dli	sub_1000cac0
 MaxWorldImport30.dli	sub_1000cad0
 MaxWorldImport30.dli	sub_1000cae0
@@ -10804,6 +10812,7 @@ MaxWorldImport40.dli	sub_1000c500
 MaxWorldImport40.dli	sub_1000c560
 MaxWorldImport40.dli	sub_1000c5c0
 MaxWorldImport40.dli	sub_1000c6d0
+MaxWorldImport40.dli	sub_1000c6f0
 MaxWorldImport40.dli	sub_1000c700
 MaxWorldImport40.dli	sub_1000c710
 MaxWorldImport40.dli	sub_1000c960
@@ -10816,6 +10825,7 @@ MaxWorldImport40.dli	sub_1000ca80
 MaxWorldImport40.dli	sub_1000cb00
 MaxWorldImport40.dli	sub_1000cb20
 MaxWorldImport40.dli	sub_1000cb30
+MaxWorldImport40.dli	sub_1000cb70
 MaxWorldImport40.dli	sub_1000cb80
 MaxWorldImport40.dli	sub_1000cb90
 MaxWorldImport40.dli	sub_1000cba0
@@ -11058,6 +11068,7 @@ MayaModelExport30.mll	sub_1000d280
 MayaModelExport30.mll	sub_1000d2e0
 MayaModelExport30.mll	sub_1000d340
 MayaModelExport30.mll	sub_1000d450
+MayaModelExport30.mll	sub_1000d470
 MayaModelExport30.mll	sub_1000d480
 MayaModelExport30.mll	sub_1000d490
 MayaModelExport30.mll	sub_1000d4f0
@@ -11081,6 +11092,7 @@ MayaModelExport30.mll	sub_1000d990
 MayaModelExport30.mll	sub_1000d9a0
 MayaModelExport30.mll	sub_1000d9c0
 MayaModelExport30.mll	sub_1000d9d0
+MayaModelExport30.mll	sub_1000da10
 MayaModelExport30.mll	sub_1000da20
 MayaModelExport30.mll	sub_1000da30
 MayaModelExport30.mll	sub_1000da40
@@ -11321,6 +11333,7 @@ MayaModelExport40.mll	sub_1000d280
 MayaModelExport40.mll	sub_1000d2e0
 MayaModelExport40.mll	sub_1000d340
 MayaModelExport40.mll	sub_1000d450
+MayaModelExport40.mll	sub_1000d470
 MayaModelExport40.mll	sub_1000d480
 MayaModelExport40.mll	sub_1000d490
 MayaModelExport40.mll	sub_1000d4f0
@@ -11344,6 +11357,7 @@ MayaModelExport40.mll	sub_1000d990
 MayaModelExport40.mll	sub_1000d9a0
 MayaModelExport40.mll	sub_1000d9c0
 MayaModelExport40.mll	sub_1000d9d0
+MayaModelExport40.mll	sub_1000da10
 MayaModelExport40.mll	sub_1000da20
 MayaModelExport40.mll	sub_1000da30
 MayaModelExport40.mll	sub_1000da40
@@ -11848,6 +11862,7 @@ MayaWorldExport30.mll	sub_1001e2d0
 MayaWorldExport30.mll	sub_1001e330
 MayaWorldExport30.mll	sub_1001e390
 MayaWorldExport30.mll	sub_1001e4a0
+MayaWorldExport30.mll	sub_1001e4c0
 MayaWorldExport30.mll	sub_1001e4d0
 MayaWorldExport30.mll	sub_1001e4e0
 MayaWorldExport30.mll	sub_1001e540
@@ -11862,6 +11877,7 @@ MayaWorldExport30.mll	sub_1001e8b0
 MayaWorldExport30.mll	sub_1001e930
 MayaWorldExport30.mll	sub_1001e950
 MayaWorldExport30.mll	sub_1001e960
+MayaWorldExport30.mll	sub_1001e9a0
 MayaWorldExport30.mll	sub_1001e9b0
 MayaWorldExport30.mll	sub_1001e9c0
 MayaWorldExport30.mll	sub_1001e9d0
@@ -12349,6 +12365,7 @@ MayaWorldExport40.mll	sub_1001e2d0
 MayaWorldExport40.mll	sub_1001e330
 MayaWorldExport40.mll	sub_1001e390
 MayaWorldExport40.mll	sub_1001e4a0
+MayaWorldExport40.mll	sub_1001e4c0
 MayaWorldExport40.mll	sub_1001e4d0
 MayaWorldExport40.mll	sub_1001e4e0
 MayaWorldExport40.mll	sub_1001e540
@@ -12363,6 +12380,7 @@ MayaWorldExport40.mll	sub_1001e8b0
 MayaWorldExport40.mll	sub_1001e930
 MayaWorldExport40.mll	sub_1001e950
 MayaWorldExport40.mll	sub_1001e960
+MayaWorldExport40.mll	sub_1001e9a0
 MayaWorldExport40.mll	sub_1001e9b0
 MayaWorldExport40.mll	sub_1001e9c0
 MayaWorldExport40.mll	sub_1001e9d0
