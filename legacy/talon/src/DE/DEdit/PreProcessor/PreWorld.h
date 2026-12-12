@@ -89,6 +89,7 @@
 	};
 
 	struct EdgeHashEntry;
+	struct PolyEdge;
 
 
 	class CPreWorld
@@ -126,6 +127,24 @@
 			void				SaveWorld(CAbstractIO &file);		// 0x00427cf0
 			// talon: what LoadLightMapData reads. Name ours.
 			void				SaveLightMapData(CAbstractIO &file);	// 0x004291b0
+
+			// talon: functions that nothing in TProcessor.exe calls (the
+			// talon: link keeps them). The names are ours.
+			// talon: m_Points[pPoly->m_pIndices[i]].
+			PVertex&			PolyPt(CPrePoly *pPoly, DWORD i);		// 0x00425320
+			// talon: the 2001 name: deletes each surface that no poly uses.
+			void				RemoveUnusedSurfaces();				// 0x00429440
+			// talon: puts pPoly and each poly that shares an edge with it,
+			// talon: and has the same texture, on polies; marks them with
+			// talon: m_bPostRemove.
+			void				FloodPolies(CMoArray<PolyEdge*> &edges, CPrePoly *pPoly, CMoArray<CPrePoly*> &polies);	// 0x004294f0
+			// talon: an array of polies for each surface that has polies
+			// talon: (as LightMapMaker's GetSurfacePolies, 0x00419220).
+			void				GetSurfacePolies(CMoArray<CMoArray<CPrePoly*>*> &surfacePolies);	// 0x00429700
+			// talon: one PolyEdge for each edge of the polies.
+			void				MakeEdges(CMoArray<PolyEdge*> &edges);	// 0x004298c0
+			// talon: the surface user with this name.
+			PreSurfaceUser*		FindSurfaceUser(const char *pName);	// 0x0042a070
 
 			// talon: each surface's m_Unknown_90 is the mean of the colours
 			// talon: of its polies' vertices (SaveFile's first call,

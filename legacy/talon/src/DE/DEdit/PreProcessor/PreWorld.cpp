@@ -36,6 +36,7 @@
 #include "CompressedIO.h"
 #include "LithException.h"
 #include "MemoryIO.h"
+#include "Helpers.h"
 
 
 // ----------------------------------------------------------------------- //
@@ -222,12 +223,83 @@ static void AddToWorld(CPreWorld *pWorld, PointStackEl *pEl)
 }
 
 
+// talon: an edge of the polies: its two points (the lower index first)
+// talon: and the two polies on it. 16 bytes (MakeEdges, 0x0042998f: `new`
+// talon: 0x10; the constructor clears +0x08 and +0x0c). Names ours.
+struct PolyEdge
+{
+				PolyEdge()	{m_pPolies[0] = m_pPolies[1] = NULL;}
+
+	DWORD		m_iPt1, m_iPt2;
+	CPrePoly	*m_pPolies[2];
+};
+
+
+// talon: 0x00424670: the edge from iPt1 to iPt2 in edges, or NULL.
+// talon: MakeEdges and FloodPolies call it. Name ours.
+static PolyEdge* FindPolyEdge(CMoArray<PolyEdge*> &edges, DWORD iPt1, DWORD iPt2)
+{
+	DWORD i, temp;
+
+	if(iPt2 < iPt1)
+	{
+		temp = iPt1;
+		iPt1 = iPt2;
+		iPt2 = temp;
+	}
+
+	for(i=0; i < edges; i++)
+	{
+		if(edges[i]->m_iPt1 == iPt1 && edges[i]->m_iPt2 == iPt2)
+			return edges[i];
+	}
+
+	return NULL;
+}
+
+
 // 0x004246c0: the surface's P and Q, each without its part along the
 // talon: normal of the surface's plane. Name ours.
 static void ProjectTextureVectors(CPreSurface *pSurface, PVector *pP, PVector *pQ)
 {
 	*pP = pSurface->P - pSurface->m_pPlane->m_Normal * pSurface->P.Dot(pSurface->m_pPlane->m_Normal);
 	*pQ = pSurface->Q - pSurface->m_pPlane->m_Normal * pSurface->Q.Dot(pSurface->m_pPlane->m_Normal);
+}
+
+
+
+// talon: 0x004248d0: the first poly of the world on pSurface, or NULL.
+// talon: Not static: Intel C/C++ 2.4 does not keep a static function that
+// talon: nothing calls.
+// talon: Nothing calls it. Name ours.
+CPrePoly* FindSurfacePoly(CPreWorld *pWorld, CPreSurface *pSurface)
+{
+	GPOS pos;
+	CPrePoly *pPoly;
+
+	for(pos=pWorld->m_Polies; pos; )
+	{
+		pPoly = pWorld->m_Polies.GetNext(pos);
+		if(pPoly->m_pSurface == pSurface)
+			return pPoly;
+	}
+
+	return NULL;
+}
+
+
+// talon: 0x00424910: the distance of each vertex of pPoly from the plane
+// talon: through pt with this normal, into pDists. Nothing calls it.
+// talon: Name ours.
+void GetVertDists(CPrePoly *pPoly, PVector &pt, PVector &normal, PReal *pDists)
+{
+	DWORD i;
+
+	if(!pPoly)
+		return;
+
+	for(i=0; i < pPoly->NumVerts(); i++)
+		pDists[i] = (pPoly->Pt(i) - pt).Dot(normal);
 }
 
 
@@ -299,6 +371,13 @@ void CPreWorld::TermGeometry()
 	m_WorldTranslation.x = 0.0f;
 	m_WorldTranslation.y = 0.0f;
 	m_WorldTranslation.z = 0.0f;
+}
+
+
+// talon: 0x00425320 (nothing calls it).
+PVertex& CPreWorld::PolyPt(CPrePoly *pPoly, DWORD i)
+{
+	return m_Points[pPoly->m_pIndices[i]];
 }
 
 
@@ -1208,6 +1287,138 @@ void CPreWorld::SaveLightMapData(CAbstractIO &file)
 }
 
 
+// talon: 0x00429440 (nothing calls it). The 2001 RemoveUnusedSurfaces,
+// talon: without its TermSurfacePolyLists.
+void CPreWorld::RemoveUnusedSurfaces()
+{
+	GPOS pos;
+	CPreSurface *pSurface;
+
+	BuildSurfacePolyLists(m_Surfaces, m_Polies);
+
+	for(pos=m_Surfaces; pos; )
+	{
+		pSurface = m_Surfaces.GetNext(pos);
+
+		if(pSurface->m_PolyList.GetSize() == 0)
+		{
+			m_Surfaces.RemoveAt(pSurface);
+			delete pSurface;
+		}
+	}
+}
+
+
+// talon: 0x004294f0 (only itself calls it).
+void CPreWorld::FloodPolies(CMoArray<PolyEdge*> &edges, CPrePoly *pPoly, CMoArray<CPrePoly*> &polies)
+{
+	DWORD i;
+	PolyEdge *pEdge;
+	CPrePoly *pOther;
+
+	pPoly->m_bPostRemove = TRUE;
+	polies.Append(pPoly);
+
+	for(i=0; i < pPoly->NumVerts(); i++)
+	{
+		pEdge = FindPolyEdge(edges, pPoly->m_pIndices[i], pPoly->m_pIndices[(i+1) % pPoly->NumVerts()]);
+		if(!pEdge)
+			continue;
+
+		if(pEdge->m_pPolies[0] == pPoly)
+			pOther = pEdge->m_pPolies[1];
+		else if(pEdge->m_pPolies[1] == pPoly)
+			pOther = pEdge->m_pPolies[0];
+		else
+			pOther = NULL;
+
+		if(!pOther || pOther->m_bPostRemove)
+			continue;
+
+		if(pOther->m_pSurface == pPoly->m_pSurface)
+		{
+			FloodPolies(edges, pOther, polies);
+		}
+		else if(pOther->m_pSurface->m_TextureO == pPoly->m_pSurface->m_TextureO &&
+			pOther->m_pSurface->P == pPoly->m_pSurface->P &&
+			pOther->m_pSurface->Q == pPoly->m_pSurface->Q &&
+			CHelpers::UpperStrcmp(pOther->m_pSurface->m_pTextureName, pPoly->m_pSurface->m_pTextureName))
+		{
+			FloodPolies(edges, pOther, polies);
+		}
+	}
+}
+
+
+// talon: 0x00429700 (nothing calls it). It has an array that it does
+// talon: not use (Init 0x0042d800, SetSize 0x0042d920); its type is ours.
+void CPreWorld::GetSurfacePolies(CMoArray<CMoArray<CPrePoly*>*> &surfacePolies)
+{
+	CMoArray<PolyEdge*> unused;
+	GPOS pos;
+	CPreSurface *pSurface;
+	CMoArray<CPrePoly*> *pPolies;
+	MPOS polyPos;
+
+	surfacePolies.SetCacheSize(200);
+	BuildSurfacePolyLists(m_Surfaces, m_Polies);
+
+	for(pos=m_Surfaces; pos; )
+	{
+		pSurface = m_Surfaces.GetNext(pos);
+
+		if(pSurface->m_PolyList.GetSize() > 0)
+		{
+			pPolies = new CMoArray<CPrePoly*>;
+			pPolies->SetCacheSize(30);
+			surfacePolies.Append(pPolies);
+
+			for(polyPos=pSurface->m_PolyList.GetHeadPosition(); polyPos; )
+			{
+				pPolies->Append(pSurface->m_PolyList.GetNext(polyPos));
+			}
+		}
+	}
+}
+
+
+// talon: 0x004298c0 (nothing calls it).
+void CPreWorld::MakeEdges(CMoArray<PolyEdge*> &edges)
+{
+	GPOS pos;
+	CPrePoly *pPoly;
+	PolyEdge *pEdge;
+	DWORD i;
+
+	InitPolyVertexIndices();
+	edges.SetCacheSize(500);
+
+	for(pos=m_Polies; pos; )
+	{
+		pPoly = m_Polies.GetNext(pos);
+
+		for(i=0; i < pPoly->NumVerts(); i++)
+		{
+			pEdge = FindPolyEdge(edges, pPoly->m_pIndices[i], pPoly->m_pIndices[(i+1) % pPoly->NumVerts()]);
+			if(pEdge)
+			{
+				pEdge->m_pPolies[1] = pPoly;
+			}
+			else
+			{
+				pEdge = new PolyEdge;
+				pEdge->m_iPt1 = pPoly->m_pIndices[i] < pPoly->m_pIndices[(i+1) % pPoly->NumVerts()] ?
+					pPoly->m_pIndices[i] : pPoly->m_pIndices[(i+1) % pPoly->NumVerts()];
+				pEdge->m_iPt2 = pPoly->m_pIndices[i] > pPoly->m_pIndices[(i+1) % pPoly->NumVerts()] ?
+					pPoly->m_pIndices[i] : pPoly->m_pIndices[(i+1) % pPoly->NumVerts()];
+				pEdge->m_pPolies[0] = pPoly;
+				edges.Append(pEdge);
+			}
+		}
+	}
+}
+
+
 // ----------------------------------------------------------------------- //
 // The save's helpers (the 2001 names).
 // ----------------------------------------------------------------------- //
@@ -1374,6 +1585,23 @@ WORD CPreWorld::FindEdge(CMoArray<EdgeHashEntry*> &edgeHash, DWORD iPt1, DWORD i
 	}
 
 	return 0xFFFF;
+}
+
+
+// talon: 0x0042a070 (nothing calls it).
+PreSurfaceUser* CPreWorld::FindSurfaceUser(const char *pName)
+{
+	GPOS pos;
+	PreSurfaceUser *pUser;
+
+	for(pos=m_SurfaceUsers; pos; )
+	{
+		pUser = m_SurfaceUsers.GetNext(pos);
+		if(strcmp(pUser->m_pName, pName) == 0)
+			return pUser;
+	}
+
+	return NULL;
 }
 
 
