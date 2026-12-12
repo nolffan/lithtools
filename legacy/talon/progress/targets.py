@@ -144,6 +144,19 @@ TARGETS = [
              "?FindWorldModels@@YAXPAVCEditRegion@@AAV?$CMoArray@PAVCWorldModelDef@@VDefaultCache@@@@@Z": 0x41cf20,
              "?LoadTBW@CNavigatorPosItem@@QAEHAAVCAbstractIO@@@Z": 0x431620,
              "?LoadTBW@CNavigatorPosArray@@QAEHAAVCAbstractIO@@@Z": 0x4318d0,
+             # CMoArray members whose rows lie between the identical members
+             # of the same CMoArray (the vtable's order: GenGetNext, then
+             # GenRemoveAt, GenAppend; GenFindElement before GenAppendList),
+             # each near there (tools/fndiff.py: register choice, or an add
+             # from memory that ours does through a register). The greedy
+             # near pass gives them rows of other CMoArrays first.
+             "?GenRemoveAt@?$CMoArray@VLMMWorld@@VDefaultCache@@@@UAEXVGenListPos@@@Z": 0x42d6c0,
+             "?GenAppend@?$CMoArray@VLMMWorld@@VDefaultCache@@@@UAEHAAVLMMWorld@@@Z": 0x42da60,
+             "?GenFindElement@?$CMoArray@VCNode@@VDefaultCache@@@@UBEHABVCNode@@AAVGenListPos@@@Z": 0x4340e0,
+             "?GenRemoveAt@?$CMoArray@VCNode@@VDefaultCache@@@@UAEXVGenListPos@@@Z": 0x4343c0,
+             "?GenAppend@?$CMoArray@VCNode@@VDefaultCache@@@@UAEHAAVCNode@@@Z": 0x434560,
+             "?GenRemoveAt@?$CMoArray@UPBNodeBox@@VDefaultCache@@@@UAEXVGenListPos@@@Z": 0x434d70,
+             "?GenAppend@?$CMoArray@UPBNodeBox@@VDefaultCache@@@@UAEHAAUPBNodeBox@@@Z": 0x434f10,
          },
          app=[(0x00401000, 0x00469000)]),
     # ---- the resource packer ---------------------------------------------
