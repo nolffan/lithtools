@@ -16,8 +16,11 @@ inlined). This makes such copies with inlining on:
   - this writes <dir>/<stem>.cpp, which includes the source and then
     makes the compiler emit each of them: an explicit instantiation for a
     member of a class template, and a global pointer to it for any other
-    function (constructors, destructors and virtual functions of other
-    classes can't be had this way);
+    function; a constructor or destructor of another class, which can't
+    be named so, is called from a function compiled without optimization,
+    in a second file of its own (<stem>.<1000 + height>.cpp: the copies
+    that file emits otherwise have nothing inlined). Virtual functions of
+    other classes are left as they are;
   - it compiles that file with EHEMIT_CMD (the normal compile of the
     source) into <dir>/<stem>.obj. A line that doesn't compile (a private
     member, a type the undecorated name doesn't spell as C++) is removed
@@ -100,6 +103,52 @@ def emit_line(n, und):
         ret, clean(cls), n, args, const, clean(cls), name)
 
 
+def split_args(args):
+    """args split at the top-level commas."""
+    out, depth, cur = [], 0, ""
+    for c in args:
+        if c in "<(":
+            depth += 1
+        elif c in ">)":
+            depth -= 1
+        if c == "," and depth == 0:
+            out.append(cur.strip())
+            cur = ""
+        else:
+            cur += c
+    if cur.strip():
+        out.append(cur.strip())
+    return out
+
+
+def call_line(n, und):
+    """For a constructor or destructor of a class that is not a template
+    (which can't be named any other way): a function that calls it, to be
+    compiled without optimization (so the call stays a call and the
+    compiler emits the out-of-line copy, compiled as usual), or None."""
+    m = re.match(r"^(?:(?:public|protected|private): )?((?:virtual )*)"
+                 r"(__thiscall|__cdecl|__stdcall) (.*)\((.*)\) ?$", und)
+    if not m:
+        return None
+    _storage, _conv, qual, args = m.groups()
+    cls, name = split_top(qual, "::")
+    if cls is None or "<" in cls:
+        return None
+    cls = clean(cls)
+    leaf = cls.split("::")[-1]
+    if name == "~" + leaf:
+        return "void zz_call_%d(%s *p) { p->%s::~%s(); }" % (n, cls, cls, leaf)
+    if name != leaf:
+        return None
+    vals = []
+    for a in split_args("" if args == "void" else clean(args)):
+        if a.endswith("&"):
+            vals.append("*(%s*)0" % a[:-1].strip())
+        else:
+            vals.append("(%s)0" % a)
+    return "void zz_call_%d() { new %s(%s); }" % (n, cls, ", ".join(vals))
+
+
 def compile_tu(cmd, fo, spelled, win, src, cpp, obj, lines):
     """Compile lines (name, C++) after an include of the source; returns
     the names of the lines that compile."""
@@ -155,17 +204,32 @@ def main():
         raise SystemExit("ehemit: can't place the emit compile in the command")
     manifest = []
     for h in sorted({h for h, _ in need}):
-        lines = []
+        lines, calls = [], []
         for n, (h2, name) in enumerate(need):
-            line = emit_line(n, und[name]) if h2 == h else None
+            if h2 != h:
+                continue
+            line = emit_line(n, und[name])
             if line:
                 lines.append((name, line))
-        if not lines:
-            continue
-        cpp = os.path.join(outdir, "%s.%d.cpp" % (stem, h))
-        obj = os.path.join(outdir, "%s.%d.obj" % (stem, h))
-        for name in compile_tu(cmd, fo, spelled, win, src, cpp, obj, lines):
-            manifest.append("%d %s\n" % (h, name))
+            else:
+                line = call_line(n, und[name])
+                if line:
+                    calls.append((name, line))
+        # the calls in a compile of their own (numbered 1000 + height), in
+        # functions compiled without optimization (#pragma optimize applies
+        # to the functions defined after it): the copies the other lines
+        # emit there would come out without inlining
+        tus = [(h, lines)]
+        if calls:
+            tus.append((1000 + h, [("", '#pragma optimize("", off)')] + calls))
+        for k, tlines in tus:
+            if not tlines:
+                continue
+            cpp = os.path.join(outdir, "%s.%d.cpp" % (stem, k))
+            obj = os.path.join(outdir, "%s.%d.obj" % (stem, k))
+            for name in compile_tu(cmd, fo, spelled, win, src, cpp, obj, tlines):
+                if name:
+                    manifest.append("%d %s\n" % (k, name))
     open(os.path.join(outdir, stem + ".txt"), "w").write("".join(manifest))
 
 
