@@ -1,7 +1,7 @@
 // AddChildModelDlg.cpp : implementation file
 //
 
-#include "stdafx.h"
+#include "precompile.h"	// talon: the image's module ends with <xlocale>'s initializer (0x401298)
 #include "resource.h"
 #include "AddChildModelDlg.h"
 

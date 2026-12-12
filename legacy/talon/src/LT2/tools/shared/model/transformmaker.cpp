@@ -3,6 +3,11 @@
 #endif
 #include "bdefs.h"
 #include "transformmaker.h"
+#ifdef MODEL_STANDALONE
+// talon: ModelEdit's module ends with <xlocale>'s initializer (0x436849).
+// DEdit (no MODEL_STANDALONE) compiles this file too, with STLport.
+#include <string>
+#endif
 
 // talon: 2001's Recurse multiplies through this (0x494910, .data, just
 // ahead of StdLith's g_DefAlloc) rather than assigning the parent first.

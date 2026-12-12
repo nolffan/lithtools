@@ -6,6 +6,7 @@
 #include <math.h>
 #include <float.h>
 #include "lteulerangles.h"
+#include <string>		// talon: the image's module ends with <xlocale>'s initializer (0x402d3e)
 
 inline void EulGetOrd(int ord, int &i, int &j, int &k, int &h, int &n, int &s, int &f)
 {

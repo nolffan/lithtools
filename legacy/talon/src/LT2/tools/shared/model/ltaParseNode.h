@@ -20,7 +20,11 @@
 
 #pragma warning (disable:4786)
 
-#include <string>
+// talon: <xstring>, not <string>: <string> brings in <xlocale>, whose
+// ctype<unsigned short>::id initializer this module does not have in the
+// image (no initializer between ltaModel's, 0x41215b, and ltaScene's
+// first, 0x41266d).
+#include <xstring>
 #include <vector>
 
 

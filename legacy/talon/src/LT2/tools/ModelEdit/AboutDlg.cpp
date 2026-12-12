@@ -1,7 +1,7 @@
 // AboutDlg.cpp : implementation file
 //
 
-#include "stdafx.h"		// talon: not precompile.h: the image's AboutDlg has no <xlocale> initializer
+#include "precompile.h"	// talon: the image's AboutDlg ends with <xlocale>'s initializer (0x401041)
 #include "modeledit.h"
 #include "aboutdlg.h"
 

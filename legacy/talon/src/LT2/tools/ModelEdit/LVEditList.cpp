@@ -5,7 +5,7 @@
 //
 // talon: no source of this survives, nor its name or its class's: the
 // module at 0x415ee9..0x415fc9, after ltquatbase and before ModelEdit by
-// name, with no model-header initializer (it includes only MFC). Written
+// name, ending with <xlocale>'s initializer (0x415fc9). Written
 // from ModelEdit.exe (Talon, 2001-12-19): the constructor 0x415ee9, the
 // destructor 0x415f17 (??_G 0x415efb), the message map 0x474f28
 // (WM_KEYDOWN) and OnKeyDown 0x415f28; 0x415f91 and 0x415fa5 are
@@ -14,7 +14,7 @@
 // 0x4163a8) are of this class.
 // ------------------------------------------------------------------------
 
-#include "stdafx.h"
+#include "precompile.h"
 #include "LVEditList.h"
 
 

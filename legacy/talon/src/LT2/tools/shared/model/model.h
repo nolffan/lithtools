@@ -22,8 +22,9 @@
 
 	// talon: no STL here in 2001: <string> (or anything else that brings in
 	// <xlocale>) would give every file that includes this header the
-	// ctype<unsigned short>::id initializer, and model.cpp's module
-	// (0x429636) and transformmaker's (0x435f3d) have none.
+	// ctype<unsigned short>::id initializer, and modelcallbacks' module
+	// (0x4330a5..0x43311c) has none. (model.cpp and transformmaker.cpp
+	// include <string> themselves.)
 
 	// How the vertex weighting works:
 	// M = skeleton transform for the given frame

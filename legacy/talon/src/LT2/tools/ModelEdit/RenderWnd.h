@@ -10,7 +10,10 @@
 
 /////////////////////////////////////////////////////////////////////////////
 // CRenderWnd window
-#include "ltaModel.h"
+// talon: no "ltaModel.h" here: its <iostream> (through ltaScene.h) gives
+// every module that includes this header the ios_base::Init and _Winit
+// initializers, and in the image only ModelEditDlg (of the modules that
+// include it) has them.
 
 #include "bdefs.h"
 #include "model.h"

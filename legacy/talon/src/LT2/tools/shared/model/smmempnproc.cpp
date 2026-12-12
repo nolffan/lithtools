@@ -195,6 +195,21 @@ static int g_done = 0;
 static int g_prep_done = 0;
 
 
+// talon: the image's module ends with a three-guard initializer (0x4272bc:
+// ctype<unsigned short>::id, num_put<char>::id, numpunct<char>::id), so its
+// object inserted a number into an ostream somewhere. No function of the
+// module that the image keeps calls an inserter, so the code that did is
+// lost. This stand-in (the name is ours) is the trace that pop() has
+// commented out above; it instantiates the same ids. It is static and
+// nothing calls it, so the compiler drops its code: a function the linker
+// had to drop instead (/OPT:REF) changes which copy of the empty atexit
+// functions /OPT:ICF keeps (0x4117e2 in the image).
+static void SmTraceByteCount( ostream &os )
+{
+	os << " **-> " << g_byte_cnt << endl;
+}
+
+
 // --------------------------------------------
 // 
 // --------------------------------------------	
