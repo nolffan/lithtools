@@ -43,6 +43,12 @@
 
 CEditBrush* no_CreateNewBrush(CEditRegion *pRegion, CWorldNode *pParent);
 
+// talon: CEditPoly's BSP child on side i (EditPoly.h).
+static inline CEditPoly*& BspSide( CEditPoly *pPoly, int i )
+{
+	return (&pPoly->m_Side0)[i];
+}
+
 
 // talon: 0x412770: Build 69's, with one texture (SetTextureSpace, 0x412964)
 // and the cap's triangles made at the end (0x412e0f). The cap's brush is
@@ -221,9 +227,9 @@ void SplitBrushOnTree( CEditRegion *pRegion, CEditPoly *pRoot, CEditBrush *pToSp
 		{
 			no_DestroyNode( pRegion, newBrushes[i], FALSE );
 		}
-		else if( pRoot->m_Sides[i] )
+		else if( BspSide( pRoot, i ) )
 		{
-			SplitBrushOnTree( pRegion, pRoot->m_Sides[i], newBrushes[i], lists );
+			SplitBrushOnTree( pRegion, BspSide( pRoot, i ), newBrushes[i], lists );
 			no_DestroyNode( pRegion, newBrushes[i], FALSE );
 		}
 		else
@@ -802,8 +808,8 @@ void CEditBrush::SplitPolyList( CEditPoly *pRoot, CEditBrush *pBrush, CMoArray<C
 
 	for( i=0; i < 2; i++ )
 	{
-		if( pRoot->m_Sides[i] )
-			SplitPolyList( pRoot->m_Sides[i], pBrush, sides[i], outSides );
+		if( BspSide( pRoot, i ) )
+			SplitPolyList( BspSide( pRoot, i ), pBrush, sides[i], outSides );
 		else
 			outSides[i].AppendArray( sides[i] );
 	}
@@ -847,14 +853,14 @@ CEditPoly* CEditBrush::BuildBsp( CEditBrush *pBrush, CMoArray<CEditPoly*> &polie
 
 	pRoot = ChooseRoot( pBrush, polies, sides );
 
-	pRoot->m_Sides[0] = BuildBsp( pBrush, sides[0], nodes );
-	pRoot->m_Sides[1] = BuildBsp( pBrush, sides[1], nodes );
+	pRoot->m_Side0 = BuildBsp( pBrush, sides[0], nodes );
+	pRoot->m_Side1 = BuildBsp( pBrush, sides[1], nodes );
 
-	if( pRoot->m_Sides[0] )
-		nodes.Append( pRoot->m_Sides[0] );
+	if( pRoot->m_Side0 )
+		nodes.Append( pRoot->m_Side0 );
 
-	if( pRoot->m_Sides[1] )
-		nodes.Append( pRoot->m_Sides[1] );
+	if( pRoot->m_Side1 )
+		nodes.Append( pRoot->m_Side1 );
 
 	DeleteAndClearArray( sides[0] );
 	DeleteAndClearArray( sides[1] );

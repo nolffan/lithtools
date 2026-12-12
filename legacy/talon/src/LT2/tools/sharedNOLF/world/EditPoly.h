@@ -125,9 +125,12 @@
 		public:
 
 			// talon: 0x2c: the front and back children of a BSP of polies
-			// (the 1998 one's name). NOLF's brush splitter (0x413350) walks
-			// them (0x41339b).
-			CEditPoly			*m_Sides[2];
+			// (the 1998 one's m_Sides[2]). NOLF's brush splitter (0x413350)
+			// walks them (0x41339b). Two members, not an array: with an
+			// array here icl compiles other files that include this header
+			// differently (CBasePoly::Left 0x402170 loses its FPU register
+			// order). EditBrush.cpp's BspSide() indexes them.
+			CEditPoly			*m_Side0, *m_Side1;
 			LTVector			O, P, Q;			// 0x34: the texture vectors
 			uint8				m_Ambient[3];		// 0x58: the surface's ambient light
 			CMoArray<CBasePoly*>	m_Triangles;	// 0x5c
