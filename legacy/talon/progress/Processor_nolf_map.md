@@ -284,6 +284,56 @@ lists what each object took (134 functions in 53 objects at the start).
   came from one compile; ours from two. It goes when a compiler build
   that does what Monolith's did turns up.
 
+## What the fifth round learned (2026-12-12)
+
+One agent on the unwritten and unplaced rows. 1,599 -> 1,682 identical.
+
+- **The link keeps every EH-framed function.** The exception tables of
+  an icl object are in `.data1`, which is not a COMDAT. They refer to the
+  unwind funclets in the functions. Thus `/OPT:REF` keeps each EH-framed
+  function and all that it calls, also when no code calls it. This is
+  why the image has dead code: the brush splitter and the BSP code of
+  EditBrush.cpp (MakeCap 0x412770 .. ChooseRoot 0x4154f0), EditPlane.cpp,
+  the class setup functions of EditObjects.cpp (0x416fc0 .. 0x417450),
+  CBaseEditObj's copy constructor (0x417ee0). These are written now.
+  `/INCLUDE` does not keep a function: VC6's `/OPT:REF` ignores it.
+- **No STL in PreWorld.h.** With STLport's `<string>` and `<vector>`
+  included, each icl object has the STL string code out of line, and the
+  exception tables keep it (32 functions that the image does not have).
+- **ehsplit made phantom functions.** A normal-compile symbol that stayed
+  in a replaced section (a `$Bn$EH` label) was a second function name
+  for the /Ob0 code. The scorer counted that code two times. Master's 34
+  unwritten rows included these false pairs. The symbols are plain
+  labels now.
+- **Out-of-line inlines have inlining in them.** In the image, an
+  out-of-line copy of an inline that has no EH frame has its own callees
+  inlined (CPrePoly::GetPlane 0x42ec20: GetSurface is inlined; the
+  CMoArray constructor 0x42e080: Clear is inlined). The /Ob0 compile
+  gives these copies with calls. build/ehemit.py now compiles each
+  source again, with a pointer to or an explicit instantiation of each
+  such copy, and ehsplit.py --emit takes the copies from there. icl does
+  not inline a function whose address the file takes, so there is one
+  compile per call depth (ehsplit.py heights()). Measured: 1,614 -> 1,682
+  identical. Constructors, destructors and virtual functions of classes
+  that are not templates stay /Ob0 code.
+- **Per-file inlining budget.** GenAppend and GenRemoveAt of
+  CMoArray<CMoArray<CTJUnknown*>> (0x4515c0, 0x451250) come from
+  Processing.obj and Terrain.obj in our link, which do not inline the
+  inner CMoArray's members (292 bytes against 1,015). LightMapMaker's
+  CMoArray<CMoArray<CPrePoly*>> copies are near (scaled index form only).
+- **icl is sensitive to header content.** A change to a header that adds
+  no code can change registers and stack slots in other files. Two
+  cases: an array member `CEditPoly *m_Sides[2]` in CEditPoly (two
+  members do not do it) changes CBasePoly::Left 0x402170; removing
+  `<string>` and `<vector>` from PreWorld.h, together with the new
+  EditBrush.h and EditPoly.h, changes CompressLightMap 0x43ef50 and
+  DoRaySelect 0x455050 (an operand order, two stack slots). With only
+  `<vector>` they come back, but `<vector>` brings STL functions that the
+  image does not have, so it stays out.
+- **Pins.** Seven CMoArray members are given their rows in
+  progress/targets.py (own_symbols): each row is between identical
+  members of the same CMoArray, in vtable order, and is near there.
+
 ## What the fourth round learned (2026-11-13)
 
 Six agents: five by address range over the near pairs, closest first,
