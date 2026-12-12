@@ -41,10 +41,7 @@ DEdit.exe	ours	 Failed to load:\n %s\n System Error Code: %d\n Description: %s\n
 DEdit.exe	ours	DefaultBrushSize
 DEdit.exe	ours	Gouraud
 DEdit.exe	ours	Lighting
-DEdit.exe	ours	frozen
 DEdit.exe	ours	group
-DEdit.exe	ours	patch
-DEdit.exe	ours	showmodel
 DEdit.exe	retail	LightMap
 DEdit.exe	retail	LithTech Inc.
 DEdit.exe	retail	Text (*.txt)|*.txt||

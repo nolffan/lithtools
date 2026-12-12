@@ -80,6 +80,7 @@ T	DEdit.exe	??_7?$CMoArray@VCVertRef@@VDefaultCache@@@@6B@	12	5f5adb316453b72c1b
 T	DEdit.exe	??_7?$CMoArray@VColorChangeNotify@@VDefaultCache@@@@6B@	12	1a6d314d5217137532527a024896ddc7e3a226b4981775a09e52b41aa0cdae92
 T	DEdit.exe	??_7?$CMoArray@VLODInfo@@VDefaultCache@@@@6B@	12	dba5c3ee6c97eb1c132766e61f1ae8008a8939a35b57f02bb8b0314460a9f367
 T	DEdit.exe	??_7?$CMoArray@VLTMatrix@@VNoCache@@@@6B@	12	c05ce58c3f00851050ea7c62d9f12cedbfd94fe9c7188a929ee1af4d77be464c
+T	DEdit.exe	??_7?$CMoArray@VLTPlane@@VDefaultCache@@@@6B@	12	2225652389e5dfc8a6b62a30dc8e58c25a65a65f1fdfd1526e0bcf93d75b2323
 T	DEdit.exe	??_7?$CMoArray@VModelTri@@VNoCache@@@@6B@	12	7d7eaa2153846d02044a02c7b97ff4a789eb8a03baaab0fd3be12e23d708923e
 T	DEdit.exe	??_7?$CMoArray@VModelVert@@VNoCache@@@@6B@	12	247541aab8d77ef3d0f12b1398e2b73655e422a7e662455cd9bcd5efa09899c6
 T	DEdit.exe	??_7?$CMoArray@VNewVertexWeight@@VNoCache@@@@6B@	12	ac760fa701876cb4be414ff4bd80012c88b79e62b840e97f3579a1f55a518e46
@@ -631,6 +632,7 @@ W	DEdit.exe	?AddTextureToPalette@CAllTextureDlg@@QAEXPBD@Z	27,36	6853216e21bd8da
 W	DEdit.exe	?AddToActionListIfNew@@YAXPAV?$CGLinkedList@PAVCPreAction@@@@PAVCPreAction@@H@Z	61	569109cab453d44925d7fc1d2fb8cfd61aa72265dee822c8a6eb44959d76a76b
 W	DEdit.exe	?AddTracker@CUITrackerMgr@@UAEXPAVCUITracker@@@Z	15+0,24	3eab35c097263ae883446cd70bf1c571bf1d5d4f7dbfb7864948d3b6d965840c
 W	DEdit.exe	?AddValue@CLTANodeBuilder@@QAE_NPBD_N@Z	65,112,123	1752d15de1629c185c8b184a80d906fad14380c33677f021c4c4a025b65d20da
+W	DEdit.exe	?AddVertOrGetClosest@CEditBrush@@QAEGV?$_CVector@M@@M@Z	85,127+0,145	cb53d02db4fe11b47a8b5fb5da404db20d6c3f468e647c4063213c71be230070
 W	DEdit.exe	?AddedNode_CreatePreReverse@@YAPAVCEditAction@@PAVCUndoMgr@@PAVCPreAction@@@Z	34	5850f3d63fb367125d5e8e4b249e63b843f12b88e0af1e32e6d7264a5ccd302a
 W	DEdit.exe	?AdjustAllRowSizes@CSizeDockBar@@IAEHH@Z	49	86c78e9f049c80e7f967dd6eb4734ac10e8f3913b02ded9b4ace686dedd51994
 W	DEdit.exe	?AdjustForBorders@@YAXAAVCRect@@K@Z	15+4,28+8,42+4,56+8	7b714390f28de3e46550413cc993c714ad7e15c9f47c9dd46037262a0f3bf5cc
@@ -688,6 +690,7 @@ W	DEdit.exe	?Blt@CDib@@QAEHPAUHDC__@@HHHH@Z	62+0	c10bcb6a402ed0b4527ae4aa568585e
 W	DEdit.exe	?BrowseForFile@CPropertiesControls@@IAEHPAVCStringProp@@@Z	23,44+0,60+0,92+0,149+0,203+0,261+0,408+0,413+0	84f74ac09bfef6aa878e2fb881d7ef3e0213e6ffc30c6f5526a4d3f8eabc7e26
 W	DEdit.exe	?BrowseForObject@CPropertiesControls@@IAEHPAVCStringProp@@@Z	20,54,67,90,107,112,161,202	73b2f9ee48ccfcea95c21be1040f467460af5a5f7d3fde5a18fe7ebec64163d2
 W	DEdit.exe	?BuildAnimNodeList@ModelAnim@@AAEII@Z	85	44e1f78e82b4a250b753b8ddee6a470d698648e725c61867681a43fea11324c3
+W	DEdit.exe	?BuildBsp@CEditBrush@@QAEPAVCEditPoly@@PAV1@AAV?$CMoArray@PAVCEditPoly@@VDefaultCache@@@@1@Z	95,123,146,169,184+0,194,202+0,218,228,238	fa50b3fb0b238e424be62be70aef89b501a7e8f90b51c848656ca3c5046f6bd2
 W	DEdit.exe	?BuildClassDefPropList@CEditProjectMgr@@QAEXPAUClassDef@@AAV?$CMoArray@PAUPropDef@@VDefaultCache@@@@@Z	23,36,48,56+0,69,106,187,202,218,304,383+0,401,419,436+0,441	25aa56222de249e9cb0ba8c83720c97878deb635c4b0024f55fb910016f0d360
 W	DEdit.exe	?BuildFlatNodeList@Model@@AAEII@Z	39,55,99,139	1c8b4df9db8df18bf6ac5691dc133ebdc0be821fea31156fff35bbd3d5909a46
 W	DEdit.exe	?BuildNavigatorList@CNavigatorDlg@@IAEXXZ	3+0	788595de2494a87e92e03609c84809b97c674d9930eaaebd4ee756edbc222846
@@ -710,14 +713,17 @@ W	DEdit.exe	?CalcNumNodes@ModelNode@@QAEKXZ	21	d457de482c3b2fbd0819f6dee6fb96f63
 W	DEdit.exe	?CanDock@CDragDockContext@@QAEKXZ	45+0,111+0,237,343	ab5aebf829e67888c8ccca673d123f9ef4416f5a4eea00c242702d90650f5873
 W	DEdit.exe	?Cancel@CRVTrackerDrawPoly@@UAEXXZ	10	b01f06b638334e6d2c0e9c3a8ab13d4a041f82d3947c4344ebe84ec92f153cfe
 W	DEdit.exe	?CancelDrag@CDragDockContext@@QAEXXZ	7,13+0,19+0,35+0,59+0,67,88+0	01e7917981ab4d5ce8bbfb9810cb0a0011d06b84622a8e324a1fc2cb0d7e252a
+W	DEdit.exe	?CarveBrush@CEditBrush@@QAEHPAVCEditRegion@@PAV1@1AAV?$CMoArray@PAVCEditBrush@@VDefaultCache@@@@@Z	20,61,99,148,162+0,171,182+0,194+0,199	d91508612f7cee638a99f11f64365e1967cee22a03942bd020dc2f12f9029155
 W	DEdit.exe	?CenterCursor@CRegionViewTracker@@UAEXXZ	75+0,151+0,163+0	5cbc9555f4c3604da945e4190c3f6119e6d223ef2c9b539d470b9ca8dd11610c
 W	DEdit.exe	?CenterViewsAtVector@CMainFrame@@QAEXV?$_CVector@M@@H@Z	79+0,125,156,325	51dff01a98ea0a85d4e787166dc64661010b171d7f1bcec550a4946f6df72e9e
 W	DEdit.exe	?ChangeHiddenStatusOfSelection@CNodeView@@IAEXHH@Z	20,64,80,87,98,107	2248d11448ab832b6eeeb3973783b71b6ce2df986a102f1a27e6b4397dca387e
 W	DEdit.exe	?ChangeSelection@CTextureDlg@@QAEXHH@Z	7,42,48+0,201,208,215	a5e6db0df7b56bacce60290eeeef262581b867857049dacb8b637fa806eb011e
+W	DEdit.exe	?CheckAMenuItem@CRegionView@@QAEXPAVCMenu@@IHH@Z	31+0	109da424dad364be2d06b98688d77ed8a83a715665f45ce3aa91b0eba5f4edd9
 W	DEdit.exe	?CheckNodes_R@@YAXPAVCNode@@@Z	16	6e3e3d5dd97b9ea351a735feb191ae1b61848cdfa37323c0fdca49a96c700340
 W	DEdit.exe	?CheckObjectExistance@CObjectImporter@@IAEHXZ	19,56+0,86,105,122	4f2af134b2dab9c7de0e6b944023367515e215eeab0113a4f8cc59b1e541c134
 W	DEdit.exe	?CheckSaveNodes_R@@YAXPAPAUSaveNode@@G@Z	40	ad985afe4ef8f16daa97407af2a2546444c77fdaa729b06e6dd218b60893dad9
 W	DEdit.exe	?CheckSynchronize@CRegionDoc@@QAEHXZ	11	6c6207d83604c0dc948af1564cdcc45234f60f2ba8e949d4ae38af5d5edbd78a
+W	DEdit.exe	?ChooseRoot@CEditBrush@@QAEPAVCEditPoly@@PAV1@AAV?$CMoArray@PAVCEditPoly@@VDefaultCache@@@@QAV3@@Z	47,85+0,105,152,198,240,261,311,344	290c0e60d44cd33ba9a4b739be149b9e3e7d0582dd93f4be821b53c2f8233dc0
 W	DEdit.exe	?CleanupGeometry@CEditRegion@@QAEXPAV?$CLinkedList@PAVCEditBrush@@@@@Z	10,18,26,34,40+0,52,60	6eae15dc4e568c703a45550f6a1ade2035dfcf2d3813c2d583f36973af3d4f75
 W	DEdit.exe	?Clear@AnimNode@@QAEXXZ	33,41+0,54,70+0,75	b7c1de245d79db5985d2ee3bd28510e3f8cd63c30d6d4eb3f0889951e0d22241
 W	DEdit.exe	?Clear@CDebugDlg@@QAEXXZ	15+0,28+0	0d3aab22111171ec2c5fa4171081f9e24f004fc23e6c68ae854aca062e44285e
@@ -734,6 +740,7 @@ W	DEdit.exe	?ClearStrings@CStringHolder@@QAEXXZ	46+0,52+0	bd278bc0ce1017aa456be3
 W	DEdit.exe	?ClearTrackerList@CUITrackerMgr@@MAEXXZ	34+0,44	7bb6a6849ba09cb5c76e867b0f56ec05c68694a876f8ffc060aa4d3756fad953
 W	DEdit.exe	?ClipLineToFrustum@CViewRender@@QAEHPAVTLVertex@@@Z	102+0,119+0,222	0c529d6f973a5ce34bf00a7af8e0341446487e95f7589c1489478cf8b26274e4
 W	DEdit.exe	?ClipPolyToPlane@DrawBase@@QAEHPAVLTPlane@@PAVTLVertex@@AAG2@Z	118+0,359	b5b539c9a9feba88241f28c2f20db62e453339979f621a5e09d2484a9a4a84d3
+W	DEdit.exe	?ClipboardDuplicate@CEditClipboard@@IAEXPAVCWorldNode@@0PAVCEditRegion@@@Z	26,63,84+0,96,106	79d8b9630709b4ae96d1ac086fae35fbc56c623adc71805a9a15a3dad589c3bc
 W	DEdit.exe	?Clone@CUIEvent@@UBEPAV1@XZ	49+0	f99e0259dac26383af9eaa17fba04336d88e13a65ac5dd70b6425d72c525c8a5
 W	DEdit.exe	?Clone@CUIKeyEvent@@UBEPAVCUIEvent@@XZ	79+0	3f16ef67a9669583d0d340bf4c78b6353f7f0a81e4e91b53091fa34d67a3781d
 W	DEdit.exe	?Clone@CUIMouseEvent@@UBEPAVCUIEvent@@XZ	96+0	9ae812d87f44ec88a74024306c0c6acb74cfacc939d63beb40e8fe452e0ca516
@@ -836,7 +843,9 @@ W	DEdit.exe	?DecrementPoints@CEditPoly@@QAEXK@Z	9,35	5e3ae3d7e714b5b0641a4547d13
 W	DEdit.exe	?DeleteAndRemoveElements@@YAXAAV?$CLinkedList@PAVCString@@@@@Z	59	82afd05dcadb64cd4883f097f3997418b61387e462c62f3ce8783247af32dab5
 W	DEdit.exe	?DeleteLocalNode@CEditClipboard@@IAEXPAVCWorldNode@@@Z	14	3ce012f29d06fd2b259072f38b2332281dc0a2dd6a98d4564566ea8c9a527a78
 W	DEdit.exe	?DeleteNode@CNodeView@@QAEXPAVCWorldNode@@@Z	31+0	788595de2494a87e92e03609c84809b97c674d9930eaaebd4ee756edbc222846
+W	DEdit.exe	?DeleteSelectedNodes@CRegionView@@QAEXXZ	18,57,64,70,77,89,138+0,144,199,263,270,281+0,291,378+0,387,395	f669fbdaa6382019268cdc51eac08cb40306fc5deb025bbfe4838284315b5abc
 W	DEdit.exe	?DeleteSelectedTexture@CAllTextureDlg@@IAEXXZ	16+0,44+0,53,78	c1971df51778c73841450436b3d50e09127204dec29398f733de1243f4114e6e
+W	DEdit.exe	?DeleteTaggedEdges@CRegionView@@QAEXH@Z	22,35,47,59+0,119,161,205,214,221,242,263,296,310,324,356,378,392,412+0,429,445+0,450,467	63b47b04677e736ce1246a0b26ca19c3d5680f90342aebb8534a56b6b714d482
 W	DEdit.exe	?DeleteTaggedPolygons@CRegionView@@QAEXXZ	70,84,97,112+0,133,149,160,167,178	4bfc01b978330bc209f071ed2a72842c86767b814a1d711c890fe7610539a729
 W	DEdit.exe	?DeselectNonObjectNodes@CPropertiesDlg@@IAEXXZ	6,95	0d823219d5bd1488f217387f9a99a58890fa2cd7bd1b93db0cc1caa19f021662
 W	DEdit.exe	?DestroyDynamicBars@CMRCFrameWndSizeDock@@QAEXXZ	41+0	267d6321a9b55bfe1701a7eb7d19220b87a3253eab929a3ea59dd326c7f78b78
@@ -850,6 +859,7 @@ W	DEdit.exe	?Diagonalie@CBasePoly@@QAEHGG@Z	63,72,85,98,106	f3fc3bfd2eb94fc231bd
 W	DEdit.exe	?DisplayMessage@CButeMgr@@AAAXPBDZZ	23+0,114+0,140+0	4c112e43df0450bd47225596702a82590bf6ae2b024a337558d90f43407ef725
 W	DEdit.exe	?DoAddToPalette@CTextureDlg@@QAEHXZ	11+0,24+0,63	e17f3dddf5ac703124f64ac6198d8d4d109aad343939e0fde48bb53bdca4ab17
 W	DEdit.exe	?DoAutoScroll@CRegionViewTracker@@UAEXXZ	70+0,96+0,606+0,630+0	866466ebe965dd5ebbd3bd838148d86ca11087eb4550c4c64229e43330dc5d93
+W	DEdit.exe	?DoCarveOperation@CRegionView@@QAEXXZ	25,38,45+0,63,155,181,213+0,222,252,297,321,362,389,403,410,454,506,519+0,529,539,571,595,636,647,660,667+0,672+0,689,701+0,718,735	a90a3074d6d6e21030cc759b69437a3719d543667e8e4c3d1974139175929e3f
 W	DEdit.exe	?DoChangeClass@CPropertiesDlg@@IAEXVCString@@@Z	20,143,154,193,204+0,216,231,250,272,285,304+0,316+0,321	eb38f691d99e736aabef777c9a8f3722d3581054ca1b04b79ada4afff29d7bf4
 W	DEdit.exe	?DoCopy@CBaseEditObj@@UAEXPAVCWorldNode@@@Z	46	40d1bd07c415e71f6c4adaa55c24eca37a31a3fbe2ea85e1cb439b51eac13247
 W	DEdit.exe	?DoCopy@CEditBrush@@QAEXPAVCWorldNode@@PAVCStringHolder@@@Z	12,23	a0e03af39f47b8d65907c09bcc71a16f3f918d4b1c202e5d0a253e45a8fc5432
@@ -927,6 +937,7 @@ W	DEdit.exe	?DrawWorld@D3DRender@@UAEXPAVCPreMainWorld@@H@Z	16,196,315,330,343,3
 W	DEdit.exe	?EPM_GoingAwayFn@@YAXPAUDFileIdent_t@@PAX@Z	18	3a83a8f68ba0518132f3786ebfe76c924f4b8491d88bfa2417cad37dddfe9e22
 W	DEdit.exe	?EditSpriteFile@CProjectBar@@QAEXPAUDFileIdent_t@@@Z	11+0,40	082189f5ddba2638cc35c5c46d05c7d073769ec3d48168b664ed8b8f83edb9dc
 W	DEdit.exe	?Enable@COldToolCmdUI@@UAEXH@Z	18,44	1439e3b1141afd0fcdc8af627e8b9de02e449ecd53517e82e5a1627e1b2e17e8
+W	DEdit.exe	?EnableAMenuItem@CRegionView@@SAXPAVCMenu@@IHH@Z	15+0	ca698354128c77a0d820d0ee1f0a0fcfe516acea9bc481852caad43805054630
 W	DEdit.exe	?EnableDocking@CMRCFrameWndSizeDock@@QAEXKPAUCRuntimeClass@@@Z	77	c92914e4aae778f53926f75c19c7fd53664e19910b23d431686dd71ef8a12ff5
 W	DEdit.exe	?EnableDocking@CMRCSizeControlBar@@QAEXK@Z	51,73+0	61b4fe63d7e19f48424f05f1133eb2e539230c555db9c2b977384f84c4966949
 W	DEdit.exe	?EndCount@CCycleCounter@@QAEXXZ	20+0	3833e0d8393ac43f2ca23a9ed9eb03b972556fccc3cfe1b6bce9f0bfd4b2c502
@@ -959,11 +970,13 @@ W	DEdit.exe	?FindNextList@CLTANodeIterator@@QAEPAVCLTANode@@PBD@Z	12	14e25550e36
 W	DEdit.exe	?FindNodeInChildren@CWorldNode@@QAEHPAV1@@Z	36	7d4457d08b93c0664d44b63744a74713264f8f0deb7281e87b0e89b3b1316d6f
 W	DEdit.exe	?FindObjectsInBox@WorldTree@@UAEXPAV?$_CVector@M@@0P6AXPAVWorldTreeObj@@PAX@Z2W4NodeObjArray@@@Z	15	20981073aba39c262f13fc4decb668be5a7da5c21e92354d8a7382167ff501ab
 W	DEdit.exe	?FindParentNodes@CWorldNode@@SAXAAV?$CMoArray@PAVCWorldNode@@VDefaultCache@@@@@Z	60,99+0,109	9c4a252f06ccc20c61eb578ad1fa8ef5ce30175650599dd2f752553d48685feb
+W	DEdit.exe	?FindPoliesWithEdge@CEditBrush@@QAEHGGAAPAVCEditPoly@@0AAK@Z	56	dd8c7b749db9f7f405c6f85709379df5844a7998c07b053e82c3c00c744282cd
 W	DEdit.exe	?FindPoly@CPreMainWorld@@QAEPAVCPrePoly@@KK@Z	29	d355ae965ea9639ae8025cef04c9b46b80a127c5f029f822e6450dc4b5a8c93c
 W	DEdit.exe	?FindSplittingInfo@CRVTrackerDrawPoly@@AAEHAAVCPolyRef@@AAVCEditVert@@1@Z	19+0,166,179+0,385,398+0,531+0	eaf030ffaba091ef0614029849f8315d6b2992635369808ffffacd9af23fdc79
 W	DEdit.exe	?FindSymTabItem@CButeMgr@@AAEPAVCSymTabItem@1@ABVCString@@0@Z	15,32,48,61,77,90	adf80500bfcfffd468bdac403b1eb5f5c3f69b87e6e6e9c36eb90086d854fa81
 W	DEdit.exe	?FindTableOfItems@CButeMgr@@AAEPAV?$hash_map@PBDPAVCSymTabItem@CButeMgr@@Uhash_str_nocase@@Uequal_str_nocase@@V?$allocator@U?$pair@QBDPAVCSymTabItem@CButeMgr@@@_STL@@@_STL@@@_STL@@AAV?$hash_map@PBDPAV?$hash_map@PBDPAVCSymTabItem@CButeMgr@@Uhash_str_nocase@@Uequal_str_nocase@@V?$allocator@U?$pair@QBDPAVCSymTabItem@CButeMgr@@@_STL@@@_STL@@@_STL@@Uhash_str_nocase@@Uequal_str_nocase@@V?$allocator@U?$pair@QBDPAV?$hash_map@PBDPAVCSymTabItem@CButeMgr@@Uhash_str_nocase@@Uequal_str_nocase@@V?$allocator@U?$pair@QBDPAVCSymTabItem@CButeMgr@@@_STL@@@_STL@@@_STL@@@_STL@@@2@@3@ABVCString@@@Z	31	d611962223850a4b7a501f40136f439c1a037b8beca0cf6b3a6cdbe4b1e230ad
 W	DEdit.exe	?FindTexture@CTextureDlg@@QAEHPAUDFileIdent_t@@HPAU_TREEITEM@@@Z	34+0,49,137,174,185,219,255	adcb3cf4c0efd73e7a35b2563aa484dd28adc7190396b4850a387cbfdfdef1f7
+W	DEdit.exe	?FixInvalidBrushes@CEditRegion@@QAEXPAV?$CLinkedList@PAVCEditBrush@@@@@Z	106+0,115,147,160+0,169	5c3fd133f252ecf52a0925291ca28dd97fdfdffd1463a31c4bec986a2647ceac
 W	DEdit.exe	?FlattenTreeToArray@CEditRegion@@QAEXPAVCWorldNode@@AAV?$CMoArray@PAVCWorldNode@@VDefaultCache@@@@@Z	12+0,25,64	4e44b3dadf7c325ad228bd73e2098b7fde109e492e1d4e9cd2547d62978d9656
 W	DEdit.exe	?Flip@CEditPoly@@QAEXXZ	76	6176716dc4f60a9b7b52729e58b086a911619581c24c1cafcd7e120f7676d7f3
 W	DEdit.exe	?FloatControlBar@CMRCFrameWndSizeDock@@QAEXPAVCControlBar@@VCPoint@@K@Z	37+0	788595de2494a87e92e03609c84809b97c674d9930eaaebd4ee756edbc222846
@@ -1035,6 +1048,7 @@ W	DEdit.exe	?GetBaseClassName@CEditProjectMgr@@QAEHVCString@@AAV2@@Z	20	66446f20
 W	DEdit.exe	?GetBaseClassNames@CPropertiesControls@@IAEXAAVCStringArray@@0@Z	59+0,79,100,107	ef5dfa3458311de9a5cfe0413bf78c334b8cc3c7472fb6fe857215b08296456a
 W	DEdit.exe	?GetBool@CButeMgr@@QAE_NPBD0_N@Z	20,36+0,42	fef38ac19ac087cfb5e07c829ccb85b14f2576f732411138e2b82329bb64a8eb
 W	DEdit.exe	?GetBoundingBox@CPreWorld@@QAEXPAV?$_CVector@M@@0@Z	8+0,34+0	61875d2771bcaaad2263429be306df2c322d2376f5e520b2b7dc70d0c1fa5ee6
+W	DEdit.exe	?GetBoxIntersectBrushes@CEditRegion@@QAEXPAVCEditBrush@@AAV?$CMoArray@PAVCEditBrush@@VDefaultCache@@@@@Z	12+0,21,84,96+0,107	bfb622a8c76fd63d6b9377eb2a22361661d8578dc2c08977c0f089f9384f79f7
 W	DEdit.exe	?GetByte@CButeMgr@@QAEEPBD0E@Z	20,36+0,42	fef38ac19ac087cfb5e07c829ccb85b14f2576f732411138e2b82329bb64a8eb
 W	DEdit.exe	?GetCenterPoint@CBasePoly@@QAEXAAV?$_CVector@M@@@Z	49	fb2cdffadefdfaa604e1af84218b8c0f7ba6ee1d71156b1f898abb88853e1159
 W	DEdit.exe	?GetCheckBox@CTextureProp@@QAEHI@Z	27+0	788595de2494a87e92e03609c84809b97c674d9930eaaebd4ee756edbc222846
@@ -1078,6 +1092,7 @@ W	DEdit.exe	?GetLayoutFilename@CProjectBar@@QAEXPBDPAD@Z	17+0,53,79,145	5abbc589
 W	DEdit.exe	?GetLightAnimFileName@CRegionDoc@@QAE?AVCString@@XZ	21+0	e47f0a34931c8ca5503b5b988690b587c29eb7de3cc058bdcee8cbe923ea9980
 W	DEdit.exe	?GetMatchingProp@CPropList@@QAEPAVCBaseProp@@PBDH@Z	9	624ef56e3ab1e841fc7bb18c65dd95ddbacb786dce239373cee95aae073dcc64
 W	DEdit.exe	?GetMenuStringA@CMenu@@QBEHIAAVCString@@I@Z	11+0	7f249b855d4eb6c0d16d9f2d15af2e9ebe44d3d08d1db589981343563d1b0aca
+W	DEdit.exe	?GetModelDims@CProjectBar@@QAEHPADPAV?$_CVector@M@@@Z	74+0,92+0,100,129,206+0,219+0	5668c708e279889424d938cf6ca8f4455c35baaa053d8cc9c723713fe125fd90
 W	DEdit.exe	?GetModelDlg@@YAPAVCModelDlg@@XZ	1	50f786b2c33353df16de205c9ccf42ec6f35fdaa4dbd7ebaed49dd03e916f127
 W	DEdit.exe	?GetMouseOverBrush@CRegionView@@QAE?AVCBrushRef@@PAMM@Z	16,91	585c3ad1726748c76a2fdfada1f3eccedc83fd2f5fb0920855e6011101dc009e
 W	DEdit.exe	?GetName@CWorldNode@@QAEPADXZ	12+0,20,33+48	e1b3f1fb2b46535023d09afb20a208f9c319b6bafc41ceea1b76687f4ccf17e7
@@ -1154,6 +1169,7 @@ W	DEdit.exe	?ImportObjObjects@CObjInterface@@AAEXPAU_iobuf@@@Z	51+0,72,125+0,140
 W	DEdit.exe	?ImportObjTexCoords@CObjInterface@@AAEXPAU_iobuf@@@Z	60,101+0	e0977f8cfcecc18e94bd0a97280d8786abea32507f3754129de161e6c2d2745e
 W	DEdit.exe	?ImportObjVertices@CObjInterface@@AAEXPAU_iobuf@@@Z	58,111+0,251+0,262	1c0e6b95269b8205bfb9f045e1659f2a63b8e093f6030e75bba24690d1cff27e
 W	DEdit.exe	?ImportObjects@CObjectImporter@@QAEHXZ	25,40,105,124,140,147,154,161	52316a82cb0bb8a79f0c95b2d6ebab711d18eafcd519d6fd20fdaa545e194f89
+W	DEdit.exe	?ImportWorldFile@CRegionView@@QAEHVCString@@H@Z	29,41,46+0,61,71+0,76+0,102,136,153,170,203+0,208+0,218,230,241,249,292,306+0,315,325+0,330+0,339+0,366,391,405,413,424+0,435+0,450+0,455,466+0,471+0,479+0,484+0,492+0,497+0,521,534,545	e38fc3a173f0c3e6e0af1c98dfaf5741ceff7802b1249b93ff2142f6e4eff4b5
 W	DEdit.exe	?Init@?$CMoArray@PAVModelNode@@VNoCache@@@@QAEHKK@Z	3+0,13,33	05f8d1f650ac5524db3f1adbd7c756fd0a987a5414b6370f6cae464fb9e866fa
 W	DEdit.exe	?Init@?$GenHash@VCVertRef@@V?$CLinkedList@VCVertRef@@@@@@QAEHKPAV?$GenHashHelper@VCVertRef@@@@K@Z	16	2664ef76e7a511098327fd8e312cd6000c2fdb0639d723b25497b86b66452978
 W	DEdit.exe	?Init@CColorPicker@@QAEHXZ	5,19+0,30	3877c03f4054fb5d407e5f26f71572d5098abfbcc221189d39ad9111bd05e4da
@@ -1187,6 +1203,7 @@ W	DEdit.exe	?Insert2@?$CMoArray@GVDefaultCache@@@@QAEHKABGPAVLAlloc@@@Z	49,143	1
 W	DEdit.exe	?Insert2@?$CMoArray@MVDefaultCache@@@@QAEHKABMPAVLAlloc@@@Z	45,130	e17d819cbe45d2029be759298f0b51497ce084b047ed8536906058a29c4c84fa
 W	DEdit.exe	?Insert2@?$CMoArray@PAV?$CGLinkedList@PAVCEditAction@@@@VDefaultCache@@@@QAEHKABQAV?$CGLinkedList@PAVCEditAction@@@@PAVLAlloc@@@Z	45,130	e17d819cbe45d2029be759298f0b51497ce084b047ed8536906058a29c4c84fa
 W	DEdit.exe	?Insert2@?$CMoArray@PAVWeightSet@@VNoCache@@@@QAEHKABQAVWeightSet@@PAVLAlloc@@@Z	29,112	1b126a32dfbafd1c971e97fc9114b3e156ddacff1882fd111849801e65cf1448
+W	DEdit.exe	?Insert2@?$CMoArray@VCBrushRef@@VDefaultCache@@@@QAEHKABVCBrushRef@@PAVLAlloc@@@Z	42,134	59e052294a50c431c836787d29e7721ef29f172d62504cfcff7a0eee33fa5997
 W	DEdit.exe	?Insert2@?$CMoArray@VCEdgeRef@@VDefaultCache@@@@QAEHKABVCEdgeRef@@PAVLAlloc@@@Z	45,112,188,238,261,309,353	008462fe12359607c3c33039c4b48067e13d839510105228b596d28cd989dd16
 W	DEdit.exe	?Insert2@?$CMoArray@VCEditVert@@VDefaultCache@@@@QAEHKABVCEditVert@@PAVLAlloc@@@Z	45,260	3896f132666c82d9b3a493b8a1748131730398cba14e6e197f258d1e14088c35
 W	DEdit.exe	?Insert2@?$CMoArray@VCIRelation@@VDefaultCache@@@@QAEHKABVCIRelation@@PAVLAlloc@@@Z	45,103,180,228,251,294,321	cdb9c2371705b952f84dc6f401ed527580000d3ef733ed2d80f166d3295b21c6
@@ -1213,6 +1230,7 @@ W	DEdit.exe	?InternalNiceSetSize@?$CMoArray@GVDefaultCache@@@@AAEHKHPAVLAlloc@@@
 W	DEdit.exe	?InternalNiceSetSize@?$CMoArray@MVDefaultCache@@@@AAEHKHPAVLAlloc@@@Z	62,149	e17d819cbe45d2029be759298f0b51497ce084b047ed8536906058a29c4c84fa
 W	DEdit.exe	?InternalNiceSetSize@?$CMoArray@PAV?$CGLinkedList@PAVCEditAction@@@@VDefaultCache@@@@AAEHKHPAVLAlloc@@@Z	62,149	e17d819cbe45d2029be759298f0b51497ce084b047ed8536906058a29c4c84fa
 W	DEdit.exe	?InternalNiceSetSize@?$CMoArray@PAVWeightSet@@VNoCache@@@@AAEHKHPAVLAlloc@@@Z	37,120	1b126a32dfbafd1c971e97fc9114b3e156ddacff1882fd111849801e65cf1448
+W	DEdit.exe	?InternalNiceSetSize@?$CMoArray@VCBrushRef@@VDefaultCache@@@@AAEHKHPAVLAlloc@@@Z	62,151	59e052294a50c431c836787d29e7721ef29f172d62504cfcff7a0eee33fa5997
 W	DEdit.exe	?InternalNiceSetSize@?$CMoArray@VCEdgeRef@@VDefaultCache@@@@AAEHKHPAVLAlloc@@@Z	72,176,210	d46fa5ecfb0f8fd69b4a3f835111686b9706954926fbbf2315d8ac55845d83fd
 W	DEdit.exe	?InternalNiceSetSize@?$CMoArray@VCEditVert@@VDefaultCache@@@@AAEHKHPAVLAlloc@@@Z	72,201	3896f132666c82d9b3a493b8a1748131730398cba14e6e197f258d1e14088c35
 W	DEdit.exe	?InternalNiceSetSize@?$CMoArray@VCIRelation@@VDefaultCache@@@@AAEHKHPAVLAlloc@@@Z	62,132,158	ec7569e5ae7188157fadb3283bd0154e56d62d571ef2ed32c228b58da6e3006f
@@ -1319,6 +1337,8 @@ W	DEdit.exe	?LookupCodes@CButeMgr@@AAEXFE@Z	27,58,108	205c3ddf286785ccd9cd219955
 W	DEdit.exe	?MDINext@CMDIFrameWnd@@QAEXXZ	17+0	788595de2494a87e92e03609c84809b97c674d9930eaaebd4ee756edbc222846
 W	DEdit.exe	?MRCGetProfileBinary@@YAHPBD0PAXK@Z	56+0,65+0	cb8053c7bb73b4a3b12a12130796d86f329d5bb8ec44447a55b25bf177c5aab3
 W	DEdit.exe	?MRCWriteProfileBinary@@YAHPBD0PAXK@Z	41+0,63+0,72+0	1c1bf8d58e6854e69b54bf01e62cc1fc4506274823354b747475b485418c8b62
+W	DEdit.exe	?MakeBspBrush@CEditBrush@@QAEPAV1@XZ	22,55,75,91,102+0,121,128,142,149,166+0,171	130f480ce935b077c15cdf405fcba2cb95c30edcb9440641e5bde20aaba3e588
+W	DEdit.exe	?MakeCap@@YAPAVCEditPoly@@PAV1@PAVCEditBrush@@1@Z	48,79,88,106,188,210,224,279,285+0,295+0,350,360,542,582,634,674,723,763,803,857+0,880,895,932+0,946,984,994+0,1045,1087,1127,1141,1148,1180	b58f90ceebe4396675ce4aee6be0c14f502613bb9c45d0ea66b19942b1e16611
 W	DEdit.exe	?MakeClassTree@CEditProjectMgr@@AAEXXZ	103,137,152,176+0,195,253	d6c0f5c256ca3716930a6f270afed0b09f25a686e352d0cb23d160f58ffd863c
 W	DEdit.exe	?MakeTaggedEdgeList@CRegionView@@QAEHAAV?$CMoArray@VCEdgeRef@@VDefaultCache@@@@@Z	8+0,20,45	23c026a1f156371209180b5077b791549643dc2e93329238ff39029acbf1d270
 W	DEdit.exe	?MatVMul_H@@YAMPAV?$_CVector@M@@PAVLTMatrix@@0@Z	38+0	6302b50ec3dbacc5f4b747ce24bb6fe5b025426edb7dfe9abababa9c49747481
@@ -1421,6 +1441,7 @@ W	DEdit.exe	?OnContextMenu@CModelDlg@@IAEXPAVCWnd@@VCPoint@@@Z	18+0,33,40,95,106
 W	DEdit.exe	?OnContextMenu@CNodeView@@IAEXPAVCWnd@@VCPoint@@@Z	11+0,46+0	ebd869aae650aff19200557396042c3dd9cbaa58f18d92c171583a4684215cc8
 W	DEdit.exe	?OnContextMenu@CNodeViewTreeCtrl@@IAEXPAVCWnd@@VCPoint@@@Z	16+0,67+0,130+0,167+0,191,201+0,216+0,248,277+0	ac4742517f6c3891071c172957400d0ad228c6883701e37ff8913fd471796be4
 W	DEdit.exe	?OnContextMenu@CPrefabDlg@@IAEXPAVCWnd@@VCPoint@@@Z	15+0,34,41,119,129+0,142	4c45a957b77b7f2aec7c7845ff6beb4c1cf1f88d54030bb1938121f42ad1a246
+W	DEdit.exe	?OnContextMenu@CRegionView@@QAEXPAVCWnd@@VCPoint@@@Z	45,88+0,118,124+0,157+0,224,245,266,287,308,329,350,371,392,406,438+0,466+0,536+0,550,564,573,587,596,610,619,633,645,659,668,682,691,705,714,728,737,751,760,774,783,797,808,822,831,845,853,867,887,895,909,929,949,969,998,1032+0,1059+0	fd7950d9ffb7838c0faa81c8b4c8d9eb36a8e7f5c6932e0a01423830c60a960d
 W	DEdit.exe	?OnContextMenu@CSoundDlg@@IAEXPAVCWnd@@VCPoint@@@Z	18+0,33,40,95,106+0,120	4c45a957b77b7f2aec7c7845ff6beb4c1cf1f88d54030bb1938121f42ad1a246
 W	DEdit.exe	?OnContextMenu@CSpriteDlg@@IAEXPAVCWnd@@VCPoint@@@Z	15+0,34,41,119,129+0,142	4c45a957b77b7f2aec7c7845ff6beb4c1cf1f88d54030bb1938121f42ad1a246
 W	DEdit.exe	?OnContextMenu@CTextureDlg@@IAEXPAVCWnd@@VCPoint@@@Z	18+0,33,40,95,106+0,119	4c45a957b77b7f2aec7c7845ff6beb4c1cf1f88d54030bb1938121f42ad1a246
@@ -1503,6 +1524,7 @@ W	DEdit.exe	?OnGridToPoly@CRegionView@@QAEHPAVCUITracker@@@Z	12,49,61,79,118,153
 W	DEdit.exe	?OnGroupChange@CTextureProp@@IAEXXZ	8	a979e9a56d4fce2349c2e1dff243205f471dca150d4b08e26aacd7b4fca26c5a
 W	DEdit.exe	?OnHScroll@CRotationEdit@@IAEXIIPAVCScrollBar@@@Z	25+0,265+0,293+0,299+0,344+0,350+0,392+0,398+0,422,429,436	d73a3336bb997aa0588bd262f6bca6e0f685a62b69a28648243b770f94265896
 W	DEdit.exe	?OnHideNode@CNodeView@@IAEXXZ	4,31	62522931e21c1de6fccd52c1a8ca762b91630a3adf7f0da82ad2efb4459f81c3
+W	DEdit.exe	?OnHollowBrush@CRegionView@@QAEXXZ	34,51,58+0,88+0,126+0,173,218+0,245,280,311,323,374,476,603,675+0,739,799+0,823+0,828,850+0,855,898,935,963,1003,1011,1025,1104,1120,1176,1232+0,1253,1264,1275,1286,1327,1362,1369,1386,1393,1401,1418+0,1423,1446+0,1451,1466,1490+0,1497+0,1502,1517	0fbd8db0a97b301b26fd3487babb1505f8e44a57c4ef197ce3e7d5f8b9e71b44
 W	DEdit.exe	?OnIdle@CDEditApp@@UAEHJ@Z	23+0,130+0,150,161,190,205+0,228,243,251+0,257	0d21d04b143ae8609244426e840f82c86c818c6505035af1fd3130ac848441ba
 W	DEdit.exe	?OnIdle@CRegionView@@QAEHJ@Z	37,71+0,129,157+0,168,175,200,237	520146cd1fe8ec5ce7467fc7d2a068764c0164cdc30382ca08ba82ab29e6df78
 W	DEdit.exe	?OnImport8BitAlphaMask@CProjectBar@@IAEXXZ	1,12,19	5622ff0c3f0d014553731a838bd510dcd1ad463355e1559b55b67010085e47bf
@@ -1643,6 +1665,7 @@ W	DEdit.exe	?OnRButtonDown@CMyTreeCtrl@@IAEXIVCPoint@@@Z	5+0	89c1923f97e3723a147
 W	DEdit.exe	?OnRButtonDown@CRegionView@@QAEXIVCPoint@@@Z	60+0,106	19af2b529b9185fa718882e6ad836fe2ebfce60a1b992b9c42976b9c40054e37
 W	DEdit.exe	?OnRButtonUp@CRegionView@@QAEXIVCPoint@@@Z	60+0,99,135	45a23e81495ca0b62b1cd152cf3b6ba865c79407d401709afe3d52fb0b035921
 W	DEdit.exe	?OnRadioNodeViewName@CNodeView@@IAEXXZ	29	d368d712e4e16befcc1eaa35925c540489d63995b3c46665d36293c16ee82fe8
+W	DEdit.exe	?OnRemoveExtraEdges@CRegionView@@QAEXXZ	18+0,29+0,58,122,135,143,177	b9bd8fdcd1328bdbf994acdd4e4d62c547d7f6746807c8ab733a70f93ee9c415
 W	DEdit.exe	?OnRenderMode1@CRegionView@@QAEXXZ	14	e4f76da6954024de84da9fe1057f831fb425e7080d0b8ec64b8e0025d444fcd6
 W	DEdit.exe	?OnRenderMode2@CRegionView@@QAEXXZ	14	e4f76da6954024de84da9fe1057f831fb425e7080d0b8ec64b8e0025d444fcd6
 W	DEdit.exe	?OnRenderMode3@CRegionView@@QAEXXZ	14	e4f76da6954024de84da9fe1057f831fb425e7080d0b8ec64b8e0025d444fcd6
@@ -1662,7 +1685,7 @@ W	DEdit.exe	?OnSelchangeListRecentClasses@CClassDlg@@IAEXXZ	32+0,43+0,88	4edc1ee
 W	DEdit.exe	?OnSelchangedDirectory@CTextureDlg@@IAEXPAUtagNMHDR@@PAJ@Z	103	6c19275b14407871bf4438b5b3a18728eacdd6de4b2c7678d90b33b0a6d73c7f
 W	DEdit.exe	?OnSelchangedTreeObjects@CObjectBrowserDlg@@IAEXPAUtagNMHDR@@PAJ@Z	22	1facb89948bf26ec71a0d03c29a669d5dca304ed543b49baff2b6f1c390abbd9
 W	DEdit.exe	?OnSelchangingTreeObjects@CObjectBrowserDlg@@IAEXPAUtagNMHDR@@PAJ@Z	19+0	788595de2494a87e92e03609c84809b97c674d9930eaaebd4ee756edbc222846
-W	DEdit.exe	?OnSelectLightNode@CRegionView@@QAEHPAVCUITracker@@@Z	4	288c9256cd8724f544deb80185829d1fd13d2916597cb97a0e5b2f83ad667ed7
+W	DEdit.exe	?OnSelectLightNode@CRegionView@@QAEHPAVCUITracker@@@Z	4,20	496021d037b16aecd374aba3409e54d57d531f180ebb4c47b0ac55f9dc863308
 W	DEdit.exe	?OnSelectNone@CRegionView@@QAEHPAVCUITracker@@@Z	8,73,86,94,104	da7327cfeb1da9255a36c2535111d455750d1cae1bc8427436d57a72798178ff
 W	DEdit.exe	?OnSelectTab@CMainFrame@@QAEXI@Z	14,38	34ea8e2f10be8d8515afd28351130877fd8fc7a84f0402c0a396db1a1286c4b9
 W	DEdit.exe	?OnSelectTexture@CRegionView@@QAEXXZ	19,27,34,39,46,51,67,82,87,96	557d0af4427e92332f6c5607c307c3e6de42b7cf16caf156578a5ef260b00026
@@ -1713,7 +1736,7 @@ W	DEdit.exe	?OnStart@CRVTrackerNodeRotate@@UAEHXZ	22,34,48+0,132,158,192	2bf2da3
 W	DEdit.exe	?OnStart@CRVTrackerTag@@UAEHXZ	8	288c9256cd8724f544deb80185829d1fd13d2916597cb97a0e5b2f83ad667ed7
 W	DEdit.exe	?OnStart@CRVTrackerTextureMove@@UAEHXZ	8,62	29e5291649a881eee11b9e07a2d8931f92a6871ddabfdba2f077d53a51e2507a
 W	DEdit.exe	?OnStart@CRVTrackerVertMove@@UAEHXZ	25,67,84,101,139+0,187,215,370,607,636	1a7684df8bbe504f7ae754396fbbdb6e041d6c4a3047f43b638d54cd30c3e461
-W	DEdit.exe	?OnStart@CRVTrackerVertScale@@UAEHXZ	22,88,129,166,173,190,237,260+0,322,351	4df2aed4e519c55bc7c33573e3e0b4c5e1d470e60f2cde7e19a0cbf011552c05
+W	DEdit.exe	?OnStart@CRVTrackerVertScale@@UAEHXZ	22,88,129,166,173,190,237,260+0,322,351	572444bcdfb18c7ca41f14e1fc63598163785e57270e932ee835255f61e2fcd8
 W	DEdit.exe	?OnStart@CRVTrackerVertSnap@@UAEHXZ	4,11	2ad90cde4cc692c5be853202fcbde6cfd8ae88027511e83dfe7b6af0b697dbc4
 W	DEdit.exe	?OnSysColorChange@CFlatToolbar@@IAEXXZ	12+0,26+0,78	12ef658321c6ac51123eebaee016a019c2a5c2e032bf81fff4ea30ce797c4686
 W	DEdit.exe	?OnSysColorChange@CMRCMDIFrameWndSizeDock@@IAEXXZ	4+0,9	2b5e3b92d7c991e64601b2bce7063a738a959b4cc5826666869a9f2e5f5ab319
@@ -1740,6 +1763,7 @@ W	DEdit.exe	?OnUpdate@CRVTrackerGridSize@@UAEHABVCUIEvent@@@Z	77	f6a529b45bef88e
 W	DEdit.exe	?OnUpdate@CRVTrackerMarkerMove@@UAEHABVCUIEvent@@@Z	126,132+0,196+0,240+0,287+0,346,455,488	d5d05dd8aba7a3accbd172c5db3c501f01375ce487f6d29aec44bf74d01bf859
 W	DEdit.exe	?OnUpdate@CRVTrackerNodeRotate@@UAEHABVCUIEvent@@@Z	123+0,129+0,160+0,166+0,182+0,188+0,239,280,302,307	aeb002b9104c9337c17ec6646a7ea3dad73bcadcbdc5481db61aab08bf9d5c42
 W	DEdit.exe	?OnUpdate@CRVTrackerTag@@UAEHABVCUIEvent@@@Z	64	f6a529b45bef88e11c9f5c41630656fcf0670d5e1ea87686b1407926c7cb3209
+W	DEdit.exe	?OnUpdate@CRVTrackerTextureWrap@@UAEHABVCUIEvent@@@Z	59,255+0	8286e2940011e1f0b45b9acf6e41d0f3d0d4597fc26915d200369c85830953c1
 W	DEdit.exe	?OnUpdate@CRVTrackerVertMove@@UAEHABVCUIEvent@@@Z	120,132,184,260,330,517,604,638	bef24369218d9df2ae9b9cae5babc191fc6e29a99c6414a42532f362e6c4dc94
 W	DEdit.exe	?OnUpdate@CRegionView@@UAEXPAVCView@@JPAVCObject@@@Z	38,60	f3c489d23675ab14fcb4101e45f7751fb967775703ab09c9bd6ae69d8b35c72c
 W	DEdit.exe	?OnUpdateApplyColor@CRegionView@@QAEXPAVCCmdUI@@@Z	16	288c9256cd8724f544deb80185829d1fd13d2916597cb97a0e5b2f83ad667ed7
@@ -1835,6 +1859,7 @@ W	DEdit.exe	?RecurseAndFindClass@CEditProjectMgr@@QAEPAVCProjectClass@@AAV?$CMoA
 W	DEdit.exe	?RecurseAndFindNodeByName@@YAPAVCWorldNode@@PAV1@PAD@Z	10+0,18	c63166184d6938d3a07c11d3f93f53c76d2206500834b25e995abb3524450da3
 W	DEdit.exe	?RecurseAndInverseSelect@CEditRegion@@QAEXPAVCWorldNode@@H@Z	21,28,62	8ceb30627776046ed98659a22bf639a6ba88a1cd0ef2e6491dabc93b5ae2e5e6
 W	DEdit.exe	?RecurseAndLoadNode@CEditRegion@@QAEHAAVCAbstractIO@@PAVCWorldNode@@PAVCEditProjectMgr@@@Z	139,166+0,175,216,238,256,289,370,406,425,445+0,454	f23e962c8c9a195da50f6f0bfaa9655a2d3cdcd23a98626054e6186d358d4c17
+W	DEdit.exe	?RecurseAndLoadNodeLTA@CEditRegion@@QAEHPAVCLTANode@@PAVCWorldNode@@PAVCEditProjectMgr@@@Z	17+0,28,121+0,126+0,165,181+0,226,258+0,306,327+0,345,357,376,398,406+0,414+0,422,430,489+0,497,555+0,587+0,613+0,639+0,665+0,708+0,716,752,772,789+0,804,812	18c7e816691aeea23b75f8405e82a2d0aae23c5f34244eeaedca6a7a141cf3c7
 W	DEdit.exe	?RecurseAndNullItems@@YAXPAVCTreeCtrl@@PAU_TREEITEM@@@Z	14+0,61	f183edc2c6176a44233fd042e8e9edc756048f1aaa3ffbc1daaa2266ae60556b
 W	DEdit.exe	?RecurseAndSaveNode@CEditRegion@@QAEXAAVCAbstractIO@@PAVCWorldNode@@@Z	129,143,200+0,205	ea3dbbbe71758dd668856537ca655c4498b30879341eef31dce7725e3af8db18
 W	DEdit.exe	?RecurseAndSelect@CAdvancedSelect@@IAEHPAVCWorldNode@@HH@Z	18,30,68,74,81,88,102,108,115,122,158	eb150f3576f30516f6cb6117dee65d06067f5162982d57d5e0ced0d444382f25
@@ -1858,6 +1883,7 @@ W	DEdit.exe	?Remove2@?$CMoArray@GVDefaultCache@@@@QAEXKPAVLAlloc@@@Z	33,131	1b24
 W	DEdit.exe	?Remove2@?$CMoArray@MVDefaultCache@@@@QAEXKPAVLAlloc@@@Z	33,128	e17d819cbe45d2029be759298f0b51497ce084b047ed8536906058a29c4c84fa
 W	DEdit.exe	?Remove2@?$CMoArray@PAV?$CGLinkedList@PAVCEditAction@@@@VDefaultCache@@@@QAEXKPAVLAlloc@@@Z	33,128	e17d819cbe45d2029be759298f0b51497ce084b047ed8536906058a29c4c84fa
 W	DEdit.exe	?Remove2@?$CMoArray@PAVWeightSet@@VNoCache@@@@QAEXKPAVLAlloc@@@Z	17,108	1b126a32dfbafd1c971e97fc9114b3e156ddacff1882fd111849801e65cf1448
+W	DEdit.exe	?Remove2@?$CMoArray@VCBrushRef@@VDefaultCache@@@@QAEXKPAVLAlloc@@@Z	33,131	59e052294a50c431c836787d29e7721ef29f172d62504cfcff7a0eee33fa5997
 W	DEdit.exe	?Remove2@?$CMoArray@VCEdgeRef@@VDefaultCache@@@@QAEXKPAVLAlloc@@@Z	41,102,174,206,264	309a5fee0091cea6ab8d2a3196013dd13491cc3577d4cc6700a933336a922b63
 W	DEdit.exe	?Remove2@?$CMoArray@VCEditVert@@VDefaultCache@@@@QAEXKPAVLAlloc@@@Z	40,217	3896f132666c82d9b3a493b8a1748131730398cba14e6e197f258d1e14088c35
 W	DEdit.exe	?Remove2@?$CMoArray@VCIRelation@@VDefaultCache@@@@QAEXKPAVLAlloc@@@Z	40,105,178,211,260	053cb32c6058d62d938bb59cbccf101d8e43872916b0cf61494568d73dc73e75
@@ -1889,6 +1915,7 @@ W	DEdit.exe	?RemoveFromTree@CNodeView@@QAEXPAVCWorldNode@@@Z	98+0	788595de2494a8
 W	DEdit.exe	?RemoveFromTree@CWorldNode@@QAEXXZ	48,66,81	b56d10e4827730923666fdf8b653bdee7ecba2e250b6a0618c38ee98b5ffe78e
 W	DEdit.exe	?RemoveNonMatching@@YAXPAVCPropList@@0@Z	33,50+0,58	7dc7a908bcbe43a8d61b08410cd934fe3be05bdbe9e3b4a034805747abc991e2
 W	DEdit.exe	?RemovePal@CDibMgr@@QAEXPAVCDibPal@@@Z	31	331951b93c6bb51ddbbff443a7a6c95c1a54d26391718e0be8e6dbdcb457fa15
+W	DEdit.exe	?RemovePolyVerts@CEditBrush@@QAEXAAV?$CMoArray@GVDefaultCache@@@@AAV?$CMoArray@PAVCEditPoly@@VDefaultCache@@@@1@Z	95,138+0,148,156+0,165	8b656473393276ebda3468b76c433144e645b0396a0b8f67d06a5d1d2ce6023e
 W	DEdit.exe	?RemoveRegionDoc@CProjectBar@@QAEXPAVCRegionDoc@@@Z	47+0,53	7f90b24c1fd4c45ba984863614ab1a9b65c7c3e89d258819c85ab18a0b809e60
 W	DEdit.exe	?RemoveTracker@CUITrackerMgr@@UAEHPAVCUITracker@@@Z	36+0,45	7f90b24c1fd4c45ba984863614ab1a9b65c7c3e89d258819c85ab18a0b809e60
 W	DEdit.exe	?RemoveUnusedBrushes@CEditRegion@@QAEXXZ	43	c65584de73eec6388acacd322b48b337b42ed36851689bec6f273f9197666408
@@ -1988,6 +2015,7 @@ W	DEdit.exe	?SetChange@CTextureProp@@QAEXKK@Z	85+0	e27abc8667f5cb06ed89f816ec72f
 W	DEdit.exe	?SetCheck@COldToolCmdUI@@UAEXH@Z	11,53	1439e3b1141afd0fcdc8af627e8b9de02e449ecd53517e82e5a1627e1b2e17e8
 W	DEdit.exe	?SetCheckBox@CTextureProp@@QAEXIH@Z	29+0	788595de2494a87e92e03609c84809b97c674d9930eaaebd4ee756edbc222846
 W	DEdit.exe	?SetColorSel@CColorSelectDlg@@AAEXXZ	17+0,30+0,135,148	5a51518fef041c5df9c20d07a4cf566b2ad3b1a0f5dff6518a0826d90921bce4
+W	DEdit.exe	?SetCurColor@CColorSelectDlg@@QAEXKH@Z	35+0,146+0,202+0,228,327,534,626,639	f44a033b3919284246343d36235b9aa4f7dc6d7cf279741fa055cf87713d697a
 W	DEdit.exe	?SetDwordValue@CGenRegMgr@@QAEHPBD0K@Z	10,45+0,55	c068692f94596cfdd5bbb68f0eda0d8e6cd8fa3c5e320fcc2ac76467a2e3ee0e
 W	DEdit.exe	?SetEndEventList@CRegionViewTracker@@UAEXABV?$CMoArray@PAVCUIEvent@@VDefaultCache@@@@@Z	6,11+0,22	8bc64015d2cb229d985331010a447e4d94e8ef6e905ac095e632462a5982cf10
 W	DEdit.exe	?SetHitCursor@CSizeDockBar@@IAEPAVCSplitterRect@@VCPoint@@@Z	2+44,11+0,43+44,58+44,64+40,95+40,110+40,125,142+44,149+40,156+36,163+0	06f58ecc9226feb2dcb69908bfa65e9f4509ff0097864e5925c9b64f891f90d5
@@ -2063,12 +2091,14 @@ W	DEdit.exe	?ShowNode@CWorldNode@@QAEXH@Z	50	81d83ae87d689eadc83d6887ab79949f36d
 W	DEdit.exe	?ShowSplashScreen@CSplashWnd@@SAXPAVCWnd@@@Z	13+0,22+0,51,69+0,74,84+0,102+0,111+0	65527eb9e258b64b9281a643db6c984ea000ae8d4679f7586d5f2f3b27585c5d
 W	DEdit.exe	?ShrinkRowToLeft@CSizeDockBar@@IAEHHHHPAH@Z	60+0	267d6321a9b55bfe1701a7eb7d19220b87a3253eab929a3ea59dd326c7f78b78
 W	DEdit.exe	?ShrinkRowToRight@CSizeDockBar@@IAEHHHHPAH@Z	64+0,223+0	7bc15eaaaa7427572f7daddc8625e0b672fd4602e783fe029b78a378b2ef6400
+W	DEdit.exe	?SimpleSplitBrush@@YAXPAVCEditRegion@@PAVCEditPoly@@PAVCEditBrush@@QAPAV3@@Z	49,63,86,98,112+0,142,185,228,270,278,286,311,337,369,405,430,446,480,516,541,580,605,617,630,650,658,664+0,675,681+0,693	e03575e54afb1bd112aba416b2e5c9b3dd72784cd85b659eb65ed79f15dd3c0f
 W	DEdit.exe	?SnapFloat@@YAMMM@Z	9+0	1d481c3ec8123746181d43fafd8923ec59cf2d3afc6d87510fc7325f3cfdaa78
 W	DEdit.exe	?SnapVector@@YAXPAV?$_CVector@M@@@Z	11+0,30+0,50+0	22eff718d89c3284961bafa4ba1154d51a45c0cf49ff65ba75cf0c204e031ba0
 W	DEdit.exe	?Sort@CColumnCtrl@@QAEXHK@Z	72+0,298	8fe02f7ac1e1e8d26d1e9b7c2749e14adf81c1b01927066d01f10378dacaf275
 W	DEdit.exe	?SortNodeAndChildren@CMyTreeCtrl@@QAEXPAU_TREEITEM@@P6GHJJJ@Z@Z	19+0,93	53efe5d900ab0553082670bb922ccd0623a4afb5582f0ed35c2f24de5ed6648c
 W	DEdit.exe	?SpecialCaseTabInit@CProjectBar@@IAEXPAVCMRCSizeDialogBar@@W4ProjectControl@CMainFrame@@@Z	4,27,36,51,60,69,78,87,94,101	8472ab6f6466a7f1dd4e0cfd5d8fe560c5656c51593df0b4e4d3fffe5d6efec9
 W	DEdit.exe	?SpecialCaseTabTerm@CProjectBar@@IAEXPAVCMRCSizeDialogBar@@W4ProjectControl@CMainFrame@@@Z	10,17	2d0a1ba61a2ea249960918d3d5963cccaca97ef5866a01c765c4e9f6e0d0e5b5
+W	DEdit.exe	?SplitBrushOnTree@@YAXPAVCEditRegion@@PAVCEditPoly@@PAVCEditBrush@@QAPAV?$CMoArray@PAVCEditBrush@@VDefaultCache@@@@@Z	24,73,95,105,118+0,127	f7b434254a1ca2b1f577554430d4a11d17b67b705e574e167d3edc26a78857fd
 W	DEdit.exe	?SplitPoly@CEditPlane@@QAEXPAVCBasePoly@@QAPAV2@AAV?$CMoArray@VCEditVert@@VDefaultCache@@@@2@Z	7+0,47+0,90+0,113,125,136,148,178,209,226,245,279,307,323,333+0,343+0,472,490,520,548	43edb588701045c4d47c150f126238ee7218bc288217d7dd6a3454ec7dee8de1
 W	DEdit.exe	?SplitPoly@CEditPlane@@QAEXPAVCBasePoly@@QAPAV2@AAV?$CMoArray@VCEditVert@@VDefaultCache@@@@@Z	7+0,35+0,76+0,108,132,158,187,200,210+0,222+0,352,382,410	0801ac0381fffc160037060f7ab41683184566c303480b586de46a42f0313aa8
 W	DEdit.exe	?StartDrag@CDragDockContext@@UAEXVCPoint@@@Z	56+0,89,108+0,129+0,147+0,163+0,177+0,211+0,262+0,613+8,621+4,631+0,638+8,646+4,749+0,767+0,794+0,813,825,832	f5d858be2d58f12976784f8d593735f401281530ae73a70279fae28e13c0b0f7
@@ -2085,6 +2115,7 @@ W	DEdit.exe	?SwapRows@CColumnCtrl@@IAEXHH@Z	29+0	e47f0a34931c8ca5503b5b988690b58
 W	DEdit.exe	?SwitchNavigator@CRegionView@@QAEXH@Z	194	a2adabff03e621fda5c1f7175d8567694a5250ad85603ef6f8322e4aeb68c66d
 W	DEdit.exe	?SynchronizePropertyLists@CRegionDoc@@QAEXPAVCEditRegion@@@Z	27+0,65	5dfa0240a8a9e987426e1b7262bbd63a555d6b0edafb1e6b18ebabbd10910a3f
 W	DEdit.exe	?Tag@CButeMgr@@AAE_NXZ	8,53,63+0,69,86,98	bc656f0164308ea50c1c6da9d4a745a902b2492a51e94828c3a12cc41c2453f8
+W	DEdit.exe	?TagLightTexelsInRect@CRegionView@@QAEXVCRect@@@Z	49,77,162,182+0,213,223+0,237,245,426	5b9b71c279c6d1f0d27b4882d84dc9d95dd638d35875bdd201c5b1d469350595
 W	DEdit.exe	?TagList@CButeMgr@@AAE_NXZ	4,11,47,76,95,105,141	1e9757f62d9ff4d59049a7c670d54c68b383ffe39bc934ee8455d1b27d100f01
 W	DEdit.exe	?Term@?$GenHash@VCVertRef@@V?$CLinkedList@VCVertRef@@@@@@QAEXXZ	13	c175ae7ad7212b550e53bf5cb0d0894e27269dc5b6b8556bb817904566baf880
 W	DEdit.exe	?Term@?$ObjectBank@V?$CLLNode@PAVCEditBrush@@@@VNullCS@@@@UAEXXZ	8,18	52dd6cce9b6521418089c33eb8a607e46409c1f88d44cc28e493a8d7f7da0d76
@@ -2368,7 +2399,6 @@ W	DEdit.exe	?streamsim_AbstractIOWrapper@@YAPAVILTStream@@PAVCAbstractIO@@@Z	22+
 W	DEdit.exe	?streamsim_Open@@YAPAVILTStream@@PBD0@Z	46+0	bd8f7d45392493eb8127ccf51c9b1e6295f51a6c1e94a2e01c6811d4d7f64bbc
 W	DEdit.exe	?tga_Create2@@YAIPAVILTStream@@PAVLoadedBitmap@@@Z	95+0,107	8355a466682b475a48f727b38ef36ec4aa95d5a5da627a1b927265ccad490a7d
 W	DEdit.exe	_$E251	11	cb21e9a9699cc67342c46a6474df22c96291800351185c38a358b6f41de04263
-W	DEdit.exe	_$E363	4+0,12+4,20+8,26+0,32+12,40+16,48+20,56+24,64+28,72+32,80+36,86+40,94+44,102+48,110+52,118+56,126+60,134+64,140+68,148+72,156+76,164+80,170+84,178+88,186+92,194+96,200+100,208+104,214+108,220+112,228+116,236+120,244+124,252+128,258+132,266+136,274+140,282+144,290+148,296+152,302+156,310+160,316+164,324+168,332+172,340+176,348+180,354+184,362+188,370+192,378+196,384+200,392+204,398+208,404+212	dec1a71d03928a45a756f82e84a7ca5b38bcebb1f89efbdd47996ac04cc5d199
 W	DEdit.exe	_S3TCencode	706,2838	3627b9048416c4aad37368d7d06d8a639028ddd1837233e10fe29942a9630d63
 W	DEdit.exe	__tr_flush_block	130	a5a897914d0ac4583dcdf401b5ccf0e7860b1b4b056bc530dbe769ef459d12fd
 W	DEdit.exe	_deflate	102+28,313+28,349+28,459,476,668+16	4b587827ed9a4ae21daa7717f924d1dd37ba3e593d3e5661bc7cc252869671ea

@@ -149,6 +149,7 @@ DEdit.exe	sub_404720
 DEdit.exe	sub_404765
 DEdit.exe	sub_404771
 DEdit.exe	sub_40485a
+DEdit.exe	sub_4048b0
 DEdit.exe	sub_4049a6
 DEdit.exe	sub_4049bc
 DEdit.exe	sub_4049de
@@ -885,17 +886,28 @@ DEdit.exe	sub_4202c6
 DEdit.exe	sub_4206ef
 DEdit.exe	sub_42095b
 DEdit.exe	sub_420a41
+DEdit.exe	sub_420cd7
+DEdit.exe	sub_420d95
 DEdit.exe	sub_420e98
 DEdit.exe	sub_4210b7
 DEdit.exe	sub_4210d6
 DEdit.exe	sub_4210f5
 DEdit.exe	sub_421369
 DEdit.exe	sub_4213bc
+DEdit.exe	sub_42142f
+DEdit.exe	sub_4214d7
 DEdit.exe	sub_421988
 DEdit.exe	sub_4219a4
+DEdit.exe	sub_4219ba
+DEdit.exe	sub_421c98
+DEdit.exe	sub_421d2b
+DEdit.exe	sub_421e09
+DEdit.exe	sub_421ec9
+DEdit.exe	sub_421fe7
 DEdit.exe	sub_422166
 DEdit.exe	sub_422290
 DEdit.exe	sub_4222bf
+DEdit.exe	sub_4222e1
 DEdit.exe	sub_4222f4
 DEdit.exe	sub_422329
 DEdit.exe	sub_42234a
@@ -917,6 +929,7 @@ DEdit.exe	sub_422b09
 DEdit.exe	sub_422b3f
 DEdit.exe	sub_422b5d
 DEdit.exe	sub_422bcd
+DEdit.exe	sub_422f2e
 DEdit.exe	sub_422fa3
 DEdit.exe	sub_423034
 DEdit.exe	sub_42304e
@@ -1041,6 +1054,7 @@ DEdit.exe	sub_42763a
 DEdit.exe	sub_427725
 DEdit.exe	sub_427871
 DEdit.exe	sub_4278b3
+DEdit.exe	sub_427b92
 DEdit.exe	sub_427ed6
 DEdit.exe	sub_427fad
 DEdit.exe	sub_427ff0
@@ -1050,6 +1064,7 @@ DEdit.exe	sub_4283c5
 DEdit.exe	sub_4283ef
 DEdit.exe	sub_42841c
 DEdit.exe	sub_428440
+DEdit.exe	sub_428485
 DEdit.exe	sub_428549
 DEdit.exe	sub_4288ee
 DEdit.exe	sub_428a33
@@ -1057,6 +1072,7 @@ DEdit.exe	sub_428a8b
 DEdit.exe	sub_428ac4
 DEdit.exe	sub_428b0b
 DEdit.exe	sub_428bc1
+DEdit.exe	sub_428c06
 DEdit.exe	sub_428c80
 DEdit.exe	sub_428cda
 DEdit.exe	sub_429078
@@ -1417,7 +1433,6 @@ DEdit.exe	sub_433e2b
 DEdit.exe	sub_433eec
 DEdit.exe	sub_433f21
 DEdit.exe	sub_433f36
-DEdit.exe	sub_433f47
 DEdit.exe	sub_433f54
 DEdit.exe	sub_433ffd
 DEdit.exe	sub_4340b2
@@ -1425,8 +1440,6 @@ DEdit.exe	sub_4340d9
 DEdit.exe	sub_434120
 DEdit.exe	sub_4341a7
 DEdit.exe	sub_4341ee
-DEdit.exe	sub_434211
-DEdit.exe	sub_434226
 DEdit.exe	sub_434244
 DEdit.exe	sub_4342f8
 DEdit.exe	sub_4343b4
@@ -1462,6 +1475,7 @@ DEdit.exe	sub_434bfa
 DEdit.exe	sub_434cae
 DEdit.exe	sub_434d6a
 DEdit.exe	sub_434d91
+DEdit.exe	sub_434db3
 DEdit.exe	sub_434dc6
 DEdit.exe	sub_434de0
 DEdit.exe	sub_434df5
@@ -1887,7 +1901,6 @@ DEdit.exe	sub_440551
 DEdit.exe	sub_440593
 DEdit.exe	sub_4405d5
 DEdit.exe	sub_44060a
-DEdit.exe	sub_440619
 DEdit.exe	sub_44062b
 DEdit.exe	sub_44069e
 DEdit.exe	sub_4406ba
@@ -2444,7 +2457,6 @@ DEdit.exe	sub_4512b0
 DEdit.exe	sub_451384
 DEdit.exe	sub_45146c
 DEdit.exe	sub_4514a1
-DEdit.exe	sub_4514b6
 DEdit.exe	sub_4514c3
 DEdit.exe	sub_451568
 DEdit.exe	sub_45159d
@@ -2454,7 +2466,6 @@ DEdit.exe	sub_451668
 DEdit.exe	sub_451714
 DEdit.exe	sub_451749
 DEdit.exe	sub_451769
-DEdit.exe	sub_45177a
 DEdit.exe	sub_451787
 DEdit.exe	sub_45182b
 DEdit.exe	sub_4518d6
@@ -2584,6 +2595,8 @@ DEdit.exe	sub_455487
 DEdit.exe	sub_45549a
 DEdit.exe	sub_4554c1
 DEdit.exe	sub_4554d6
+DEdit.exe	sub_4554fd
+DEdit.exe	sub_455523
 DEdit.exe	sub_455537
 DEdit.exe	sub_45562e
 DEdit.exe	sub_455686
@@ -2609,9 +2622,11 @@ DEdit.exe	sub_4562d2
 DEdit.exe	sub_4562f1
 DEdit.exe	sub_456566
 DEdit.exe	sub_45670c
+DEdit.exe	sub_4568fe
 DEdit.exe	sub_457092
 DEdit.exe	sub_4574f0
 DEdit.exe	sub_457587
+DEdit.exe	sub_4575fb
 DEdit.exe	sub_457a3e
 DEdit.exe	sub_457abc
 DEdit.exe	sub_457ad1
@@ -2630,6 +2645,7 @@ DEdit.exe	sub_457bc8
 DEdit.exe	sub_457bdf
 DEdit.exe	sub_457c06
 DEdit.exe	sub_457c1d
+DEdit.exe	sub_457c3d
 DEdit.exe	sub_457cf8
 DEdit.exe	sub_457e32
 DEdit.exe	sub_4580b7
@@ -2652,6 +2668,7 @@ DEdit.exe	sub_458e79
 DEdit.exe	sub_458e87
 DEdit.exe	sub_458e9e
 DEdit.exe	sub_458eb5
+DEdit.exe	sub_45906f
 DEdit.exe	sub_45966f
 DEdit.exe	sub_459692
 DEdit.exe	sub_4596af
@@ -2700,6 +2717,7 @@ DEdit.exe	sub_45ae90
 DEdit.exe	sub_45af33
 DEdit.exe	sub_45b4ea
 DEdit.exe	sub_45b503
+DEdit.exe	sub_45b5a4
 DEdit.exe	sub_45b794
 DEdit.exe	sub_45ba49
 DEdit.exe	sub_45ba7c
@@ -2759,6 +2777,7 @@ DEdit.exe	sub_45e0c1
 DEdit.exe	sub_45e105
 DEdit.exe	sub_45e13a
 DEdit.exe	sub_45e19c
+DEdit.exe	sub_45e268
 DEdit.exe	sub_45e319
 DEdit.exe	sub_45e470
 DEdit.exe	sub_45e49f
@@ -2770,6 +2789,8 @@ DEdit.exe	sub_45e640
 DEdit.exe	sub_45e65c
 DEdit.exe	sub_45e690
 DEdit.exe	sub_45e7a8
+DEdit.exe	sub_45e873
+DEdit.exe	sub_45e933
 DEdit.exe	sub_45e9ea
 DEdit.exe	sub_45eaeb
 DEdit.exe	sub_45ebc6
@@ -3048,7 +3069,10 @@ DEdit.exe	sub_4677ce
 DEdit.exe	sub_46790a
 DEdit.exe	sub_467c85
 DEdit.exe	sub_468123
+DEdit.exe	sub_4683ab
+DEdit.exe	sub_4687d2
 DEdit.exe	sub_4689ba
+DEdit.exe	sub_468a81
 DEdit.exe	sub_468e6a
 DEdit.exe	sub_469618
 DEdit.exe	sub_46969f
@@ -3064,6 +3088,7 @@ DEdit.exe	sub_46b404
 DEdit.exe	sub_46b96a
 DEdit.exe	sub_46bfd2
 DEdit.exe	sub_46c1f9
+DEdit.exe	sub_46ca7c
 DEdit.exe	sub_46cc31
 DEdit.exe	sub_46cc66
 DEdit.exe	sub_46cc7b
@@ -3277,7 +3302,10 @@ DEdit.exe	sub_471bc5
 DEdit.exe	sub_471c06
 DEdit.exe	sub_471c22
 DEdit.exe	sub_471c5a
+DEdit.exe	sub_471c60
 DEdit.exe	sub_471c6a
+DEdit.exe	sub_471c74
+DEdit.exe	sub_471c80
 DEdit.exe	sub_471c8a
 DEdit.exe	sub_471cda
 DEdit.exe	sub_471d0a
@@ -3485,6 +3513,7 @@ DEdit.exe	sub_479afc
 DEdit.exe	sub_479b33
 DEdit.exe	sub_479b3b
 DEdit.exe	sub_479b40
+DEdit.exe	sub_479d38
 DEdit.exe	sub_479e55
 DEdit.exe	sub_47a20e
 DEdit.exe	sub_47a595
