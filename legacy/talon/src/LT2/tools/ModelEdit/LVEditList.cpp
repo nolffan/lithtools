@@ -18,17 +18,26 @@
 #include "LVEditList.h"
 
 
+// 0x415ee9
+CLVEditList::CLVEditList()
+{
+}
+
+
+// 0x415f17: out of line, after the constructor and before the message
+// map (GetMessageMap, 0x415f22), as ClassWizard writes them. It sets the
+// vtable again before it calls ~CListCtrl, so it is declared; CDragList's
+// destructor calls it (0x4024f4).
+CLVEditList::~CLVEditList()
+{
+}
+
+
 BEGIN_MESSAGE_MAP(CLVEditList, CListCtrl)
 	//{{AFX_MSG_MAP(CLVEditList)
 	ON_WM_KEYDOWN()
 	//}}AFX_MSG_MAP
 END_MESSAGE_MAP()
-
-
-// 0x415ee9
-CLVEditList::CLVEditList()
-{
-}
 
 
 // 0x415f28

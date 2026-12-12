@@ -295,18 +295,20 @@ void CEditClipboard::ClipboardDuplicate( CWorldNode *pSrc, CWorldNode *pDest, CE
 
 	
 	// Handle brush copies...
+	// talon: 2001 has no CEditRegion::AddBrush or AddObject (Build 69's);
+	// the lists are added to here (0x422f6c, 0x422f8d).
 	if(pAddStuffTo)
 	{
 		if( pSrc->GetType() == Node_Brush )
 		{
 			// Add the brush to the region's list...
-			pAddStuffTo->AddBrush(pDest->AsBrush());
+			pAddStuffTo->m_Brushes.AddTail(pDest->AsBrush());
 		}
 		// Handle Object copies...
 		else if( pSrc->GetType() == Node_Object )
 		{
 			// Add the object to the region's list...
-			pAddStuffTo->AddObject(pDest->AsObject());
+			pAddStuffTo->m_Objects.Append(pDest->AsObject());
 		}
 
 		// Select the new node.

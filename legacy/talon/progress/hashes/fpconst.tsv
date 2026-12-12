@@ -82,6 +82,10 @@ DEdit.exe	DrawBase.obj	?DrawOrigin@DrawBase@@QAEXXZ	187	4	80c8a717ccd70c8809eb78
 DEdit.exe	DrawBase.obj	?DrawMarker@DrawBase@@QAEXXZ	134	4	d88c86f15bbea365d658ad95a81d45367c465f7af6f7264fb077f01747ddc77d
 DEdit.exe	DrawBase.obj	?Norm@?$_CVector@M@@QAEXM@Z	20	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
 DEdit.exe	EditBrush.obj	?IsConcave@CEditBrush@@QAEHXZ	125	8	45d2b662d9d490ae9b932759c910b26b9a874065de620f4ac0a3a23a65e40b8c
+DEdit.exe	EditBrush.obj	?MakeCap@@YAPAVCEditPoly@@PAV1@PAVCEditBrush@@1@Z	285	4	5a7dff4a0276206a557468bbd8726f7ec4f32fa7dde8e277feb0c00d22346ad8
+DEdit.exe	EditBrush.obj	?MakeCap@@YAPAVCEditPoly@@PAV1@PAVCEditBrush@@1@Z	932	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	EditBrush.obj	?SimpleSplitBrush@@YAXPAVCEditRegion@@PAVCEditPoly@@PAVCEditBrush@@QAPAV3@@Z	664	4	0d66bd808e9247acb560fe33efaa62ad6f11ee6f85cc4f61bd17673263de04ee
+DEdit.exe	EditBrush.obj	?SimpleSplitBrush@@YAXPAVCEditRegion@@PAVCEditPoly@@PAVCEditBrush@@QAPAV3@@Z	681	4	0d66bd808e9247acb560fe33efaa62ad6f11ee6f85cc4f61bd17673263de04ee
 DEdit.exe	EditBrush.obj	?Norm@?$_CVector@M@@QAEXM@Z	20	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
 DEdit.exe	EditGrid.obj	??0CEditGrid@@QAE@XZ	63	4	816857acb0066b056b8a811ef0c6b1eb2e56c9524f3b5c4b3e482d40fb50ad7f
 DEdit.exe	EditGrid.obj	?IntersectRay@CEditGrid@@QAEHKVCEditRay@@AAV?$_CVector@M@@PAM@Z	103	8	af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc
@@ -93,6 +97,16 @@ DEdit.exe	EditPoly.obj	?SetupBaseTextureSpace@CEditPoly@@QAEXXZ	8	4	4fe543245856
 DEdit.exe	EditPoly.obj	?Norm@?$_CVector@M@@QAEXM@Z	20	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
 DEdit.exe	EditRegion.obj	?CleanupGeometry@CEditRegion@@QAEXPAV?$CLinkedList@PAVCEditBrush@@@@@Z	40	4	0d66bd808e9247acb560fe33efaa62ad6f11ee6f85cc4f61bd17673263de04ee
 DEdit.exe	EditRegion.obj	?MatVMul_H@@YAMPAV?$_CVector@M@@PAVLTMatrix@@0@Z	38	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
+DEdit.exe	EditSoftRender.obj	?SetupZGradients@CEditRender@@AAEXPAV?$_CVector@M@@0PAUSoftGradients@@@Z	147	4	140efb356462f70dd1c7f1dfb10bcc07d0f14d439043fb9e9d50f4d7be71ea96
+DEdit.exe	EditSoftRender.obj	?ScanEditPoly@CEditRender@@AAEHPAVCEditPoly@@PAK@Z	57	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	EditSoftRender.obj	?DrawFlatPoly2@CEditRender@@UAEXPAVTLVertex@@KPAV?$_CVector@M@@K@Z	214	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	EditSoftRender.obj	?InitShadeTables@CEditRender@@AAEXXZ	32	4	86c22b21a68bd2c4421819ede11714b199f5b48fcb4811dd47d53853d3afef62
+DEdit.exe	EditSoftRender.obj	?InitShadeTables@CEditRender@@AAEXXZ	38	4	ad286c64373644140ff927b256b8415467b5d27645ff997010b15519d022631b
+DEdit.exe	EditSoftRender.obj	?InitShadeTables@CEditRender@@AAEXXZ	44	4	270696d298cc689d8e5bd75897918aa617a25a5030ccae98017053dddd974995
+DEdit.exe	EditSoftRender.obj	?SetupBuffers@CEditRender@@AAEXKK@Z	79	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
+DEdit.exe	EditSoftRender.obj	?SetupBuffers@CEditRender@@AAEXKK@Z	88	4	fb360f7241a770dc32cade9a1d1273c92b13bd4959b1c130931312b7fe95e63f
+DEdit.exe	EditSoftRender.obj	?SetupBuffers@CEditRender@@AAEXKK@Z	111	4	fb360f7241a770dc32cade9a1d1273c92b13bd4959b1c130931312b7fe95e63f
+DEdit.exe	EditSoftRender.obj	?Draw@CEditRender@@UAEXXZ	141	4	d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57
 DEdit.exe	FrameList.obj	?MeasureItem@CFrameList@@UAEXPAUtagMEASUREITEMSTRUCT@@@Z	5	4	8568e5a1fe347c4aa003af9f44d1f42d104b5e40ea0502e869357877af7fb537
 DEdit.exe	FrameList.obj	?DrawItem@CFrameList@@UAEXPAUtagDRAWITEMSTRUCT@@@Z	268	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
 DEdit.exe	FrameList.obj	?DrawItem@CFrameList@@UAEXPAUtagDRAWITEMSTRUCT@@@Z	333	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
@@ -170,6 +184,8 @@ DEdit.exe	RegionDoc.obj	?UpdateSelectionBox@CRegionDoc@@QAEXJ@Z	14	4	96bc329e979
 DEdit.exe	RegionDoc.obj	?UpdateSelectionBox@CRegionDoc@@QAEXJ@Z	35	4	4fe54324585606748ac7c604a9056834108d20a87e6c7994f9753299559d5ffd
 DEdit.exe	RegionFrame.obj	?OnSize@CRegionFrame@@IAEXIHH@Z	73	8	4cfa5b42ca669328764e67cd9a34bb8f90b16ed7ca8d85e8443783d7ccce15ed
 DEdit.exe	RegionFrame.obj	?OnSize@CRegionFrame@@IAEXIHH@Z	114	8	4cfa5b42ca669328764e67cd9a34bb8f90b16ed7ca8d85e8443783d7ccce15ed
+DEdit.exe	RegionView.obj	?OnRemoveExtraEdges@CRegionView@@QAEXXZ	18	4	0b9d79ff0fc4d0a77ef398763bbe45c445501e826219f2b6a1aa709411ab631d
+DEdit.exe	RegionView.obj	?OnRemoveExtraEdges@CRegionView@@QAEXXZ	29	4	0f2f3591427956b004ca17393783192e0f81858c06bb5496aa2cea004f1ee863
 DEdit.exe	RegionView.obj	?OnMapTextureCoords@CRegionView@@QAEXXZ	331	8	cb529eddce2ef8826d77d57b8acb0f1b648ed6a4b1b5358696939aab6ee2b17c
 DEdit.exe	RegionView.obj	?OnMapTextureCoords@CRegionView@@QAEXXZ	467	8	cb529eddce2ef8826d77d57b8acb0f1b648ed6a4b1b5358696939aab6ee2b17c
 DEdit.exe	RegionView.obj	?OnMapTextureCoords@CRegionView@@QAEXXZ	495	4	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c
@@ -193,6 +209,8 @@ DEdit.exe	RegionView.obj	?OnFindConcaveBrushes@CRegionView@@QAEXXZ	277	8	45d2b66
 DEdit.exe	RegionView.obj	?UpdateStatusBar@CRegionView@@QAEXXZ	430	4	2238f30df488055daf5e8f362cf904e370011a172d20df193c1b7ae8e5db8e01
 DEdit.exe	RegionView.obj	?OnApplyTextureClick@CRegionView@@QAEHPAVCUITracker@@@Z	65	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
 DEdit.exe	RegionView.obj	?OnGridToPoly@CRegionView@@QAEHPAVCUITracker@@@Z	289	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	RegionView.obj	?OnHollowBrush@CRegionView@@QAEXXZ	218	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+DEdit.exe	RegionView.obj	?OnHollowBrush@CRegionView@@QAEXXZ	1232	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
 DEdit.exe	RegionView.obj	?Norm@?$_CVector@M@@QAEXM@Z	20	4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
 DEdit.exe	RotationEdit.obj	?OnInitDialog@CRotationEdit@@MAEHXZ	16	4	7b7fb542bc7a640001d150facc7e8affb20ed83acd8232693299cbdbe53f1d28
 DEdit.exe	RotationEdit.obj	?OnInitDialog@CRotationEdit@@MAEHXZ	100	4	80c8a717ccd70c8809eb78e6a9591c003e11c721fe0ccaf62fd592abda1a5593

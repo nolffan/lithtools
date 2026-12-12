@@ -332,7 +332,10 @@ BOOL CRVTrackerDrawPoly::FindSplittingBrushInfo(CEditBrush *pBrush, float &fTest
 	fTestError = -1.0f;
 
 	// Get a ray for each of the points that is definately going to point toward the brush
-	CBoundingBox BBox = pBrush->CalcBoundingBox();
+	// talon: 2001 (0x47619e): no CalcBoundingBox; the brush's own box, after
+	// UpdateBoundingInfo
+	pBrush->UpdateBoundingInfo();
+	CBoundingBox &BBox = pBrush->m_BoundingBox;
 
 	float fBigRadius = BBox.Dims().Mag();
 	CVector vBrushCenter = (BBox.m_Min + BBox.m_Max) * 0.5f;

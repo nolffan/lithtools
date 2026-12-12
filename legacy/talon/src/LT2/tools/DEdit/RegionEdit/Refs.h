@@ -138,13 +138,17 @@
 		public:
 
 							CBrushRef()					{ m_pBrush = NULL; }
-							CBrushRef(const CBrushRef &other) : m_pBrush(other.m_pBrush) {}
+			// talon: 2001's has no copy constructor of its own (OnApplyTextureClick
+			// 0x45cfe5 reads GetMouseOverBrush's result in place).
 							
 			BOOL			Init( CEditBrush *pBrush )	{ m_pBrush = pBrush; return TRUE; }
 			void			Term()						{ m_pBrush = NULL; }
 			BOOL			IsValid() const				{ return m_pBrush != NULL; }
 
-			CBrushRef&		operator = ( const CBrushRef &other );
+			// talon: 2001's takes the ref by value, as CVertRef's and
+			// CPolyRef's do (CMoArray<CBrushRef>::Insert2 0x45e873, Remove2
+			// 0x45e933)
+			CBrushRef&		operator = ( CBrushRef other );
 			bool			operator == ( const CBrushRef &other ) const;
 			bool			operator != ( const CBrushRef &other ) const;
 			CEditBrush*		&operator () ();
@@ -293,7 +297,7 @@
 
 	// BRUSHREF INLINES
 
-	inline CBrushRef& CBrushRef::operator = ( const CBrushRef &other )
+	inline CBrushRef& CBrushRef::operator = ( CBrushRef other )
 	{
 		m_pBrush = other.m_pBrush;
 		return *this;

@@ -1333,7 +1333,9 @@ BOOL CProjectBar::GetModelDims( char *szModelFile, CVector *pDims )
 					return FALSE;
 				}
 			}
-			LithCatch(...)
+			// talon: 2001 catches a CLithException by reference (the
+			// HandlerType at 0x004e8010; its object at [ebp-0xec]).
+			LithCatch(CLithException &e)
 			{
 				pStream->Release();
 				return FALSE;

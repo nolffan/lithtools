@@ -303,14 +303,20 @@ What the table says, where Build 69 doesn't:
   "modelcallbacks".
 - **flattoolbar.obj** matches nafxcw.lib's CToolBar code (0x4b6784..): it
   is MFC's bartool.cpp borrowed; 2001's position for it is unknown.
-- Two 2001-only modules are not written: the 16-bit (565) software
-  renderer at 0x429b55..0x42b077, after EditRegion (a DrawBase-derived
-  class of 0x3c0 bytes, constructor 0x42a9d0; dm_CreateNormalDrawMgr
-  0x42b02b is a stand-in, draw/EditSoftRender.cpp), and the self-closing
-  dialog after ColumnCtrl (0x414546..0x4145a8: its two message handlers
-  are in ColumnCtrl.cpp as a stand-in). The Quick Help dialog
-  is a stand-in in DEdit.cpp (its constructor 0x44eeca, between
-  PropPageOptionsRun and Refs).
+- **The 16-bit software renderer** (draw/EditSoftRender.cpp, the file
+  name is ours) is at 0x429b55..0x42b077, after EditRegion. It is
+  CEditRender (the name that DrawBase.h gives), a DrawBase of 0x3c0
+  bytes (constructor 0x42a9d0, vtable 0x4d7a08). It draws into a 16-bit
+  (555) DIB and uses a span buffer, a float 1/z buffer and shade tables
+  for 8 light levels (0x53c3e0). A parallel view has no buffers and draws
+  only lines. dm_CreateNormalDrawMgr (0x42b02b) makes it.
+- **The PreProcessor Parameters dialog** (Dlgs/PreParamsDlg.cpp, after
+  PreLightMap) makes the "Processor" command line from its check boxes.
+  **The Quick Help dialog** (Dlgs/QuickHelpDlg.cpp, after
+  PropPageOptionsRun) shows the strings 245, 246 and 247.
+- One 2001-only module is not written: the self-closing dialog after
+  ColumnCtrl (0x414546..0x4145a8: its two message handlers are in
+  ColumnCtrl.cpp as a stand-in).
 
 ## Strings, by function (build/strmap.py)
 
@@ -604,10 +610,9 @@ DIRECTEDITOR_BUILD), the class icon, model and visible radius of
 CBaseEditObj, an empty CWorldNode::OnPropertyChanged, the tracker
 manager's FlushTrackers and CRegionViewTracker::FlushTracker, ViewDef's
 camera settings and viewrender's clip mask and lighting for DrawBase,
-DrawBase's CPrePoly reading, three light-texel functions of
-ViewFunctions (0x46c536, 0x46c783, 0x46ca7c), EditRegion's empty
-property-list writers, the quick help dialog, the self-closing dialog,
-dm_CreateNormalDrawMgr, and ltaBuildTree.cpp (ModelEdit's). prefabmgr.h
+DrawBase's CPrePoly reading, EditRegion's empty
+property-list writers, the self-closing dialog, and ltaBuildTree.cpp
+(ModelEdit's). prefabmgr.h
 and prefabref.h stay for EditRegion's Build 69 prefab-node code.
 
 The view's message map (0x4dbb40) names the 2001 handlers. Use it to
@@ -620,8 +625,25 @@ polygon normal commands (0x4580b7..0x45853c), OnEditSurfaceFlags and
 OnEditSurfaceColor (0x45a221, 0x45a30c), OnWorldDebugLoadLeakFile
 (0x45c28a) and OnUpdateZoneProperties (command ID 0, 0x45cc13).
 2001 rotates nodes with CRegionView::RotateNode (0x458774), not
-CWorldNode::Rotate. Open: the carve operation (0x468a81, with
-CEditRegion 0x428c06 and CEditBrush 0x421d2b, 0x421e09, 0x421ec9, which
-the scorer pairs with other names), CEditBrush 0x42142f and 0x4214d7
-(split and cap helpers), the code after the return of GetModelDims
-(0x404972).
+CWorldNode::Rotate.
+
+The carve operation is written: CRegionView::DoCarveOperation (0x468a81,
+from OnBrushCarve 0x45b5a4), CEditRegion::GetBoxIntersectBrushes
+(0x428c06, the 1998 form), and CEditBrush::CarveBrush, MakeBspBrush,
+BuildBsp and ChooseRoot (0x421d2b, 0x421e09, 0x421ec9, 0x421c98) with
+the 2001 brush splitter (AddVertOrGetClosest 0x42142f, MakeCap 0x4214d7,
+SimpleSplitBrush 0x4219ba). The 2001 brush has the root of its BSP at
++0xa8 (CEditBrush::m_pBspTree), not a region pointer, and CEditPoly's
+two pointers at +0x2c are the sides of a BSP node (m_Side0, m_Side1).
+The light-texel functions are written too: PickLightPoly (0x46c536),
+SelectLightTexel (0x46c783) and TagLightTexelsInRect (0x46ca7c); the
+names are ours.
+
+2001's CEditRegion has none of Build 69's list helpers (AddBrush,
+AddObject, RemoveBrush, RemoveObject, AddNodeToPath, RemoveNodeFromPath)
+and no UpdateBrushGeometry or UpdateBrush. The callers change the lists
+themselves or update the planes and triangles themselves. Our copies
+stay in EditRegion.cpp, but nothing in DEdit calls them, so the link
+drops them. The rows of `DEdit-screen-exclude.csv` that start NOT A
+FUNCTION remove three false starts: 0x00425e04 (inside LoadBinaries) and
+the two catch blocks of GetModelDims (0x00404972, 0x00404998).

@@ -12,6 +12,7 @@ class CLVEditList : public CListCtrl
 {
 public:
 	CLVEditList();
+	virtual ~CLVEditList();
 
 protected:
 	//{{AFX_MSG(CLVEditList)

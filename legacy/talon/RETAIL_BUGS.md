@@ -405,6 +405,12 @@ CBasePoly, so the m_Triangles of the poly leak. 0x414c1b
 `new CEditBrush` is never used or freed. TProcessor has the same two bugs.
 Nothing in the processor calls this code, so it does not show.
 
+DEdit.exe has the MakeCap bug too: 0x42194b (MakeCap at 0x4214d7,
+src/LT2/tools/DEdit/World/EditBrush.cpp; identical). In DEdit the code is
+used: Brush > Carve (CRegionView::DoCarveOperation, 0x468a81) calls
+CEditBrush::CarveBrush, which splits brushes through SimpleSplitBrush and
+MakeCap. Each carve that splits a brush leaks some triangles.
+
 Not fixed yet.
 
 ### SaveDATFile's rename error messages are garbled
@@ -1004,9 +1010,11 @@ Not fixed yet.
 ### A region view's menu items are always enabled
 
 DEdit.exe 0x455523 (CRegionView::EnableAMenuItem,
-src/LT2/tools/DEdit/Views/RegionView.cpp; not matched yet: ours still has
-Build 69's test). It calls EnableMenuItem with 0, MF_ENABLED|MF_BYCOMMAND,
-whatever the values it is given: no item it is used for is ever greyed.
+src/LT2/tools/DEdit/Views/RegionView.cpp; identical). It calls
+EnableMenuItem with 0, MF_ENABLED|MF_BYCOMMAND, whatever the values it is
+given: no item it is used for is ever greyed. The region view's context
+menu (CRegionView::OnContextMenu, 0x4575fb) uses it for "Edit Surface
+Flags", so that item is enabled when no poly is selected.
 
 Not fixed yet.
 
@@ -1518,5 +1526,40 @@ function makes a rotation matrix for that angle, but it does not use the
 matrix. It also calculates a right vector that it does not use. This is
 dead code: the angles that the copy-polygon-normal commands get are
 correct.
+
+Not fixed yet.
+
+### DEdit shows the wrong texel color after a texel is selected
+
+DEdit.exe 0x46ca44 (CRegionView::SelectLightTexel at 0x46c783, the name
+ours, src/LT2/tools/DEdit/RegionEdit/ViewFunctions.cpp; near). In the
+light edit mode, a click selects the lightmap texel nearest to the cursor
+ray. Then the function sends the color of the last selected texel to the
+color select dialog. To find that color in the lightmap data, it uses the
+row of the texel but the column x of its search loop. After the loop, x is
+the width of the lightmap. Thus the color comes from the first texel of
+the next row, or from after the end of the data for the last row. It must
+use the column of the texel (m_X).
+
+Not fixed yet.
+
+### DEdit's software renderer colours an untextured poly with its address
+
+DEdit.exe 0x42a41d (CEditRender::DrawTexturedPoly,
+src/LT2/tools/DEdit/draw/EditSoftRender.cpp; near). When a poly has no
+texture, or its texture does not load, the function calls DrawFlatPoly
+with the low 16 bits of the poly's address as the colour. Thus the colour
+of the poly is random and changes when the brush is loaded again. The
+function must use a fixed colour, or the poly's own colour.
+
+Not fixed yet.
+
+### DEdit's software renderer uses the "new" result without a check
+
+DEdit.exe 0x42b02b (dm_CreateNormalDrawMgr,
+src/LT2/tools/DEdit/draw/EditSoftRender.cpp; identical). The function
+calls Init on the result of new, also when new gives NULL. If there is
+not sufficient memory, DEdit stops with an access violation. The
+function must return NULL when new fails.
 
 Not fixed yet.

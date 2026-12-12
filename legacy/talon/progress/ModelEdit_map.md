@@ -403,3 +403,38 @@ InvalidAnimDimsDlg, ltaSave, the ltwintree classes, PieceLODGen,
 PieceLODGenDlg, PieceMaterialDlg, PieceMerge, SetFOVDlg; debug, estring
 and exportsys, called by nothing) left the project once those were
 brought back to 2001 (2026-10-30), and with them Build 69's LTA library.
+
+## Folded groups (/OPT:ICF)
+
+The linker folds identical functions into one copy (/OPT:ICF). When the
+members of a group come from our objects and from a library (libcpmt,
+nafxcw), the copy that the linker keeps is not the first in link order.
+A test with the same link.exe (cl 9044 objects, 2026-12) shows this: with
+three objects that each have the same function, the kept copy was the
+first object's in 11 groups and the second object's in 1 group; when one
+more object with 40 different functions was put first on the command
+line, the kept copy was the third object's in all 12 groups. The RTM
+linker (msvc-6.00-8168) keeps the same copies as ours. Thus the kept copy
+depends on all the input of the link, not on one source.
+
+The image has 73 objects of cl 9044 in its Rich header, ours 72, and the
+LTA reader module A (ltaBuildTree.cpp) is a stand-in. So our link cannot
+keep the same copies as the image's link. These rows are unplaced or
+small because of it (2026-12):
+
+- numpunct<char>::do_decimal_point and do_thousands_sep (ltaBuildTree,
+  4 bytes each): the image keeps libcpmt xlocale.obj's copies (0x45927e,
+  0x459282; the numpunct<char> vtable 0x47b43c points to them).
+- the locale::facet destructor group (`mov [ecx],<facet vtable>; ret`):
+  the image keeps libcpmt's copy (0x4549c1), ours keeps ltaBuildTree's
+  (num_put's ??1). The scorer then puts it at 0x435de2 (a different
+  vtable), and ??1CGenLTStream, whose place that is, is unplaced.
+- basic_streambuf<char>::showmanyc and setbuf, and the empty function
+  that the atexit registrations push (0x4117e2): the copy kept changes
+  with each change to the objects.
+
+A change of the scorer can close these rows: an unplaced function of ours
+that shares its address with other symbols in our map (a folded group),
+and whose bytes are the same as the shipped function that the same
+vtable slot or caller points to in a library range, is the library's
+copy (not unplaced).

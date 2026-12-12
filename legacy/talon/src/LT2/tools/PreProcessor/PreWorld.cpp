@@ -707,6 +707,21 @@ BOOL CPreMainWorld::SaveLightAnims(CAbstractIO &file)
 // stores that vtable, 0x4746b8, at 0x433c19), but retyping it removes
 // the CMoArray<void*> instance and moves _$E216 off 0x430a90 (the
 // declaration-count flip, guide 09).
+#ifdef DIRECTEDITOR_BUILD
+// DEdit's (0x4461c8) calls StdLith's CopyGListToArray (copy_lists.h,
+// 0x44b469) for each world model.
+void CPreMainWorld::SetupPolyArrays()
+{
+	uint32 i;
+	CPreWorld *pWorld;
+
+	for(i=0; i < m_WorldModels; i++)
+	{
+		pWorld = m_WorldModels[i];
+		CopyGListToArray(pWorld->m_Polies, *(CMoArray<CPrePoly*>*)&pWorld->m_Unknown_30);
+	}
+}
+#else
 void CPreMainWorld::SetupPolyArrays()
 {
 	uint32 i, iPoly;
@@ -727,6 +742,7 @@ void CPreMainWorld::SetupPolyArrays()
 		}
 	}
 }
+#endif
 
 
 CPrePoly* CPreMainWorld::GetLMPoly(const CPrePolyRef *pRef)
@@ -1552,6 +1568,14 @@ bool AreSurfacesEqual(CPreSurface *pSurface1, CPreSurface *pSurface2)
 // and root (worse: 191). Also left: the texture-name loop spills
 // textureName-1 (shipped rematerialises it; three spellings tried), and the
 // frame is 0x3a0 against 0x3a4 (one 4-byte local short).
+// Measured (round 3, dead inline calls as probes): the third destructor
+// is the first to lose budget (3 probes: Term called), the m_Unknown_04
+// InsertAfter only flips to a call with 6 probes placed after its loop
+// (none flips it before the loop or inside it, and its list type does not
+// matter). So the shipped function had more budget left for the
+// destructor and less for that InsertAfter: the two cannot be reached by
+// spending budget, only by a source difference we have not found. AddTail
+// there expands the destructor but calls SetCacheSize (callseq 197).
 // ----------------------------------------------------------------------- //
 
 
@@ -3369,8 +3393,14 @@ BOOL CPreWorld::LoadSubBsp(CAbstractIO &file, CMoArray<CPrePoly*> &polies, CPreS
 	if(!LoadPBlockTable(file, &pBsp->m_PBlocks))
 		return FALSE;
 
+#ifdef DIRECTEDITOR_BUILD
+	// DEdit's reads the first eight bytes with world_tree.h's
+	// LTStream_Read(ILTStream*, NodePath&), out of line (0x4491d5).
+	CAbstractIOLTStream(&file) >> *(NodePath*)pBsp->m_Unknown_00;
+#else
 	CAbstractIOLTStream(&file) >> pBsp->m_Unknown_00[0] >> pBsp->m_Unknown_00[1] >>
 		pBsp->m_Unknown_00[2] >> pBsp->m_Unknown_00[3] >> pBsp->m_Unknown_04;
+#endif
 	CAbstractIOLTStream(&file) >> pBsp->m_Unknown_30;
 
 	return TRUE;

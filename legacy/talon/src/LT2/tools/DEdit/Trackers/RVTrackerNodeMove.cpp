@@ -227,7 +227,7 @@ BOOL CRVTrackerNodeMove::OnUpdate(const CUIEvent &cEvent)
 					}
 				}
 
-				m_pView->GetRegion()->UpdateBrush(pBrush);
+				// talon: 2001 (0x47839e..) does not update the brush here.
 			}
 			// Handle movement for object nodes...
 			else if((pNode->GetType() == Node_Object) || 
