@@ -4094,6 +4094,7 @@ void CRegionView::OnBrushSplitBrush()
 						{
 							sides[indSide]->RemoveUnusedVerts();
 							sides[indSide]->UpdateBoundingInfo();
+							sides[indSide]->UpdateTriangles();	// talon: 2001's (0x45b3e0)
 						}
 
 						no_AttachNode(pRegion, sides[0], pToSplit->GetParent());
@@ -4300,6 +4301,7 @@ void CRegionView::OnBrushJoin()
 		return;
 
 	pNewBrush->UpdateBoundingInfo();
+	pNewBrush->UpdateTriangles();	// talon: 2001's (0x45b74d)
 
 	// Delete the selected brushes
 	DeleteSelectedNodes();
@@ -4380,6 +4382,7 @@ void CRegionView::OnBrushUnJoin()
 
 			// Update the brush
 			pOutBrush->UpdateBoundingInfo();
+			pOutBrush->UpdateTriangles();	// talon: 2001's (0x45b948)
 
 			// Add it to the undo list
 			actionList.AddTail(new CPreAction(ACTION_ADDEDNODE, pOutBrush));

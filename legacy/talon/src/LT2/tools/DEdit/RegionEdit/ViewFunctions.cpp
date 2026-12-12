@@ -980,6 +980,16 @@ void CRegionView::UpdatePlanesOfPolies( CVertRefArray &verts )
 }
 
 
+// 0x46775a: 2001's; the name is ours.
+void CRegionView::UpdateTrianglesOfPolies( CVertRefArray &verts )
+{
+	uint16			i;
+
+	for( i=0; i < verts; i++ )
+		verts[i].m_pBrush->UpdateTriangles();
+}
+
+
 // talon: near (0x467782): 2001's CEditGrid::IntersectRay (0x4230d8) has no
 // bSnapToGrid (EditGrid.h's default still pushes one).
 BOOL CRegionView::GetVertexFromPoint( CPoint point, CVector &vertex )
@@ -1445,6 +1455,8 @@ void CRegionView::DeleteTaggedVertices()
 				verts[k].m_iVert--;
 	}
 
+	// talon: 2001's (0x468728) updates the triangles, then the planes.
+	UpdateTrianglesOfPolies( verts );
 	UpdatePlanesOfPolies( verts );
 
 	for(LPOS iterateMPos=m_pRegion->m_Brushes; iterateMPos; )

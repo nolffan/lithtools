@@ -79,6 +79,10 @@
 			void					FlipNormals();			// Flips all of the polygons
 			void					UpdatePlanes();		
 			CBoundingBox			CalcBoundingBox();
+
+			// talon: 2001's (0x4210f5; the name is ours): every poly's
+			// triangles (CEditPoly::UpdateTriangles).
+			void					UpdateTriangles();
 #endif
 
 

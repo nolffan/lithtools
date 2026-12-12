@@ -138,7 +138,10 @@ BOOL CRVTrackerVertScale::OnEnd()
 {
 	DWORD i;
 
+	// talon: 2001's (0x47c410, which CRVTrackerVertMove::OnEnd shares)
+	// updates the triangles too.
 	m_pView->UpdatePlanesOfPolies( m_cMovingVerts );
+	m_pView->UpdateTrianglesOfPolies( m_cMovingVerts );
 
 	m_cMovingVerts.Term();
 

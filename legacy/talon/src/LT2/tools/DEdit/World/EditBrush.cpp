@@ -736,6 +736,14 @@ void CEditBrush::UpdatePlanes()
 }
 
 
+// 0x4210f5: 2001's; the name is ours.
+void CEditBrush::UpdateTriangles()
+{
+	for( uint32 i=0; i < m_Polies; i++ )
+		m_Polies[i]->UpdateTriangles();
+}
+
+
 
 // ----------------------------------------------------------------------- //
 //      ROUTINE:        CEditBrush::JoinPolygons

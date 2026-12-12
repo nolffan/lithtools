@@ -271,6 +271,8 @@
 
 		// These will update any polies that contain any of these vertices.
 		void						UpdatePlanesOfPolies( CVertRefArray &verts );
+		// talon: 2001's (0x46775a; the name is ours).
+		void						UpdateTrianglesOfPolies( CVertRefArray &verts );
 		
 		// Finds the intersection with the right EditPlane.
 		BOOL						GetVertexFromPoint( CPoint point, CVector &vertex );
