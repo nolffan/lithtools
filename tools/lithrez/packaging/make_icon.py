@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Draws lithrez-studio.png (256x256): a crate in LithTech orange on dark
-slate. Pure Python, so it needs nothing installed."""
+"""Draws lithrez-studio.png (256x256) and lithrez-studio.ico (the same image,
+for Windows): a crate in LithTech orange on dark slate. Pure Python, so it
+needs nothing installed. Run it in this directory."""
 import struct
 import zlib
 
@@ -43,3 +44,9 @@ def chunk(t, d):
 png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", N, N, 8, 6, 0, 0, 0)) + \
     chunk(b"IDAT", zlib.compress(rows, 9)) + chunk(b"IEND", b"")
 open("lithrez-studio.png", "wb").write(png)
+
+# The Windows icon (the exe's icon resource, and the icon of the file types
+# that Settings registers): one 256x256 image, stored as PNG, which ICO
+# allows since Windows Vista. Width and height 0 mean 256.
+ico = struct.pack("<HHH", 0, 1, 1) + struct.pack("<BBBBHHII", 0, 0, 0, 0, 1, 32, len(png), 6 + 16) + png
+open("lithrez-studio.ico", "wb").write(ico)

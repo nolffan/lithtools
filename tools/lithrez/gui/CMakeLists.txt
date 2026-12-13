@@ -22,6 +22,10 @@ target_compile_definitions(lithrez-studio PRIVATE LITHREZSTUDIO_VERSION="${LITHT
 # Threads: rez files open on a thread of their own (MainWindow::openArchive).
 find_package(Threads REQUIRED)
 target_link_libraries(lithrez-studio PRIVATE lithtech Qt6::Widgets Qt6::OpenGL Qt6::OpenGLWidgets Qt6::Multimedia Threads::Threads)
+# Windows: the exe's icon, which Explorer shows.
+if(WIN32)
+  target_sources(lithrez-studio PRIVATE lithrez-studio.rc)
+endif()
 set_target_properties(lithrez-studio PROPERTIES
   MACOSX_BUNDLE_BUNDLE_NAME "LithRez Studio"
   MACOSX_BUNDLE_GUI_IDENTIFIER "org.lithtools.lithrez-studio")
