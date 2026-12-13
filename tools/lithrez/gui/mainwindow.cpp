@@ -7,6 +7,7 @@
 #include "soundview.h"
 #include "spriteview.h"
 #include "bankview.h"
+#include "filetypes.h"
 #include "stringtable.h"
 #include "texfxview.h"
 #include "textureview.h"
@@ -1790,6 +1791,20 @@ void MainWindow::doSettings() {
     auto* title = new QLineEdit(s.value("userTitle", qs(std::string(rez::kLithTechUserTitle))).toString(), &dlg);
     title->setMaxLength(int(rez::kTitleSize));
     form->addRow(tr("Title for new files"), title);
+#ifdef Q_OS_WIN
+    // Windows: open these types with LithRez Studio on a double-click
+    // (filetypes.h: for the current user, no administrator rights).
+    std::vector<QCheckBox*> typeBoxes;
+    for (const filetypes::Type& t : filetypes::types()) {
+        auto* box = new QCheckBox(tr("%1 (%2)").arg(QString::fromWCharArray(t.description), QString::fromWCharArray(t.ext)), &dlg);
+        box->setChecked(filetypes::isRegistered(t));
+        form->addRow(typeBoxes.empty() ? tr("Open with LithRez Studio") : QString(), box);
+        typeBoxes.push_back(box);
+    }
+    auto* typeNote = new QLabel(tr("If Windows asks which program to use, choose LithRez Studio."), &dlg);
+    typeNote->setWordWrap(true);
+    form->addRow(QString(), typeNote);
+#endif
     auto* bb = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dlg);
     form->addRow(bb);
     connect(bb, &QDialogButtonBox::accepted, &dlg, &QDialog::accept);
@@ -1798,6 +1813,23 @@ void MainWindow::doSettings() {
     s.setValue("lowerCaseOk", lower->isChecked());
     s.setValue("compat", compat->currentData());
     s.setValue("userTitle", title->text());
+#ifdef Q_OS_WIN
+    const std::wstring exe = QDir::toNativeSeparators(QCoreApplication::applicationFilePath()).toStdWString();
+    QStringList errors;
+    for (size_t i = 0; i < typeBoxes.size(); ++i) {
+        const filetypes::Type& t = filetypes::types()[i];
+        // A ticked type is written again each time, so the open command
+        // has this exe's path also after LithRez Studio moved.
+        const bool want = typeBoxes[i]->isChecked();
+        if (!want && !filetypes::isRegistered(t)) continue;
+        std::wstring err;
+        if (!(want ? filetypes::registerType(t, exe, filetypes::kClassesRoot, &err)
+                   : filetypes::unregisterType(t, filetypes::kClassesRoot, &err)))
+            errors << QString::fromWCharArray(t.ext) + ": " + QString::fromStdWString(err);
+    }
+    if (!errors.isEmpty())
+        QMessageBox::warning(this, tr("File types"), tr("Could not change the file types:\n%1").arg(errors.join('\n')));
+#endif
 }
 
 void MainWindow::doAbout() {

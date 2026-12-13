@@ -1,2 +1,3 @@
-// The exe icon, which Explorer shows.
+// The exe icon: Explorer shows it, and the file types that Settings
+// registers use it (DefaultIcon "<exe>",0).
 IDI_ICON1 ICON "../packaging/lithrez-studio.ico"

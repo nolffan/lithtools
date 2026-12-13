@@ -16,15 +16,18 @@ qt_add_executable(lithrez-studio WIN32 MACOSX_BUNDLE
   renderstyleview.h renderstyleview.cpp
   fontview.h fontview.cpp
   util.h util.cpp
+  filetypes.h filetypes.cpp
   resources.qrc
 )
 target_compile_definitions(lithrez-studio PRIVATE LITHREZSTUDIO_VERSION="${LITHTOOLS_VERSION}")
 # Threads: rez files open on a thread of their own (MainWindow::openArchive).
 find_package(Threads REQUIRED)
 target_link_libraries(lithrez-studio PRIVATE lithtech Qt6::Widgets Qt6::OpenGL Qt6::OpenGLWidgets Qt6::Multimedia Threads::Threads)
-# Windows: the exe's icon, which Explorer shows.
+# Windows: the exe's icon (Explorer, and the file types that Settings
+# registers use it), and the registry and shell functions of filetypes.cpp.
 if(WIN32)
   target_sources(lithrez-studio PRIVATE lithrez-studio.rc)
+  target_link_libraries(lithrez-studio PRIVATE advapi32 shell32)
 endif()
 set_target_properties(lithrez-studio PROPERTIES
   MACOSX_BUNDLE_BUNDLE_NAME "LithRez Studio"

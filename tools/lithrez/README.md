@@ -251,7 +251,13 @@ lithrez roundtrip "NOLF (USA).iso" LITH_PS2.REZ   the archive alone, rebuilt fro
   the whole bank in folders by group, with their loops.
 - **Settings:** case handling, compatibility (resource IDs), and the header
   title for new files. File > Rez File Information shows the header and lets
-  you edit its title.
+  you edit its title. On Windows, "Open with LithRez Studio" registers the
+  .rez and .dtx file types, so a double-click in Explorer opens the file. It
+  writes to HKEY_CURRENT_USER\Software\Classes (no administrator rights,
+  for the current user only). Clear a box to remove that type again. If you
+  move LithRez Studio, open Settings and click OK to write the new path. If
+  you chose another program for the type in Windows' "Open with" dialog,
+  Windows keeps that choice: select LithRez Studio there.
 - **Tools menu:** the texture viewer, model viewer, sound player and string
   editor, which also work on loose files.
 

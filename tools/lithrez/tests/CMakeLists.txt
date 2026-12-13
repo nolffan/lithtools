@@ -115,3 +115,11 @@ target_link_libraries(renderstyle_verify PRIVATE lithtech)
 add_executable(shader_test shader_test.cpp)
 target_link_libraries(shader_test PRIVATE lithtech)
 add_test(NAME shader_test COMMAND shader_test)
+# LithRez Studio's Windows file associations (Settings, "File types"), on a
+# test key of HKEY_CURRENT_USER, not on Software\Classes.
+if(WIN32)
+  add_executable(filetypes_test filetypes_test.cpp ../gui/filetypes.cpp)
+  target_include_directories(filetypes_test PRIVATE ../gui)
+  target_link_libraries(filetypes_test PRIVATE advapi32 shell32)
+  add_test(NAME filetypes_test COMMAND filetypes_test)
+endif()
