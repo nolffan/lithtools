@@ -118,8 +118,11 @@ jobs:
           arch: win64_msvc2022_64
           cache: true
       - name: Build
+        # Quoted: PowerShell splits an unquoted argument that starts with "-"
+        # at its first ".", so CMake got LITHTOOLS_VERSION=0 and the About
+        # box said "LithRez Studio 0" (issue #5).
         run: |
-          cmake -S tools/lithrez -B build -A x64 -DLITHTOOLS_VERSION=${{ needs.names.outputs.version }}
+          cmake -S tools/lithrez -B build -A x64 "-DLITHTOOLS_VERSION=${{ needs.names.outputs.version }}"
           cmake --build build --config Release --parallel
       - name: Test
         run: ctest --test-dir build -C Release --output-on-failure
