@@ -45,8 +45,41 @@ png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", N, N, 8, 6, 
     chunk(b"IDAT", zlib.compress(rows, 9)) + chunk(b"IEND", b"")
 open("lithrez-studio.png", "wb").write(png)
 
-# The Windows icon (the exe's icon resource, and the icon of the file types
-# that Settings registers): one 256x256 image, stored as PNG, which ICO
-# allows since Windows Vista. Width and height 0 mean 256.
-ico = struct.pack("<HHH", 0, 1, 1) + struct.pack("<BBBBHHII", 0, 0, 0, 0, 1, 32, len(png), 6 + 16) + png
+# The Windows icon (the exe's icon resource: Explorer and the taskbar show
+# it, and so do the file types that Settings registers). Windows picks the
+# size it needs, so the small sizes are drawn too, each pixel the mean of
+# 8x8 samples of the 256x256 drawing. Each image is stored as PNG, which ICO
+# allows since Windows Vista; width and height 0 mean 256.
+def png_of(n):
+    if n == N:
+        return png
+    k = 8
+    out = []
+    for y in range(n):
+        row = [b"\0"]
+        for x in range(n):
+            acc = [0, 0, 0, 0]
+            for sy in range(k):
+                for sx in range(k):
+                    px = pixel(int((x + (sx + 0.5) / k) * N / n), int((y + (sy + 0.5) / k) * N / n))
+                    a = px[3]
+                    for c in range(3):
+                        acc[c] += px[c] * a
+                    acc[3] += a
+            a = acc[3]
+            col = [round(acc[c] / a) if a else 0 for c in range(3)] + [round(a / (k * k))]
+            row.append(struct.pack("4B", *col))
+        out.append(b"".join(row))
+    return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", n, n, 8, 6, 0, 0, 0)) + \
+        chunk(b"IDAT", zlib.compress(b"".join(out), 9)) + chunk(b"IEND", b"")
+
+
+sizes = [16, 24, 32, 48, 64, 256]
+images = [png_of(n) for n in sizes]
+offset = 6 + 16 * len(sizes)
+ico = struct.pack("<HHH", 0, 1, len(sizes))
+for n, data in zip(sizes, images):
+    ico += struct.pack("<BBBBHHII", n % 256, n % 256, 0, 0, 1, 32, len(data), offset)
+    offset += len(data)
+ico += b"".join(images)
 open("lithrez-studio.ico", "wb").write(ico)
