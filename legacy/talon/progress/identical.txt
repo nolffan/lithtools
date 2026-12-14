@@ -5,6 +5,7 @@ DEdit.exe	sub_401000
 DEdit.exe	sub_401009
 DEdit.exe	sub_401015
 DEdit.exe	sub_401021
+DEdit.exe	sub_40103d
 DEdit.exe	sub_401042
 DEdit.exe	sub_401129
 DEdit.exe	sub_4011a6
@@ -13,6 +14,7 @@ DEdit.exe	sub_4011e1
 DEdit.exe	sub_4011ee
 DEdit.exe	sub_4011f4
 DEdit.exe	sub_40124e
+DEdit.exe	sub_40126a
 DEdit.exe	sub_401275
 DEdit.exe	sub_4012a1
 DEdit.exe	sub_4012a7
@@ -161,7 +163,6 @@ DEdit.exe	sub_404b2c
 DEdit.exe	sub_404bb3
 DEdit.exe	sub_404bb9
 DEdit.exe	sub_404c69
-DEdit.exe	sub_404cae
 DEdit.exe	sub_404cca
 DEdit.exe	sub_404db6
 DEdit.exe	sub_404e68
@@ -215,8 +216,6 @@ DEdit.exe	sub_4074a2
 DEdit.exe	sub_407519
 DEdit.exe	sub_40767b
 DEdit.exe	sub_407707
-DEdit.exe	sub_4077a8
-DEdit.exe	sub_4077dd
 DEdit.exe	sub_407812
 DEdit.exe	sub_4078cb
 DEdit.exe	sub_407956
@@ -262,6 +261,7 @@ DEdit.exe	sub_4091ef
 DEdit.exe	sub_409292
 DEdit.exe	sub_409345
 DEdit.exe	sub_4096df
+DEdit.exe	sub_4096ec
 DEdit.exe	sub_4096f7
 DEdit.exe	sub_40973d
 DEdit.exe	sub_40979b
@@ -297,6 +297,7 @@ DEdit.exe	sub_40c5ef
 DEdit.exe	sub_40c693
 DEdit.exe	sub_40c6ba
 DEdit.exe	sub_40c6dc
+DEdit.exe	sub_40c6ef
 DEdit.exe	sub_40c702
 DEdit.exe	sub_40c728
 DEdit.exe	sub_40c74b
@@ -439,6 +440,7 @@ DEdit.exe	sub_4104b8
 DEdit.exe	sub_410543
 DEdit.exe	sub_41056e
 DEdit.exe	sub_4105a3
+DEdit.exe	sub_4105c5
 DEdit.exe	sub_4105d8
 DEdit.exe	sub_4105ed
 DEdit.exe	sub_4105fd
@@ -477,8 +479,6 @@ DEdit.exe	sub_411576
 DEdit.exe	sub_4115cd
 DEdit.exe	sub_411649
 DEdit.exe	sub_411654
-DEdit.exe	sub_4116d9
-DEdit.exe	sub_411708
 DEdit.exe	sub_411724
 DEdit.exe	sub_411735
 DEdit.exe	sub_4117be
@@ -527,6 +527,7 @@ DEdit.exe	sub_4123c2
 DEdit.exe	sub_4123c7
 DEdit.exe	sub_412475
 DEdit.exe	sub_412487
+DEdit.exe	sub_4124a3
 DEdit.exe	sub_4124ae
 DEdit.exe	sub_4124b4
 DEdit.exe	sub_4125cb
@@ -579,6 +580,7 @@ DEdit.exe	sub_413dd9
 DEdit.exe	sub_413e00
 DEdit.exe	sub_413e33
 DEdit.exe	sub_413e45
+DEdit.exe	sub_413e61
 DEdit.exe	sub_413e6c
 DEdit.exe	sub_413e72
 DEdit.exe	sub_413f55
@@ -707,6 +709,7 @@ DEdit.exe	sub_417a36
 DEdit.exe	sub_417cca
 DEdit.exe	sub_417d29
 DEdit.exe	sub_417d60
+DEdit.exe	sub_417df6
 DEdit.exe	sub_417e02
 DEdit.exe	sub_417f1b
 DEdit.exe	sub_417f85
@@ -728,7 +731,10 @@ DEdit.exe	sub_4186e7
 DEdit.exe	sub_41871f
 DEdit.exe	sub_418725
 DEdit.exe	sub_41872b
+DEdit.exe	sub_418740
 DEdit.exe	sub_41874a
+DEdit.exe	sub_418759
+DEdit.exe	sub_418765
 DEdit.exe	sub_41876f
 DEdit.exe	sub_418831
 DEdit.exe	sub_418839
@@ -912,6 +918,7 @@ DEdit.exe	sub_4222f4
 DEdit.exe	sub_422329
 DEdit.exe	sub_42234a
 DEdit.exe	sub_42235f
+DEdit.exe	sub_422370
 DEdit.exe	sub_42237d
 DEdit.exe	sub_422449
 DEdit.exe	sub_422522
@@ -936,6 +943,10 @@ DEdit.exe	sub_42304e
 DEdit.exe	sub_423068
 DEdit.exe	sub_423091
 DEdit.exe	sub_4230d8
+DEdit.exe	sub_42345d
+DEdit.exe	sub_423467
+DEdit.exe	sub_423474
+DEdit.exe	sub_423480
 DEdit.exe	sub_42348a
 DEdit.exe	sub_423493
 DEdit.exe	sub_4234a9
@@ -948,6 +959,7 @@ DEdit.exe	sub_4234f0
 DEdit.exe	sub_4234fc
 DEdit.exe	sub_423508
 DEdit.exe	sub_423514
+DEdit.exe	sub_423520
 DEdit.exe	sub_423526
 DEdit.exe	sub_42352c
 DEdit.exe	sub_423538
@@ -1024,7 +1036,6 @@ DEdit.exe	sub_425b7d
 DEdit.exe	sub_425b95
 DEdit.exe	sub_426010
 DEdit.exe	sub_426047
-DEdit.exe	sub_426145
 DEdit.exe	sub_42627e
 DEdit.exe	sub_426394
 DEdit.exe	sub_4263c7
@@ -1119,7 +1130,6 @@ DEdit.exe	sub_42a7f8
 DEdit.exe	sub_42a9d0
 DEdit.exe	sub_42aa92
 DEdit.exe	sub_42aaae
-DEdit.exe	sub_42ab35
 DEdit.exe	sub_42ac19
 DEdit.exe	sub_42ac5c
 DEdit.exe	sub_42ad4c
@@ -1154,6 +1164,7 @@ DEdit.exe	sub_42b93f
 DEdit.exe	sub_42b965
 DEdit.exe	sub_42b969
 DEdit.exe	sub_42b973
+DEdit.exe	sub_42b98f
 DEdit.exe	sub_42b99a
 DEdit.exe	sub_42b9a0
 DEdit.exe	sub_42b9bb
@@ -1264,6 +1275,7 @@ DEdit.exe	sub_42fb4e
 DEdit.exe	sub_42fbe3
 DEdit.exe	sub_42fe0a
 DEdit.exe	sub_42fe4e
+DEdit.exe	sub_42fe6f
 DEdit.exe	sub_42fe70
 DEdit.exe	sub_42ffa9
 DEdit.exe	sub_42ffe3
@@ -1275,7 +1287,6 @@ DEdit.exe	sub_4300b3
 DEdit.exe	sub_4300cf
 DEdit.exe	sub_430103
 DEdit.exe	sub_43027a
-DEdit.exe	sub_4302d4
 DEdit.exe	sub_43059b
 DEdit.exe	sub_4306e9
 DEdit.exe	sub_430722
@@ -1331,6 +1342,7 @@ DEdit.exe	sub_431bf2
 DEdit.exe	sub_431d96
 DEdit.exe	sub_431ee3
 DEdit.exe	sub_431efe
+DEdit.exe	sub_431f18
 DEdit.exe	sub_431f1c
 DEdit.exe	sub_431f6a
 DEdit.exe	sub_431f79
@@ -1415,53 +1427,67 @@ DEdit.exe	sub_4339a0
 DEdit.exe	sub_4339c1
 DEdit.exe	sub_433a04
 DEdit.exe	sub_433a38
+DEdit.exe	sub_433a6e
 DEdit.exe	sub_433a81
 DEdit.exe	sub_433aa5
 DEdit.exe	sub_433ac2
 DEdit.exe	sub_433ad7
+DEdit.exe	sub_433ae8
 DEdit.exe	sub_433af5
 DEdit.exe	sub_433b9e
 DEdit.exe	sub_433c53
 DEdit.exe	sub_433c9a
+DEdit.exe	sub_433cab
 DEdit.exe	sub_433cb8
+DEdit.exe	sub_433cec
 DEdit.exe	sub_433cff
 DEdit.exe	sub_433d23
 DEdit.exe	sub_433d44
 DEdit.exe	sub_433d59
+DEdit.exe	sub_433d6a
 DEdit.exe	sub_433d77
 DEdit.exe	sub_433e2b
 DEdit.exe	sub_433eec
 DEdit.exe	sub_433f21
 DEdit.exe	sub_433f36
+DEdit.exe	sub_433f47
 DEdit.exe	sub_433f54
 DEdit.exe	sub_433ffd
 DEdit.exe	sub_4340b2
 DEdit.exe	sub_4340d9
+DEdit.exe	sub_43410d
 DEdit.exe	sub_434120
 DEdit.exe	sub_4341a7
+DEdit.exe	sub_4341db
 DEdit.exe	sub_4341ee
+DEdit.exe	sub_434237
 DEdit.exe	sub_434244
 DEdit.exe	sub_4342f8
 DEdit.exe	sub_4343b4
 DEdit.exe	sub_4343fb
 DEdit.exe	sub_434419
 DEdit.exe	sub_43442e
+DEdit.exe	sub_43443f
 DEdit.exe	sub_43444c
 DEdit.exe	sub_4344f5
 DEdit.exe	sub_434523
 DEdit.exe	sub_4345d8
+DEdit.exe	sub_43460c
 DEdit.exe	sub_43461f
 DEdit.exe	sub_43464a
 DEdit.exe	sub_434670
 DEdit.exe	sub_434685
+DEdit.exe	sub_434696
 DEdit.exe	sub_4346a3
 DEdit.exe	sub_43476c
 DEdit.exe	sub_43483e
 DEdit.exe	sub_434865
 DEdit.exe	sub_4348ac
+DEdit.exe	sub_4348e0
 DEdit.exe	sub_4348f3
-DEdit.exe	sub_43493a
+DEdit.exe	sub_434927
 DEdit.exe	sub_43494f
+DEdit.exe	sub_434960
 DEdit.exe	sub_43496d
 DEdit.exe	sub_434a21
 DEdit.exe	sub_434ae2
@@ -1471,11 +1497,10 @@ DEdit.exe	sub_434b86
 DEdit.exe	sub_434ba9
 DEdit.exe	sub_434bc7
 DEdit.exe	sub_434bdc
+DEdit.exe	sub_434bed
 DEdit.exe	sub_434bfa
 DEdit.exe	sub_434cae
 DEdit.exe	sub_434d6a
-DEdit.exe	sub_434d91
-DEdit.exe	sub_434db3
 DEdit.exe	sub_434dc6
 DEdit.exe	sub_434de0
 DEdit.exe	sub_434df5
@@ -1484,11 +1509,13 @@ DEdit.exe	sub_434e13
 DEdit.exe	sub_434e17
 DEdit.exe	sub_434eb5
 DEdit.exe	sub_434f5a
+DEdit.exe	sub_434f8e
 DEdit.exe	sub_434fa1
 DEdit.exe	sub_434fb6
 DEdit.exe	sub_435042
-DEdit.exe	sub_435089
+DEdit.exe	sub_435076
 DEdit.exe	sub_43509e
+DEdit.exe	sub_4350af
 DEdit.exe	sub_4350bc
 DEdit.exe	sub_435170
 DEdit.exe	sub_43522c
@@ -1515,7 +1542,6 @@ DEdit.exe	sub_4359ec
 DEdit.exe	sub_435a3b
 DEdit.exe	sub_435ad4
 DEdit.exe	sub_435b20
-DEdit.exe	sub_435bb6
 DEdit.exe	sub_435beb
 DEdit.exe	sub_435c4d
 DEdit.exe	sub_435cff
@@ -1686,7 +1712,6 @@ DEdit.exe	sub_43aa28
 DEdit.exe	sub_43aa39
 DEdit.exe	sub_43ad59
 DEdit.exe	sub_43adc4
-DEdit.exe	sub_43ae6c
 DEdit.exe	sub_43ae88
 DEdit.exe	sub_43ae93
 DEdit.exe	sub_43aedb
@@ -1764,6 +1789,7 @@ DEdit.exe	sub_43c769
 DEdit.exe	sub_43c8b0
 DEdit.exe	sub_43c8de
 DEdit.exe	sub_43c8fe
+DEdit.exe	sub_43c91a
 DEdit.exe	sub_43c925
 DEdit.exe	sub_43c92b
 DEdit.exe	sub_43c9ec
@@ -1800,8 +1826,6 @@ DEdit.exe	sub_43d4b0
 DEdit.exe	sub_43d5a5
 DEdit.exe	sub_43d5e8
 DEdit.exe	sub_43d5f9
-DEdit.exe	sub_43d6cb
-DEdit.exe	sub_43d740
 DEdit.exe	sub_43d891
 DEdit.exe	sub_43d8c8
 DEdit.exe	sub_43d8cd
@@ -1855,6 +1879,7 @@ DEdit.exe	sub_43ec24
 DEdit.exe	sub_43ec27
 DEdit.exe	sub_43ecce
 DEdit.exe	sub_43eced
+DEdit.exe	sub_43ed09
 DEdit.exe	sub_43ed14
 DEdit.exe	sub_43ed53
 DEdit.exe	sub_43ed86
@@ -1873,14 +1898,15 @@ DEdit.exe	sub_43fc77
 DEdit.exe	sub_43fc91
 DEdit.exe	sub_43fcac
 DEdit.exe	sub_43fccb
+DEdit.exe	sub_43fce7
 DEdit.exe	sub_43fcf2
 DEdit.exe	sub_43fd31
 DEdit.exe	sub_43fd64
-DEdit.exe	sub_43fd7d
+DEdit.exe	sub_43fd99
 DEdit.exe	sub_43fda4
 DEdit.exe	sub_43fdbd
 DEdit.exe	sub_43fdce
-DEdit.exe	sub_43fde0
+DEdit.exe	sub_43fdfc
 DEdit.exe	sub_43fe07
 DEdit.exe	sub_43fe4a
 DEdit.exe	sub_43fe8c
@@ -1891,7 +1917,7 @@ DEdit.exe	sub_44007f
 DEdit.exe	sub_4400d5
 DEdit.exe	sub_4401ab
 DEdit.exe	sub_4401de
-DEdit.exe	sub_4401f0
+DEdit.exe	sub_44020c
 DEdit.exe	sub_440217
 DEdit.exe	sub_44025a
 DEdit.exe	sub_440276
@@ -1901,6 +1927,8 @@ DEdit.exe	sub_440551
 DEdit.exe	sub_440593
 DEdit.exe	sub_4405d5
 DEdit.exe	sub_44060a
+DEdit.exe	sub_440619
+DEdit.exe	sub_440626
 DEdit.exe	sub_44062b
 DEdit.exe	sub_44069e
 DEdit.exe	sub_4406ba
@@ -2024,11 +2052,9 @@ DEdit.exe	sub_444126
 DEdit.exe	sub_44414e
 DEdit.exe	sub_44418a
 DEdit.exe	sub_4441ce
-DEdit.exe	sub_4441ff
 DEdit.exe	sub_444212
 DEdit.exe	sub_444228
 DEdit.exe	sub_44423e
-DEdit.exe	sub_4442b7
 DEdit.exe	sub_4442ce
 DEdit.exe	sub_4443c5
 DEdit.exe	sub_4443dc
@@ -2098,6 +2124,7 @@ DEdit.exe	sub_449294
 DEdit.exe	sub_4492a7
 DEdit.exe	sub_4492ba
 DEdit.exe	sub_4492c5
+DEdit.exe	sub_4492e1
 DEdit.exe	sub_4495d9
 DEdit.exe	sub_449710
 DEdit.exe	sub_449727
@@ -2155,6 +2182,7 @@ DEdit.exe	sub_44a663
 DEdit.exe	sub_44a685
 DEdit.exe	sub_44a6a4
 DEdit.exe	sub_44a6b9
+DEdit.exe	sub_44a6ca
 DEdit.exe	sub_44a6d7
 DEdit.exe	sub_44a789
 DEdit.exe	sub_44a848
@@ -2162,21 +2190,21 @@ DEdit.exe	sub_44a87d
 DEdit.exe	sub_44a8b2
 DEdit.exe	sub_44a8e7
 DEdit.exe	sub_44a91c
+DEdit.exe	sub_44a93e
 DEdit.exe	sub_44a951
 DEdit.exe	sub_44a997
 DEdit.exe	sub_44a9d8
 DEdit.exe	sub_44a9ed
+DEdit.exe	sub_44a9fe
 DEdit.exe	sub_44aa0b
 DEdit.exe	sub_44aadf
 DEdit.exe	sub_44abc7
 DEdit.exe	sub_44abfc
 DEdit.exe	sub_44ac31
 DEdit.exe	sub_44ac41
-DEdit.exe	sub_44acc8
 DEdit.exe	sub_44acfd
 DEdit.exe	sub_44ad43
 DEdit.exe	sub_44ade8
-DEdit.exe	sub_44ae29
 DEdit.exe	sub_44ae3e
 DEdit.exe	sub_44ae5c
 DEdit.exe	sub_44af30
@@ -2241,14 +2269,15 @@ DEdit.exe	sub_44c798
 DEdit.exe	sub_44c7f3
 DEdit.exe	sub_44c831
 DEdit.exe	sub_44c88c
-DEdit.exe	sub_44c8c0
 DEdit.exe	sub_44c8fe
 DEdit.exe	sub_44c959
 DEdit.exe	sub_44c97b
 DEdit.exe	sub_44c98f
+DEdit.exe	sub_44c9ab
 DEdit.exe	sub_44c9b6
 DEdit.exe	sub_44cb82
 DEdit.exe	sub_44cb98
+DEdit.exe	sub_44cbb4
 DEdit.exe	sub_44cbbf
 DEdit.exe	sub_44cbc5
 DEdit.exe	sub_44cc3b
@@ -2336,7 +2365,6 @@ DEdit.exe	sub_44ddf8
 DEdit.exe	sub_44de14
 DEdit.exe	sub_44de66
 DEdit.exe	sub_44de9d
-DEdit.exe	sub_44ded2
 DEdit.exe	sub_44def4
 DEdit.exe	sub_44df29
 DEdit.exe	sub_44df2f
@@ -2392,6 +2420,7 @@ DEdit.exe	sub_44ee6f
 DEdit.exe	sub_44ee8c
 DEdit.exe	sub_44eeca
 DEdit.exe	sub_44eee7
+DEdit.exe	sub_44ef03
 DEdit.exe	sub_44ef06
 DEdit.exe	sub_44efd2
 DEdit.exe	sub_44efd8
@@ -2415,7 +2444,6 @@ DEdit.exe	sub_44f5f1
 DEdit.exe	sub_44fa14
 DEdit.exe	sub_44fa6a
 DEdit.exe	sub_44facf
-DEdit.exe	sub_44fbd2
 DEdit.exe	sub_44fbee
 DEdit.exe	sub_44fc1f
 DEdit.exe	sub_44fc87
@@ -2453,19 +2481,21 @@ DEdit.exe	sub_4511f6
 DEdit.exe	sub_45123c
 DEdit.exe	sub_45127d
 DEdit.exe	sub_451292
+DEdit.exe	sub_4512a3
 DEdit.exe	sub_4512b0
 DEdit.exe	sub_451384
 DEdit.exe	sub_45146c
 DEdit.exe	sub_4514a1
+DEdit.exe	sub_4514b6
 DEdit.exe	sub_4514c3
 DEdit.exe	sub_451568
-DEdit.exe	sub_45159d
 DEdit.exe	sub_4515b2
 DEdit.exe	sub_4515c3
 DEdit.exe	sub_451668
 DEdit.exe	sub_451714
 DEdit.exe	sub_451749
 DEdit.exe	sub_451769
+DEdit.exe	sub_45177a
 DEdit.exe	sub_451787
 DEdit.exe	sub_45182b
 DEdit.exe	sub_4518d6
@@ -2523,7 +2553,6 @@ DEdit.exe	sub_4528f2
 DEdit.exe	sub_452927
 DEdit.exe	sub_45292d
 DEdit.exe	sub_452ae2
-DEdit.exe	sub_452afe
 DEdit.exe	sub_452bb1
 DEdit.exe	sub_452bb7
 DEdit.exe	sub_455025
@@ -2543,7 +2572,6 @@ DEdit.exe	sub_455172
 DEdit.exe	sub_455179
 DEdit.exe	sub_4551ee
 DEdit.exe	sub_455200
-DEdit.exe	sub_455211
 DEdit.exe	sub_45522d
 DEdit.exe	sub_455235
 DEdit.exe	sub_455247
@@ -2592,9 +2620,9 @@ DEdit.exe	sub_455456
 DEdit.exe	sub_455463
 DEdit.exe	sub_455470
 DEdit.exe	sub_455487
-DEdit.exe	sub_45549a
+DEdit.exe	sub_4554b6
 DEdit.exe	sub_4554c1
-DEdit.exe	sub_4554d6
+DEdit.exe	sub_4554f2
 DEdit.exe	sub_4554fd
 DEdit.exe	sub_455523
 DEdit.exe	sub_455537
@@ -2620,7 +2648,6 @@ DEdit.exe	sub_45616d
 DEdit.exe	sub_45618c
 DEdit.exe	sub_4562d2
 DEdit.exe	sub_4562f1
-DEdit.exe	sub_456566
 DEdit.exe	sub_45670c
 DEdit.exe	sub_4568fe
 DEdit.exe	sub_457092
@@ -2650,7 +2677,6 @@ DEdit.exe	sub_457cf8
 DEdit.exe	sub_457e32
 DEdit.exe	sub_4580b7
 DEdit.exe	sub_45811d
-DEdit.exe	sub_4581e3
 DEdit.exe	sub_458394
 DEdit.exe	sub_4583e6
 DEdit.exe	sub_458463
@@ -2755,6 +2781,7 @@ DEdit.exe	sub_45db09
 DEdit.exe	sub_45db67
 DEdit.exe	sub_45db86
 DEdit.exe	sub_45dbb5
+DEdit.exe	sub_45dbd7
 DEdit.exe	sub_45dbea
 DEdit.exe	sub_45dc08
 DEdit.exe	sub_45dc1d
@@ -2766,10 +2793,11 @@ DEdit.exe	sub_45ddc1
 DEdit.exe	sub_45ddd6
 DEdit.exe	sub_45dde7
 DEdit.exe	sub_45de85
+DEdit.exe	sub_45dea7
 DEdit.exe	sub_45deba
 DEdit.exe	sub_45dedc
 DEdit.exe	sub_45def9
-DEdit.exe	sub_45df0e
+DEdit.exe	sub_45df1f
 DEdit.exe	sub_45df2c
 DEdit.exe	sub_45dfdf
 DEdit.exe	sub_45e09a
@@ -2785,7 +2813,6 @@ DEdit.exe	sub_45e4b4
 DEdit.exe	sub_45e4f1
 DEdit.exe	sub_45e526
 DEdit.exe	sub_45e588
-DEdit.exe	sub_45e640
 DEdit.exe	sub_45e65c
 DEdit.exe	sub_45e690
 DEdit.exe	sub_45e7a8
@@ -2803,7 +2830,7 @@ DEdit.exe	sub_45ec8e
 DEdit.exe	sub_45ec99
 DEdit.exe	sub_45eca8
 DEdit.exe	sub_45ecb3
-DEdit.exe	sub_45ecb7
+DEdit.exe	sub_45ecd3
 DEdit.exe	sub_45ecda
 DEdit.exe	sub_45ecf7
 DEdit.exe	sub_45ed76
@@ -3014,9 +3041,8 @@ DEdit.exe	sub_464987
 DEdit.exe	sub_4649e3
 DEdit.exe	sub_464ec4
 DEdit.exe	sub_46524a
-DEdit.exe	sub_46525c
+DEdit.exe	sub_465283
 DEdit.exe	sub_465289
-DEdit.exe	sub_4652f8
 DEdit.exe	sub_465314
 DEdit.exe	sub_465329
 DEdit.exe	sub_46532f
@@ -3142,7 +3168,6 @@ DEdit.exe	sub_46e4fa
 DEdit.exe	sub_46e54c
 DEdit.exe	sub_46e643
 DEdit.exe	sub_46e7c5
-DEdit.exe	sub_46e893
 DEdit.exe	sub_46e922
 DEdit.exe	sub_46ea00
 DEdit.exe	sub_46ea04
@@ -3209,7 +3234,6 @@ DEdit.exe	sub_46fd89
 DEdit.exe	sub_46fe16
 DEdit.exe	sub_46fe1c
 DEdit.exe	sub_46fe51
-DEdit.exe	sub_46fe57
 DEdit.exe	sub_46fe69
 DEdit.exe	sub_46fe85
 DEdit.exe	sub_46fec3
@@ -3223,11 +3247,11 @@ DEdit.exe	sub_4702e2
 DEdit.exe	sub_4702e8
 DEdit.exe	sub_4702fa
 DEdit.exe	sub_470316
+DEdit.exe	sub_47034e
 DEdit.exe	sub_470353
 DEdit.exe	sub_470359
 DEdit.exe	sub_470495
 DEdit.exe	sub_470526
-DEdit.exe	sub_470561
 DEdit.exe	sub_470573
 DEdit.exe	sub_4705a0
 DEdit.exe	sub_4705f7
@@ -3346,6 +3370,7 @@ DEdit.exe	sub_472f4a
 DEdit.exe	sub_472ff8
 DEdit.exe	sub_473013
 DEdit.exe	sub_473050
+DEdit.exe	sub_4733ec
 DEdit.exe	sub_4733f1
 DEdit.exe	sub_4734bc
 DEdit.exe	sub_4735fa
@@ -3354,7 +3379,6 @@ DEdit.exe	sub_473667
 DEdit.exe	sub_47378d
 DEdit.exe	sub_473807
 DEdit.exe	sub_473829
-DEdit.exe	sub_473845
 DEdit.exe	sub_473861
 DEdit.exe	sub_4738e4
 DEdit.exe	sub_473979
@@ -3381,7 +3405,6 @@ DEdit.exe	sub_4740d5
 DEdit.exe	sub_47410a
 DEdit.exe	sub_4741c5
 DEdit.exe	sub_4741d3
-DEdit.exe	sub_4741db
 DEdit.exe	sub_4741f7
 DEdit.exe	sub_474213
 DEdit.exe	sub_4742db
@@ -3401,7 +3424,7 @@ DEdit.exe	sub_474982
 DEdit.exe	sub_4749ca
 DEdit.exe	sub_474d37
 DEdit.exe	sub_474d4b
-DEdit.exe	sub_474d6f
+DEdit.exe	sub_474d8b
 DEdit.exe	sub_474d96
 DEdit.exe	sub_474e00
 DEdit.exe	sub_474e8c
@@ -3409,7 +3432,7 @@ DEdit.exe	sub_4750bd
 DEdit.exe	sub_4750cb
 DEdit.exe	sub_4751ff
 DEdit.exe	sub_4752ed
-DEdit.exe	sub_475319
+DEdit.exe	sub_475335
 DEdit.exe	sub_475340
 DEdit.exe	sub_47551b
 DEdit.exe	sub_4756cb
@@ -3437,7 +3460,7 @@ DEdit.exe	sub_475e00
 DEdit.exe	sub_476631
 DEdit.exe	sub_4768a4
 DEdit.exe	sub_4769d4
-DEdit.exe	sub_4769f9
+DEdit.exe	sub_476a15
 DEdit.exe	sub_476a20
 DEdit.exe	sub_476a94
 DEdit.exe	sub_476ae8
@@ -3452,9 +3475,10 @@ DEdit.exe	sub_476c7e
 DEdit.exe	sub_476c8c
 DEdit.exe	sub_476d39
 DEdit.exe	sub_476d5e
+DEdit.exe	sub_476d7a
 DEdit.exe	sub_476d85
 DEdit.exe	sub_476ddd
-DEdit.exe	sub_476e01
+DEdit.exe	sub_476e1d
 DEdit.exe	sub_476e28
 DEdit.exe	sub_476f1c
 DEdit.exe	sub_47711e
@@ -3512,7 +3536,7 @@ DEdit.exe	sub_47962c
 DEdit.exe	sub_479afc
 DEdit.exe	sub_479b33
 DEdit.exe	sub_479b3b
-DEdit.exe	sub_479b40
+DEdit.exe	sub_479b5c
 DEdit.exe	sub_479d38
 DEdit.exe	sub_479e55
 DEdit.exe	sub_47a20e
@@ -3522,7 +3546,6 @@ DEdit.exe	sub_47a6be
 DEdit.exe	sub_47a6e9
 DEdit.exe	sub_47b180
 DEdit.exe	sub_47b5f2
-DEdit.exe	sub_47b69a
 DEdit.exe	sub_47b6cf
 DEdit.exe	sub_47b704
 DEdit.exe	sub_47b7b3
@@ -3892,6 +3915,7 @@ DEdit.exe	sub_48d290
 DEdit.exe	sub_48d2e0
 DEdit.exe	sub_48d300
 DEdit.exe	sub_48d310
+DEdit.exe	sub_48d350
 DEdit.exe	sub_48d360
 DEdit.exe	sub_48d370
 DEdit.exe	sub_48d380
@@ -4572,6 +4596,7 @@ LandExport.dll (AvP2)	sub_1000d730
 LandExport.dll (AvP2)	sub_1000d780
 LandExport.dll (AvP2)	sub_1000d790
 LandExport.dll (AvP2)	sub_1000daf0
+LandExport.dll (AvP2)	sub_1000db10
 LandExport.dll (AvP2)	sub_1000db50
 LandExport.dll (AvP2)	sub_1000db60
 LandExport.dll (AvP2)	sub_1000dd40
@@ -4679,6 +4704,8 @@ LandExport.dll (AvP2)	sub_10011680
 LandExport.dll (AvP2)	sub_10011690
 LandExport.dll (AvP2)	sub_100116b0
 LandExport.dll (AvP2)	sub_100117b0
+LandExport.dll (AvP2)	sub_10011800
+LandExport.dll (AvP2)	sub_10011820
 LandExport.dll (AvP2)	sub_10011830
 LandExport.dll (AvP2)	sub_10011850
 LandExport.dll (AvP2)	sub_10011860
@@ -5036,6 +5063,7 @@ LandExport.dll (NOLF)	sub_1000c1d0
 LandExport.dll (NOLF)	sub_1000c220
 LandExport.dll (NOLF)	sub_1000c230
 LandExport.dll (NOLF)	sub_1000c350
+LandExport.dll (NOLF)	sub_1000c370
 LandExport.dll (NOLF)	sub_1000c3b0
 LandExport.dll (NOLF)	sub_1000c3c0
 LandExport.dll (NOLF)	sub_1000c440
@@ -5179,6 +5207,8 @@ LandExport.dll (NOLF)	sub_10011550
 LandExport.dll (NOLF)	sub_10011560
 LandExport.dll (NOLF)	sub_10011580
 LandExport.dll (NOLF)	sub_10011680
+LandExport.dll (NOLF)	sub_100116d0
+LandExport.dll (NOLF)	sub_100116f0
 LandExport.dll (NOLF)	sub_10011700
 LandExport.dll (NOLF)	sub_10011720
 LandExport.dll (NOLF)	sub_10011730
@@ -5388,7 +5418,6 @@ LithExport.dll (AvP2)	sub_10003550
 LithExport.dll (AvP2)	sub_10003610
 LithExport.dll (AvP2)	sub_10003620
 LithExport.dll (AvP2)	sub_100036f0
-LithExport.dll (AvP2)	sub_10003710
 LithExport.dll (AvP2)	sub_10003730
 LithExport.dll (AvP2)	sub_10003740
 LithExport.dll (AvP2)	sub_10003770
@@ -5413,11 +5442,8 @@ LithExport.dll (AvP2)	sub_10003a60
 LithExport.dll (AvP2)	sub_10003a80
 LithExport.dll (AvP2)	sub_10003ae0
 LithExport.dll (AvP2)	sub_10003af0
-LithExport.dll (AvP2)	sub_10003cc0
 LithExport.dll (AvP2)	sub_10003d10
 LithExport.dll (AvP2)	sub_10003d40
-LithExport.dll (AvP2)	sub_10003da0
-LithExport.dll (AvP2)	sub_10003dc0
 LithExport.dll (AvP2)	sub_10003e10
 LithExport.dll (AvP2)	sub_10003e80
 LithExport.dll (AvP2)	sub_10003ef0
@@ -5429,7 +5455,6 @@ LithExport.dll (AvP2)	sub_10004092
 LithExport.dll (AvP2)	sub_100040c4
 LithExport.dll (AvP2)	sub_10004189
 LithExport.dll (AvP2)	sub_100041e5
-LithExport.dll (AvP2)	sub_100042b9
 LithExport.dll (AvP2)	sub_1000438d
 LithExport.dll (AvP2)	sub_100043e9
 LithExport.dll (AvP2)	sub_10004455
@@ -5439,20 +5464,16 @@ LithExport.dll (AvP2)	sub_10004833
 LithExport.dll (AvP2)	sub_100055a8
 LithExport.dll (AvP2)	sub_10005c9f
 LithExport.dll (AvP2)	sub_10005d84
-LithExport.dll (AvP2)	sub_10006187
-LithExport.dll (AvP2)	sub_100062e8
 LithExport.dll (AvP2)	sub_10006541
 LithExport.dll (AvP2)	sub_10006907
 LithExport.dll (AvP2)	sub_10006eda
 LithExport.dll (AvP2)	sub_10006f5c
 LithExport.dll (AvP2)	sub_10007146
-LithExport.dll (AvP2)	sub_10007181
 LithExport.dll (AvP2)	sub_100072a8
 LithExport.dll (AvP2)	sub_10007355
 LithExport.dll (AvP2)	sub_100073cd
 LithExport.dll (AvP2)	sub_100074e9
 LithExport.dll (AvP2)	sub_1000755b
-LithExport.dll (AvP2)	sub_10007601
 LithExport.dll (AvP2)	sub_10007719
 LithExport.dll (AvP2)	sub_100077d9
 LithExport.dll (AvP2)	sub_1000782f
@@ -5643,13 +5664,11 @@ LithExport.dll (AvP2)	sub_1000af00
 LithExport.dll (AvP2)	sub_1000af40
 LithExport.dll (AvP2)	sub_1000af70
 LithExport.dll (AvP2)	sub_1000af90
-LithExport.dll (AvP2)	sub_1000afb0
 LithExport.dll (AvP2)	sub_1000b000
 LithExport.dll (AvP2)	sub_1000b030
 LithExport.dll (AvP2)	sub_1000b080
 LithExport.dll (AvP2)	sub_1000b0b0
 LithExport.dll (AvP2)	sub_1000b0e0
-LithExport.dll (AvP2)	sub_1000b270
 LithExport.dll (AvP2)	sub_1000b2c0
 LithExport.dll (AvP2)	sub_1000b2f0
 LithExport.dll (AvP2)	sub_1000b4c0
@@ -5944,7 +5963,6 @@ LithExport.dll (AvP2)	sub_10014880
 LithExport.dll (AvP2)	sub_10014940
 LithExport.dll (AvP2)	sub_10014a10
 LithExport.dll (AvP2)	sub_10014a50
-LithExport.dll (AvP2)	sub_10014a70
 LithExport.dll (AvP2)	sub_10014ab0
 LithExport.dll (AvP2)	sub_10014ae0
 LithExport.dll (AvP2)	sub_10014b00
@@ -6158,7 +6176,6 @@ LithExport.dll (AvP2)	sub_10018010
 LithExport.dll (AvP2)	sub_10018030
 LithExport.dll (AvP2)	sub_10018050
 LithExport.dll (AvP2)	sub_10018070
-LithExport.dll (AvP2)	sub_10018090
 LithExport.dll (AvP2)	sub_100180d0
 LithExport.dll (AvP2)	sub_100180f0
 LithExport.dll (AvP2)	sub_10018110
@@ -6237,7 +6254,6 @@ LithExport.dll (AvP2)	sub_100198b0
 LithExport.dll (AvP2)	sub_100198f0
 LithExport.dll (AvP2)	sub_10019920
 LithExport.dll (AvP2)	sub_10019940
-LithExport.dll (AvP2)	sub_10019960
 LithExport.dll (AvP2)	sub_10019a20
 LithExport.dll (AvP2)	sub_10019a60
 LithExport.dll (AvP2)	sub_10019a90
@@ -6296,7 +6312,6 @@ LithExport.dll (AvP2)	sub_1001be10
 LithExport.dll (AvP2)	sub_1001bfc0
 LithExport.dll (AvP2)	sub_1001c010
 LithExport.dll (AvP2)	sub_1001c040
-LithExport.dll (AvP2)	sub_1001c0a0
 LithExport.dll (AvP2)	sub_1001c230
 LithExport.dll (AvP2)	sub_1001c260
 LithExport.dll (AvP2)	sub_1001c430
@@ -6308,8 +6323,6 @@ LithExport.dll (AvP2)	sub_1001c9d0
 LithExport.dll (AvP2)	sub_1001ca00
 LithExport.dll (AvP2)	sub_1001cba0
 LithExport.dll (AvP2)	sub_1001cd30
-LithExport.dll (AvP2)	sub_1001cd60
-LithExport.dll (AvP2)	sub_1001cf00
 LithExport.dll (AvP2)	sub_1001cf40
 LithExport.dll (AvP2)	sub_1001d110
 LithExport.dll (AvP2)	sub_1001d2c0
@@ -6704,13 +6717,11 @@ LithExport.dll (NOLF)	sub_10007400
 LithExport.dll (NOLF)	sub_100078d0
 LithExport.dll (NOLF)	sub_10007920
 LithExport.dll (NOLF)	sub_10007a90
-LithExport.dll (NOLF)	sub_10007b60
 LithExport.dll (NOLF)	sub_10007bb0
 LithExport.dll (NOLF)	sub_10007c30
 LithExport.dll (NOLF)	sub_10007d20
 LithExport.dll (NOLF)	sub_10007ea0
 LithExport.dll (NOLF)	sub_10007f00
-LithExport.dll (NOLF)	sub_10007f40
 LithExport.dll (NOLF)	sub_10007f90
 LithExport.dll (NOLF)	sub_10007fd0
 LithExport.dll (NOLF)	sub_10008060
@@ -6723,9 +6734,7 @@ LithExport.dll (NOLF)	sub_10008330
 LithExport.dll (NOLF)	sub_10008390
 LithExport.dll (NOLF)	sub_10008410
 LithExport.dll (NOLF)	sub_10008480
-LithExport.dll (NOLF)	sub_10008500
 LithExport.dll (NOLF)	sub_10008550
-LithExport.dll (NOLF)	sub_100085d0
 LithExport.dll (NOLF)	sub_10008620
 LithExport.dll (NOLF)	sub_10008670
 LithExport.dll (NOLF)	sub_100086b0
@@ -6756,53 +6765,36 @@ LithExport.dll (NOLF)	sub_10008ea0
 LithExport.dll (NOLF)	sub_10008f20
 LithExport.dll (NOLF)	sub_10008fa0
 LithExport.dll (NOLF)	sub_10009000
-LithExport.dll (NOLF)	sub_10009040
 LithExport.dll (NOLF)	sub_10009100
 LithExport.dll (NOLF)	sub_10009170
 LithExport.dll (NOLF)	sub_100091c0
 LithExport.dll (NOLF)	sub_100092d0
 LithExport.dll (NOLF)	sub_10009340
-LithExport.dll (NOLF)	sub_100093a0
 LithExport.dll (NOLF)	sub_10009410
 LithExport.dll (NOLF)	sub_10009450
-LithExport.dll (NOLF)	sub_100094b0
-LithExport.dll (NOLF)	sub_10009520
 LithExport.dll (NOLF)	sub_10009580
 LithExport.dll (NOLF)	sub_100095d0
 LithExport.dll (NOLF)	sub_10009620
-LithExport.dll (NOLF)	sub_10009670
 LithExport.dll (NOLF)	sub_100096c0
 LithExport.dll (NOLF)	sub_10009810
 LithExport.dll (NOLF)	sub_10009840
 LithExport.dll (NOLF)	sub_10009870
 LithExport.dll (NOLF)	sub_100099d0
-LithExport.dll (NOLF)	sub_10009a50
 LithExport.dll (NOLF)	sub_10009aa0
 LithExport.dll (NOLF)	sub_10009ae0
 LithExport.dll (NOLF)	sub_10009b10
-LithExport.dll (NOLF)	sub_10009b90
 LithExport.dll (NOLF)	sub_10009c00
 LithExport.dll (NOLF)	sub_10009cb0
-LithExport.dll (NOLF)	sub_10009d00
-LithExport.dll (NOLF)	sub_10009d70
-LithExport.dll (NOLF)	sub_10009df0
 LithExport.dll (NOLF)	sub_10009e40
 LithExport.dll (NOLF)	sub_10009ea0
-LithExport.dll (NOLF)	sub_10009ef0
 LithExport.dll (NOLF)	sub_10009f50
-LithExport.dll (NOLF)	sub_10009f90
 LithExport.dll (NOLF)	sub_10009fe0
 LithExport.dll (NOLF)	sub_1000a020
-LithExport.dll (NOLF)	sub_1000a0a0
 LithExport.dll (NOLF)	sub_1000a120
 LithExport.dll (NOLF)	sub_1000a160
-LithExport.dll (NOLF)	sub_1000a1c0
 LithExport.dll (NOLF)	sub_1000a220
 LithExport.dll (NOLF)	sub_1000a280
-LithExport.dll (NOLF)	sub_1000a2f0
-LithExport.dll (NOLF)	sub_1000a350
 LithExport.dll (NOLF)	sub_1000a3b0
-LithExport.dll (NOLF)	sub_1000a410
 LithExport.dll (NOLF)	sub_1000a530
 LithExport.dll (NOLF)	sub_1000a570
 LithExport.dll (NOLF)	sub_1000a7a0
@@ -6815,29 +6807,21 @@ LithExport.dll (NOLF)	sub_1000aaa0
 LithExport.dll (NOLF)	sub_1000aad0
 LithExport.dll (NOLF)	sub_1000ab00
 LithExport.dll (NOLF)	sub_1000ab60
-LithExport.dll (NOLF)	sub_1000ab90
-LithExport.dll (NOLF)	sub_1000ac10
 LithExport.dll (NOLF)	sub_1000ac70
 LithExport.dll (NOLF)	sub_1000af00
-LithExport.dll (NOLF)	sub_1000af60
 LithExport.dll (NOLF)	sub_1000afe0
 LithExport.dll (NOLF)	sub_1000b040
 LithExport.dll (NOLF)	sub_1000b0e0
 LithExport.dll (NOLF)	sub_1000b200
-LithExport.dll (NOLF)	sub_1000b260
 LithExport.dll (NOLF)	sub_1000b2e0
 LithExport.dll (NOLF)	sub_1000b340
 LithExport.dll (NOLF)	sub_1000b590
-LithExport.dll (NOLF)	sub_1000b7e0
 LithExport.dll (NOLF)	sub_1000b860
 LithExport.dll (NOLF)	sub_1000b8e0
-LithExport.dll (NOLF)	sub_1000b940
-LithExport.dll (NOLF)	sub_1000b9f0
 LithExport.dll (NOLF)	sub_1000baa0
 LithExport.dll (NOLF)	sub_1000bb30
 LithExport.dll (NOLF)	sub_1000bbe0
 LithExport.dll (NOLF)	sub_1000bc10
-LithExport.dll (NOLF)	sub_1000bca0
 LithExport.dll (NOLF)	sub_1000bdb0
 LithExport.dll (NOLF)	sub_1000bde0
 LithExport.dll (NOLF)	sub_1000be70
@@ -6850,7 +6834,6 @@ LithExport.dll (NOLF)	sub_1000c220
 LithExport.dll (NOLF)	sub_1000c290
 LithExport.dll (NOLF)	sub_1000c3e0
 LithExport.dll (NOLF)	sub_1000c480
-LithExport.dll (NOLF)	sub_1000c5c0
 LithExport.dll (NOLF)	sub_1000c710
 LithExport.dll (NOLF)	sub_1000c7b0
 LithExport.dll (NOLF)	sub_1000c860
@@ -6860,18 +6843,14 @@ LithExport.dll (NOLF)	sub_1000ce00
 LithExport.dll (NOLF)	sub_1000e0d0
 LithExport.dll (NOLF)	sub_1000ea70
 LithExport.dll (NOLF)	sub_1000ebd0
-LithExport.dll (NOLF)	sub_1000f140
-LithExport.dll (NOLF)	sub_1000f350
 LithExport.dll (NOLF)	sub_1000f660
 LithExport.dll (NOLF)	sub_1000fb90
 LithExport.dll (NOLF)	sub_100103a0
 LithExport.dll (NOLF)	sub_10010400
-LithExport.dll (NOLF)	sub_10010450
 LithExport.dll (NOLF)	sub_100104c0
 LithExport.dll (NOLF)	sub_10010510
 LithExport.dll (NOLF)	sub_100105e0
 LithExport.dll (NOLF)	sub_10010890
-LithExport.dll (NOLF)	sub_10010910
 LithExport.dll (NOLF)	sub_10010ab0
 LithExport.dll (NOLF)	sub_10010bc0
 LithExport.dll (NOLF)	sub_10010d20
@@ -6879,7 +6858,6 @@ LithExport.dll (NOLF)	sub_10010df0
 LithExport.dll (NOLF)	sub_10010f80
 LithExport.dll (NOLF)	sub_100110c0
 LithExport.dll (NOLF)	sub_10011180
-LithExport.dll (NOLF)	sub_10011280
 LithExport.dll (NOLF)	sub_10011410
 LithExport.dll (NOLF)	sub_10011530
 LithExport.dll (NOLF)	sub_100115d0
@@ -6891,12 +6869,9 @@ LithExport.dll (NOLF)	sub_10011a40
 LithExport.dll (NOLF)	sub_10011a80
 LithExport.dll (NOLF)	sub_10011ac0
 LithExport.dll (NOLF)	sub_10011b10
-LithExport.dll (NOLF)	sub_10011b50
-LithExport.dll (NOLF)	sub_10011bc0
 LithExport.dll (NOLF)	sub_10011c20
 LithExport.dll (NOLF)	sub_10011c70
 LithExport.dll (NOLF)	sub_10011cb0
-LithExport.dll (NOLF)	sub_10011cf0
 LithExport.dll (NOLF)	sub_10011d60
 LithExport.dll (NOLF)	sub_10011dc0
 LithExport.dll (NOLF)	sub_10011e30
@@ -6925,18 +6900,12 @@ LithExport.dll (NOLF)	sub_100127b0
 LithExport.dll (NOLF)	sub_10012810
 LithExport.dll (NOLF)	sub_10012870
 LithExport.dll (NOLF)	sub_100128e0
-LithExport.dll (NOLF)	sub_10012990
 LithExport.dll (NOLF)	sub_100129e0
-LithExport.dll (NOLF)	sub_10012a30
-LithExport.dll (NOLF)	sub_10012aa0
 LithExport.dll (NOLF)	sub_10012b00
 LithExport.dll (NOLF)	sub_10012b60
 LithExport.dll (NOLF)	sub_10012ba0
 LithExport.dll (NOLF)	sub_10012bf0
-LithExport.dll (NOLF)	sub_10012c30
 LithExport.dll (NOLF)	sub_10012ca0
-LithExport.dll (NOLF)	sub_10012d00
-LithExport.dll (NOLF)	sub_10012d80
 LithExport.dll (NOLF)	sub_10012df0
 LithExport.dll (NOLF)	sub_10012e40
 LithExport.dll (NOLF)	sub_10012e90
@@ -6945,12 +6914,9 @@ LithExport.dll (NOLF)	sub_10012f30
 LithExport.dll (NOLF)	sub_100130a0
 LithExport.dll (NOLF)	sub_10013220
 LithExport.dll (NOLF)	sub_100132a0
-LithExport.dll (NOLF)	sub_100132f0
-LithExport.dll (NOLF)	sub_10013360
 LithExport.dll (NOLF)	sub_100133c0
 LithExport.dll (NOLF)	sub_10013410
 LithExport.dll (NOLF)	sub_10013450
-LithExport.dll (NOLF)	sub_10013490
 LithExport.dll (NOLF)	sub_10013500
 LithExport.dll (NOLF)	sub_10013560
 LithExport.dll (NOLF)	sub_100135e0
@@ -6962,13 +6928,10 @@ LithExport.dll (NOLF)	sub_10013790
 LithExport.dll (NOLF)	sub_10013900
 LithExport.dll (NOLF)	sub_10013a80
 LithExport.dll (NOLF)	sub_10013b00
-LithExport.dll (NOLF)	sub_10013b50
-LithExport.dll (NOLF)	sub_10013bc0
 LithExport.dll (NOLF)	sub_10013c20
 LithExport.dll (NOLF)	sub_10013c80
 LithExport.dll (NOLF)	sub_10013cc0
 LithExport.dll (NOLF)	sub_10013d10
-LithExport.dll (NOLF)	sub_10013d50
 LithExport.dll (NOLF)	sub_10013dc0
 LithExport.dll (NOLF)	sub_10013e20
 LithExport.dll (NOLF)	sub_10013e90
@@ -6978,15 +6941,12 @@ LithExport.dll (NOLF)	sub_10013f90
 LithExport.dll (NOLF)	sub_10013fe0
 LithExport.dll (NOLF)	sub_10014030
 LithExport.dll (NOLF)	sub_10014180
-LithExport.dll (NOLF)	sub_100142e0
 LithExport.dll (NOLF)	sub_10014360
-LithExport.dll (NOLF)	sub_100143b0
 LithExport.dll (NOLF)	sub_10014420
 LithExport.dll (NOLF)	sub_10014480
 LithExport.dll (NOLF)	sub_100144d0
 LithExport.dll (NOLF)	sub_10014530
 LithExport.dll (NOLF)	sub_10014570
-LithExport.dll (NOLF)	sub_100145c0
 LithExport.dll (NOLF)	sub_10014630
 LithExport.dll (NOLF)	sub_10014690
 LithExport.dll (NOLF)	sub_10014700
@@ -6998,29 +6958,21 @@ LithExport.dll (NOLF)	sub_100148a0
 LithExport.dll (NOLF)	sub_100149f0
 LithExport.dll (NOLF)	sub_10014b50
 LithExport.dll (NOLF)	sub_10014bd0
-LithExport.dll (NOLF)	sub_10014c20
-LithExport.dll (NOLF)	sub_10014c90
 LithExport.dll (NOLF)	sub_10014cf0
 LithExport.dll (NOLF)	sub_10014d30
 LithExport.dll (NOLF)	sub_10014d80
-LithExport.dll (NOLF)	sub_10014dc0
 LithExport.dll (NOLF)	sub_10014e30
 LithExport.dll (NOLF)	sub_10014e90
 LithExport.dll (NOLF)	sub_10014f10
-LithExport.dll (NOLF)	sub_10014f80
 LithExport.dll (NOLF)	sub_10014fd0
 LithExport.dll (NOLF)	sub_10015020
 LithExport.dll (NOLF)	sub_10015070
 LithExport.dll (NOLF)	sub_100150c0
 LithExport.dll (NOLF)	sub_10015220
 LithExport.dll (NOLF)	sub_10015390
-LithExport.dll (NOLF)	sub_10015410
-LithExport.dll (NOLF)	sub_10015460
-LithExport.dll (NOLF)	sub_100154d0
 LithExport.dll (NOLF)	sub_10015530
 LithExport.dll (NOLF)	sub_10015580
 LithExport.dll (NOLF)	sub_100155c0
-LithExport.dll (NOLF)	sub_10015600
 LithExport.dll (NOLF)	sub_10015670
 LithExport.dll (NOLF)	sub_100156d0
 LithExport.dll (NOLF)	sub_10015750
@@ -7032,17 +6984,13 @@ LithExport.dll (NOLF)	sub_10015900
 LithExport.dll (NOLF)	sub_10015a70
 LithExport.dll (NOLF)	sub_10015bf0
 LithExport.dll (NOLF)	sub_10015c70
-LithExport.dll (NOLF)	sub_10015cc0
-LithExport.dll (NOLF)	sub_10015d30
 LithExport.dll (NOLF)	sub_10015d90
 LithExport.dll (NOLF)	sub_10015dd0
 LithExport.dll (NOLF)	sub_10015e20
 LithExport.dll (NOLF)	sub_10015e60
-LithExport.dll (NOLF)	sub_10015ea0
 LithExport.dll (NOLF)	sub_10015f10
 LithExport.dll (NOLF)	sub_10015f70
 LithExport.dll (NOLF)	sub_10015fe0
-LithExport.dll (NOLF)	sub_10016040
 LithExport.dll (NOLF)	sub_10016090
 LithExport.dll (NOLF)	sub_100160e0
 LithExport.dll (NOLF)	sub_10016130
@@ -7071,33 +7019,22 @@ LithExport.dll (NOLF)	sub_10016900
 LithExport.dll (NOLF)	sub_10016980
 LithExport.dll (NOLF)	sub_100169d0
 LithExport.dll (NOLF)	sub_10016a30
-LithExport.dll (NOLF)	sub_10016a90
 LithExport.dll (NOLF)	sub_10016ae0
-LithExport.dll (NOLF)	sub_10016b60
 LithExport.dll (NOLF)	sub_10016be0
 LithExport.dll (NOLF)	sub_10016c60
 LithExport.dll (NOLF)	sub_10016ce0
 LithExport.dll (NOLF)	sub_10016d30
-LithExport.dll (NOLF)	sub_10016d90
 LithExport.dll (NOLF)	sub_10016de0
 LithExport.dll (NOLF)	sub_10016e10
-LithExport.dll (NOLF)	sub_10016e90
 LithExport.dll (NOLF)	sub_10016f10
 LithExport.dll (NOLF)	sub_10016f60
 LithExport.dll (NOLF)	sub_10016fc0
-LithExport.dll (NOLF)	sub_10017020
 LithExport.dll (NOLF)	sub_10017070
-LithExport.dll (NOLF)	sub_100170f0
 LithExport.dll (NOLF)	sub_10017170
 LithExport.dll (NOLF)	sub_100171c0
-LithExport.dll (NOLF)	sub_10017220
 LithExport.dll (NOLF)	sub_10017270
-LithExport.dll (NOLF)	sub_100172f0
 LithExport.dll (NOLF)	sub_10017370
 LithExport.dll (NOLF)	sub_100173d0
-LithExport.dll (NOLF)	sub_10017410
-LithExport.dll (NOLF)	sub_10017460
-LithExport.dll (NOLF)	sub_100174e0
 LithExport.dll (NOLF)	sub_10017560
 LithExport.dll (NOLF)	sub_100175b0
 LithExport.dll (NOLF)	sub_10017610
@@ -7108,32 +7045,23 @@ LithExport.dll (NOLF)	sub_10017780
 LithExport.dll (NOLF)	sub_10017800
 LithExport.dll (NOLF)	sub_10017850
 LithExport.dll (NOLF)	sub_100178b0
-LithExport.dll (NOLF)	sub_10017910
 LithExport.dll (NOLF)	sub_10017960
-LithExport.dll (NOLF)	sub_100179e0
 LithExport.dll (NOLF)	sub_10017a60
 LithExport.dll (NOLF)	sub_10017ab0
 LithExport.dll (NOLF)	sub_10017b10
-LithExport.dll (NOLF)	sub_10017b70
 LithExport.dll (NOLF)	sub_10017bc0
-LithExport.dll (NOLF)	sub_10017c40
 LithExport.dll (NOLF)	sub_10017cc0
 LithExport.dll (NOLF)	sub_10017d20
 LithExport.dll (NOLF)	sub_10017e40
-LithExport.dll (NOLF)	sub_10017ea0
 LithExport.dll (NOLF)	sub_10017fc0
-LithExport.dll (NOLF)	sub_10018020
 LithExport.dll (NOLF)	sub_10018140
-LithExport.dll (NOLF)	sub_100181a0
 LithExport.dll (NOLF)	sub_100182c0
 LithExport.dll (NOLF)	sub_10018330
 LithExport.dll (NOLF)	sub_10018390
-LithExport.dll (NOLF)	sub_100183f0
 LithExport.dll (NOLF)	sub_10018450
 LithExport.dll (NOLF)	sub_10018570
 LithExport.dll (NOLF)	sub_100187a0
 LithExport.dll (NOLF)	sub_10018800
-LithExport.dll (NOLF)	sub_10018860
 LithExport.dll (NOLF)	sub_10018980
 LithExport.dll (NOLF)	sub_100189f0
 LithExport.dll (NOLF)	sub_10018a50
@@ -7142,24 +7070,20 @@ LithExport.dll (NOLF)	sub_10018b10
 LithExport.dll (NOLF)	sub_10018c30
 LithExport.dll (NOLF)	sub_10018e70
 LithExport.dll (NOLF)	sub_10018ee0
-LithExport.dll (NOLF)	sub_10018f40
 LithExport.dll (NOLF)	sub_10018fa0
 LithExport.dll (NOLF)	sub_10019000
 LithExport.dll (NOLF)	sub_10019120
 LithExport.dll (NOLF)	sub_10019360
 LithExport.dll (NOLF)	sub_100193d0
 LithExport.dll (NOLF)	sub_10019430
-LithExport.dll (NOLF)	sub_10019490
 LithExport.dll (NOLF)	sub_100194f0
 LithExport.dll (NOLF)	sub_10019610
 LithExport.dll (NOLF)	sub_10019840
 LithExport.dll (NOLF)	sub_100198b0
 LithExport.dll (NOLF)	sub_10019910
 LithExport.dll (NOLF)	sub_10019970
-LithExport.dll (NOLF)	sub_100199d0
 LithExport.dll (NOLF)	sub_10019af0
 LithExport.dll (NOLF)	sub_10019d20
-LithExport.dll (NOLF)	sub_10019d90
 LithExport.dll (NOLF)	sub_10019df0
 LithExport.dll (NOLF)	sub_10019e50
 LithExport.dll (NOLF)	sub_10019eb0
@@ -7171,94 +7095,62 @@ LithExport.dll (NOLF)	sub_1001a340
 LithExport.dll (NOLF)	sub_1001a3a0
 LithExport.dll (NOLF)	sub_1001a4c0
 LithExport.dll (NOLF)	sub_1001a700
-LithExport.dll (NOLF)	sub_1001a770
 LithExport.dll (NOLF)	sub_1001a7d0
-LithExport.dll (NOLF)	sub_1001a830
-LithExport.dll (NOLF)	sub_1001a890
 LithExport.dll (NOLF)	sub_1001a9b0
 LithExport.dll (NOLF)	sub_1001abe0
 LithExport.dll (NOLF)	sub_1001ac40
 LithExport.dll (NOLF)	sub_1001aca0
 LithExport.dll (NOLF)	sub_1001ad00
-LithExport.dll (NOLF)	sub_1001ad60
-LithExport.dll (NOLF)	sub_1001adc0
 LithExport.dll (NOLF)	sub_1001ae20
 LithExport.dll (NOLF)	sub_1001ae80
 LithExport.dll (NOLF)	sub_1001aee0
 LithExport.dll (NOLF)	sub_1001af40
 LithExport.dll (NOLF)	sub_1001afa0
-LithExport.dll (NOLF)	sub_1001b000
-LithExport.dll (NOLF)	sub_1001b060
 LithExport.dll (NOLF)	sub_1001b0e0
-LithExport.dll (NOLF)	sub_1001b140
-LithExport.dll (NOLF)	sub_1001b1c0
-LithExport.dll (NOLF)	sub_1001b220
-LithExport.dll (NOLF)	sub_1001b2a0
 LithExport.dll (NOLF)	sub_1001b300
 LithExport.dll (NOLF)	sub_1001b550
-LithExport.dll (NOLF)	sub_1001b7a0
 LithExport.dll (NOLF)	sub_1001b820
-LithExport.dll (NOLF)	sub_1001b8a0
-LithExport.dll (NOLF)	sub_1001b900
-LithExport.dll (NOLF)	sub_1001bb50
 LithExport.dll (NOLF)	sub_1001bbb0
 LithExport.dll (NOLF)	sub_1001bc30
 LithExport.dll (NOLF)	sub_1001bc90
 LithExport.dll (NOLF)	sub_1001bd10
 LithExport.dll (NOLF)	sub_1001bd70
 LithExport.dll (NOLF)	sub_1001c000
-LithExport.dll (NOLF)	sub_1001c280
-LithExport.dll (NOLF)	sub_1001c300
 LithExport.dll (NOLF)	sub_1001c380
 LithExport.dll (NOLF)	sub_1001c3e0
 LithExport.dll (NOLF)	sub_1001c670
-LithExport.dll (NOLF)	sub_1001c8f0
 LithExport.dll (NOLF)	sub_1001c970
 LithExport.dll (NOLF)	sub_1001c9f0
 LithExport.dll (NOLF)	sub_1001ca50
 LithExport.dll (NOLF)	sub_1001cca0
-LithExport.dll (NOLF)	sub_1001cef0
 LithExport.dll (NOLF)	sub_1001cf70
 LithExport.dll (NOLF)	sub_1001cff0
 LithExport.dll (NOLF)	sub_1001d050
-LithExport.dll (NOLF)	sub_1001d2a0
-LithExport.dll (NOLF)	sub_1001d4f0
 LithExport.dll (NOLF)	sub_1001d570
-LithExport.dll (NOLF)	sub_1001d5f0
 LithExport.dll (NOLF)	sub_1001d650
 LithExport.dll (NOLF)	sub_1001d8e0
 LithExport.dll (NOLF)	sub_1001db60
-LithExport.dll (NOLF)	sub_1001dbe0
-LithExport.dll (NOLF)	sub_1001dc60
 LithExport.dll (NOLF)	sub_1001dcc0
 LithExport.dll (NOLF)	sub_1001df50
-LithExport.dll (NOLF)	sub_1001e1d0
 LithExport.dll (NOLF)	sub_1001e250
-LithExport.dll (NOLF)	sub_1001e2d0
 LithExport.dll (NOLF)	sub_1001e330
 LithExport.dll (NOLF)	sub_1001e580
-LithExport.dll (NOLF)	sub_1001e7d0
 LithExport.dll (NOLF)	sub_1001e850
 LithExport.dll (NOLF)	sub_1001e8d0
 LithExport.dll (NOLF)	sub_1001e930
 LithExport.dll (NOLF)	sub_1001e9c0
 LithExport.dll (NOLF)	sub_1001ead0
-LithExport.dll (NOLF)	sub_1001eb60
 LithExport.dll (NOLF)	sub_1001ec70
 LithExport.dll (NOLF)	sub_1001ed00
 LithExport.dll (NOLF)	sub_1001edb0
 LithExport.dll (NOLF)	sub_1001ee40
-LithExport.dll (NOLF)	sub_1001eef0
-LithExport.dll (NOLF)	sub_1001ef80
 LithExport.dll (NOLF)	sub_1001f030
-LithExport.dll (NOLF)	sub_1001f0c0
 LithExport.dll (NOLF)	sub_1001f1d0
 LithExport.dll (NOLF)	sub_1001f260
 LithExport.dll (NOLF)	sub_1001f370
 LithExport.dll (NOLF)	sub_1001f400
 LithExport.dll (NOLF)	sub_1001f4b0
 LithExport.dll (NOLF)	sub_1001f540
-LithExport.dll (NOLF)	sub_1001f5f0
 LithExport.dll (NOLF)	sub_1001f680
 LithExport.dll (NOLF)	sub_1001f730
 LithExport.dll (NOLF)	sub_1001f7c0
@@ -7271,7 +7163,6 @@ LithExport.dll (NOLF)	sub_1001fb50
 LithExport.dll (NOLF)	sub_1001fb80
 LithExport.dll (NOLF)	sub_1001fc10
 LithExport.dll (NOLF)	sub_1001fc90
-LithExport.dll (NOLF)	sub_1001fd20
 LithExport.dll (NOLF)	sub_1001fdb0
 LithExport.dll (NOLF)	sub_1001fe00
 LithExport.dll (NOLF)	sub_1001fe60
@@ -7286,23 +7177,18 @@ LithExport.dll (NOLF)	sub_100201d0
 LithExport.dll (NOLF)	sub_10020270
 LithExport.dll (NOLF)	sub_10020300
 LithExport.dll (NOLF)	sub_10020390
-LithExport.dll (NOLF)	sub_100203e0
 LithExport.dll (NOLF)	sub_10020430
 LithExport.dll (NOLF)	sub_10020470
 LithExport.dll (NOLF)	sub_10020600
 LithExport.dll (NOLF)	sub_10020690
 LithExport.dll (NOLF)	sub_10020820
-LithExport.dll (NOLF)	sub_10020880
 LithExport.dll (NOLF)	sub_100208e0
-LithExport.dll (NOLF)	sub_10020940
 LithExport.dll (NOLF)	sub_100209a0
-LithExport.dll (NOLF)	sub_10020a00
 LithExport.dll (NOLF)	sub_10020a60
 LithExport.dll (NOLF)	sub_10020ac0
 LithExport.dll (NOLF)	sub_10020da0
 LithExport.dll (NOLF)	sub_10020eb0
 LithExport.dll (NOLF)	sub_100210a0
-LithExport.dll (NOLF)	sub_10021120
 LithExport.dll (NOLF)	sub_10021170
 LithExport.dll (NOLF)	sub_100211c0
 LithExport.dll (NOLF)	sub_10021220
@@ -7353,13 +7239,11 @@ LithExport.dll (NOLF)	sub_10023a80
 LithExport.dll (NOLF)	sub_10023b10
 LithExport.dll (NOLF)	sub_10023b80
 LithExport.dll (NOLF)	sub_10023bf0
-LithExport.dll (NOLF)	sub_10023ca0
 LithExport.dll (NOLF)	sub_10023d10
 LithExport.dll (NOLF)	sub_10023de0
 LithExport.dll (NOLF)	sub_10023e90
 LithExport.dll (NOLF)	sub_10023f50
 LithExport.dll (NOLF)	sub_10023fc0
-LithExport.dll (NOLF)	sub_10024000
 LithExport.dll (NOLF)	sub_100240c0
 LithExport.dll (NOLF)	sub_100241e0
 LithExport.dll (NOLF)	sub_100242e0
@@ -7368,7 +7252,6 @@ LithExport.dll (NOLF)	sub_10024420
 LithExport.dll (NOLF)	sub_10024470
 LithExport.dll (NOLF)	sub_10024680
 LithExport.dll (NOLF)	sub_10024790
-LithExport.dll (NOLF)	sub_100248b0
 LithExport.dll (NOLF)	sub_10024920
 LithExport.dll (NOLF)	sub_100249d0
 LithExport.dll (NOLF)	sub_10024a80
@@ -7386,7 +7269,6 @@ LithExport.dll (NOLF)	sub_100252d0
 LithExport.dll (NOLF)	sub_10025340
 LithExport.dll (NOLF)	sub_100253f0
 LithExport.dll (NOLF)	sub_10025480
-LithExport.dll (NOLF)	sub_10025540
 LithExport.dll (NOLF)	sub_100255b0
 LithExport.dll (NOLF)	sub_10025670
 LithExport.dll (NOLF)	sub_10025710
@@ -7418,7 +7300,6 @@ LithExport.dll (NOLF)	sub_10026770
 LithExport.dll (NOLF)	sub_10026810
 LithExport.dll (NOLF)	sub_10026870
 LithExport.dll (NOLF)	sub_100268f0
-LithExport.dll (NOLF)	sub_10026db0
 LithExport.dll (NOLF)	sub_10026e20
 LithExport.dll (NOLF)	sub_10027020
 LithExport.dll (NOLF)	sub_100271e0
@@ -7426,7 +7307,6 @@ LithExport.dll (NOLF)	sub_100272b0
 LithExport.dll (NOLF)	sub_10027440
 LithExport.dll (NOLF)	sub_10027500
 LithExport.dll (NOLF)	sub_10027550
-LithExport.dll (NOLF)	sub_10027620
 LithExport.dll (NOLF)	sub_10027690
 LithExport.dll (NOLF)	sub_10027800
 LithExport.dll (NOLF)	sub_100278d0
@@ -7476,7 +7356,6 @@ LithExport.dll (NOLF)	sub_1002ac90
 LithExport.dll (NOLF)	sub_1002ae20
 LithExport.dll (NOLF)	sub_1002af20
 LithExport.dll (NOLF)	sub_1002b2f0
-LithExport.dll (NOLF)	sub_1002b390
 LithExport.dll (NOLF)	sub_1002b400
 LithExport.dll (NOLF)	sub_1002b580
 LithExport.dll (NOLF)	sub_1002b630
@@ -7514,12 +7393,10 @@ LithExport.dll (NOLF)	sub_1002c520
 LithExport.dll (NOLF)	sub_1002c570
 LithExport.dll (NOLF)	sub_1002c630
 LithExport.dll (NOLF)	sub_1002c680
-LithExport.dll (NOLF)	sub_1002c6e0
 LithExport.dll (NOLF)	sub_1002c730
 LithExport.dll (NOLF)	sub_1002c780
 LithExport.dll (NOLF)	sub_1002c7c0
 LithExport.dll (NOLF)	sub_1002c810
-LithExport.dll (NOLF)	sub_1002c860
 LithExport.dll (NOLF)	sub_1002c960
 LithExport.dll (NOLF)	sub_1002c9b0
 LithExport.dll (NOLF)	sub_1002c9f0
@@ -7531,30 +7408,24 @@ LithExport.dll (NOLF)	sub_1002cc50
 LithExport.dll (NOLF)	sub_1002ccc0
 LithExport.dll (NOLF)	sub_1002cd20
 LithExport.dll (NOLF)	sub_1002cd70
-LithExport.dll (NOLF)	sub_1002cdb0
 LithExport.dll (NOLF)	sub_1002ce20
 LithExport.dll (NOLF)	sub_1002ce80
 LithExport.dll (NOLF)	sub_1002cf00
 LithExport.dll (NOLF)	sub_1002cf60
 LithExport.dll (NOLF)	sub_1002cfb0
 LithExport.dll (NOLF)	sub_1002d000
-LithExport.dll (NOLF)	sub_1002d050
 LithExport.dll (NOLF)	sub_1002d0a0
 LithExport.dll (NOLF)	sub_1002d200
 LithExport.dll (NOLF)	sub_1002d370
 LithExport.dll (NOLF)	sub_1002d3f0
-LithExport.dll (NOLF)	sub_1002d440
 LithExport.dll (NOLF)	sub_1002d4b0
 LithExport.dll (NOLF)	sub_1002d510
 LithExport.dll (NOLF)	sub_1002d560
-LithExport.dll (NOLF)	sub_1002d5c0
-LithExport.dll (NOLF)	sub_1002d630
 LithExport.dll (NOLF)	sub_1002d690
 LithExport.dll (NOLF)	sub_1002d700
 LithExport.dll (NOLF)	sub_1002d760
 LithExport.dll (NOLF)	sub_1002d7b0
 LithExport.dll (NOLF)	sub_1002d800
-LithExport.dll (NOLF)	sub_1002d850
 LithExport.dll (NOLF)	sub_1002d8a0
 LithExport.dll (NOLF)	sub_1002d9f0
 LithExport.dll (NOLF)	sub_1002db50
@@ -7563,7 +7434,6 @@ LithExport.dll (NOLF)	sub_1002dc20
 LithExport.dll (NOLF)	sub_1002dc90
 LithExport.dll (NOLF)	sub_1002dcf0
 LithExport.dll (NOLF)	sub_1002dd40
-LithExport.dll (NOLF)	sub_1002ddc0
 LithExport.dll (NOLF)	sub_1002de30
 LithExport.dll (NOLF)	sub_1002de90
 LithExport.dll (NOLF)	sub_1002df10
@@ -7574,30 +7444,24 @@ LithExport.dll (NOLF)	sub_1002e070
 LithExport.dll (NOLF)	sub_1002e0c0
 LithExport.dll (NOLF)	sub_1002e220
 LithExport.dll (NOLF)	sub_1002e390
-LithExport.dll (NOLF)	sub_1002e410
 LithExport.dll (NOLF)	sub_1002e460
 LithExport.dll (NOLF)	sub_1002e4d0
 LithExport.dll (NOLF)	sub_1002e530
 LithExport.dll (NOLF)	sub_1002e580
 LithExport.dll (NOLF)	sub_1002e5c0
-LithExport.dll (NOLF)	sub_1002e610
 LithExport.dll (NOLF)	sub_1002e680
 LithExport.dll (NOLF)	sub_1002e6e0
 LithExport.dll (NOLF)	sub_1002e760
-LithExport.dll (NOLF)	sub_1002e7c0
 LithExport.dll (NOLF)	sub_1002e810
 LithExport.dll (NOLF)	sub_1002e860
 LithExport.dll (NOLF)	sub_1002e8b0
 LithExport.dll (NOLF)	sub_1002e900
 LithExport.dll (NOLF)	sub_1002ea60
 LithExport.dll (NOLF)	sub_1002ebd0
-LithExport.dll (NOLF)	sub_1002ec50
 LithExport.dll (NOLF)	sub_1002eca0
-LithExport.dll (NOLF)	sub_1002ed10
 LithExport.dll (NOLF)	sub_1002ed80
 LithExport.dll (NOLF)	sub_1002ede0
 LithExport.dll (NOLF)	sub_1002ee30
-LithExport.dll (NOLF)	sub_1002ee90
 LithExport.dll (NOLF)	sub_1002ef00
 LithExport.dll (NOLF)	sub_1002ef60
 LithExport.dll (NOLF)	sub_1002efd0
@@ -7612,7 +7476,6 @@ LithExport.dll (NOLF)	sub_1002f4a0
 LithExport.dll (NOLF)	sub_1002f4f0
 LithExport.dll (NOLF)	sub_1002f560
 LithExport.dll (NOLF)	sub_1002f5c0
-LithExport.dll (NOLF)	sub_1002f610
 LithExport.dll (NOLF)	sub_1002f680
 LithExport.dll (NOLF)	sub_1002f6e0
 LithExport.dll (NOLF)	sub_1002f760
@@ -7620,21 +7483,16 @@ LithExport.dll (NOLF)	sub_1002f7d0
 LithExport.dll (NOLF)	sub_1002f820
 LithExport.dll (NOLF)	sub_1002f870
 LithExport.dll (NOLF)	sub_1002f8c0
-LithExport.dll (NOLF)	sub_1002f910
 LithExport.dll (NOLF)	sub_1002fa80
 LithExport.dll (NOLF)	sub_1002fc00
-LithExport.dll (NOLF)	sub_1002fc80
 LithExport.dll (NOLF)	sub_1002fcd0
 LithExport.dll (NOLF)	sub_1002fd40
 LithExport.dll (NOLF)	sub_1002fda0
-LithExport.dll (NOLF)	sub_1002fdf0
 LithExport.dll (NOLF)	sub_1002fe60
 LithExport.dll (NOLF)	sub_1002fec0
 LithExport.dll (NOLF)	sub_1002ff40
-LithExport.dll (NOLF)	sub_1002ffb0
 LithExport.dll (NOLF)	sub_10030000
 LithExport.dll (NOLF)	sub_10030050
-LithExport.dll (NOLF)	sub_100300a0
 LithExport.dll (NOLF)	sub_100300f0
 LithExport.dll (NOLF)	sub_10030250
 LithExport.dll (NOLF)	sub_100302e0
@@ -7645,44 +7503,34 @@ LithExport.dll (NOLF)	sub_10030590
 LithExport.dll (NOLF)	sub_100305f0
 LithExport.dll (NOLF)	sub_10030640
 LithExport.dll (NOLF)	sub_10030690
-LithExport.dll (NOLF)	sub_100306d0
 LithExport.dll (NOLF)	sub_10030740
 LithExport.dll (NOLF)	sub_100307a0
 LithExport.dll (NOLF)	sub_10030830
-LithExport.dll (NOLF)	sub_100308b0
 LithExport.dll (NOLF)	sub_10030900
 LithExport.dll (NOLF)	sub_10030950
 LithExport.dll (NOLF)	sub_100309a0
 LithExport.dll (NOLF)	sub_100309f0
 LithExport.dll (NOLF)	sub_10030bb0
 LithExport.dll (NOLF)	sub_10030d80
-LithExport.dll (NOLF)	sub_10030e00
-LithExport.dll (NOLF)	sub_10030e50
 LithExport.dll (NOLF)	sub_10030ec0
-LithExport.dll (NOLF)	sub_10030f20
 LithExport.dll (NOLF)	sub_10030f90
 LithExport.dll (NOLF)	sub_10030ff0
 LithExport.dll (NOLF)	sub_10031060
 LithExport.dll (NOLF)	sub_100310c0
 LithExport.dll (NOLF)	sub_10031110
-LithExport.dll (NOLF)	sub_10031160
 LithExport.dll (NOLF)	sub_100311b0
 LithExport.dll (NOLF)	sub_10031200
 LithExport.dll (NOLF)	sub_10031350
 LithExport.dll (NOLF)	sub_100314b0
-LithExport.dll (NOLF)	sub_10031530
-LithExport.dll (NOLF)	sub_10031580
 LithExport.dll (NOLF)	sub_100315f0
 LithExport.dll (NOLF)	sub_10031650
 LithExport.dll (NOLF)	sub_100316b0
 LithExport.dll (NOLF)	sub_10031700
-LithExport.dll (NOLF)	sub_10031740
 LithExport.dll (NOLF)	sub_100317b0
 LithExport.dll (NOLF)	sub_10031810
 LithExport.dll (NOLF)	sub_10031880
 LithExport.dll (NOLF)	sub_100318e0
 LithExport.dll (NOLF)	sub_10031930
-LithExport.dll (NOLF)	sub_10031980
 LithExport.dll (NOLF)	sub_100319d0
 LithExport.dll (NOLF)	sub_10031a20
 LithExport.dll (NOLF)	sub_10031b70
@@ -7691,29 +7539,19 @@ LithExport.dll (NOLF)	sub_10031d50
 LithExport.dll (NOLF)	sub_10031da0
 LithExport.dll (NOLF)	sub_10031e10
 LithExport.dll (NOLF)	sub_10031e70
-LithExport.dll (NOLF)	sub_10031ec0
 LithExport.dll (NOLF)	sub_10031f30
 LithExport.dll (NOLF)	sub_10031f90
 LithExport.dll (NOLF)	sub_10032010
-LithExport.dll (NOLF)	sub_10032080
 LithExport.dll (NOLF)	sub_100320d0
-LithExport.dll (NOLF)	sub_10032120
 LithExport.dll (NOLF)	sub_10032170
 LithExport.dll (NOLF)	sub_100321c0
 LithExport.dll (NOLF)	sub_10032320
 LithExport.dll (NOLF)	sub_10032490
-LithExport.dll (NOLF)	sub_10032510
-LithExport.dll (NOLF)	sub_10032560
-LithExport.dll (NOLF)	sub_100325d0
-LithExport.dll (NOLF)	sub_10032640
 LithExport.dll (NOLF)	sub_100326a0
-LithExport.dll (NOLF)	sub_100326f0
 LithExport.dll (NOLF)	sub_10032740
-LithExport.dll (NOLF)	sub_10032780
 LithExport.dll (NOLF)	sub_100327f0
 LithExport.dll (NOLF)	sub_10032850
 LithExport.dll (NOLF)	sub_100328d0
-LithExport.dll (NOLF)	sub_10032940
 LithExport.dll (NOLF)	sub_10032990
 LithExport.dll (NOLF)	sub_100329e0
 LithExport.dll (NOLF)	sub_10032a30
@@ -7721,10 +7559,7 @@ LithExport.dll (NOLF)	sub_10032a80
 LithExport.dll (NOLF)	sub_10032bf0
 LithExport.dll (NOLF)	sub_10032d70
 LithExport.dll (NOLF)	sub_10032df0
-LithExport.dll (NOLF)	sub_10032e40
-LithExport.dll (NOLF)	sub_10032eb0
 LithExport.dll (NOLF)	sub_10032f10
-LithExport.dll (NOLF)	sub_10032f60
 LithExport.dll (NOLF)	sub_10032fd0
 LithExport.dll (NOLF)	sub_10033030
 LithExport.dll (NOLF)	sub_10033070
@@ -7738,18 +7573,14 @@ LithExport.dll (NOLF)	sub_100333e0
 LithExport.dll (NOLF)	sub_10033430
 LithExport.dll (NOLF)	sub_10033590
 LithExport.dll (NOLF)	sub_10033610
-LithExport.dll (NOLF)	sub_10033660
-LithExport.dll (NOLF)	sub_100336d0
 LithExport.dll (NOLF)	sub_10033730
 LithExport.dll (NOLF)	sub_10033790
 LithExport.dll (NOLF)	sub_100337e0
-LithExport.dll (NOLF)	sub_10033820
 LithExport.dll (NOLF)	sub_10033890
 LithExport.dll (NOLF)	sub_100338f0
 LithExport.dll (NOLF)	sub_10033960
 LithExport.dll (NOLF)	sub_100339c0
 LithExport.dll (NOLF)	sub_10033a10
-LithExport.dll (NOLF)	sub_10033a60
 LithExport.dll (NOLF)	sub_10033ab0
 LithExport.dll (NOLF)	sub_10033b00
 LithExport.dll (NOLF)	sub_10033c50
@@ -7759,31 +7590,23 @@ LithExport.dll (NOLF)	sub_10033e80
 LithExport.dll (NOLF)	sub_10033ef0
 LithExport.dll (NOLF)	sub_10033f50
 LithExport.dll (NOLF)	sub_10033fa0
-LithExport.dll (NOLF)	sub_10033fe0
-LithExport.dll (NOLF)	sub_10034040
 LithExport.dll (NOLF)	sub_100340b0
 LithExport.dll (NOLF)	sub_10034110
 LithExport.dll (NOLF)	sub_10034190
 LithExport.dll (NOLF)	sub_10034200
 LithExport.dll (NOLF)	sub_10034250
-LithExport.dll (NOLF)	sub_100342a0
 LithExport.dll (NOLF)	sub_100342f0
-LithExport.dll (NOLF)	sub_10034340
 LithExport.dll (NOLF)	sub_100344b0
 LithExport.dll (NOLF)	sub_10034630
 LithExport.dll (NOLF)	sub_100346b0
-LithExport.dll (NOLF)	sub_10034700
-LithExport.dll (NOLF)	sub_10034770
 LithExport.dll (NOLF)	sub_100347d0
 LithExport.dll (NOLF)	sub_10034830
 LithExport.dll (NOLF)	sub_10034880
-LithExport.dll (NOLF)	sub_100348c0
 LithExport.dll (NOLF)	sub_10034930
 LithExport.dll (NOLF)	sub_10034990
 LithExport.dll (NOLF)	sub_10034a20
 LithExport.dll (NOLF)	sub_10034a90
 LithExport.dll (NOLF)	sub_10034ae0
-LithExport.dll (NOLF)	sub_10034b30
 LithExport.dll (NOLF)	sub_10034b80
 LithExport.dll (NOLF)	sub_10034bd0
 LithExport.dll (NOLF)	sub_10034d30
@@ -7838,11 +7661,7 @@ LithExport.dll (NOLF)	sub_10035c20
 LithExport.dll (NOLF)	sub_10035c60
 LithExport.dll (NOLF)	sub_10035cc0
 LithExport.dll (NOLF)	sub_10035d20
-LithExport.dll (NOLF)	sub_10035d60
-LithExport.dll (NOLF)	sub_10035db0
 LithExport.dll (NOLF)	sub_10035e30
-LithExport.dll (NOLF)	sub_10035e90
-LithExport.dll (NOLF)	sub_10035ee0
 LithExport.dll (NOLF)	sub_10035f60
 LithExport.dll (NOLF)	sub_10035fc0
 LithExport.dll (NOLF)	sub_10036010
@@ -7850,7 +7669,6 @@ LithExport.dll (NOLF)	sub_10036090
 LithExport.dll (NOLF)	sub_100360f0
 LithExport.dll (NOLF)	sub_10036150
 LithExport.dll (NOLF)	sub_10036190
-LithExport.dll (NOLF)	sub_100361e0
 LithExport.dll (NOLF)	sub_10036260
 LithExport.dll (NOLF)	sub_100362e0
 LithExport.dll (NOLF)	sub_10036340
@@ -7868,20 +7686,12 @@ LithExport.dll (NOLF)	sub_10036790
 LithExport.dll (NOLF)	sub_100367f0
 LithExport.dll (NOLF)	sub_10036840
 LithExport.dll (NOLF)	sub_100368c0
-LithExport.dll (NOLF)	sub_10036940
 LithExport.dll (NOLF)	sub_10036990
 LithExport.dll (NOLF)	sub_100369f0
 LithExport.dll (NOLF)	sub_10036a40
 LithExport.dll (NOLF)	sub_10036ac0
-LithExport.dll (NOLF)	sub_10036b10
-LithExport.dll (NOLF)	sub_10036b70
-LithExport.dll (NOLF)	sub_10036bc0
-LithExport.dll (NOLF)	sub_10036c40
 LithExport.dll (NOLF)	sub_10036cc0
-LithExport.dll (NOLF)	sub_10036d20
 LithExport.dll (NOLF)	sub_10036d80
-LithExport.dll (NOLF)	sub_10036dc0
-LithExport.dll (NOLF)	sub_10036e10
 LithExport.dll (NOLF)	sub_10036e90
 LithExport.dll (NOLF)	sub_10036ef0
 LithExport.dll (NOLF)	sub_10036f50
@@ -7890,9 +7700,7 @@ LithExport.dll (NOLF)	sub_10037020
 LithExport.dll (NOLF)	sub_100370a0
 LithExport.dll (NOLF)	sub_10037100
 LithExport.dll (NOLF)	sub_10037160
-LithExport.dll (NOLF)	sub_100371b0
 LithExport.dll (NOLF)	sub_10037230
-LithExport.dll (NOLF)	sub_100372b0
 LithExport.dll (NOLF)	sub_10037300
 LithExport.dll (NOLF)	sub_10037360
 LithExport.dll (NOLF)	sub_100373b0
@@ -7900,25 +7708,17 @@ LithExport.dll (NOLF)	sub_10037430
 LithExport.dll (NOLF)	sub_100374b0
 LithExport.dll (NOLF)	sub_10037510
 LithExport.dll (NOLF)	sub_10037560
-LithExport.dll (NOLF)	sub_100375e0
-LithExport.dll (NOLF)	sub_10037630
 LithExport.dll (NOLF)	sub_10037690
 LithExport.dll (NOLF)	sub_100376e0
 LithExport.dll (NOLF)	sub_10037760
 LithExport.dll (NOLF)	sub_100377e0
 LithExport.dll (NOLF)	sub_10037920
 LithExport.dll (NOLF)	sub_10037990
-LithExport.dll (NOLF)	sub_100379e0
-LithExport.dll (NOLF)	sub_10037a40
 LithExport.dll (NOLF)	sub_10037aa0
 LithExport.dll (NOLF)	sub_10037ce0
 LithExport.dll (NOLF)	sub_10037d50
 LithExport.dll (NOLF)	sub_10037de0
-LithExport.dll (NOLF)	sub_10037e40
-LithExport.dll (NOLF)	sub_10037ea0
-LithExport.dll (NOLF)	sub_10037f00
 LithExport.dll (NOLF)	sub_10038130
-LithExport.dll (NOLF)	sub_100381a0
 LithExport.dll (NOLF)	sub_10038200
 LithExport.dll (NOLF)	sub_10038440
 LithExport.dll (NOLF)	sub_100384b0
@@ -7930,13 +7730,9 @@ LithExport.dll (NOLF)	sub_10038930
 LithExport.dll (NOLF)	sub_100389a0
 LithExport.dll (NOLF)	sub_100389f0
 LithExport.dll (NOLF)	sub_10038a80
-LithExport.dll (NOLF)	sub_10038ae0
-LithExport.dll (NOLF)	sub_10038b40
 LithExport.dll (NOLF)	sub_10038ba0
-LithExport.dll (NOLF)	sub_10038c00
 LithExport.dll (NOLF)	sub_10038e30
 LithExport.dll (NOLF)	sub_10038ea0
-LithExport.dll (NOLF)	sub_10038ef0
 LithExport.dll (NOLF)	sub_10038f50
 LithExport.dll (NOLF)	sub_10038fb0
 LithExport.dll (NOLF)	sub_100391f0
@@ -7950,62 +7746,31 @@ LithExport.dll (NOLF)	sub_10039680
 LithExport.dll (NOLF)	sub_100396e0
 LithExport.dll (NOLF)	sub_10039740
 LithExport.dll (NOLF)	sub_10039860
-LithExport.dll (NOLF)	sub_10039aa0
-LithExport.dll (NOLF)	sub_10039b00
 LithExport.dll (NOLF)	sub_10039b70
-LithExport.dll (NOLF)	sub_10039bd0
-LithExport.dll (NOLF)	sub_10039c30
 LithExport.dll (NOLF)	sub_10039d50
-LithExport.dll (NOLF)	sub_10039f80
-LithExport.dll (NOLF)	sub_10039ff0
-LithExport.dll (NOLF)	sub_1003a050
 LithExport.dll (NOLF)	sub_1003a0b0
 LithExport.dll (NOLF)	sub_1003a110
 LithExport.dll (NOLF)	sub_1003a230
-LithExport.dll (NOLF)	sub_1003a460
-LithExport.dll (NOLF)	sub_1003a4d0
-LithExport.dll (NOLF)	sub_1003a530
 LithExport.dll (NOLF)	sub_1003a590
 LithExport.dll (NOLF)	sub_1003a7d0
 LithExport.dll (NOLF)	sub_1003a840
 LithExport.dll (NOLF)	sub_1003a890
-LithExport.dll (NOLF)	sub_1003a8f0
-LithExport.dll (NOLF)	sub_1003a950
 LithExport.dll (NOLF)	sub_1003a9b0
 LithExport.dll (NOLF)	sub_1003aad0
 LithExport.dll (NOLF)	sub_1003ad10
-LithExport.dll (NOLF)	sub_1003ad80
-LithExport.dll (NOLF)	sub_1003ade0
-LithExport.dll (NOLF)	sub_1003ae40
 LithExport.dll (NOLF)	sub_1003aea0
 LithExport.dll (NOLF)	sub_1003afc0
-LithExport.dll (NOLF)	sub_1003b1f0
-LithExport.dll (NOLF)	sub_1003b260
-LithExport.dll (NOLF)	sub_1003b2c0
-LithExport.dll (NOLF)	sub_1003b320
 LithExport.dll (NOLF)	sub_1003b380
 LithExport.dll (NOLF)	sub_1003b4a0
-LithExport.dll (NOLF)	sub_1003b6d0
-LithExport.dll (NOLF)	sub_1003b740
-LithExport.dll (NOLF)	sub_1003b7a0
 LithExport.dll (NOLF)	sub_1003b800
 LithExport.dll (NOLF)	sub_1003b860
 LithExport.dll (NOLF)	sub_1003b980
-LithExport.dll (NOLF)	sub_1003bbc0
-LithExport.dll (NOLF)	sub_1003bc30
 LithExport.dll (NOLF)	sub_1003bc90
 LithExport.dll (NOLF)	sub_1003bcf0
-LithExport.dll (NOLF)	sub_1003bd50
 LithExport.dll (NOLF)	sub_1003be70
 LithExport.dll (NOLF)	sub_1003c0b0
-LithExport.dll (NOLF)	sub_1003c140
-LithExport.dll (NOLF)	sub_1003c1f0
-LithExport.dll (NOLF)	sub_1003c2a0
 LithExport.dll (NOLF)	sub_1003c350
 LithExport.dll (NOLF)	sub_1003c3f0
-LithExport.dll (NOLF)	sub_1003c480
-LithExport.dll (NOLF)	sub_1003c4e0
-LithExport.dll (NOLF)	sub_1003c540
 LithExport.dll (NOLF)	sub_1003c5a0
 LithExport.dll (NOLF)	sub_1003c600
 LithExport.dll (NOLF)	sub_1003c660
@@ -8014,10 +7779,6 @@ LithExport.dll (NOLF)	sub_1003c720
 LithExport.dll (NOLF)	sub_1003c780
 LithExport.dll (NOLF)	sub_1003c7e0
 LithExport.dll (NOLF)	sub_1003ca70
-LithExport.dll (NOLF)	sub_1003ccf0
-LithExport.dll (NOLF)	sub_1003cd70
-LithExport.dll (NOLF)	sub_1003cfc0
-LithExport.dll (NOLF)	sub_1003d210
 LithExport.dll (NOLF)	sub_1003d290
 LithExport.dll (NOLF)	sub_1003d510
 LithExport.dll (NOLF)	sub_1003d590
@@ -8026,14 +7787,11 @@ LithExport.dll (NOLF)	sub_1003daa0
 LithExport.dll (NOLF)	sub_1003db20
 LithExport.dll (NOLF)	sub_1003dba0
 LithExport.dll (NOLF)	sub_1003dc00
-LithExport.dll (NOLF)	sub_1003dc60
-LithExport.dll (NOLF)	sub_1003deb0
 LithExport.dll (NOLF)	sub_1003e100
 LithExport.dll (NOLF)	sub_1003e180
 LithExport.dll (NOLF)	sub_1003e1e0
 LithExport.dll (NOLF)	sub_1003e470
 LithExport.dll (NOLF)	sub_1003e6f0
-LithExport.dll (NOLF)	sub_1003e770
 LithExport.dll (NOLF)	sub_1003e7d0
 LithExport.dll (NOLF)	sub_1003ea60
 LithExport.dll (NOLF)	sub_1003ece0
@@ -8047,32 +7805,25 @@ LithExport.dll (NOLF)	sub_1003f470
 LithExport.dll (NOLF)	sub_1003f6c0
 LithExport.dll (NOLF)	sub_1003f740
 LithExport.dll (NOLF)	sub_1003f990
-LithExport.dll (NOLF)	sub_1003fbe0
 LithExport.dll (NOLF)	sub_1003fc60
 LithExport.dll (NOLF)	sub_1003fce0
 LithExport.dll (NOLF)	sub_1003fd40
 LithExport.dll (NOLF)	sub_1003ffd0
-LithExport.dll (NOLF)	sub_10040250
 LithExport.dll (NOLF)	sub_100402d0
 LithExport.dll (NOLF)	sub_10040330
 LithExport.dll (NOLF)	sub_100405c0
 LithExport.dll (NOLF)	sub_10040840
-LithExport.dll (NOLF)	sub_100408c0
 LithExport.dll (NOLF)	sub_10040940
 LithExport.dll (NOLF)	sub_100409a0
 LithExport.dll (NOLF)	sub_10040bf0
 LithExport.dll (NOLF)	sub_10040e40
 LithExport.dll (NOLF)	sub_10040ec0
-LithExport.dll (NOLF)	sub_10040f40
 LithExport.dll (NOLF)	sub_10040fa0
 LithExport.dll (NOLF)	sub_100411f0
 LithExport.dll (NOLF)	sub_10041440
-LithExport.dll (NOLF)	sub_100414c0
-LithExport.dll (NOLF)	sub_10041540
 LithExport.dll (NOLF)	sub_100415a0
 LithExport.dll (NOLF)	sub_10041830
 LithExport.dll (NOLF)	sub_10041ab0
-LithExport.dll (NOLF)	sub_10041b30
 LithExport.dll (NOLF)	sub_10041bb0
 LithExport.dll (NOLF)	sub_10041c10
 LithExport.dll (NOLF)	sub_10041ee0
@@ -8082,12 +7833,10 @@ LithExport.dll (NOLF)	sub_10042280
 LithExport.dll (NOLF)	sub_100422e0
 LithExport.dll (NOLF)	sub_10042370
 LithExport.dll (NOLF)	sub_10042400
-LithExport.dll (NOLF)	sub_10042490
 LithExport.dll (NOLF)	sub_10042500
 LithExport.dll (NOLF)	sub_100426b0
 LithExport.dll (NOLF)	sub_10042740
 LithExport.dll (NOLF)	sub_10042850
-LithExport.dll (NOLF)	sub_10042a00
 LithExport.dll (NOLF)	sub_10042bb0
 LithExport.dll (NOLF)	sub_10042d60
 LithExport.dll (NOLF)	sub_10042df0
@@ -8096,17 +7845,12 @@ LithExport.dll (NOLF)	sub_10042f90
 LithExport.dll (NOLF)	sub_10043040
 LithExport.dll (NOLF)	sub_100431f0
 LithExport.dll (NOLF)	sub_10043280
-LithExport.dll (NOLF)	sub_10043330
 LithExport.dll (NOLF)	sub_100433c0
-LithExport.dll (NOLF)	sub_100434d0
-LithExport.dll (NOLF)	sub_10043560
 LithExport.dll (NOLF)	sub_10043610
 LithExport.dll (NOLF)	sub_100436a0
 LithExport.dll (NOLF)	sub_100437b0
 LithExport.dll (NOLF)	sub_10043840
 LithExport.dll (NOLF)	sub_10043950
-LithExport.dll (NOLF)	sub_10043980
-LithExport.dll (NOLF)	sub_100439d0
 LithExport.dll (NOLF)	sub_10043a40
 LithExport.dll (NOLF)	sub_10043b00
 LithExport.dll (NOLF)	sub_10043b50
@@ -8120,13 +7864,10 @@ LithExport.dll (NOLF)	sub_10044520
 LithExport.dll (NOLF)	sub_100446e0
 LithExport.dll (NOLF)	sub_10044860
 LithExport.dll (NOLF)	sub_10044b50
-LithExport.dll (NOLF)	sub_10044bc0
-LithExport.dll (NOLF)	sub_10044c30
 LithExport.dll (NOLF)	sub_10044c90
 LithExport.dll (NOLF)	sub_10044cf0
 LithExport.dll (NOLF)	sub_10044d30
 LithExport.dll (NOLF)	sub_10044d80
-LithExport.dll (NOLF)	sub_10044dc0
 LithExport.dll (NOLF)	sub_10044e30
 LithExport.dll (NOLF)	sub_10044e90
 LithExport.dll (NOLF)	sub_10044f00
@@ -8139,8 +7880,6 @@ LithExport.dll (NOLF)	sub_100451f0
 LithExport.dll (NOLF)	sub_10045350
 LithExport.dll (NOLF)	sub_100453d0
 LithExport.dll (NOLF)	sub_10045420
-LithExport.dll (NOLF)	sub_10045490
-LithExport.dll (NOLF)	sub_100454f0
 LithExport.dll (NOLF)	sub_10045560
 LithExport.dll (NOLF)	sub_100455c0
 LithExport.dll (NOLF)	sub_10045640
@@ -8152,10 +7891,7 @@ LithExport.dll (NOLF)	sub_100457f0
 LithExport.dll (NOLF)	sub_10045950
 LithExport.dll (NOLF)	sub_10045ac0
 LithExport.dll (NOLF)	sub_10045b40
-LithExport.dll (NOLF)	sub_10045b90
-LithExport.dll (NOLF)	sub_10045c00
 LithExport.dll (NOLF)	sub_10045c60
-LithExport.dll (NOLF)	sub_10045cb0
 LithExport.dll (NOLF)	sub_10045d20
 LithExport.dll (NOLF)	sub_10045d80
 LithExport.dll (NOLF)	sub_10045e10
@@ -8171,8 +7907,6 @@ LithExport.dll (NOLF)	sub_10046370
 LithExport.dll (NOLF)	sub_100463b0
 LithExport.dll (NOLF)	sub_100463e0
 LithExport.dll (NOLF)	sub_10046420
-LithExport.dll (NOLF)	sub_10046450
-LithExport.dll (NOLF)	sub_100464a0
 LithExport.dll (NOLF)	sub_10046500
 LithExport.dll (NOLF)	sub_10046550
 LithExport.dll (NOLF)	sub_100465d0
@@ -8181,33 +7915,20 @@ LithExport.dll (NOLF)	sub_100466a0
 LithExport.dll (NOLF)	sub_10046700
 LithExport.dll (NOLF)	sub_10046750
 LithExport.dll (NOLF)	sub_100467b0
-LithExport.dll (NOLF)	sub_100467f0
 LithExport.dll (NOLF)	sub_10046840
-LithExport.dll (NOLF)	sub_100468c0
 LithExport.dll (NOLF)	sub_10046940
 LithExport.dll (NOLF)	sub_10046990
 LithExport.dll (NOLF)	sub_100469f0
 LithExport.dll (NOLF)	sub_10046a50
-LithExport.dll (NOLF)	sub_10046a90
 LithExport.dll (NOLF)	sub_10046ae0
-LithExport.dll (NOLF)	sub_10046b60
 LithExport.dll (NOLF)	sub_10046be0
-LithExport.dll (NOLF)	sub_10046c50
-LithExport.dll (NOLF)	sub_10046cb0
-LithExport.dll (NOLF)	sub_10046d10
-LithExport.dll (NOLF)	sub_10046d70
 LithExport.dll (NOLF)	sub_10046e90
 LithExport.dll (NOLF)	sub_100470c0
-LithExport.dll (NOLF)	sub_10047130
-LithExport.dll (NOLF)	sub_10047190
 LithExport.dll (NOLF)	sub_100471f0
-LithExport.dll (NOLF)	sub_10047250
 LithExport.dll (NOLF)	sub_10047370
 LithExport.dll (NOLF)	sub_100475b0
-LithExport.dll (NOLF)	sub_10047620
 LithExport.dll (NOLF)	sub_10047680
 LithExport.dll (NOLF)	sub_100476e0
-LithExport.dll (NOLF)	sub_10047740
 LithExport.dll (NOLF)	sub_10047860
 LithExport.dll (NOLF)	sub_10047aa0
 LithExport.dll (NOLF)	sub_10047b00
@@ -8219,16 +7940,10 @@ LithExport.dll (NOLF)	sub_100480e0
 LithExport.dll (NOLF)	sub_10048160
 LithExport.dll (NOLF)	sub_100481c0
 LithExport.dll (NOLF)	sub_10048450
-LithExport.dll (NOLF)	sub_100486d0
 LithExport.dll (NOLF)	sub_10048750
 LithExport.dll (NOLF)	sub_100487d0
 LithExport.dll (NOLF)	sub_10048830
 LithExport.dll (NOLF)	sub_10048b00
-LithExport.dll (NOLF)	sub_10048da0
-LithExport.dll (NOLF)	sub_10048e20
-LithExport.dll (NOLF)	sub_10048ea0
-LithExport.dll (NOLF)	sub_10048f00
-LithExport.dll (NOLF)	sub_10048f90
 LithExport.dll (NOLF)	sub_10049040
 LithExport.dll (NOLF)	sub_100490d0
 LithExport.dll (NOLF)	sub_100491e0
@@ -8262,9 +7977,7 @@ LithExport.dll (NOLF)	sub_1004b810
 LithExport.dll (NOLF)	sub_1004b870
 LithExport.dll (NOLF)	sub_1004b990
 LithExport.dll (NOLF)	sub_1004b9f0
-LithExport.dll (NOLF)	sub_1004ba50
 LithExport.dll (NOLF)	sub_1004bab0
-LithExport.dll (NOLF)	sub_1004bb10
 LithExport.dll (NOLF)	sub_1004bb70
 LithExport.dll (NOLF)	sub_1004bbd0
 LithExport.dll (NOLF)	sub_1004bcf0
@@ -8276,7 +7989,6 @@ LithExport.dll (NOLF)	sub_1004c0e0
 LithExport.dll (NOLF)	sub_1004c1f0
 LithExport.dll (NOLF)	sub_1004c300
 LithExport.dll (NOLF)	sub_1004c3a0
-LithExport.dll (NOLF)	sub_1004c440
 LithExport.dll (NOLF)	sub_1004c4e0
 LithExport.dll (NOLF)	sub_1004c580
 LithExport.dll (NOLF)	sub_1004c630
@@ -8302,7 +8014,6 @@ LithExport.dll (NOLF)	sub_1004e490
 LithExport.dll (NOLF)	sub_1004e4e0
 LithExport.dll (NOLF)	sub_1004e520
 LithExport.dll (NOLF)	sub_1004e570
-LithExport.dll (NOLF)	sub_1004e5c0
 LithExport.dll (NOLF)	sub_1004e630
 LithExport.dll (NOLF)	sub_1004e710
 LithExport.dll (NOLF)	sub_1004e7e0
@@ -8310,19 +8021,14 @@ LithExport.dll (NOLF)	sub_1004e840
 LithExport.dll (NOLF)	sub_1004e880
 LithExport.dll (NOLF)	sub_1004e8c0
 LithExport.dll (NOLF)	sub_1004e900
-LithExport.dll (NOLF)	sub_1004e950
-LithExport.dll (NOLF)	sub_1004e9b0
 LithExport.dll (NOLF)	sub_1004ea10
 LithExport.dll (NOLF)	sub_1004ea70
-LithExport.dll (NOLF)	sub_1004ead0
 LithExport.dll (NOLF)	sub_1004eb30
-LithExport.dll (NOLF)	sub_1004eb90
 LithExport.dll (NOLF)	sub_1004ebf0
 LithExport.dll (NOLF)	sub_1004ec50
 LithExport.dll (NOLF)	sub_1004ecb0
 LithExport.dll (NOLF)	sub_1004ed10
 LithExport.dll (NOLF)	sub_1004ed70
-LithExport.dll (NOLF)	sub_1004edd0
 LithExport.dll (NOLF)	sub_1004ef80
 LithExport.dll (NOLF)	sub_1004f020
 LithExport.dll (NOLF)	sub_1004f070
@@ -8349,7 +8055,6 @@ LithExport.dll (NOLF)	sub_10050760
 LithExport.dll (NOLF)	sub_100507b0
 LithExport.dll (NOLF)	sub_10050830
 LithExport.dll (NOLF)	sub_10050880
-LithExport.dll (NOLF)	sub_10051030
 LithExport.dll (NOLF)	sub_10051090
 LithExport.dll (NOLF)	sub_100510e0
 LithExport.dll (NOLF)	sub_10051150
@@ -8371,7 +8076,6 @@ LithExport.dll (NOLF)	sub_10051e00
 LithExport.dll (NOLF)	sub_10051e40
 LithExport.dll (NOLF)	sub_10051ec0
 LithExport.dll (NOLF)	sub_10051f50
-LithExport.dll (NOLF)	sub_10052010
 LithExport.dll (NOLF)	sub_10052080
 LithExport.dll (NOLF)	sub_100520f0
 LithExport.dll (NOLF)	sub_100521a0
@@ -8383,7 +8087,6 @@ LithExport.dll (NOLF)	sub_100524d0
 LithExport.dll (NOLF)	sub_10052510
 LithExport.dll (NOLF)	sub_10052570
 LithExport.dll (NOLF)	sub_100525f0
-LithExport.dll (NOLF)	sub_10052660
 LithExport.dll (NOLF)	sub_100526d0
 LithExport.dll (NOLF)	sub_10052760
 LithExport.dll (NOLF)	sub_10052970
@@ -8397,23 +8100,17 @@ LithExport.dll (NOLF)	sub_10052e50
 LithExport.dll (NOLF)	sub_10052e90
 LithExport.dll (NOLF)	sub_10052f20
 LithExport.dll (NOLF)	sub_10052fd0
-LithExport.dll (NOLF)	sub_10053080
 LithExport.dll (NOLF)	sub_100530f0
-LithExport.dll (NOLF)	sub_10053170
-LithExport.dll (NOLF)	sub_100531e0
 LithExport.dll (NOLF)	sub_10053240
 LithExport.dll (NOLF)	sub_10053290
 LithExport.dll (NOLF)	sub_100532f0
-LithExport.dll (NOLF)	sub_10053330
 LithExport.dll (NOLF)	sub_10053380
-LithExport.dll (NOLF)	sub_100533c0
 LithExport.dll (NOLF)	sub_10053430
 LithExport.dll (NOLF)	sub_10053490
 LithExport.dll (NOLF)	sub_10053500
 LithExport.dll (NOLF)	sub_10053560
 LithExport.dll (NOLF)	sub_100535b0
 LithExport.dll (NOLF)	sub_10053600
-LithExport.dll (NOLF)	sub_10053650
 LithExport.dll (NOLF)	sub_100536a0
 LithExport.dll (NOLF)	sub_100537f0
 LithExport.dll (NOLF)	sub_10053950
@@ -8424,19 +8121,14 @@ LithExport.dll (NOLF)	sub_10053a90
 LithExport.dll (NOLF)	sub_10053ae0
 LithExport.dll (NOLF)	sub_10053b40
 LithExport.dll (NOLF)	sub_10053ba0
-LithExport.dll (NOLF)	sub_10053c20
 LithExport.dll (NOLF)	sub_10053ca0
-LithExport.dll (NOLF)	sub_10053d10
-LithExport.dll (NOLF)	sub_10053d70
 LithExport.dll (NOLF)	sub_10053dd0
 LithExport.dll (NOLF)	sub_10053e30
 LithExport.dll (NOLF)	sub_10053f50
 LithExport.dll (NOLF)	sub_10054170
 LithExport.dll (NOLF)	sub_100541d0
 LithExport.dll (NOLF)	sub_10054420
-LithExport.dll (NOLF)	sub_10054670
 LithExport.dll (NOLF)	sub_100546f0
-LithExport.dll (NOLF)	sub_10054770
 LithExport.dll (NOLF)	sub_100547d0
 LithExport.dll (NOLF)	sub_10054860
 LithExport.dll (NOLF)	sub_10054910
@@ -8447,14 +8139,9 @@ LithExport.dll (NOLF)	sub_10054ae0
 LithExport.dll (NOLF)	sub_10054b60
 LithExport.dll (NOLF)	sub_10054bd0
 LithExport.dll (NOLF)	sub_10054c40
-LithExport.dll (NOLF)	sub_10054cc0
-LithExport.dll (NOLF)	sub_10054d30
-LithExport.dll (NOLF)	sub_10054d90
 LithExport.dll (NOLF)	sub_10054de0
-LithExport.dll (NOLF)	sub_10054e20
 LithExport.dll (NOLF)	sub_10054e90
 LithExport.dll (NOLF)	sub_10054ee0
-LithExport.dll (NOLF)	sub_10054f50
 LithExport.dll (NOLF)	sub_10054f90
 LithExport.dll (NOLF)	sub_10055020
 LithExport.dll (NOLF)	sub_10055100
@@ -8464,8 +8151,6 @@ LithExport.dll (NOLF)	sub_10055250
 LithExport.dll (NOLF)	sub_10055290
 LithExport.dll (NOLF)	sub_100552d0
 LithExport.dll (NOLF)	sub_10055350
-LithExport.dll (NOLF)	sub_100553a0
-LithExport.dll (NOLF)	sub_10055410
 LithExport.dll (NOLF)	sub_10055460
 LithExport.dll (NOLF)	sub_10055510
 LithExport.dll (NOLF)	sub_10055600
@@ -8739,8 +8424,8 @@ MaxDTXLoader30.bmi	sub_10001d10
 MaxDTXLoader30.bmi	sub_10001d20
 MaxDTXLoader30.bmi	sub_10001d30
 MaxDTXLoader30.bmi	sub_10001d40
+MaxDTXLoader30.bmi	sub_10001d80
 MaxDTXLoader30.bmi	sub_10001d90
-MaxDTXLoader30.bmi	sub_10001da0
 MaxDTXLoader30.bmi	sub_10001dc0
 MaxDTXLoader30.bmi	sub_10001dd0
 MaxDTXLoader30.bmi	sub_10001e30
@@ -8748,7 +8433,7 @@ MaxDTXLoader30.bmi	sub_10001e50
 MaxDTXLoader30.bmi	sub_10001e70
 MaxDTXLoader30.bmi	sub_10001e80
 MaxDTXLoader30.bmi	sub_10001ea0
-MaxDTXLoader30.bmi	sub_10001ed0
+MaxDTXLoader30.bmi	sub_10001ec0
 MaxDTXLoader30.bmi	sub_10001ef0
 MaxDTXLoader30.bmi	sub_10001f20
 MaxDTXLoader30.bmi	sub_10001f40
@@ -8888,15 +8573,15 @@ MaxDTXLoader40.bmi	sub_10001d10
 MaxDTXLoader40.bmi	sub_10001d20
 MaxDTXLoader40.bmi	sub_10001d30
 MaxDTXLoader40.bmi	sub_10001d40
+MaxDTXLoader40.bmi	sub_10001d80
 MaxDTXLoader40.bmi	sub_10001d90
-MaxDTXLoader40.bmi	sub_10001da0
 MaxDTXLoader40.bmi	sub_10001dd0
 MaxDTXLoader40.bmi	sub_10001e30
 MaxDTXLoader40.bmi	sub_10001e50
 MaxDTXLoader40.bmi	sub_10001e70
 MaxDTXLoader40.bmi	sub_10001e80
 MaxDTXLoader40.bmi	sub_10001ea0
-MaxDTXLoader40.bmi	sub_10001ed0
+MaxDTXLoader40.bmi	sub_10001ec0
 MaxDTXLoader40.bmi	sub_10001ef0
 MaxDTXLoader40.bmi	sub_10001f20
 MaxDTXLoader40.bmi	sub_10001f40
@@ -9103,6 +8788,7 @@ MaxModelExport30.dle	sub_105b7fe0
 MaxModelExport30.dle	sub_105b7ff0
 MaxModelExport30.dle	sub_105b8010
 MaxModelExport30.dle	sub_105b8020
+MaxModelExport30.dle	sub_105b80b0
 MaxModelExport30.dle	sub_105b80e0
 MaxModelExport30.dle	sub_105b80f0
 MaxModelExport30.dle	sub_105b8110
@@ -9113,7 +8799,7 @@ MaxModelExport30.dle	sub_105b81a0
 MaxModelExport30.dle	sub_105b81c0
 MaxModelExport30.dle	sub_105b81d0
 MaxModelExport30.dle	sub_105b81e0
-MaxModelExport30.dle	sub_105b81f0
+MaxModelExport30.dle	sub_105b8210
 MaxModelExport30.dle	sub_105b8220
 MaxModelExport30.dle	sub_105b82c0
 MaxModelExport30.dle	sub_105b82e0
@@ -9164,6 +8850,7 @@ MaxModelExport30.dle	sub_105b9540
 MaxModelExport30.dle	sub_105b9650
 MaxModelExport30.dle	sub_105b9680
 MaxModelExport30.dle	sub_105b98c0
+MaxModelExport30.dle	sub_105b9980
 MaxModelExport30.dle	sub_105b9990
 MaxModelExport30.dle	sub_105b9a40
 MaxModelExport30.dle	sub_105b9a50
@@ -9185,6 +8872,7 @@ MaxModelExport30.dle	sub_105b9d80
 MaxModelExport30.dle	sub_105b9de0
 MaxModelExport30.dle	sub_105b9e20
 MaxModelExport30.dle	sub_105b9e40
+MaxModelExport30.dle	sub_105b9e60
 MaxModelExport30.dle	sub_105b9e70
 MaxModelExport30.dle	sub_105b9f20
 MaxModelExport30.dle	sub_105b9f30
@@ -9204,8 +8892,11 @@ MaxModelExport30.dle	sub_105ba1d0
 MaxModelExport30.dle	sub_105ba200
 MaxModelExport30.dle	sub_105ba230
 MaxModelExport30.dle	sub_105ba240
+MaxModelExport30.dle	sub_105ba2f0
 MaxModelExport30.dle	sub_105ba300
+MaxModelExport30.dle	sub_105ba320
 MaxModelExport30.dle	sub_105ba330
+MaxModelExport30.dle	sub_105ba350
 MaxModelExport30.dle	sub_105ba360
 MaxModelExport30.dle	sub_105ba3e0
 MaxModelExport30.dle	sub_105ba3f0
@@ -9242,9 +8933,13 @@ MaxModelExport30.dle	sub_105bb080
 MaxModelExport30.dle	sub_105bb090
 MaxModelExport30.dle	sub_105bb150
 MaxModelExport30.dle	sub_105bb170
+MaxModelExport30.dle	sub_105bb190
 MaxModelExport30.dle	sub_105bb1a0
+MaxModelExport30.dle	sub_105bb250
 MaxModelExport30.dle	sub_105bb260
+MaxModelExport30.dle	sub_105bb280
 MaxModelExport30.dle	sub_105bb290
+MaxModelExport30.dle	sub_105bb2b0
 MaxModelExport30.dle	sub_105bb2c0
 MaxModelExport30.dle	sub_105bb340
 MaxModelExport30.dle	sub_105bb360
@@ -9269,8 +8964,11 @@ MaxModelExport30.dle	sub_105bb660
 MaxModelExport30.dle	sub_105bb670
 MaxModelExport30.dle	sub_105bb6e0
 MaxModelExport30.dle	sub_105bb6f0
+MaxModelExport30.dle	sub_105bb7a0
 MaxModelExport30.dle	sub_105bb7b0
+MaxModelExport30.dle	sub_105bb7d0
 MaxModelExport30.dle	sub_105bb7e0
+MaxModelExport30.dle	sub_105bb800
 MaxModelExport30.dle	sub_105bb810
 MaxModelExport30.dle	sub_105bb890
 MaxModelExport30.dle	sub_105bb8a0
@@ -9389,6 +9087,7 @@ MaxModelExport40.dle	sub_105b8d80
 MaxModelExport40.dle	sub_105b8d90
 MaxModelExport40.dle	sub_105b8db0
 MaxModelExport40.dle	sub_105b8dc0
+MaxModelExport40.dle	sub_105b8e50
 MaxModelExport40.dle	sub_105b8e80
 MaxModelExport40.dle	sub_105b8e90
 MaxModelExport40.dle	sub_105b8eb0
@@ -9399,7 +9098,7 @@ MaxModelExport40.dle	sub_105b8f40
 MaxModelExport40.dle	sub_105b8f60
 MaxModelExport40.dle	sub_105b8f70
 MaxModelExport40.dle	sub_105b8f80
-MaxModelExport40.dle	sub_105b8f90
+MaxModelExport40.dle	sub_105b8fb0
 MaxModelExport40.dle	sub_105b8fc0
 MaxModelExport40.dle	sub_105b9060
 MaxModelExport40.dle	sub_105b9080
@@ -9455,6 +9154,7 @@ MaxModelExport40.dle	sub_105ba390
 MaxModelExport40.dle	sub_105ba4a0
 MaxModelExport40.dle	sub_105ba4d0
 MaxModelExport40.dle	sub_105ba710
+MaxModelExport40.dle	sub_105ba7d0
 MaxModelExport40.dle	sub_105ba7e0
 MaxModelExport40.dle	sub_105ba890
 MaxModelExport40.dle	sub_105ba8a0
@@ -9476,6 +9176,7 @@ MaxModelExport40.dle	sub_105babd0
 MaxModelExport40.dle	sub_105bac30
 MaxModelExport40.dle	sub_105bac70
 MaxModelExport40.dle	sub_105bac90
+MaxModelExport40.dle	sub_105bacb0
 MaxModelExport40.dle	sub_105bacc0
 MaxModelExport40.dle	sub_105bad70
 MaxModelExport40.dle	sub_105bad80
@@ -9495,8 +9196,11 @@ MaxModelExport40.dle	sub_105bb020
 MaxModelExport40.dle	sub_105bb050
 MaxModelExport40.dle	sub_105bb080
 MaxModelExport40.dle	sub_105bb090
+MaxModelExport40.dle	sub_105bb140
 MaxModelExport40.dle	sub_105bb150
+MaxModelExport40.dle	sub_105bb170
 MaxModelExport40.dle	sub_105bb180
+MaxModelExport40.dle	sub_105bb1a0
 MaxModelExport40.dle	sub_105bb1b0
 MaxModelExport40.dle	sub_105bb230
 MaxModelExport40.dle	sub_105bb240
@@ -9533,9 +9237,13 @@ MaxModelExport40.dle	sub_105bbed0
 MaxModelExport40.dle	sub_105bbee0
 MaxModelExport40.dle	sub_105bbfa0
 MaxModelExport40.dle	sub_105bbfc0
+MaxModelExport40.dle	sub_105bbfe0
 MaxModelExport40.dle	sub_105bbff0
+MaxModelExport40.dle	sub_105bc0a0
 MaxModelExport40.dle	sub_105bc0b0
+MaxModelExport40.dle	sub_105bc0d0
 MaxModelExport40.dle	sub_105bc0e0
+MaxModelExport40.dle	sub_105bc100
 MaxModelExport40.dle	sub_105bc110
 MaxModelExport40.dle	sub_105bc190
 MaxModelExport40.dle	sub_105bc1b0
@@ -9560,8 +9268,11 @@ MaxModelExport40.dle	sub_105bc4b0
 MaxModelExport40.dle	sub_105bc4c0
 MaxModelExport40.dle	sub_105bc530
 MaxModelExport40.dle	sub_105bc540
+MaxModelExport40.dle	sub_105bc5f0
 MaxModelExport40.dle	sub_105bc600
+MaxModelExport40.dle	sub_105bc620
 MaxModelExport40.dle	sub_105bc630
+MaxModelExport40.dle	sub_105bc650
 MaxModelExport40.dle	sub_105bc660
 MaxModelExport40.dle	sub_105bc6e0
 MaxModelExport40.dle	sub_105bc6f0
@@ -9670,6 +9381,7 @@ MaxWorldExport30.dle	sub_10007220
 MaxWorldExport30.dle	sub_10007230
 MaxWorldExport30.dle	sub_100072b0
 MaxWorldExport30.dle	sub_10008330
+MaxWorldExport30.dle	sub_10008350
 MaxWorldExport30.dle	sub_10008360
 MaxWorldExport30.dle	sub_100083d0
 MaxWorldExport30.dle	sub_100083e0
@@ -9698,6 +9410,8 @@ MaxWorldExport30.dle	sub_1000f0d0
 MaxWorldExport30.dle	sub_1000f0e0
 MaxWorldExport30.dle	sub_1000f0f0
 MaxWorldExport30.dle	sub_1000f150
+MaxWorldExport30.dle	sub_1000f1d0
+MaxWorldExport30.dle	sub_1000f1f0
 MaxWorldExport30.dle	sub_1000f200
 MaxWorldExport30.dle	sub_1000f210
 MaxWorldExport30.dle	sub_1000f230
@@ -9709,6 +9423,7 @@ MaxWorldExport30.dle	sub_1000f2e0
 MaxWorldExport30.dle	sub_1000f2f0
 MaxWorldExport30.dle	sub_1000f300
 MaxWorldExport30.dle	sub_1000f310
+MaxWorldExport30.dle	sub_1000f330
 MaxWorldExport30.dle	sub_1000f340
 MaxWorldExport30.dle	sub_1000f470
 MaxWorldExport30.dle	sub_1000f490
@@ -9753,6 +9468,7 @@ MaxWorldExport30.dle	sub_1000ff30
 MaxWorldExport30.dle	sub_1000ffa0
 MaxWorldExport30.dle	sub_10010010
 MaxWorldExport30.dle	sub_10010040
+MaxWorldExport30.dle	sub_100100b0
 MaxWorldExport30.dle	sub_100100c0
 MaxWorldExport30.dle	sub_10010170
 MaxWorldExport30.dle	sub_10010180
@@ -9763,6 +9479,7 @@ MaxWorldExport30.dle	sub_100101e0
 MaxWorldExport30.dle	sub_10010260
 MaxWorldExport30.dle	sub_10010360
 MaxWorldExport30.dle	sub_10010380
+MaxWorldExport30.dle	sub_100103f0
 MaxWorldExport30.dle	sub_10010400
 MaxWorldExport30.dle	sub_100104b0
 MaxWorldExport30.dle	sub_100104c0
@@ -9773,9 +9490,13 @@ MaxWorldExport30.dle	sub_10010520
 MaxWorldExport30.dle	sub_100105a0
 MaxWorldExport30.dle	sub_100105f0
 MaxWorldExport30.dle	sub_10010600
+MaxWorldExport30.dle	sub_100106b0
 MaxWorldExport30.dle	sub_100106c0
+MaxWorldExport30.dle	sub_100106e0
 MaxWorldExport30.dle	sub_100106f0
+MaxWorldExport30.dle	sub_10010710
 MaxWorldExport30.dle	sub_10010720
+MaxWorldExport30.dle	sub_100107a0
 MaxWorldExport30.dle	sub_100107b0
 MaxWorldExport30.dle	sub_10010860
 MaxWorldExport30.dle	sub_10010870
@@ -9848,8 +9569,11 @@ MaxWorldExport30.dle	sub_10011e70
 MaxWorldExport30.dle	sub_10011f90
 MaxWorldExport30.dle	sub_10012080
 MaxWorldExport30.dle	sub_10012090
+MaxWorldExport30.dle	sub_10012140
 MaxWorldExport30.dle	sub_10012150
+MaxWorldExport30.dle	sub_10012170
 MaxWorldExport30.dle	sub_10012180
+MaxWorldExport30.dle	sub_100121a0
 MaxWorldExport30.dle	sub_100121b0
 MaxWorldExport30.dle	sub_10012230
 MaxWorldExport30.dle	sub_10012290
@@ -9859,8 +9583,11 @@ MaxWorldExport30.dle	sub_10012420
 MaxWorldExport30.dle	sub_10012430
 MaxWorldExport30.dle	sub_10012490
 MaxWorldExport30.dle	sub_100124a0
+MaxWorldExport30.dle	sub_10012550
 MaxWorldExport30.dle	sub_10012560
+MaxWorldExport30.dle	sub_10012580
 MaxWorldExport30.dle	sub_10012590
+MaxWorldExport30.dle	sub_100125b0
 MaxWorldExport30.dle	sub_100125c0
 MaxWorldExport30.dle	sub_10012640
 MaxWorldExport30.dle	sub_10012660
@@ -9976,6 +9703,7 @@ MaxWorldExport40.dle	sub_10007390
 MaxWorldExport40.dle	sub_100073a0
 MaxWorldExport40.dle	sub_10007420
 MaxWorldExport40.dle	sub_100084a0
+MaxWorldExport40.dle	sub_100084c0
 MaxWorldExport40.dle	sub_100084d0
 MaxWorldExport40.dle	sub_10008540
 MaxWorldExport40.dle	sub_10008550
@@ -10004,6 +9732,8 @@ MaxWorldExport40.dle	sub_1000f240
 MaxWorldExport40.dle	sub_1000f250
 MaxWorldExport40.dle	sub_1000f260
 MaxWorldExport40.dle	sub_1000f2c0
+MaxWorldExport40.dle	sub_1000f340
+MaxWorldExport40.dle	sub_1000f360
 MaxWorldExport40.dle	sub_1000f370
 MaxWorldExport40.dle	sub_1000f380
 MaxWorldExport40.dle	sub_1000f3a0
@@ -10015,6 +9745,7 @@ MaxWorldExport40.dle	sub_1000f450
 MaxWorldExport40.dle	sub_1000f460
 MaxWorldExport40.dle	sub_1000f470
 MaxWorldExport40.dle	sub_1000f480
+MaxWorldExport40.dle	sub_1000f4a0
 MaxWorldExport40.dle	sub_1000f4b0
 MaxWorldExport40.dle	sub_1000f5e0
 MaxWorldExport40.dle	sub_1000f600
@@ -10061,6 +9792,7 @@ MaxWorldExport40.dle	sub_10010120
 MaxWorldExport40.dle	sub_10010190
 MaxWorldExport40.dle	sub_10010200
 MaxWorldExport40.dle	sub_10010230
+MaxWorldExport40.dle	sub_100102a0
 MaxWorldExport40.dle	sub_100102b0
 MaxWorldExport40.dle	sub_10010360
 MaxWorldExport40.dle	sub_10010370
@@ -10071,6 +9803,7 @@ MaxWorldExport40.dle	sub_100103d0
 MaxWorldExport40.dle	sub_10010450
 MaxWorldExport40.dle	sub_10010550
 MaxWorldExport40.dle	sub_10010570
+MaxWorldExport40.dle	sub_100105e0
 MaxWorldExport40.dle	sub_100105f0
 MaxWorldExport40.dle	sub_100106a0
 MaxWorldExport40.dle	sub_100106b0
@@ -10081,9 +9814,13 @@ MaxWorldExport40.dle	sub_10010710
 MaxWorldExport40.dle	sub_10010790
 MaxWorldExport40.dle	sub_100107e0
 MaxWorldExport40.dle	sub_100107f0
+MaxWorldExport40.dle	sub_100108a0
 MaxWorldExport40.dle	sub_100108b0
+MaxWorldExport40.dle	sub_100108d0
 MaxWorldExport40.dle	sub_100108e0
+MaxWorldExport40.dle	sub_10010900
 MaxWorldExport40.dle	sub_10010910
+MaxWorldExport40.dle	sub_10010990
 MaxWorldExport40.dle	sub_100109a0
 MaxWorldExport40.dle	sub_10010a50
 MaxWorldExport40.dle	sub_10010a60
@@ -10156,8 +9893,11 @@ MaxWorldExport40.dle	sub_10012060
 MaxWorldExport40.dle	sub_10012180
 MaxWorldExport40.dle	sub_10012270
 MaxWorldExport40.dle	sub_10012280
+MaxWorldExport40.dle	sub_10012330
 MaxWorldExport40.dle	sub_10012340
+MaxWorldExport40.dle	sub_10012360
 MaxWorldExport40.dle	sub_10012370
+MaxWorldExport40.dle	sub_10012390
 MaxWorldExport40.dle	sub_100123a0
 MaxWorldExport40.dle	sub_10012420
 MaxWorldExport40.dle	sub_10012480
@@ -10167,8 +9907,11 @@ MaxWorldExport40.dle	sub_10012610
 MaxWorldExport40.dle	sub_10012620
 MaxWorldExport40.dle	sub_10012680
 MaxWorldExport40.dle	sub_10012690
+MaxWorldExport40.dle	sub_10012740
 MaxWorldExport40.dle	sub_10012750
+MaxWorldExport40.dle	sub_10012770
 MaxWorldExport40.dle	sub_10012780
+MaxWorldExport40.dle	sub_100127a0
 MaxWorldExport40.dle	sub_100127b0
 MaxWorldExport40.dle	sub_10012830
 MaxWorldExport40.dle	sub_10012850
@@ -10233,6 +9976,7 @@ MaxWorldImport30.dli	sub_100038d0
 MaxWorldImport30.dli	sub_100038e0
 MaxWorldImport30.dli	sub_10003900
 MaxWorldImport30.dli	sub_10003910
+MaxWorldImport30.dli	sub_100039a0
 MaxWorldImport30.dli	sub_100039d0
 MaxWorldImport30.dli	sub_100039e0
 MaxWorldImport30.dli	sub_10003a00
@@ -10244,6 +9988,7 @@ MaxWorldImport30.dli	sub_10003ab0
 MaxWorldImport30.dli	sub_10003ac0
 MaxWorldImport30.dli	sub_10003ad0
 MaxWorldImport30.dli	sub_10003ae0
+MaxWorldImport30.dli	sub_10003b00
 MaxWorldImport30.dli	sub_10003b10
 MaxWorldImport30.dli	sub_10003bc0
 MaxWorldImport30.dli	sub_10003be0
@@ -10367,6 +10112,7 @@ MaxWorldImport30.dli	sub_100093f0
 MaxWorldImport30.dli	sub_10009560
 MaxWorldImport30.dli	sub_10009590
 MaxWorldImport30.dli	sub_100095a0
+MaxWorldImport30.dli	sub_100095d0
 MaxWorldImport30.dli	sub_100095e0
 MaxWorldImport30.dli	sub_10009620
 MaxWorldImport30.dli	sub_10009630
@@ -10435,6 +10181,7 @@ MaxWorldImport30.dli	sub_1000a9f0
 MaxWorldImport30.dli	sub_1000aa70
 MaxWorldImport30.dli	sub_1000ab60
 MaxWorldImport30.dli	sub_1000abf0
+MaxWorldImport30.dli	sub_1000ac70
 MaxWorldImport30.dli	sub_1000ac80
 MaxWorldImport30.dli	sub_1000ad30
 MaxWorldImport30.dli	sub_1000ad40
@@ -10472,9 +10219,13 @@ MaxWorldImport30.dli	sub_1000b4f0
 MaxWorldImport30.dli	sub_1000b500
 MaxWorldImport30.dli	sub_1000b6e0
 MaxWorldImport30.dli	sub_1000b6f0
+MaxWorldImport30.dli	sub_1000b7a0
 MaxWorldImport30.dli	sub_1000b7b0
+MaxWorldImport30.dli	sub_1000b7d0
 MaxWorldImport30.dli	sub_1000b7e0
+MaxWorldImport30.dli	sub_1000b800
 MaxWorldImport30.dli	sub_1000b810
+MaxWorldImport30.dli	sub_1000b8c0
 MaxWorldImport30.dli	sub_1000b8d0
 MaxWorldImport30.dli	sub_1000b8f0
 MaxWorldImport30.dli	sub_1000b910
@@ -10488,8 +10239,11 @@ MaxWorldImport30.dli	sub_1000bb00
 MaxWorldImport30.dli	sub_1000bb10
 MaxWorldImport30.dli	sub_1000bb30
 MaxWorldImport30.dli	sub_1000bb40
+MaxWorldImport30.dli	sub_1000bbf0
 MaxWorldImport30.dli	sub_1000bc00
+MaxWorldImport30.dli	sub_1000bc20
 MaxWorldImport30.dli	sub_1000bc30
+MaxWorldImport30.dli	sub_1000bc50
 MaxWorldImport30.dli	sub_1000bc60
 MaxWorldImport30.dli	sub_1000bce0
 MaxWorldImport30.dli	sub_1000bd40
@@ -10533,6 +10287,7 @@ MaxWorldImport30.dli	sub_1000c610
 MaxWorldImport30.dli	sub_1000c630
 MaxWorldImport30.dli	sub_1000c640
 MaxWorldImport30.dli	sub_1000c650
+MaxWorldImport30.dli	sub_1000c890
 MaxWorldImport30.dli	sub_1000c8a0
 MaxWorldImport30.dli	sub_1000c950
 MaxWorldImport30.dli	sub_1000c960
@@ -10615,6 +10370,7 @@ MaxWorldImport40.dli	sub_10003890
 MaxWorldImport40.dli	sub_100038a0
 MaxWorldImport40.dli	sub_100038c0
 MaxWorldImport40.dli	sub_100038d0
+MaxWorldImport40.dli	sub_10003960
 MaxWorldImport40.dli	sub_10003990
 MaxWorldImport40.dli	sub_100039a0
 MaxWorldImport40.dli	sub_100039c0
@@ -10626,6 +10382,7 @@ MaxWorldImport40.dli	sub_10003a70
 MaxWorldImport40.dli	sub_10003a80
 MaxWorldImport40.dli	sub_10003a90
 MaxWorldImport40.dli	sub_10003aa0
+MaxWorldImport40.dli	sub_10003ac0
 MaxWorldImport40.dli	sub_10003ad0
 MaxWorldImport40.dli	sub_10003b80
 MaxWorldImport40.dli	sub_10003ba0
@@ -10757,6 +10514,7 @@ MaxWorldImport40.dli	sub_100094c0
 MaxWorldImport40.dli	sub_10009630
 MaxWorldImport40.dli	sub_10009660
 MaxWorldImport40.dli	sub_10009670
+MaxWorldImport40.dli	sub_100096a0
 MaxWorldImport40.dli	sub_100096b0
 MaxWorldImport40.dli	sub_100096f0
 MaxWorldImport40.dli	sub_10009710
@@ -10825,6 +10583,7 @@ MaxWorldImport40.dli	sub_1000aac0
 MaxWorldImport40.dli	sub_1000ab40
 MaxWorldImport40.dli	sub_1000ac30
 MaxWorldImport40.dli	sub_1000acc0
+MaxWorldImport40.dli	sub_1000ad40
 MaxWorldImport40.dli	sub_1000ad50
 MaxWorldImport40.dli	sub_1000ae00
 MaxWorldImport40.dli	sub_1000ae10
@@ -10862,9 +10621,13 @@ MaxWorldImport40.dli	sub_1000b5c0
 MaxWorldImport40.dli	sub_1000b5d0
 MaxWorldImport40.dli	sub_1000b7b0
 MaxWorldImport40.dli	sub_1000b7c0
+MaxWorldImport40.dli	sub_1000b870
 MaxWorldImport40.dli	sub_1000b880
+MaxWorldImport40.dli	sub_1000b8a0
 MaxWorldImport40.dli	sub_1000b8b0
+MaxWorldImport40.dli	sub_1000b8d0
 MaxWorldImport40.dli	sub_1000b8e0
+MaxWorldImport40.dli	sub_1000b990
 MaxWorldImport40.dli	sub_1000b9a0
 MaxWorldImport40.dli	sub_1000b9c0
 MaxWorldImport40.dli	sub_1000b9e0
@@ -10878,8 +10641,11 @@ MaxWorldImport40.dli	sub_1000bbd0
 MaxWorldImport40.dli	sub_1000bbe0
 MaxWorldImport40.dli	sub_1000bc00
 MaxWorldImport40.dli	sub_1000bc10
+MaxWorldImport40.dli	sub_1000bcc0
 MaxWorldImport40.dli	sub_1000bcd0
+MaxWorldImport40.dli	sub_1000bcf0
 MaxWorldImport40.dli	sub_1000bd00
+MaxWorldImport40.dli	sub_1000bd20
 MaxWorldImport40.dli	sub_1000bd30
 MaxWorldImport40.dli	sub_1000bdb0
 MaxWorldImport40.dli	sub_1000be10
@@ -10922,6 +10688,7 @@ MaxWorldImport40.dli	sub_1000c6d0
 MaxWorldImport40.dli	sub_1000c6f0
 MaxWorldImport40.dli	sub_1000c700
 MaxWorldImport40.dli	sub_1000c710
+MaxWorldImport40.dli	sub_1000c950
 MaxWorldImport40.dli	sub_1000c960
 MaxWorldImport40.dli	sub_1000ca10
 MaxWorldImport40.dli	sub_1000ca20
@@ -11090,7 +10857,6 @@ MayaModelExport30.mll	sub_1000ade0
 MayaModelExport30.mll	sub_1000ae00
 MayaModelExport30.mll	sub_1000aeb0
 MayaModelExport30.mll	sub_1000af00
-MayaModelExport30.mll	sub_1000af20
 MayaModelExport30.mll	sub_1000af40
 MayaModelExport30.mll	sub_1000af50
 MayaModelExport30.mll	sub_1000afb0
@@ -11110,6 +10876,7 @@ MayaModelExport30.mll	sub_1000bad0
 MayaModelExport30.mll	sub_1000bbe0
 MayaModelExport30.mll	sub_1000bc10
 MayaModelExport30.mll	sub_1000be50
+MayaModelExport30.mll	sub_1000bf10
 MayaModelExport30.mll	sub_1000bf20
 MayaModelExport30.mll	sub_1000bfd0
 MayaModelExport30.mll	sub_1000bfe0
@@ -11131,6 +10898,7 @@ MayaModelExport30.mll	sub_1000c310
 MayaModelExport30.mll	sub_1000c370
 MayaModelExport30.mll	sub_1000c3b0
 MayaModelExport30.mll	sub_1000c3d0
+MayaModelExport30.mll	sub_1000c3f0
 MayaModelExport30.mll	sub_1000c400
 MayaModelExport30.mll	sub_1000c4b0
 MayaModelExport30.mll	sub_1000c4c0
@@ -11150,8 +10918,11 @@ MayaModelExport30.mll	sub_1000c760
 MayaModelExport30.mll	sub_1000c790
 MayaModelExport30.mll	sub_1000c7c0
 MayaModelExport30.mll	sub_1000c7d0
+MayaModelExport30.mll	sub_1000c880
 MayaModelExport30.mll	sub_1000c890
+MayaModelExport30.mll	sub_1000c8b0
 MayaModelExport30.mll	sub_1000c8c0
+MayaModelExport30.mll	sub_1000c8e0
 MayaModelExport30.mll	sub_1000c8f0
 MayaModelExport30.mll	sub_1000c970
 MayaModelExport30.mll	sub_1000c980
@@ -11180,16 +10951,20 @@ MayaModelExport30.mll	sub_1000d480
 MayaModelExport30.mll	sub_1000d490
 MayaModelExport30.mll	sub_1000d4f0
 MayaModelExport30.mll	sub_1000d500
+MayaModelExport30.mll	sub_1000d5b0
 MayaModelExport30.mll	sub_1000d5c0
 MayaModelExport30.mll	sub_1000d5e0
 MayaModelExport30.mll	sub_1000d5f0
 MayaModelExport30.mll	sub_1000d610
 MayaModelExport30.mll	sub_1000d620
 MayaModelExport30.mll	sub_1000d6e0
-MayaModelExport30.mll	sub_1000d700
+MayaModelExport30.mll	sub_1000d720
 MayaModelExport30.mll	sub_1000d730
+MayaModelExport30.mll	sub_1000d7e0
 MayaModelExport30.mll	sub_1000d7f0
+MayaModelExport30.mll	sub_1000d810
 MayaModelExport30.mll	sub_1000d820
+MayaModelExport30.mll	sub_1000d840
 MayaModelExport30.mll	sub_1000d850
 MayaModelExport30.mll	sub_1000d8d0
 MayaModelExport30.mll	sub_1000d8f0
@@ -11216,7 +10991,9 @@ MayaModelExport30.mll	sub_1000dc70
 MayaModelExport30.mll	sub_1000dc80
 MayaModelExport30.mll	sub_1000dd30
 MayaModelExport30.mll	sub_1000dd40
+MayaModelExport30.mll	sub_1000dd60
 MayaModelExport30.mll	sub_1000dd70
+MayaModelExport30.mll	sub_1000dd90
 MayaModelExport30.mll	sub_1000dda0
 MayaModelExport30.mll	sub_1000de20
 MayaModelExport30.mll	sub_1000de30
@@ -11355,7 +11132,6 @@ MayaModelExport40.mll	sub_1000ade0
 MayaModelExport40.mll	sub_1000ae00
 MayaModelExport40.mll	sub_1000aeb0
 MayaModelExport40.mll	sub_1000af00
-MayaModelExport40.mll	sub_1000af20
 MayaModelExport40.mll	sub_1000af40
 MayaModelExport40.mll	sub_1000af50
 MayaModelExport40.mll	sub_1000afb0
@@ -11375,6 +11151,7 @@ MayaModelExport40.mll	sub_1000bad0
 MayaModelExport40.mll	sub_1000bbe0
 MayaModelExport40.mll	sub_1000bc10
 MayaModelExport40.mll	sub_1000be50
+MayaModelExport40.mll	sub_1000bf10
 MayaModelExport40.mll	sub_1000bf20
 MayaModelExport40.mll	sub_1000bfd0
 MayaModelExport40.mll	sub_1000bfe0
@@ -11396,6 +11173,7 @@ MayaModelExport40.mll	sub_1000c310
 MayaModelExport40.mll	sub_1000c370
 MayaModelExport40.mll	sub_1000c3b0
 MayaModelExport40.mll	sub_1000c3d0
+MayaModelExport40.mll	sub_1000c3f0
 MayaModelExport40.mll	sub_1000c400
 MayaModelExport40.mll	sub_1000c4b0
 MayaModelExport40.mll	sub_1000c4c0
@@ -11415,8 +11193,11 @@ MayaModelExport40.mll	sub_1000c760
 MayaModelExport40.mll	sub_1000c790
 MayaModelExport40.mll	sub_1000c7c0
 MayaModelExport40.mll	sub_1000c7d0
+MayaModelExport40.mll	sub_1000c880
 MayaModelExport40.mll	sub_1000c890
+MayaModelExport40.mll	sub_1000c8b0
 MayaModelExport40.mll	sub_1000c8c0
+MayaModelExport40.mll	sub_1000c8e0
 MayaModelExport40.mll	sub_1000c8f0
 MayaModelExport40.mll	sub_1000c970
 MayaModelExport40.mll	sub_1000c980
@@ -11445,16 +11226,20 @@ MayaModelExport40.mll	sub_1000d480
 MayaModelExport40.mll	sub_1000d490
 MayaModelExport40.mll	sub_1000d4f0
 MayaModelExport40.mll	sub_1000d500
+MayaModelExport40.mll	sub_1000d5b0
 MayaModelExport40.mll	sub_1000d5c0
 MayaModelExport40.mll	sub_1000d5e0
 MayaModelExport40.mll	sub_1000d5f0
 MayaModelExport40.mll	sub_1000d610
 MayaModelExport40.mll	sub_1000d620
 MayaModelExport40.mll	sub_1000d6e0
-MayaModelExport40.mll	sub_1000d700
+MayaModelExport40.mll	sub_1000d720
 MayaModelExport40.mll	sub_1000d730
+MayaModelExport40.mll	sub_1000d7e0
 MayaModelExport40.mll	sub_1000d7f0
+MayaModelExport40.mll	sub_1000d810
 MayaModelExport40.mll	sub_1000d820
+MayaModelExport40.mll	sub_1000d840
 MayaModelExport40.mll	sub_1000d850
 MayaModelExport40.mll	sub_1000d8d0
 MayaModelExport40.mll	sub_1000d8f0
@@ -11481,7 +11266,9 @@ MayaModelExport40.mll	sub_1000dc70
 MayaModelExport40.mll	sub_1000dc80
 MayaModelExport40.mll	sub_1000dd30
 MayaModelExport40.mll	sub_1000dd40
+MayaModelExport40.mll	sub_1000dd60
 MayaModelExport40.mll	sub_1000dd70
+MayaModelExport40.mll	sub_1000dd90
 MayaModelExport40.mll	sub_1000dda0
 MayaModelExport40.mll	sub_1000de20
 MayaModelExport40.mll	sub_1000de30
@@ -11715,6 +11502,7 @@ MayaWorldExport30.mll	sub_100158a0
 MayaWorldExport30.mll	sub_10015a10
 MayaWorldExport30.mll	sub_10015a40
 MayaWorldExport30.mll	sub_10015a50
+MayaWorldExport30.mll	sub_10015a80
 MayaWorldExport30.mll	sub_10015a90
 MayaWorldExport30.mll	sub_10015ad0
 MayaWorldExport30.mll	sub_10015ae0
@@ -11786,6 +11574,7 @@ MayaWorldExport30.mll	sub_1001a7a0
 MayaWorldExport30.mll	sub_1001a820
 MayaWorldExport30.mll	sub_1001a920
 MayaWorldExport30.mll	sub_1001a940
+MayaWorldExport30.mll	sub_1001a9b0
 MayaWorldExport30.mll	sub_1001a9c0
 MayaWorldExport30.mll	sub_1001aa70
 MayaWorldExport30.mll	sub_1001aa80
@@ -11899,8 +11688,11 @@ MayaWorldExport30.mll	sub_1001cc10
 MayaWorldExport30.mll	sub_1001cc90
 MayaWorldExport30.mll	sub_1001cce0
 MayaWorldExport30.mll	sub_1001ccf0
+MayaWorldExport30.mll	sub_1001cda0
 MayaWorldExport30.mll	sub_1001cdb0
+MayaWorldExport30.mll	sub_1001cdd0
 MayaWorldExport30.mll	sub_1001cde0
+MayaWorldExport30.mll	sub_1001ce00
 MayaWorldExport30.mll	sub_1001ce10
 MayaWorldExport30.mll	sub_1001ce90
 MayaWorldExport30.mll	sub_1001ceb0
@@ -12218,6 +12010,7 @@ MayaWorldExport40.mll	sub_100158a0
 MayaWorldExport40.mll	sub_10015a10
 MayaWorldExport40.mll	sub_10015a40
 MayaWorldExport40.mll	sub_10015a50
+MayaWorldExport40.mll	sub_10015a80
 MayaWorldExport40.mll	sub_10015a90
 MayaWorldExport40.mll	sub_10015ad0
 MayaWorldExport40.mll	sub_10015ae0
@@ -12289,6 +12082,7 @@ MayaWorldExport40.mll	sub_1001a7a0
 MayaWorldExport40.mll	sub_1001a820
 MayaWorldExport40.mll	sub_1001a920
 MayaWorldExport40.mll	sub_1001a940
+MayaWorldExport40.mll	sub_1001a9b0
 MayaWorldExport40.mll	sub_1001a9c0
 MayaWorldExport40.mll	sub_1001aa70
 MayaWorldExport40.mll	sub_1001aa80
@@ -12402,8 +12196,11 @@ MayaWorldExport40.mll	sub_1001cc10
 MayaWorldExport40.mll	sub_1001cc90
 MayaWorldExport40.mll	sub_1001cce0
 MayaWorldExport40.mll	sub_1001ccf0
+MayaWorldExport40.mll	sub_1001cda0
 MayaWorldExport40.mll	sub_1001cdb0
+MayaWorldExport40.mll	sub_1001cdd0
 MayaWorldExport40.mll	sub_1001cde0
+MayaWorldExport40.mll	sub_1001ce00
 MayaWorldExport40.mll	sub_1001ce10
 MayaWorldExport40.mll	sub_1001ce90
 MayaWorldExport40.mll	sub_1001ceb0
@@ -12507,6 +12304,7 @@ ModelEdit.exe	sub_401041
 ModelEdit.exe	sub_401056
 ModelEdit.exe	sub_401062
 ModelEdit.exe	sub_401086
+ModelEdit.exe	sub_4010a2
 ModelEdit.exe	sub_4010a7
 ModelEdit.exe	sub_4010eb
 ModelEdit.exe	sub_401110
@@ -12524,7 +12322,6 @@ ModelEdit.exe	sub_40140b
 ModelEdit.exe	sub_401414
 ModelEdit.exe	sub_401429
 ModelEdit.exe	sub_401435
-ModelEdit.exe	sub_40148a
 ModelEdit.exe	sub_4014a6
 ModelEdit.exe	sub_4014db
 ModelEdit.exe	sub_401506
@@ -12634,9 +12431,7 @@ ModelEdit.exe	sub_4034dc
 ModelEdit.exe	sub_4035b6
 ModelEdit.exe	sub_4035cd
 ModelEdit.exe	sub_4035e2
-ModelEdit.exe	sub_40360e
 ModelEdit.exe	sub_40363e
-ModelEdit.exe	sub_40364a
 ModelEdit.exe	sub_403666
 ModelEdit.exe	sub_4036ef
 ModelEdit.exe	sub_4037a6
@@ -12780,6 +12575,7 @@ ModelEdit.exe	sub_4091c5
 ModelEdit.exe	sub_4091e3
 ModelEdit.exe	sub_409283
 ModelEdit.exe	sub_409382
+ModelEdit.exe	sub_4093a4
 ModelEdit.exe	sub_4093b7
 ModelEdit.exe	sub_4093bb
 ModelEdit.exe	sub_4093c5
@@ -12861,10 +12657,8 @@ ModelEdit.exe	sub_40aef5
 ModelEdit.exe	sub_40af4e
 ModelEdit.exe	sub_40af83
 ModelEdit.exe	sub_40af9f
-ModelEdit.exe	sub_40afcb
 ModelEdit.exe	sub_40b019
 ModelEdit.exe	sub_40b067
-ModelEdit.exe	sub_40b0b0
 ModelEdit.exe	sub_40b0fd
 ModelEdit.exe	sub_40b14a
 ModelEdit.exe	sub_40b173
@@ -12902,7 +12696,10 @@ ModelEdit.exe	sub_40bb6f
 ModelEdit.exe	sub_40bbbd
 ModelEdit.exe	sub_40bc0a
 ModelEdit.exe	sub_40bc1f
+ModelEdit.exe	sub_40bc7f
 ModelEdit.exe	sub_40bc89
+ModelEdit.exe	sub_40bca1
+ModelEdit.exe	sub_40bcad
 ModelEdit.exe	sub_40bf5c
 ModelEdit.exe	sub_40bf8a
 ModelEdit.exe	sub_40c073
@@ -12912,6 +12709,7 @@ ModelEdit.exe	sub_40c1af
 ModelEdit.exe	sub_40c1e6
 ModelEdit.exe	sub_40c1ee
 ModelEdit.exe	sub_40c28e
+ModelEdit.exe	sub_40c3a9
 ModelEdit.exe	sub_40c3b4
 ModelEdit.exe	sub_40c840
 ModelEdit.exe	sub_40cb94
@@ -12947,10 +12745,12 @@ ModelEdit.exe	sub_40efd7
 ModelEdit.exe	sub_40f274
 ModelEdit.exe	sub_40f4f0
 ModelEdit.exe	sub_40f513
+ModelEdit.exe	sub_40f535
 ModelEdit.exe	sub_40f548
 ModelEdit.exe	sub_40f55c
 ModelEdit.exe	sub_40f56b
 ModelEdit.exe	sub_40f580
+ModelEdit.exe	sub_40f591
 ModelEdit.exe	sub_40f59e
 ModelEdit.exe	sub_40f625
 ModelEdit.exe	sub_40f6b1
@@ -12976,6 +12776,9 @@ ModelEdit.exe	sub_40fcb1
 ModelEdit.exe	sub_40fcc0
 ModelEdit.exe	sub_40fd06
 ModelEdit.exe	sub_40fd33
+ModelEdit.exe	sub_40fd98
+ModelEdit.exe	sub_40fda6
+ModelEdit.exe	sub_40fdac
 ModelEdit.exe	sub_40fdb0
 ModelEdit.exe	sub_40fdcd
 ModelEdit.exe	sub_40fe41
@@ -12993,7 +12796,6 @@ ModelEdit.exe	sub_41032b
 ModelEdit.exe	sub_410356
 ModelEdit.exe	sub_41036f
 ModelEdit.exe	sub_41038b
-ModelEdit.exe	sub_4103aa
 ModelEdit.exe	sub_4103c6
 ModelEdit.exe	sub_4103f1
 ModelEdit.exe	sub_41040d
@@ -13036,6 +12838,7 @@ ModelEdit.exe	sub_41162e
 ModelEdit.exe	sub_411663
 ModelEdit.exe	sub_4116c2
 ModelEdit.exe	sub_41177f
+ModelEdit.exe	sub_4117e2
 ModelEdit.exe	sub_4117e3
 ModelEdit.exe	sub_411844
 ModelEdit.exe	sub_41189e
@@ -13133,9 +12936,7 @@ ModelEdit.exe	sub_414964
 ModelEdit.exe	sub_4149b0
 ModelEdit.exe	sub_414b52
 ModelEdit.exe	sub_414b63
-ModelEdit.exe	sub_414bc2
 ModelEdit.exe	sub_414bd3
-ModelEdit.exe	sub_414c06
 ModelEdit.exe	sub_414c17
 ModelEdit.exe	sub_414c28
 ModelEdit.exe	sub_414c39
@@ -13159,6 +12960,7 @@ ModelEdit.exe	sub_415c8c
 ModelEdit.exe	sub_415dc5
 ModelEdit.exe	sub_415ee9
 ModelEdit.exe	sub_415efb
+ModelEdit.exe	sub_415f17
 ModelEdit.exe	sub_415f22
 ModelEdit.exe	sub_415f28
 ModelEdit.exe	sub_415f91
@@ -13168,6 +12970,7 @@ ModelEdit.exe	sub_415fde
 ModelEdit.exe	sub_415fea
 ModelEdit.exe	sub_415ff0
 ModelEdit.exe	sub_416004
+ModelEdit.exe	sub_416020
 ModelEdit.exe	sub_41604f
 ModelEdit.exe	sub_4160b8
 ModelEdit.exe	sub_4160cd
@@ -13213,6 +13016,7 @@ ModelEdit.exe	sub_416d33
 ModelEdit.exe	sub_416d67
 ModelEdit.exe	sub_416d8b
 ModelEdit.exe	sub_416f5c
+ModelEdit.exe	sub_416f81
 ModelEdit.exe	sub_416f8c
 ModelEdit.exe	sub_417071
 ModelEdit.exe	sub_4170b5
@@ -13359,6 +13163,7 @@ ModelEdit.exe	sub_420871
 ModelEdit.exe	sub_420893
 ModelEdit.exe	sub_4208a6
 ModelEdit.exe	sub_4208b0
+ModelEdit.exe	sub_4208e4
 ModelEdit.exe	sub_4208f7
 ModelEdit.exe	sub_42091a
 ModelEdit.exe	sub_42092f
@@ -13366,8 +13171,10 @@ ModelEdit.exe	sub_420940
 ModelEdit.exe	sub_42094d
 ModelEdit.exe	sub_420a01
 ModelEdit.exe	sub_420abd
+ModelEdit.exe	sub_420adf
 ModelEdit.exe	sub_420af2
 ModelEdit.exe	sub_420afa
+ModelEdit.exe	sub_420b1c
 ModelEdit.exe	sub_420b2f
 ModelEdit.exe	sub_420bb8
 ModelEdit.exe	sub_420c3a
@@ -13413,6 +13220,7 @@ ModelEdit.exe	sub_421bfc
 ModelEdit.exe	sub_421c11
 ModelEdit.exe	sub_421c1d
 ModelEdit.exe	sub_421c2f
+ModelEdit.exe	sub_421c4b
 ModelEdit.exe	sub_421c56
 ModelEdit.exe	sub_421c5c
 ModelEdit.exe	sub_421c95
@@ -13434,6 +13242,7 @@ ModelEdit.exe	sub_422bc8
 ModelEdit.exe	sub_422d31
 ModelEdit.exe	sub_422da1
 ModelEdit.exe	sub_422e55
+ModelEdit.exe	sub_422e77
 ModelEdit.exe	sub_422e8a
 ModelEdit.exe	sub_422eae
 ModelEdit.exe	sub_422ecf
@@ -13444,26 +13253,31 @@ ModelEdit.exe	sub_422fbf
 ModelEdit.exe	sub_423087
 ModelEdit.exe	sub_4230bc
 ModelEdit.exe	sub_4230d1
+ModelEdit.exe	sub_4230e2
 ModelEdit.exe	sub_4230ef
 ModelEdit.exe	sub_4231a3
 ModelEdit.exe	sub_42325f
+ModelEdit.exe	sub_423281
 ModelEdit.exe	sub_423294
+ModelEdit.exe	sub_4232b6
 ModelEdit.exe	sub_4232c9
 ModelEdit.exe	sub_423350
 ModelEdit.exe	sub_423372
 ModelEdit.exe	sub_423385
 ModelEdit.exe	sub_4233cb
-ModelEdit.exe	sub_42340c
 ModelEdit.exe	sub_423421
 ModelEdit.exe	sub_423432
 ModelEdit.exe	sub_42343f
 ModelEdit.exe	sub_423513
 ModelEdit.exe	sub_4235fb
+ModelEdit.exe	sub_42361d
 ModelEdit.exe	sub_423630
 ModelEdit.exe	sub_423654
 ModelEdit.exe	sub_423669
+ModelEdit.exe	sub_42367a
 ModelEdit.exe	sub_423687
 ModelEdit.exe	sub_42373b
+ModelEdit.exe	sub_4237fc
 ModelEdit.exe	sub_42380f
 ModelEdit.exe	sub_423844
 ModelEdit.exe	sub_4238a3
@@ -13551,10 +13365,12 @@ ModelEdit.exe	sub_4257f8
 ModelEdit.exe	sub_425b43
 ModelEdit.exe	sub_425b6e
 ModelEdit.exe	sub_425b91
+ModelEdit.exe	sub_425bb3
 ModelEdit.exe	sub_425bc6
 ModelEdit.exe	sub_425bdb
 ModelEdit.exe	sub_425bea
 ModelEdit.exe	sub_425bff
+ModelEdit.exe	sub_425c10
 ModelEdit.exe	sub_425c1d
 ModelEdit.exe	sub_425cb9
 ModelEdit.exe	sub_425d5d
@@ -13587,6 +13403,7 @@ ModelEdit.exe	sub_4267b9
 ModelEdit.exe	sub_4267e9
 ModelEdit.exe	sub_4269e1
 ModelEdit.exe	sub_426a0c
+ModelEdit.exe	sub_426a28
 ModelEdit.exe	sub_426a3a
 ModelEdit.exe	sub_426a5d
 ModelEdit.exe	sub_426ac8
@@ -13727,6 +13544,7 @@ ModelEdit.exe	sub_42950a
 ModelEdit.exe	sub_429602
 ModelEdit.exe	sub_429636
 ModelEdit.exe	sub_42969f
+ModelEdit.exe	sub_42971b
 ModelEdit.exe	sub_42971f
 ModelEdit.exe	sub_42976d
 ModelEdit.exe	sub_42977c
@@ -13857,38 +13675,49 @@ ModelEdit.exe	sub_42c65a
 ModelEdit.exe	sub_42c6c5
 ModelEdit.exe	sub_42c739
 ModelEdit.exe	sub_42c76d
+ModelEdit.exe	sub_42c7a3
 ModelEdit.exe	sub_42c7b6
 ModelEdit.exe	sub_42c7d3
 ModelEdit.exe	sub_42c7e8
+ModelEdit.exe	sub_42c7f9
 ModelEdit.exe	sub_42c806
 ModelEdit.exe	sub_42c8af
 ModelEdit.exe	sub_42c964
+ModelEdit.exe	sub_42c998
 ModelEdit.exe	sub_42c9ab
 ModelEdit.exe	sub_42c9bc
+ModelEdit.exe	sub_42c9f0
 ModelEdit.exe	sub_42ca03
 ModelEdit.exe	sub_42ca27
 ModelEdit.exe	sub_42ca48
 ModelEdit.exe	sub_42ca5d
+ModelEdit.exe	sub_42ca6e
 ModelEdit.exe	sub_42ca7b
 ModelEdit.exe	sub_42cb2f
 ModelEdit.exe	sub_42cbf0
+ModelEdit.exe	sub_42cc12
 ModelEdit.exe	sub_42cc25
 ModelEdit.exe	sub_42cc49
 ModelEdit.exe	sub_42cc5e
+ModelEdit.exe	sub_42cc6f
 ModelEdit.exe	sub_42cc7c
 ModelEdit.exe	sub_42cd25
 ModelEdit.exe	sub_42cdda
 ModelEdit.exe	sub_42ce01
 ModelEdit.exe	sub_42ce48
 ModelEdit.exe	sub_42ce5c
+ModelEdit.exe	sub_42ce90
 ModelEdit.exe	sub_42cea3
 ModelEdit.exe	sub_42ceb8
+ModelEdit.exe	sub_42cec9
 ModelEdit.exe	sub_42ced6
 ModelEdit.exe	sub_42cf8a
 ModelEdit.exe	sub_42d046
+ModelEdit.exe	sub_42d07a
 ModelEdit.exe	sub_42d08d
 ModelEdit.exe	sub_42d0ab
 ModelEdit.exe	sub_42d0c0
+ModelEdit.exe	sub_42d0d1
 ModelEdit.exe	sub_42d0de
 ModelEdit.exe	sub_42d187
 ModelEdit.exe	sub_42d23c
@@ -13903,14 +13732,18 @@ ModelEdit.exe	sub_42d32e
 ModelEdit.exe	sub_42d3f7
 ModelEdit.exe	sub_42d4c9
 ModelEdit.exe	sub_42d4f0
+ModelEdit.exe	sub_42d524
 ModelEdit.exe	sub_42d537
 ModelEdit.exe	sub_42d546
 ModelEdit.exe	sub_42d55b
 ModelEdit.exe	sub_42d582
+ModelEdit.exe	sub_42d5b6
 ModelEdit.exe	sub_42d5c9
 ModelEdit.exe	sub_42d655
+ModelEdit.exe	sub_42d689
 ModelEdit.exe	sub_42d69c
 ModelEdit.exe	sub_42d6b1
+ModelEdit.exe	sub_42d6c2
 ModelEdit.exe	sub_42d6cf
 ModelEdit.exe	sub_42d783
 ModelEdit.exe	sub_42d844
@@ -13921,21 +13754,28 @@ ModelEdit.exe	sub_42d8f8
 ModelEdit.exe	sub_42d91b
 ModelEdit.exe	sub_42d939
 ModelEdit.exe	sub_42d94e
+ModelEdit.exe	sub_42d95f
 ModelEdit.exe	sub_42d96c
 ModelEdit.exe	sub_42da20
 ModelEdit.exe	sub_42dadc
 ModelEdit.exe	sub_42db03
+ModelEdit.exe	sub_42db25
 ModelEdit.exe	sub_42db38
 ModelEdit.exe	sub_42db52
 ModelEdit.exe	sub_42db67
 ModelEdit.exe	sub_42db7c
+ModelEdit.exe	sub_42db8d
 ModelEdit.exe	sub_42db9a
 ModelEdit.exe	sub_42dc38
 ModelEdit.exe	sub_42dcdd
+ModelEdit.exe	sub_42dd11
+ModelEdit.exe	sub_42dd24
 ModelEdit.exe	sub_42dd31
 ModelEdit.exe	sub_42ddb8
+ModelEdit.exe	sub_42ddda
 ModelEdit.exe	sub_42dded
 ModelEdit.exe	sub_42de0f
+ModelEdit.exe	sub_42de24
 ModelEdit.exe	sub_42de31
 ModelEdit.exe	sub_42dee3
 ModelEdit.exe	sub_42df30
@@ -14015,6 +13855,7 @@ ModelEdit.exe	sub_430807
 ModelEdit.exe	sub_4311ef
 ModelEdit.exe	sub_43128b
 ModelEdit.exe	sub_4312a4
+ModelEdit.exe	sub_43132a
 ModelEdit.exe	sub_43132f
 ModelEdit.exe	sub_431366
 ModelEdit.exe	sub_43138f
@@ -14164,6 +14005,7 @@ ModelEdit.exe	sub_435d29
 ModelEdit.exe	sub_435d48
 ModelEdit.exe	sub_435d65
 ModelEdit.exe	sub_435d9a
+ModelEdit.exe	sub_435de2
 ModelEdit.exe	sub_435de9
 ModelEdit.exe	sub_435e05
 ModelEdit.exe	sub_435e58
@@ -14330,8 +14172,6 @@ Processor.exe (AvP2)	sub_402720
 Processor.exe (AvP2)	sub_4027b0
 Processor.exe (AvP2)	sub_4028c0
 Processor.exe (AvP2)	sub_4029d0
-Processor.exe (AvP2)	sub_4029f0
-Processor.exe (AvP2)	sub_402a30
 Processor.exe (AvP2)	sub_402a50
 Processor.exe (AvP2)	sub_402a80
 Processor.exe (AvP2)	sub_402ac0
@@ -14445,6 +14285,7 @@ Processor.exe (AvP2)	sub_409f40
 Processor.exe (AvP2)	sub_409f60
 Processor.exe (AvP2)	sub_409f80
 Processor.exe (AvP2)	sub_40a030
+Processor.exe (AvP2)	sub_40a0a0
 Processor.exe (AvP2)	sub_40a0b0
 Processor.exe (AvP2)	sub_40a0d0
 Processor.exe (AvP2)	sub_40a140
@@ -14477,7 +14318,6 @@ Processor.exe (AvP2)	sub_40bce0
 Processor.exe (AvP2)	sub_40bd70
 Processor.exe (AvP2)	sub_40bda0
 Processor.exe (AvP2)	sub_40bdf0
-Processor.exe (AvP2)	sub_40be40
 Processor.exe (AvP2)	sub_40be70
 Processor.exe (AvP2)	sub_40bec0
 Processor.exe (AvP2)	sub_40bf10
@@ -14661,7 +14501,7 @@ Processor.exe (AvP2)	sub_4157b0
 Processor.exe (AvP2)	sub_415860
 Processor.exe (AvP2)	sub_4158a0
 Processor.exe (AvP2)	sub_4158b0
-Processor.exe (AvP2)	sub_4158c0
+Processor.exe (AvP2)	sub_4158e0
 Processor.exe (AvP2)	sub_4158f0
 Processor.exe (AvP2)	sub_415930
 Processor.exe (AvP2)	sub_415af0
@@ -14752,7 +14592,6 @@ Processor.exe (AvP2)	sub_41f520
 Processor.exe (AvP2)	sub_41f730
 Processor.exe (AvP2)	sub_41f940
 Processor.exe (AvP2)	sub_41f970
-Processor.exe (AvP2)	sub_41fa10
 Processor.exe (AvP2)	sub_41fa50
 Processor.exe (AvP2)	sub_41fab0
 Processor.exe (AvP2)	sub_41fb00
@@ -14803,7 +14642,6 @@ Processor.exe (AvP2)	sub_421610
 Processor.exe (AvP2)	sub_421710
 Processor.exe (AvP2)	sub_4217e0
 Processor.exe (AvP2)	sub_421880
-Processor.exe (AvP2)	sub_4219c0
 Processor.exe (AvP2)	sub_421a10
 Processor.exe (AvP2)	sub_421a60
 Processor.exe (AvP2)	sub_421a80
@@ -14815,7 +14653,6 @@ Processor.exe (AvP2)	sub_421e20
 Processor.exe (AvP2)	sub_421e90
 Processor.exe (AvP2)	sub_422060
 Processor.exe (AvP2)	sub_4221a0
-Processor.exe (AvP2)	sub_4221c0
 Processor.exe (AvP2)	sub_4221e0
 Processor.exe (AvP2)	sub_4222a0
 Processor.exe (AvP2)	sub_422300
@@ -14855,10 +14692,8 @@ Processor.exe (AvP2)	sub_423510
 Processor.exe (AvP2)	sub_423610
 Processor.exe (AvP2)	sub_4236f0
 Processor.exe (AvP2)	sub_423780
-Processor.exe (AvP2)	sub_423880
 Processor.exe (AvP2)	sub_4238b0
 Processor.exe (AvP2)	sub_4239e0
-Processor.exe (AvP2)	sub_423a40
 Processor.exe (AvP2)	sub_423aa0
 Processor.exe (AvP2)	sub_423c10
 Processor.exe (AvP2)	sub_423d70
@@ -14981,7 +14816,6 @@ Processor.exe (AvP2)	sub_42a350
 Processor.exe (AvP2)	sub_42a390
 Processor.exe (AvP2)	sub_42ae50
 Processor.exe (AvP2)	sub_42b8e0
-Processor.exe (AvP2)	sub_42bde0
 Processor.exe (AvP2)	sub_42be30
 Processor.exe (AvP2)	sub_42c7c0
 Processor.exe (AvP2)	sub_42c7d0
@@ -15134,7 +14968,6 @@ Processor.exe (AvP2)	sub_4383d0
 Processor.exe (AvP2)	sub_438400
 Processor.exe (AvP2)	sub_438430
 Processor.exe (AvP2)	sub_438450
-Processor.exe (AvP2)	sub_438470
 Processor.exe (AvP2)	sub_438490
 Processor.exe (AvP2)	sub_4386d0
 Processor.exe (AvP2)	sub_438830
@@ -15204,7 +15037,6 @@ Processor.exe (AvP2)	sub_43b580
 Processor.exe (AvP2)	sub_43b680
 Processor.exe (AvP2)	sub_43b690
 Processor.exe (AvP2)	sub_43b6a0
-Processor.exe (AvP2)	sub_43b6b0
 Processor.exe (AvP2)	sub_43b6f0
 Processor.exe (AvP2)	sub_43b870
 Processor.exe (AvP2)	sub_43b9c0
@@ -15219,9 +15051,7 @@ Processor.exe (AvP2)	sub_43be10
 Processor.exe (AvP2)	sub_43bf90
 Processor.exe (AvP2)	sub_43bfa0
 Processor.exe (AvP2)	sub_43bfd0
-Processor.exe (AvP2)	sub_43c070
 Processor.exe (AvP2)	sub_43c0b0
-Processor.exe (AvP2)	sub_43c1d0
 Processor.exe (AvP2)	sub_43c210
 Processor.exe (AvP2)	sub_43c270
 Processor.exe (AvP2)	sub_43c2c0
@@ -15323,12 +15153,12 @@ Processor.exe (AvP2)	sub_441da0
 Processor.exe (AvP2)	sub_441e00
 Processor.exe (AvP2)	sub_441e50
 Processor.exe (AvP2)	sub_441ea0
+Processor.exe (AvP2)	sub_4420b0
 Processor.exe (AvP2)	sub_4420c0
 Processor.exe (AvP2)	sub_4420d0
 Processor.exe (AvP2)	sub_4422f0
 Processor.exe (AvP2)	sub_442350
 Processor.exe (AvP2)	sub_442540
-Processor.exe (AvP2)	sub_442740
 Processor.exe (AvP2)	sub_4427b0
 Processor.exe (AvP2)	sub_442840
 Processor.exe (AvP2)	sub_442960
@@ -15508,7 +15338,6 @@ Processor.exe (AvP2)	sub_44c720
 Processor.exe (AvP2)	sub_44c760
 Processor.exe (AvP2)	sub_44c7a0
 Processor.exe (AvP2)	sub_44c8a0
-Processor.exe (AvP2)	sub_44c9b0
 Processor.exe (AvP2)	sub_44c9d0
 Processor.exe (AvP2)	sub_44cb70
 Processor.exe (AvP2)	sub_44cbb0
@@ -15541,8 +15370,6 @@ Processor.exe (AvP2)	sub_44d7b0
 Processor.exe (AvP2)	sub_44d910
 Processor.exe (AvP2)	sub_44d930
 Processor.exe (AvP2)	sub_44d9b0
-Processor.exe (AvP2)	sub_44dac0
-Processor.exe (AvP2)	sub_44dda0
 Processor.exe (AvP2)	sub_44de30
 Processor.exe (AvP2)	sub_44df10
 Processor.exe (AvP2)	sub_44df20
@@ -15551,9 +15378,7 @@ Processor.exe (AvP2)	sub_44dfb0
 Processor.exe (AvP2)	sub_44e0b0
 Processor.exe (AvP2)	sub_44e180
 Processor.exe (AvP2)	sub_44e270
-Processor.exe (AvP2)	sub_44e2b0
 Processor.exe (AvP2)	sub_44e310
-Processor.exe (AvP2)	sub_44e350
 Processor.exe (AvP2)	sub_44e3a0
 Processor.exe (AvP2)	sub_44e3b0
 Processor.exe (AvP2)	sub_44e420
@@ -15757,9 +15582,7 @@ Processor.exe (NOLF)	sub_403190
 Processor.exe (NOLF)	sub_4031a0
 Processor.exe (NOLF)	sub_4031d0
 Processor.exe (NOLF)	sub_403260
-Processor.exe (NOLF)	sub_403300
 Processor.exe (NOLF)	sub_403340
-Processor.exe (NOLF)	sub_403370
 Processor.exe (NOLF)	sub_4033f0
 Processor.exe (NOLF)	sub_403730
 Processor.exe (NOLF)	sub_403fc0
@@ -15779,7 +15602,9 @@ Processor.exe (NOLF)	sub_405390
 Processor.exe (NOLF)	sub_4053b0
 Processor.exe (NOLF)	sub_4053c0
 Processor.exe (NOLF)	sub_4053d0
+Processor.exe (NOLF)	sub_40542c
 Processor.exe (NOLF)	sub_405440
+Processor.exe (NOLF)	sub_4054ac
 Processor.exe (NOLF)	sub_4054c0
 Processor.exe (NOLF)	sub_405530
 Processor.exe (NOLF)	sub_4055b0
@@ -15843,7 +15668,9 @@ Processor.exe (NOLF)	sub_40a7e0
 Processor.exe (NOLF)	sub_40a7f0
 Processor.exe (NOLF)	sub_40a820
 Processor.exe (NOLF)	sub_40a850
+Processor.exe (NOLF)	sub_40a8bc
 Processor.exe (NOLF)	sub_40a8d0
+Processor.exe (NOLF)	sub_40a950
 Processor.exe (NOLF)	sub_40a960
 Processor.exe (NOLF)	sub_40a990
 Processor.exe (NOLF)	sub_40a9d0
@@ -15871,7 +15698,6 @@ Processor.exe (NOLF)	sub_40afb0
 Processor.exe (NOLF)	sub_40afc0
 Processor.exe (NOLF)	sub_40afd0
 Processor.exe (NOLF)	sub_40afe0
-Processor.exe (NOLF)	sub_40aff0
 Processor.exe (NOLF)	sub_40b080
 Processor.exe (NOLF)	sub_40b0b0
 Processor.exe (NOLF)	sub_40b0f0
@@ -15880,12 +15706,13 @@ Processor.exe (NOLF)	sub_40b190
 Processor.exe (NOLF)	sub_40b1e0
 Processor.exe (NOLF)	sub_40b220
 Processor.exe (NOLF)	sub_40b240
-Processor.exe (NOLF)	sub_40b270
 Processor.exe (NOLF)	sub_40b2d0
 Processor.exe (NOLF)	sub_40b300
 Processor.exe (NOLF)	sub_40b330
 Processor.exe (NOLF)	sub_40ba50
+Processor.exe (NOLF)	sub_40bac0
 Processor.exe (NOLF)	sub_40bad0
+Processor.exe (NOLF)	sub_40bb58
 Processor.exe (NOLF)	sub_40bb70
 Processor.exe (NOLF)	sub_40bbe0
 Processor.exe (NOLF)	sub_40bbf0
@@ -15898,17 +15725,15 @@ Processor.exe (NOLF)	sub_40d080
 Processor.exe (NOLF)	sub_40d0b0
 Processor.exe (NOLF)	sub_40d180
 Processor.exe (NOLF)	sub_40d190
-Processor.exe (NOLF)	sub_40d1c0
 Processor.exe (NOLF)	sub_40d1f0
 Processor.exe (NOLF)	sub_40d230
+Processor.exe (NOLF)	sub_40d2c4
 Processor.exe (NOLF)	sub_40d390
 Processor.exe (NOLF)	sub_40d3b0
 Processor.exe (NOLF)	sub_40d3e0
 Processor.exe (NOLF)	sub_40d450
 Processor.exe (NOLF)	sub_40d480
-Processor.exe (NOLF)	sub_40d4b0
 Processor.exe (NOLF)	sub_40d4e0
-Processor.exe (NOLF)	sub_40da60
 Processor.exe (NOLF)	sub_40da90
 Processor.exe (NOLF)	sub_40db90
 Processor.exe (NOLF)	sub_40dc10
@@ -15929,10 +15754,8 @@ Processor.exe (NOLF)	sub_40f380
 Processor.exe (NOLF)	sub_40f810
 Processor.exe (NOLF)	sub_40f840
 Processor.exe (NOLF)	sub_40f880
-Processor.exe (NOLF)	sub_40f8b0
 Processor.exe (NOLF)	sub_40f940
 Processor.exe (NOLF)	sub_40f970
-Processor.exe (NOLF)	sub_40f9c0
 Processor.exe (NOLF)	sub_40f9f0
 Processor.exe (NOLF)	sub_40fa30
 Processor.exe (NOLF)	sub_40fa50
@@ -15943,14 +15766,17 @@ Processor.exe (NOLF)	sub_40fc60
 Processor.exe (NOLF)	sub_40fcf0
 Processor.exe (NOLF)	sub_4101b0
 Processor.exe (NOLF)	sub_410200
+Processor.exe (NOLF)	sub_41026c
 Processor.exe (NOLF)	sub_410280
+Processor.exe (NOLF)	sub_410300
 Processor.exe (NOLF)	sub_410310
 Processor.exe (NOLF)	sub_410320
 Processor.exe (NOLF)	sub_410390
-Processor.exe (NOLF)	sub_4103c0
 Processor.exe (NOLF)	sub_410430
 Processor.exe (NOLF)	sub_410450
+Processor.exe (NOLF)	sub_4104c0
 Processor.exe (NOLF)	sub_4104d0
+Processor.exe (NOLF)	sub_410558
 Processor.exe (NOLF)	sub_410570
 Processor.exe (NOLF)	sub_410600
 Processor.exe (NOLF)	sub_410d80
@@ -16021,6 +15847,7 @@ Processor.exe (NOLF)	sub_416bd0
 Processor.exe (NOLF)	sub_416c00
 Processor.exe (NOLF)	sub_416c30
 Processor.exe (NOLF)	sub_416c50
+Processor.exe (NOLF)	sub_416cac
 Processor.exe (NOLF)	sub_416cc0
 Processor.exe (NOLF)	sub_416fb4
 Processor.exe (NOLF)	sub_416fc0
@@ -16070,7 +15897,6 @@ Processor.exe (NOLF)	sub_41a4a0
 Processor.exe (NOLF)	sub_41a610
 Processor.exe (NOLF)	sub_41a800
 Processor.exe (NOLF)	sub_41a9e0
-Processor.exe (NOLF)	sub_41aa30
 Processor.exe (NOLF)	sub_41aa60
 Processor.exe (NOLF)	sub_41ab00
 Processor.exe (NOLF)	sub_41ab70
@@ -16252,7 +16078,6 @@ Processor.exe (NOLF)	sub_42bb60
 Processor.exe (NOLF)	sub_42bbcc
 Processor.exe (NOLF)	sub_42bbe0
 Processor.exe (NOLF)	sub_42bc60
-Processor.exe (NOLF)	sub_42bf20
 Processor.exe (NOLF)	sub_42bfc0
 Processor.exe (NOLF)	sub_42c270
 Processor.exe (NOLF)	sub_42cad0
@@ -16415,7 +16240,6 @@ Processor.exe (NOLF)	sub_435a60
 Processor.exe (NOLF)	sub_435a70
 Processor.exe (NOLF)	sub_435b00
 Processor.exe (NOLF)	sub_435b30
-Processor.exe (NOLF)	sub_435b40
 Processor.exe (NOLF)	sub_435b90
 Processor.exe (NOLF)	sub_435bc0
 Processor.exe (NOLF)	sub_435c00
@@ -16488,10 +16312,8 @@ Processor.exe (NOLF)	sub_43f514
 Processor.exe (NOLF)	sub_43f970
 Processor.exe (NOLF)	sub_43f97e
 Processor.exe (NOLF)	sub_43ff40
-Processor.exe (NOLF)	sub_440c70
 Processor.exe (NOLF)	sub_440d00
 Processor.exe (NOLF)	sub_441050
-Processor.exe (NOLF)	sub_441080
 Processor.exe (NOLF)	sub_4410d0
 Processor.exe (NOLF)	sub_441100
 Processor.exe (NOLF)	sub_441140
@@ -16501,7 +16323,7 @@ Processor.exe (NOLF)	sub_441340
 Processor.exe (NOLF)	sub_441350
 Processor.exe (NOLF)	sub_4413bc
 Processor.exe (NOLF)	sub_4413d0
-Processor.exe (NOLF)	sub_441440
+Processor.exe (NOLF)	sub_441428
 Processor.exe (NOLF)	sub_441470
 Processor.exe (NOLF)	sub_441544
 Processor.exe (NOLF)	sub_441550
@@ -16521,6 +16343,7 @@ Processor.exe (NOLF)	sub_441d30
 Processor.exe (NOLF)	sub_441d60
 Processor.exe (NOLF)	sub_441db8
 Processor.exe (NOLF)	sub_441dd0
+Processor.exe (NOLF)	sub_442100
 Processor.exe (NOLF)	sub_442110
 Processor.exe (NOLF)	sub_442130
 Processor.exe (NOLF)	sub_442170
@@ -16543,8 +16366,6 @@ Processor.exe (NOLF)	sub_4423d0
 Processor.exe (NOLF)	sub_4423e0
 Processor.exe (NOLF)	sub_4423f0
 Processor.exe (NOLF)	sub_442410
-Processor.exe (NOLF)	sub_442420
-Processor.exe (NOLF)	sub_442450
 Processor.exe (NOLF)	sub_442480
 Processor.exe (NOLF)	sub_4424b0
 Processor.exe (NOLF)	sub_4424c0
@@ -16577,6 +16398,8 @@ Processor.exe (NOLF)	sub_442f00
 Processor.exe (NOLF)	sub_442f08
 Processor.exe (NOLF)	sub_442f45
 Processor.exe (NOLF)	sub_442f6f
+Processor.exe (NOLF)	sub_442f9a
+Processor.exe (NOLF)	sub_442fa4
 Processor.exe (NOLF)	sub_442fae
 Processor.exe (NOLF)	sub_442fba
 Processor.exe (NOLF)	sub_442fd6
@@ -16613,7 +16436,6 @@ Processor.exe (NOLF)	sub_4444d9
 Processor.exe (NOLF)	sub_44453a
 Processor.exe (NOLF)	sub_44456c
 Processor.exe (NOLF)	sub_444647
-Processor.exe (NOLF)	sub_4446c6
 Processor.exe (NOLF)	sub_4447b8
 Processor.exe (NOLF)	sub_4447de
 Processor.exe (NOLF)	sub_4448f0
@@ -16642,7 +16464,6 @@ Processor.exe (NOLF)	sub_4473ae
 Processor.exe (NOLF)	sub_4473c6
 Processor.exe (NOLF)	sub_447428
 Processor.exe (NOLF)	sub_447431
-Processor.exe (NOLF)	sub_4474c2
 Processor.exe (NOLF)	sub_4476ea
 Processor.exe (NOLF)	sub_447791
 Processor.exe (NOLF)	sub_4478a8
@@ -16689,6 +16510,7 @@ Processor.exe (NOLF)	sub_448fce
 Processor.exe (NOLF)	sub_449028
 Processor.exe (NOLF)	sub_44905d
 Processor.exe (NOLF)	sub_449072
+Processor.exe (NOLF)	sub_449083
 Processor.exe (NOLF)	sub_449090
 Processor.exe (NOLF)	sub_4490c5
 Processor.exe (NOLF)	sub_4490e5
@@ -16729,7 +16551,6 @@ Processor.exe (NOLF)	sub_449691
 Processor.exe (NOLF)	sub_4496e0
 Processor.exe (NOLF)	sub_4496ef
 Processor.exe (NOLF)	sub_4496f8
-Processor.exe (NOLF)	sub_449747
 Processor.exe (NOLF)	sub_44977c
 Processor.exe (NOLF)	sub_44978c
 Processor.exe (NOLF)	sub_4497ae
@@ -16747,6 +16568,7 @@ Processor.exe (NOLF)	sub_449a6f
 Processor.exe (NOLF)	sub_449af8
 Processor.exe (NOLF)	sub_449b86
 Processor.exe (NOLF)	sub_449bbb
+Processor.exe (NOLF)	sub_449bca
 Processor.exe (NOLF)	sub_449bd7
 Processor.exe (NOLF)	sub_449c60
 Processor.exe (NOLF)	sub_449c8c
@@ -16759,7 +16581,6 @@ Processor.exe (NOLF)	sub_449e28
 Processor.exe (NOLF)	sub_449e35
 Processor.exe (NOLF)	sub_449e6a
 Processor.exe (NOLF)	sub_449ef8
-Processor.exe (NOLF)	sub_449f2d
 Processor.exe (NOLF)	sub_449f31
 Processor.exe (NOLF)	sub_449f66
 Processor.exe (NOLF)	sub_449fac
@@ -16782,6 +16603,7 @@ Processor.exe (NOLF)	sub_44a3f4
 Processor.exe (NOLF)	sub_44a417
 Processor.exe (NOLF)	sub_44a435
 Processor.exe (NOLF)	sub_44a44a
+Processor.exe (NOLF)	sub_44a45b
 Processor.exe (NOLF)	sub_44a468
 Processor.exe (NOLF)	sub_44a51c
 Processor.exe (NOLF)	sub_44a5d8
@@ -16813,7 +16635,6 @@ Processor.exe (NOLF)	sub_44abd5
 Processor.exe (NOLF)	sub_44ac22
 Processor.exe (NOLF)	sub_44ac57
 Processor.exe (NOLF)	sub_44ac73
-Processor.exe (NOLF)	sub_44aca8
 Processor.exe (NOLF)	sub_44ad0a
 Processor.exe (NOLF)	sub_44adc7
 Processor.exe (NOLF)	sub_44ae76
@@ -16932,7 +16753,6 @@ Processor.exe (NOLF)	sub_450800
 Processor.exe (NOLF)	sub_450850
 Processor.exe (NOLF)	sub_4508a0
 Processor.exe (NOLF)	sub_4508d0
-Processor.exe (NOLF)	sub_4508f0
 Processor.exe (NOLF)	sub_450910
 Processor.exe (NOLF)	sub_450940
 Processor.exe (NOLF)	sub_450960
@@ -16951,14 +16771,13 @@ Processor.exe (NOLF)	sub_451210
 Processor.exe (NOLF)	sub_451a40
 Processor.exe (NOLF)	sub_451a70
 Processor.exe (NOLF)	sub_451b00
-Processor.exe (NOLF)	sub_451b30
 Processor.exe (NOLF)	sub_451ba0
+Processor.exe (NOLF)	sub_451c20
 Processor.exe (NOLF)	sub_451c30
+Processor.exe (NOLF)	sub_451cb0
 Processor.exe (NOLF)	sub_451cc0
 Processor.exe (NOLF)	sub_451cf0
 Processor.exe (NOLF)	sub_451d20
-Processor.exe (NOLF)	sub_451d60
-Processor.exe (NOLF)	sub_451d90
 Processor.exe (NOLF)	sub_451e90
 Processor.exe (NOLF)	sub_451f38
 Processor.exe (NOLF)	sub_451f50
@@ -16984,7 +16803,6 @@ Processor.exe (NOLF)	sub_452540
 Processor.exe (NOLF)	sub_452550
 Processor.exe (NOLF)	sub_4525d8
 Processor.exe (NOLF)	sub_452620
-Processor.exe (NOLF)	sub_452710
 Processor.exe (NOLF)	sub_452740
 Processor.exe (NOLF)	sub_452b10
 Processor.exe (NOLF)	sub_452d60
@@ -17007,7 +16825,6 @@ Processor.exe (NOLF)	sub_453e74
 Processor.exe (NOLF)	sub_453e80
 Processor.exe (NOLF)	sub_453ee4
 Processor.exe (NOLF)	sub_453ef0
-Processor.exe (NOLF)	sub_453f10
 Processor.exe (NOLF)	sub_453f40
 Processor.exe (NOLF)	sub_453f70
 Processor.exe (NOLF)	sub_453fa0
@@ -17049,7 +16866,6 @@ Processor.exe (NOLF)	sub_454a90
 Processor.exe (NOLF)	sub_454ac0
 Processor.exe (NOLF)	sub_454af0
 Processor.exe (NOLF)	sub_454b10
-Processor.exe (NOLF)	sub_454b40
 Processor.exe (NOLF)	sub_454b80
 Processor.exe (NOLF)	sub_454c1c
 Processor.exe (NOLF)	sub_454c30
@@ -17071,8 +16887,6 @@ Processor.exe (NOLF)	sub_455560
 Processor.exe (NOLF)	sub_4555b0
 Processor.exe (NOLF)	sub_455910
 Processor.exe (NOLF)	sub_455940
-Processor.exe (NOLF)	sub_455970
-Processor.exe (NOLF)	sub_4559e0
 Processor.exe (NOLF)	sub_455a00
 Processor.exe (NOLF)	sub_455ab8
 Processor.exe (NOLF)	sub_455ad0
@@ -17117,7 +16931,9 @@ Processor.exe (NOLF)	sub_456934
 Processor.exe (NOLF)	sub_456940
 Processor.exe (NOLF)	sub_4569b8
 Processor.exe (NOLF)	sub_4569d0
+Processor.exe (NOLF)	sub_456a28
 Processor.exe (NOLF)	sub_456a40
+Processor.exe (NOLF)	sub_456aa4
 Processor.exe (NOLF)	sub_456ab0
 Processor.exe (NOLF)	sub_456ac0
 Processor.exe (NOLF)	sub_456ad0
@@ -17132,10 +16948,10 @@ Processor.exe (NOLF)	sub_456cbc
 Processor.exe (NOLF)	sub_456cd0
 Processor.exe (NOLF)	sub_456d44
 Processor.exe (NOLF)	sub_456d50
+Processor.exe (NOLF)	sub_456da8
 Processor.exe (NOLF)	sub_457010
 Processor.exe (NOLF)	sub_4574f0
 Processor.exe (NOLF)	sub_458060
-Processor.exe (NOLF)	sub_4580a0
 Processor.exe (NOLF)	sub_4580d0
 Processor.exe (NOLF)	sub_458100
 Processor.exe (NOLF)	sub_458130
@@ -17194,8 +17010,6 @@ Processor.exe (NOLF)	sub_45ddb0
 Processor.exe (NOLF)	sub_45de00
 Processor.exe (NOLF)	sub_45de60
 Processor.exe (NOLF)	sub_45df50
-Processor.exe (NOLF)	sub_45e0c0
-Processor.exe (NOLF)	sub_45e0f0
 Processor.exe (NOLF)	sub_45e170
 Processor.exe (NOLF)	sub_45e180
 Processor.exe (NOLF)	sub_45e220
@@ -17523,10 +17337,13 @@ TProcessor.exe	sub_405a90
 TProcessor.exe	sub_405af0
 TProcessor.exe	sub_405b10
 TProcessor.exe	sub_405b30
+TProcessor.exe	sub_405b90
 TProcessor.exe	sub_405ba0
+TProcessor.exe	sub_405c00
 TProcessor.exe	sub_405c10
 TProcessor.exe	sub_405c20
 TProcessor.exe	sub_405c50
+TProcessor.exe	sub_405cc0
 TProcessor.exe	sub_405cd0
 TProcessor.exe	sub_405d10
 TProcessor.exe	sub_405da0
@@ -17603,7 +17420,9 @@ TProcessor.exe	sub_40a640
 TProcessor.exe	sub_40a660
 TProcessor.exe	sub_40a680
 TProcessor.exe	sub_40a6a0
+TProcessor.exe	sub_40a750
 TProcessor.exe	sub_40a760
+TProcessor.exe	sub_40a820
 TProcessor.exe	sub_40a830
 TProcessor.exe	sub_40a860
 TProcessor.exe	sub_40a870
@@ -17689,6 +17508,7 @@ TProcessor.exe	sub_40f280
 TProcessor.exe	sub_40f2b0
 TProcessor.exe	sub_40f2e0
 TProcessor.exe	sub_40f310
+TProcessor.exe	sub_40f390
 TProcessor.exe	sub_40f3a0
 TProcessor.exe	sub_40f510
 TProcessor.exe	sub_40f610
@@ -17799,6 +17619,7 @@ TProcessor.exe	sub_4150a0
 TProcessor.exe	sub_4150e0
 TProcessor.exe	sub_415110
 TProcessor.exe	sub_415160
+TProcessor.exe	sub_415200
 TProcessor.exe	sub_415210
 TProcessor.exe	sub_4152b0
 TProcessor.exe	sub_415340
@@ -18118,6 +17939,7 @@ TProcessor.exe	sub_42e9e0
 TProcessor.exe	sub_42ea90
 TProcessor.exe	sub_42ead0
 TProcessor.exe	sub_42eb00
+TProcessor.exe	sub_42eb70
 TProcessor.exe	sub_42eb80
 TProcessor.exe	sub_42ebb0
 TProcessor.exe	sub_42ebe0
@@ -18139,6 +17961,7 @@ TProcessor.exe	sub_42eeb0
 TProcessor.exe	sub_42eec0
 TProcessor.exe	sub_42ef70
 TProcessor.exe	sub_42ef80
+TProcessor.exe	sub_42eff0
 TProcessor.exe	sub_42f000
 TProcessor.exe	sub_42f050
 TProcessor.exe	sub_42f070
@@ -18195,6 +18018,7 @@ TProcessor.exe	sub_432810
 TProcessor.exe	sub_432820
 TProcessor.exe	sub_432850
 TProcessor.exe	sub_432880
+TProcessor.exe	sub_432900
 TProcessor.exe	sub_432910
 TProcessor.exe	sub_432950
 TProcessor.exe	sub_4329a0
